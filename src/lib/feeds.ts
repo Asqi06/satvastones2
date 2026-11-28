@@ -101,11 +101,16 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
   if (colSlug === 'gifts-for-girlfriend-under-500') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
   }
-  if (colSlug === 'rings' || colSlug === 'rings-under-100' || colSlug === 'anti-tarnish-minimal-rings') {
-    const rings = allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
-    return rings.length
-      ? rings
-      : allProducts.filter((p) => p.inStock && p.pricePaise <= 50000).sort((a, b) => a.pricePaise - b.pricePaise);
+  if (colSlug === 'rings' || colSlug === 'anti-tarnish-minimal-rings') {
+    return allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'rings-under-100') {
+    const budgetRings = allProducts
+      .filter((p) => p.category === 'rings' && p.pricePaise <= 29900)
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+    return budgetRings.length
+      ? budgetRings
+      : allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
   }
   return allProducts.filter((p) => p.category === colSlug);
 }
@@ -148,6 +153,7 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod },
     { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod },
     { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
+    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
     { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
     { path: '/journal', changefreq: 'daily', priority: '0.9', lastmod: latestBlogMod },
     { path: '/stack-builder', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
@@ -286,13 +292,30 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
       const salePrice = hasSale ? (p.pricePaise / 100).toFixed(2) : null;
       const shippingCost = p.pricePaise >= 49900 ? '0.00' : '49.00';
 
-      const cleanTitle = String(p.seoTitle || p.name).trim().slice(0, 150);
+      const baseFeedTitle = String(p.name || p.seoTitle || '')
+        .replace(/\bJewelry\b/g, 'Jewellery')
+        .replace(/\bjewelry\b/g, 'jewellery')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const lowerFeedTitle = baseFeedTitle.toLowerCase();
+      const hasAntiTarnish = lowerFeedTitle.includes('anti-tarnish') || lowerFeedTitle.includes('anti tarnish');
+      const hasGoldPlated = lowerFeedTitle.includes('18k') || lowerFeedTitle.includes('gold plated') || lowerFeedTitle.includes('gold-plated');
+      const suffixParts = [
+        !hasGoldPlated ? '18K Gold Plated' : '',
+        !hasAntiTarnish ? 'Anti-Tarnish Waterproof' : ''
+      ].filter(Boolean);
+      const enrichedTitle = suffixParts.length
+        ? `${baseFeedTitle} — ${suffixParts.join(' ')} | Satvastones`
+        : `${baseFeedTitle} | Satvastones`;
+      const cleanTitle = enrichedTitle.slice(0, 150);
       const cleanDesc = String(
         p.description ||
           p.headline ||
           `${p.name} crafted in waterproof 316L surgical stainless steel with 18K gold vacuum PVD coating. Hypoallergenic, anti-tarnish everyday jewellery by Satvastones.`
       )
         .replace(/<[^>]+>/g, ' ')
+        .replace(/\bJewelry\b/g, 'Jewellery')
+        .replace(/\bjewelry\b/g, 'jewellery')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 5000);
@@ -383,6 +406,7 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Bundle Privilege:** Save 15% automatically on 2+ items via [Stack Studio](${SITE_URL}/stack-builder)
 - **Shipping & COD:** Free Express Shipping across India above ₹499 (₹49 below ₹499). UPI, Cards, NetBanking (Razorpay) & Cash on Delivery available.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
+- **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
 ## Live Published Products (Real-Time Cloudflare D1 Catalogue)
 ${productLines}
@@ -391,8 +415,10 @@ ${productLines}
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
 - [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
 - [18K Gold Plated & Anti-Tarnish Rings for Women](${SITE_URL}/collections/rings): Simple gold-look rings for women at a low price (starting ₹${minPrice.toLocaleString('en-IN')}).
+- [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets.
 - [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + classic daily sona bali hoop styles.
 - [Affordable Anti-Tarnish Jewellery in India — Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Metallurgy comparison (316L + 18K PVD vs brass vs silver) and price guide.
+- [Anti-Tarnish Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1–2 day Gujarat express delivery for waterproof 18K gold plated rings, bracelets & earrings.
 - [Anti-Tarnish Jewellery Shop in Vapi, Gujarat](${SITE_URL}/anti-tarnish-jewellery-vapi): Local Chala/Vapi, Daman, Silvassa, Valsad & Surat express delivery details.
 - [Materials & 316L PVD Metallurgy](${SITE_URL}/materials): Scientific breakdown of 316L surgical steel and 18K vacuum PVD.
 - [How to Clean Gold & Anti-Tarnish Jewellery at Home](${SITE_URL}/jewellery-care): 15-minute non-abrasive home care ritual.
@@ -497,5 +523,6 @@ Soak in lukewarm water with 2–3 drops of mild ammonia-free dish soap or baby s
 ${detailedBlogs}
 
 Contact: support@satvastones.in | WhatsApp & Phone: +91 90167 03180
+Instagram: https://www.instagram.com/satvastonesjewellery/ | Pinterest: https://in.pinterest.com/satvastones/ | Google Business Profile: https://share.google/5mu0zcTqwqz6VQZ3G
 `;
 }

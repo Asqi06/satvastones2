@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { BLOG_CATEGORIES } from '../../stores/blogStore';
+import { STATIC_JOURNAL_GUIDES } from '../../data/journalGuides';
 
-const title = 'Satvastones Journal — Jewellery Styling & Care Guides';
+const title = 'Satvastones Journal — Anti-Tarnish Jewellery Guides India';
 const description =
-  'Read guides on anti-tarnish 18K gold PVD jewellery, saree & daily layering tips, gifting ideas, and care rituals from our Vapi atelier in India.';
+  'Read guides on anti-tarnish 18K gold plated rings, bracelets & earrings, Gujarat buying tips, 316L steel metallurgy, and jewellery care from Satvastones.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -16,8 +17,20 @@ const blogListSchema = {
   '@type': 'ItemList',
   name: 'Satvastones Editorial Journal',
   description,
-  numberOfItems: 0,
-  itemListElement: []
+  numberOfItems: STATIC_JOURNAL_GUIDES.length,
+  itemListElement: STATIC_JOURNAL_GUIDES.map((g, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    url: `https://www.satvastones.in/journal/${g.slug}`,
+    name: g.title
+  }))
+};
+
+const formatStaticDate = (iso?: string) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 };
 ---
 
@@ -83,8 +96,8 @@ const blogListSchema = {
 
     <!-- Main Journal Content -->
     <main class="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
-      <!-- Loading skeleton -->
-      <div id="journal-loading" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Loading skeleton (hidden when static guides are pre-rendered) -->
+      <div id="journal-loading" class="hidden grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map(() => (
           <div class="animate-pulse space-y-4 border border-[#e5ded3] bg-[#f6f1e8]/60 p-5">
             <div class="aspect-[16/10] bg-[#ebe4d9]"></div>
@@ -98,8 +111,41 @@ const blogListSchema = {
       <!-- Featured article hero -->
       <section id="journal-featured-slot" class="mb-14 hidden"></section>
 
-      <!-- Articles grid -->
-      <section id="journal-grid" class="hidden grid gap-8 md:grid-cols-2 lg:grid-cols-3"></section>
+      <!-- Articles grid (pre-rendered for SEO & instant load, hydrated with D1) -->
+      <section id="journal-grid" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {STATIC_JOURNAL_GUIDES.map((b) => (
+          <article class="group flex flex-col overflow-hidden border border-[#e5ded3] bg-white transition-colors hover:border-[#c5a059]">
+            <a href={`/journal/${b.slug}`} class="block aspect-[16/10] overflow-hidden bg-[#f1ece3]">
+              <img
+                src={b.coverImage}
+                alt={b.title}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em]">
+                  <span class="text-[#8d3f3d]">{b.category}</span>
+                  <span class="text-[#c5a059]">·</span>
+                  <span class="text-[#8a8279]">{b.readTimeMinutes} min read</span>
+                </div>
+                <h2 class="font-display mt-3 text-2xl leading-snug text-[#14110f] transition-colors group-hover:text-[#8d3f3d]">
+                  <a href={`/journal/${b.slug}`}>{b.title}</a>
+                </h2>
+                <p class="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-[#5f5851]">
+                  {b.excerpt}
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between border-t border-[#efe9df] pt-4 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+                <span>{formatStaticDate(b.publishedAt)}</span>
+                <a href={`/journal/${b.slug}`} class="font-medium text-[#14110f] hover:text-[#8d3f3d]">Read →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
 
       <!-- Empty state -->
       <section id="journal-empty" class="hidden border border-[#e5ded3] bg-[#f4efe7] px-6 py-16 text-center">

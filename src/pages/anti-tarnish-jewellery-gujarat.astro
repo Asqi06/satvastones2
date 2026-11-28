@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Anti-Tarnish Jewellery in Gujarat', url: '/anti-tarnish-jewellery-gujarat' }
+];
+
+const gujaratCities = [
+  {
+    city: 'Ahmedabad & Gandhinagar',
+    eta: '1–2 business days express air delivery',
+    note: 'Sweat-proof 18K gold plated rings, bracelets & hoops built for 42°C Gujarat summers, Navratri Garba nights, and daily office wear.'
+  },
+  {
+    city: 'Surat, Navsari & Bharuch',
+    eta: '1–2 business days from our South Gujarat atelier',
+    note: 'Corrosion-resistant 316L surgical steel that stands up to coastal humidity and monsoon moisture without turning green.'
+  },
+  {
+    city: 'Vadodara & Anand',
+    eta: '1–2 business days via BlueDart & Delhivery Air',
+    note: 'Minimalist daily stacks, nickel-free Korean crystal earrings, and festive gold-plated bangles with Cash on Delivery.'
+  },
+  {
+    city: 'Rajkot, Jamnagar & Saurashtra',
+    eta: '2–3 business days express pan-Gujarat shipping',
+    note: 'Retail direct-to-consumer 18K vacuum PVD quality — not thin wholesale brass plating that darkens in two weeks.'
+  },
+  {
+    city: 'Vapi, Valsad, Daman & Silvassa',
+    eta: 'Same-day / 24h dispatch from Chala, Vapi (396191)',
+    note: 'Dispatched directly from our registered Gujarat atelier with instant WhatsApp sizing and gift-box support.'
+  },
+  {
+    city: 'Bhavnagar, Mehsana & Junagadh',
+    eta: '2–3 business days across all Gujarat pin codes',
+    note: 'Free express shipping above ₹499, UPI / Razorpay checkout, Cash on Delivery, and official 3% GST invoice.'
+  }
+];
+
+const categoryHighlights = [
+  {
+    title: '18K Gold Plated Rings',
+    href: '/collections/rings',
+    copy: 'Waterproof dome bands, solitaires, and minimal daily rings that resist soap, sanitizer, and sweat without leaving green marks.'
+  },
+  {
+    title: 'Anti-Tarnish Bracelets & Cuffs',
+    href: '/collections/bracelets',
+    copy: 'Sweat-proof daisy cuffs, link chains, and everyday bracelets crafted in 316L stainless steel with 18K gold vacuum PVD.'
+  },
+  {
+    title: 'Nickel-Free Earrings & Bali Hoops',
+    href: '/collections/earrings',
+    copy: 'Featherlight hypoallergenic studs, crystal drops, and gold-plated bali hoops safe for sensitive ears.'
+  },
+  {
+    title: 'Waterproof Necklaces & Chains',
+    href: '/collections/necklaces',
+    copy: 'Herringbone snake chains and minimal pendants engineered for humid weather and everyday Indian outfits.'
+  },
+  {
+    title: 'Anti-Tarnish Kada & Bangles',
+    href: '/collections/bangles',
+    copy: 'Modern gold-toned kadas that pair effortlessly with cotton kurtis, silk sarees, and office watches.'
+  },
+  {
+    title: 'Gifts Under ₹500 & Mystery Jars',
+    href: '/collections/gifts-for-girlfriend-under-500',
+    copy: 'Thoughtful waterproof birthday and festive gifts with automatic 15% Stack Studio bundle savings.'
+  }
+];
+
+const gujaratFaqs = [
+  {
+    q: 'Where can I buy genuine anti-tarnish jewellery online in Gujarat?',
+    a: 'Satvastones Jewellery (www.satvastones.in) is a Gujarat-based direct-to-consumer brand operating from Chala, Vapi (GSTIN: 24DDAPV4074H1ZF). We craft 100% waterproof, anti-tarnish 18K gold PVD rings, bracelets, necklaces, earrings, and bangles on medical-grade 316L surgical stainless steel, delivering in 1–2 business days across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, and all Gujarat pin codes.'
+  },
+  {
+    q: 'How is Satvastones different from wholesale imitation jewellery in Ahmedabad (Kalupur) or Rajkot?',
+    a: 'Most local imitation and wholesale fashion jewellery sold in markets uses porous brass, copper, or zinc alloys with thin wet electroplating that turns black or leaves green marks after a few wears in Gujarat heat and coastal humidity. Satvastones uses solid 316L surgical stainless steel with high-vacuum 18K gold PVD bonding — roughly 10x more durable, nickel-free, and safe for daily showers and workouts.'
+  },
+  {
+    q: 'How fast do you deliver anti-tarnish jewellery to Ahmedabad, Surat, Vadodara, and Rajkot?',
+    a: 'Every parcel is hand-inspected and dispatched from our Gujarat atelier within 24–48 hours via BlueDart, Delhivery, or Xpressbees. Orders to Surat, Vapi, Valsad, Ahmedabad, Gandhinagar, and Vadodara typically arrive in 1–2 business days, and Rajkot/Saurashtra in 2–3 business days. Shipping is free above ₹499 with Cash on Delivery available.'
+  },
+  {
+    q: 'Is your 18K gold plated jewellery safe for Navratri Garba sweat and coastal Gujarat humidity?',
+    a: 'Yes. 316L surgical steel contains molybdenum specifically for chloride and sweat corrosion resistance, while vacuum PVD locks 18K gold at a molecular level. You can wear Satvastones rings, bracelets, and earrings through humid Surat monsoons, Ahmedabad summers, and long Navratri Garba nights without color fade.'
+  },
+  {
+    q: 'Do you provide a GST invoice and size exchange across Gujarat?',
+    a: 'Yes. Every order includes an official GST tax invoice under HSN 7117 (GSTIN: 24DDAPV4074H1ZF) and a hassle-free 7-day size exchange window supported directly on WhatsApp at +91 90167 03180.'
+  }
+];
+
+const gujaratStoreSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'JewelryStore',
+  '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat#store',
+  name: 'Satvastones Jewellery — Anti-Tarnish Jewellery in Gujarat',
+  url: 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat',
+  image: 'https://www.satvastones.in/satvastones-logo-clean.png',
+  telephone: '+91 90167 03180',
+  email: 'support@satvastones.in',
+  priceRange: '₹149 – ₹2,499',
+  description:
+    'Gujarat-based anti-tarnish & waterproof 18K gold plated jewellery brand offering 316L steel rings, bracelets, necklaces, and nickel-free earrings with 1–2 day express delivery across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar & Vapi.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Chala',
+    addressLocality: 'Vapi',
+    addressRegion: 'Gujarat',
+    postalCode: '396191',
+    addressCountry: 'IN'
+  },
+  hasMap: 'https://share.google/5mu0zcTqwqz6VQZ3G',
+  sameAs: [
+    'https://www.instagram.com/satvastonesjewellery/',
+    'https://in.pinterest.com/satvastones/',
+    'https://share.google/5mu0zcTqwqz6VQZ3G'
+  ],
+  areaServed: [
+    { '@type': 'State', name: 'Gujarat' },
+    { '@type': 'City', name: 'Ahmedabad' },
+    { '@type': 'City', name: 'Surat' },
+    { '@type': 'City', name: 'Vadodara' },
+    { '@type': 'City', name: 'Rajkot' },
+    { '@type': 'City', name: 'Gandhinagar' },
+    { '@type': 'City', name: 'Vapi' },
+    { '@type': 'City', name: 'Valsad' },
+    { '@type': 'City', name: 'Navsari' },
+    { '@type': 'City', name: 'Bharuch' },
+    { '@type': 'City', name: 'Jamnagar' },
+    { '@type': 'City', name: 'Bhavnagar' }
+  ]
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: gujaratFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title="Anti-Tarnish Jewellery in Gujarat | 18K Gold PVD | Satvastones"
+  description="Shop waterproof anti-tarnish 18K gold plated rings, bracelets & earrings in Gujarat. 1–2 day delivery to Ahmedabad, Surat, Vadodara, Rajkot & Vapi. COD."
+  schema={[gujaratStoreSchema, faqSchema]}
+  breadcrumbs={breadcrumbs}
+  geoPlacename="Gujarat, India"
+>
+  <div class="bg-[#fbf9f5] text-[#14110f]">
+    <PageIntro
+      eyebrow="Gujarat Direct-to-Consumer Atelier · GST Registered"
+      title="Anti-tarnish & waterproof jewellery in Gujarat."
+      lede="18K gold vacuum PVD on medical-grade 316L surgical steel — engineered for Gujarat summers, coastal humidity, and everyday wear. Hand-inspected in Gujarat and delivered in 1–2 days across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi."
+      crumbs={breadcrumbs}
+    >
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+        <span>1–2 Day Gujarat Express</span>
+        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span>Starting at ₹149</span>
+        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span>Free Delivery &gt; ₹499</span>
+        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span>COD &amp; GST Invoice</span>
+      </div>
+    </PageIntro>
+
+    <!-- Core value proposition -->
+    <section class="border-y border-[#e5ded3] bg-[#f4efe7] py-14 sm:py-18">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-[#8d3f3d]">Built for Gujarat weather</p>
+          <h2 class="font-display mt-3 text-[2rem] leading-[1.04] sm:text-[2.75rem]">
+            Skip alloy plating that darkens in two weeks.
+          </h2>
+        </div>
+        <div class="space-y-4 text-[13.5px] leading-relaxed text-[#4a443f] lg:col-span-7">
+          <p data-speakable class="text-[15px] text-[#14110f]">
+            Whether you live in humid coastal cities like <strong>Surat, Vapi, and Valsad</strong> or dry summer heat in <strong>Ahmedabad, Vadodara, and Rajkot</strong>, ordinary fashion jewellery reacts with sweat and oxidizes fast. <strong>Satvastones</strong> crafts genuine <strong>anti-tarnish jewellery in Gujarat</strong> using solid <strong>316L surgical stainless steel</strong> bonded with real <strong>18K gold vacuum PVD</strong>.
+          </p>
+          <p>
+            Every ring, bracelet, earring, necklace, and kada bangle is 100% waterproof, sweat-proof, and nickel-free — safe for daily showers, office hours, workouts, and festive Navratri Garba nights without turning your skin green.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-3">
+            <a
+              href="/shop"
+              class="inline-flex items-center gap-2 bg-[#14110f] px-6 py-3.5 text-[10px] uppercase tracking-[0.18em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+            >
+              Shop anti-tarnish jewellery <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/stack-builder"
+              class="inline-flex items-center gap-2 border border-[#14110f] px-6 py-3.5 text-[10px] uppercase tracking-[0.18em] text-[#14110f] transition-colors hover:bg-[#14110f] hover:text-[#f6f1e8]"
+            >
+              Build a stack (Save 15%)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gujarat city coverage -->
+    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-[#8d3f3d]">Pan-Gujarat express coverage</p>
+        <h2 class="font-display mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">
+          Fast doorstep delivery across every major Gujarat city.
+        </h2>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#5f5851]">
+          Dispatched directly from our registered Gujarat hub within 24–48 hours via air and surface express couriers, with Cash on Delivery and official GST tax invoices.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {gujaratCities.map((item) => (
+          <div class="border border-[#e5ded3] bg-white p-5">
+            <h3 class="font-serif text-lg text-[#14110f]">{item.city}</h3>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#8d3f3d]">{item.eta}</p>
+            <p class="mt-2.5 text-[12.5px] leading-relaxed text-[#5f5851]">{item.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Shop by category -->
+    <section class="border-y border-[#e5ded3] bg-[#f8f4ed] py-16 sm:py-20">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-[#8d3f3d]">Shop waterproof categories</p>
+          <h2 class="font-display mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
+            18K gold plated rings, bracelets, earrings &amp; chains.
+          </h2>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categoryHighlights.map((cat) => (
+            <a
+              href={cat.href}
+              class="group border border-[#e5ded3] bg-white p-5 transition-colors hover:border-[#c5a059]"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-serif text-lg text-[#14110f] group-hover:text-[#8d3f3d]">{cat.title}</h3>
+                <span class="text-[#8a8279] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </div>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5f5851]">{cat.copy}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-14">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h3 class="font-display text-[1.75rem] leading-tight sm:text-[2.2rem]">
+              Popular anti-tarnish pieces in Gujarat
+            </h3>
+            <a href="/shop" class="link-line text-[10px] uppercase tracking-[0.18em] text-[#14110f]">
+              Explore full catalog
+            </a>
+          </div>
+          <div
+            id="gujarat-live-grid"
+            data-live-products="featured"
+            class="mt-6 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6"
+          >
+            <p class="col-span-full py-10 text-center text-xs uppercase tracking-[0.16em] text-[#8a8279]">
+              Loading live catalogue…
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gujarat FAQs -->
+    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-4">
+          <p class="eyebrow text-[#8d3f3d]">Gujarat shopper FAQ</p>
+          <h2 class="font-display mt-3 text-[2rem] leading-tight sm:text-[2.5rem]">
+            Questions, answered.
+          </h2>
+          <p class="mt-4 text-[13px] leading-relaxed text-[#5f5851]">
+            GSTIN: 24DDAPV4074H1ZF · Registered Gujarat Proprietorship (Anirudh A Verma).<br />
+            WhatsApp Concierge: <a href="tel:+919016703180" class="underline decoration-[#c5a059]">+91 90167 03180</a><br />
+            <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="underline decoration-[#c5a059] hover:text-[#14110f]">Verified Google Business Profile ↗</a>
+          </p>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em]">
+            <a href="/anti-tarnish-jewellery-vapi" class="link-line text-[#14110f]">Vapi atelier</a>
+            <a href="/affordable-anti-tarnish-jewellery-india" class="link-line text-[#14110f]">Pan-India buying guide</a>
+            <a href="/materials" class="link-line text-[#14110f]">316L steel &amp; PVD</a>
+          </div>
+        </div>
+
+        <div class="border-t border-[#e5ded3] lg:col-span-8">
+          {gujaratFaqs.map((faq, idx) => (
+            <details class="group border-b border-[#e5ded3] py-5 [&_summary::-webkit-details-marker]:hidden" open={idx < 2}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                <h3 class="font-serif text-lg leading-snug text-[#14110f] sm:text-xl">{faq.q}</h3>
+                <span class="text-lg text-[#8a8279] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="pt-3 text-[13px] leading-relaxed text-[#5f5851]">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

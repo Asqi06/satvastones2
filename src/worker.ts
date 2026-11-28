@@ -30,6 +30,7 @@ import {
 } from './lib/feeds';
 import { notifyIndexNow } from './lib/indexnow';
 import { estimateReadTimeMinutes, renderEditorialMarkdown } from './lib/markdown';
+import { STATIC_JOURNAL_GUIDES } from './data/journalGuides';
 
 export interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
@@ -370,27 +371,44 @@ async function loadLivePublishedProducts(db: any): Promise<FeedProduct[]> {
 }
 
 async function loadLivePublishedBlogs(db: any): Promise<FeedBlog[]> {
-  if (!db) return [];
-  try {
-    const res = await db
-      .prepare(
-        "SELECT id, title, slug, excerpt, cover_image, category, status, published_at, updated_at, created_at FROM blogs WHERE status = 'published' ORDER BY is_featured DESC, COALESCE(published_at, created_at) DESC"
-      )
-      .all();
-    return (res.results || []).map((b: any) => ({
-      id: String(b.id),
-      title: String(b.title || ''),
-      slug: String(b.slug || ''),
-      excerpt: String(b.excerpt || ''),
-      coverImage: b.cover_image ? safeHttpUrl(b.cover_image, '') : '',
-      category: String(b.category || 'Styling Guide'),
-      status: 'published',
-      publishedAt: b.published_at || b.created_at,
-      updatedAt: b.updated_at || b.published_at || b.created_at
-    }));
-  } catch {
-    return [];
+  const d1Blogs: FeedBlog[] = [];
+  if (db) {
+    try {
+      const res = await db
+        .prepare(
+          "SELECT id, title, slug, excerpt, cover_image, category, status, published_at, updated_at, created_at FROM blogs WHERE status = 'published' ORDER BY is_featured DESC, COALESCE(published_at, created_at) DESC"
+        )
+        .all();
+      for (const b of res.results || []) {
+        d1Blogs.push({
+          id: String(b.id),
+          title: String(b.title || ''),
+          slug: String(b.slug || ''),
+          excerpt: String(b.excerpt || ''),
+          coverImage: b.cover_image ? safeHttpUrl(b.cover_image, '') : '',
+          category: String(b.category || 'Styling Guide'),
+          status: 'published',
+          publishedAt: b.published_at || b.created_at,
+          updatedAt: b.updated_at || b.published_at || b.created_at
+        });
+      }
+    } catch {
+      /* fall through to static editorial guides */
+    }
   }
+  const seen = new Set(d1Blogs.map((b) => b.slug));
+  const staticFallbacks: FeedBlog[] = STATIC_JOURNAL_GUIDES.filter((g) => !seen.has(g.slug)).map((g) => ({
+    id: g.id,
+    title: g.title,
+    slug: g.slug,
+    excerpt: g.excerpt,
+    coverImage: g.coverImage ? safeHttpUrl(g.coverImage, '') : '',
+    category: g.category,
+    status: 'published',
+    publishedAt: g.publishedAt,
+    updatedAt: g.updatedAt || g.publishedAt
+  }));
+  return [...d1Blogs, ...staticFallbacks];
 }
 
 async function routeApi(request: Request, env: Env, ctx: any): Promise<Response | null> {
@@ -754,6 +772,7 @@ export default {
                 '/llms.txt',
                 '/llms-full.txt',
                 '/anti-tarnish-jewellery-vapi',
+                '/anti-tarnish-jewellery-gujarat',
                 '/affordable-anti-tarnish-jewellery-india',
                 '/sitemap.xml',
                 '/feeds/google-merchant.xml',
@@ -1066,32 +1085,69 @@ export default {
               lowerNameDesc.includes('cuff'));
 
           const priceText = `₹${priceRupees.toLocaleString('en-IN')}`;
+          const cleanNameForSeo = rawName
+            .replace(/\bJewelry\b/g, 'Jewellery')
+            .replace(/\bjewelry\b/g, 'jewellery')
+            .replace(/\s+/g, ' ')
+            .trim();
           const candidatePdpTitle =
             category === 'earrings'
               ? isHoopOrBali
-                ? `${rawName} — Gold Bali Hoops (${priceText})`
-                : `${rawName} — Nickel-Free Earrings (${priceText})`
+                ? `${cleanNameForSeo} — Gold Bali Hoops (${priceText})`
+                : `${cleanNameForSeo} — Nickel-Free Earrings (${priceText})`
               : category === 'rings'
-                ? `${rawName} — 18K Gold Ring (${priceText})`
-                : `${rawName} — 18K Gold PVD (${priceText})`;
+                ? `${cleanNameForSeo} — 18K Gold Plated Ring (${priceText})`
+                : category === 'bracelets'
+                  ? `${cleanNameForSeo} — 18K Gold Plated Bracelet (${priceText})`
+                  : category === 'necklaces'
+                    ? `${cleanNameForSeo} — Waterproof Necklace (${priceText})`
+                    : category === 'bangles'
+                      ? `${cleanNameForSeo} — Anti-Tarnish Kada (${priceText})`
+                      : `${cleanNameForSeo} — 18K Gold PVD (${priceText})`;
 
           const rawCustomTitle = typeof meta.seoTitle === 'string' ? meta.seoTitle.trim() : '';
-          const finalRawTitle = rawCustomTitle
-            ? clampMetaText(rawCustomTitle, 60)
-            : candidatePdpTitle.length + ' | Satvastones'.length <= 60
-              ? `${candidatePdpTitle} | Satvastones`
-              : buildBrandedTitle(`${rawName} (${priceText})`, ' | Satvastones', 60);
+          const hasUnbalancedParens = (s: string) =>
+            (s.match(/\(/g) || []).length !== (s.match(/\)/g) || []).length;
+          const looksTruncated = (s: string) =>
+            hasUnbalancedParens(s) || /\s[A-Za-z]$/.test(s);
+
+          let finalRawTitle: string;
+          if (rawCustomTitle && !looksTruncated(rawCustomTitle)) {
+            const normalizedCustom = rawCustomTitle
+              .replace(/\bJewelry\b/g, 'Jewellery')
+              .replace(/\bjewelry\b/g, 'jewellery');
+            const hasBrand = /satvastones/i.test(normalizedCustom);
+            finalRawTitle = hasBrand
+              ? clampMetaText(normalizedCustom, 60)
+              : buildBrandedTitle(normalizedCustom, ' | Satvastones', 60);
+          } else {
+            finalRawTitle =
+              candidatePdpTitle.length + ' | Satvastones'.length <= 60
+                ? `${candidatePdpTitle} | Satvastones`
+                : buildBrandedTitle(`${cleanNameForSeo} (${priceText})`, ' | Satvastones', 60);
+          }
           const title = escapeHtml(finalRawTitle);
 
           const generatedRawDescription =
             category === 'earrings'
-              ? `Buy ${rawName} for ${priceText}. Nickel-free, hypoallergenic 18K gold-plated${isHoopOrBali ? ' Bali hoop' : ''} earrings. Free India shipping > ₹499 & COD.`
+              ? `Buy ${cleanNameForSeo} for ${priceText}. Nickel-free, hypoallergenic 18K gold-plated${isHoopOrBali ? ' Bali hoop' : ' anti-tarnish'} earrings. Free India shipping > ₹499 & COD.`
               : category === 'rings'
-                ? `Buy ${rawName} for ${priceText}. Waterproof 18K gold-plated anti-tarnish ring on 316L steel that never turns fingers green. Free delivery > ₹499 & COD.`
-                : `Buy ${rawName} online in India for ${priceText}. Waterproof 18K gold-plated anti-tarnish 316L steel. Free PAN-India delivery > ₹499 & COD.`;
+                ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish ring on 316L steel that never turns fingers green. Free delivery > ₹499 & COD.`
+                : category === 'bracelets' || category === 'bangles'
+                  ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish bracelet on 316L surgical steel. Sweat-proof daily wear. Free shipping > ₹499 & COD.`
+                  : `Buy ${cleanNameForSeo} online in India for ${priceText}. Waterproof 18K gold-plated anti-tarnish 316L steel. Free PAN-India delivery > ₹499 & COD.`;
 
           const rawCustomDesc = typeof meta.seoDescription === 'string' ? meta.seoDescription.trim() : '';
-          const finalRawDesc = clampMetaText(rawCustomDesc || generatedRawDescription, 155);
+          const steelContradictsBrass =
+            /316l|stainless steel/i.test(materialRaw) && /\bbrass\b/i.test(rawCustomDesc);
+          const useCustomDesc =
+            Boolean(rawCustomDesc) && !looksTruncated(rawCustomDesc) && !steelContradictsBrass;
+          const finalRawDesc = clampMetaText(
+            useCustomDesc
+              ? rawCustomDesc.replace(/\bJewelry\b/g, 'Jewellery').replace(/\bjewelry\b/g, 'jewellery')
+              : generatedRawDescription,
+            155
+          );
           const seoDescription = escapeHtml(finalRawDesc);
 
           html = html.replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`);
@@ -1411,11 +1467,34 @@ export default {
       if (slug && env.DB) {
         return withEdgeCache(request, ctx, HTML_CACHE_CONTROL, false, async () => {
         try {
-          const row: any = await env.DB.prepare(
+          let row: any = await env.DB.prepare(
             "SELECT * FROM blogs WHERE slug = ? AND status = 'published' LIMIT 1"
           )
             .bind(slug)
             .first();
+
+          if (!row) {
+            const staticGuide = STATIC_JOURNAL_GUIDES.find((g) => g.slug === slug);
+            if (staticGuide) {
+              row = {
+                id: staticGuide.id,
+                title: staticGuide.title,
+                slug: staticGuide.slug,
+                excerpt: staticGuide.excerpt,
+                content: staticGuide.content,
+                cover_image: staticGuide.coverImage,
+                category: staticGuide.category,
+                tags_json: JSON.stringify(staticGuide.tags || []),
+                author: staticGuide.author,
+                seo_title: staticGuide.seoTitle || '',
+                seo_description: staticGuide.seoDescription || '',
+                read_time_minutes: staticGuide.readTimeMinutes,
+                published_at: staticGuide.publishedAt,
+                updated_at: staticGuide.updatedAt || staticGuide.publishedAt,
+                created_at: staticGuide.publishedAt
+              };
+            }
+          }
 
           if (!row) {
             return render404Response(request, env);
@@ -1591,6 +1670,7 @@ export default {
     const isLiveLandingPage =
       normalizedPath === '/gifts-for-girlfriend-under-500' ||
       normalizedPath === '/anti-tarnish-jewellery-vapi' ||
+      normalizedPath === '/anti-tarnish-jewellery-gujarat' ||
       normalizedPath === '/affordable-anti-tarnish-jewellery-india';
 
     if (

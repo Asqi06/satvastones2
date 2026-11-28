@@ -13,7 +13,16 @@ export interface Props {
   schema?: Record<string, any> | Array<Record<string, any>>;
   breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
+  geoPlacename?: string;
 }
+
+// Verified official brand social & Google Business Profile URLs for Google Knowledge Graph entity linking
+const OFFICIAL_SAME_AS: string[] = [
+  'https://www.instagram.com/satvastonesjewellery/',
+  'https://in.pinterest.com/satvastones/',
+  'https://share.google/5mu0zcTqwqz6VQZ3G'
+];
+const OFFICIAL_GBP_MAP_URL = 'https://share.google/5mu0zcTqwqz6VQZ3G';
 
 const rawCanonical = Astro.props.canonicalUrl || Astro.url.href
   .replace('://satvastones.in', '://www.satvastones.in')
@@ -26,13 +35,14 @@ const canonicalUrl =
     : rawCanonical;
 
 const {
-  title = 'Satvastones — Anti-Tarnish & Waterproof Jewellery India',
+  title = 'Anti-Tarnish 18K Gold Plated Jewellery India | Satvastones',
   description = 'Shop waterproof anti-tarnish 18K gold plated jewellery for women in India. 316L steel rings, bracelets, necklaces & earrings. Free shipping over ₹499.',
   ogImage = 'https://www.satvastones.in/satvastones-logo-clean.png',
   type = 'website',
   schema,
   breadcrumbs,
-  noindex = false
+  noindex = false,
+  geoPlacename = 'Gujarat, India'
 } = Astro.props;
 
 const siteUrl = 'https://www.satvastones.in';
@@ -97,6 +107,7 @@ const organizationSchema = {
     'latitude': 20.3721,
     'longitude': 72.9106
   },
+  'hasMap': OFFICIAL_GBP_MAP_URL,
   'openingHoursSpecification': [
     {
       '@type': 'OpeningHoursSpecification',
@@ -109,14 +120,19 @@ const organizationSchema = {
   'paymentAccepted': 'UPI, Google Pay, PhonePe, Paytm, RuPay, Visa, Mastercard, NetBanking, Razorpay, Cash on Delivery',
   'priceRange': '₹179 – ₹2,499',
   'areaServed': [
+    { '@type': 'Country', 'name': 'India' },
+    { '@type': 'State', 'name': 'Gujarat' },
+    { '@type': 'City', 'name': 'Ahmedabad' },
+    { '@type': 'City', 'name': 'Surat' },
+    { '@type': 'City', 'name': 'Vadodara' },
+    { '@type': 'City', 'name': 'Rajkot' },
+    { '@type': 'City', 'name': 'Gandhinagar' },
     { '@type': 'City', 'name': 'Vapi' },
     { '@type': 'City', 'name': 'Daman' },
     { '@type': 'City', 'name': 'Silvassa' },
-    { '@type': 'City', 'name': 'Valsad' },
-    { '@type': 'City', 'name': 'Surat' },
-    { '@type': 'State', 'name': 'Gujarat' },
-    { '@type': 'Country', 'name': 'India' }
+    { '@type': 'City', 'name': 'Valsad' }
   ],
+  ...(OFFICIAL_SAME_AS.length > 0 ? { 'sameAs': OFFICIAL_SAME_AS } : {}),
   'knowsAbout': [
     'Anti-tarnish jewellery for women',
     'Waterproof jewellery in India',
@@ -227,7 +243,7 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta name="description" content={description} />
 <meta name="author" content="Anirudh A Verma, Satvastones Jewellery" />
 <meta name="geo.region" content="IN-GJ" />
-<meta name="geo.placename" content="Chala, Vapi, Gujarat, India" />
+<meta name="geo.placename" content={geoPlacename} />
 <meta name="geo.position" content="20.3721;72.9106" />
 <meta name="ICBM" content="20.3721, 72.9106" />
 

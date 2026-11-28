@@ -1,5 +1,5 @@
 ---
-import SEOHead from '../components/SEOHead.astro';
+import SEOHead, { type BreadcrumbItem } from '../components/SEOHead.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import Header from '../components/Header.astro';
 import MobileBottomNav from '../components/MobileBottomNav.astro';
@@ -22,8 +22,10 @@ export interface Props {
   canonicalUrl?: string;
   ogImage?: string;
   type?: 'website' | 'product' | 'article';
-  schema?: Record<string, any>;
+  schema?: Record<string, any> | Array<Record<string, any>>;
+  breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
+  geoPlacename?: string;
 }
 
 const props = Astro.props;

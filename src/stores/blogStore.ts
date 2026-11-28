@@ -1,4 +1,5 @@
 import { getAdminToken } from './adminStore';
+import { STATIC_JOURNAL_GUIDES } from '../data/journalGuides';
 
 export interface BlogPost {
   id: string;
@@ -37,14 +38,21 @@ function adminHeaders(): Record<string, string> {
   };
 }
 
+function mergeWithStaticGuides(liveBlogs: BlogPost[]): BlogPost[] {
+  const seen = new Set(liveBlogs.map((b) => b.slug));
+  const extra = STATIC_JOURNAL_GUIDES.filter((g) => !seen.has(g.slug));
+  return [...liveBlogs, ...extra];
+}
+
 export async function fetchPublishedBlogs(): Promise<BlogPost[]> {
   try {
     const res = await fetch('/api/blogs', { headers: { Accept: 'application/json' } });
-    if (!res.ok) return [];
+    if (!res.ok) return [...STATIC_JOURNAL_GUIDES];
     const data = await res.json();
-    return Array.isArray(data?.blogs) ? data.blogs : [];
+    const live: BlogPost[] = Array.isArray(data?.blogs) ? data.blogs : [];
+    return mergeWithStaticGuides(live);
   } catch {
-    return [];
+    return [...STATIC_JOURNAL_GUIDES];
   }
 }
 
@@ -53,12 +61,14 @@ export async function fetchBlogBySlug(slug: string): Promise<BlogPost | null> {
     const res = await fetch(`/api/blogs?slug=${encodeURIComponent(slug)}`, {
       headers: { Accept: 'application/json' }
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.blog || null;
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.blog) return data.blog;
+    }
   } catch {
-    return null;
+    /* fall back to static guides */
   }
+  return STATIC_JOURNAL_GUIDES.find((g) => g.slug === slug) || null;
 }
 
 export async function fetchAllAdminBlogs(): Promise<BlogPost[]> {
