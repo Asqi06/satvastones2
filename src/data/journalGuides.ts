@@ -23,9 +23,9 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
-    seoTitle: '10 Best Anti-Tarnish Jewellery Brands in India (2026) | Satvastones',
+    seoTitle: 'Best Anti-Tarnish Jewellery Brands India 2026 | Satvastones',
     seoDescription:
-      'Compare the 10 best anti-tarnish jewellery brands in India for 2026 by base metal (316L steel vs brass vs silver), price (₹149–₹5,000+), and waterproof durability.',
+      'Compare 10 top anti-tarnish jewellery brands in India (2026) by base metal (316L steel vs brass vs silver), price (₹149–₹5,000+), and durability.',
     coverImage: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80&fm=webp',
     readTimeMinutes: 6,
     publishedAt: '2026-11-29T06:00:00.000Z',
@@ -294,7 +294,7 @@ If you want affordable everyday pieces you never have to baby or take off before
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: 'How to Check If Jewellery Is Truly Anti-Tarnish | Satvastones',
+    seoTitle: 'How to Check Anti-Tarnish Jewellery Online | Satvastones',
     seoDescription:
       'Use this 6-point checklist before buying anti-tarnish jewellery online in India. Spot genuine 316L steel & 18K PVD vs disguised brass plating.',
     coverImage: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=80&fm=webp',
@@ -378,7 +378,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: 'Jewellery Gifts for Girlfriend Under ₹500 India | Satvastones',
+    seoTitle: 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
     seoDescription:
       'Find thoughtful waterproof 18K gold plated jewellery gifts for your girlfriend under ₹500 in India. Nickel-free earrings, cuffs & rings with COD.',
     coverImage: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80&fm=webp',
