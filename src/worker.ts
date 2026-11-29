@@ -411,6 +411,37 @@ async function loadLivePublishedBlogs(db: any): Promise<FeedBlog[]> {
   return [...d1Blogs, ...staticFallbacks];
 }
 
+async function loadLiveCategoryImageMap(db: any): Promise<Record<string, string>> {
+  const map: Record<string, string> = {};
+  if (!db) return map;
+  try {
+    const row: any = await db
+      .prepare(`SELECT value_json FROM site_settings WHERE key = 'global_config' LIMIT 1`)
+      .first();
+    if (!row?.value_json) return map;
+    const settings = JSON.parse(row.value_json);
+    if (settings?.categoryImages && typeof settings.categoryImages === 'object') {
+      for (const [slug, url] of Object.entries(settings.categoryImages)) {
+        if (typeof url === 'string' && url.trim()) {
+          const safe = safeHttpUrl(url.trim());
+          if (safe) map[slug] = safe;
+        }
+      }
+    }
+    if (Array.isArray(settings?.categories)) {
+      for (const cat of settings.categories) {
+        if (cat?.slug && typeof cat.image === 'string' && cat.image.trim()) {
+          const safe = safeHttpUrl(cat.image.trim());
+          if (safe) map[String(cat.slug)] = safe;
+        }
+      }
+    }
+  } catch {
+    /* ignore malformed settings */
+  }
+  return map;
+}
+
 async function routeApi(request: Request, env: Env, ctx: any): Promise<Response | null> {
   const url = new URL(request.url);
   const context = {
@@ -778,6 +809,9 @@ export default {
                 '/feeds/google-merchant.xml',
                 '/google-merchant.xml',
                 '/feed.xml',
+                '/collections/anti-tarnish-jewellery',
+                '/collections/anti-tarnish-jewellery-under-250',
+                '/collections/daily-wear-anti-tarnish-jewellery',
                 '/collections/rings',
                 '/collections/necklaces',
                 '/collections/bracelets',
@@ -793,7 +827,7 @@ export default {
                 '/collections/new-arrivals',
                 ...(slugParam ? [`/products/${slugParam}`] : [])
               ];
-              const indexNowTargets: string[] = ['/', '/shop'];
+              const indexNowTargets: string[] = ['/', '/shop', '/collections/anti-tarnish-jewellery'];
               if (slugParam) indexNowTargets.push(`/products/${slugParam}`);
               try {
                 const cloned = apiResponse.clone();
@@ -881,6 +915,29 @@ export default {
                 notifyIndexNow(env, request.url, indexNowTargets)
               ]);
               if (ctx?.waitUntil) ctx.waitUntil(backgroundJob);
+            } else if (url.pathname === '/api/settings') {
+              const settingsPurgeTargets = [
+                '/',
+                '/shop',
+                '/collections/anti-tarnish-jewellery',
+                '/collections/anti-tarnish-jewellery-under-250',
+                '/collections/daily-wear-anti-tarnish-jewellery',
+                '/collections/rings',
+                '/collections/necklaces',
+                '/collections/bracelets',
+                '/collections/earrings',
+                '/collections/bangles',
+                '/collections/gift-sets',
+                '/collections/jewellery-set',
+                '/collections/mystery-jewellery-jar',
+                '/collections/rings-under-100',
+                '/collections/gifts-for-girlfriend-under-500',
+                '/collections/anti-tarnish-minimal-rings',
+                '/collections/bestsellers',
+                '/collections/new-arrivals'
+              ];
+              const purgeJob = purgeEdgePaths(url.origin, settingsPurgeTargets);
+              if (ctx?.waitUntil) ctx.waitUntil(purgeJob);
             }
           }
           return applyCorsPolicy(request, apiResponse);
@@ -1756,10 +1813,48 @@ export default {
               'data-ssr-hydrated="true"'
             );
           } else {
-            const allProducts = await loadLivePublishedProducts(env.DB);
+            const [allProducts, categoryImageMap] = await Promise.all([
+              loadLivePublishedProducts(env.DB),
+              loadLiveCategoryImageMap(env.DB)
+            ]);
             const colSlug = url.pathname.startsWith('/collections/')
               ? url.pathname.replace('/collections/', '').replace(/\/$/, '').trim()
               : '';
+
+            // SSR-hydrate admin-updated category showcase images on homepage & collection pages
+            if (normalizedPath === '/' && Object.keys(categoryImageMap).length > 0) {
+              for (const [catSlug, rawCatUrl] of Object.entries(categoryImageMap)) {
+                const safeCatImg = escapeHtml(optimizeSsrImage(rawCatUrl, 700));
+                const imgPattern = new RegExp(
+                  `<img([^>]*data-category-card-img="${catSlug.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}"[^>]*)>`,
+                  'g'
+                );
+                html = html.replace(imgPattern, (_m, attrs: string) => {
+                  const updatedAttrs = attrs.replace(/\bsrc="[^"]*"/, `src="${safeCatImg}"`);
+                  return `<img${updatedAttrs}>`;
+                });
+              }
+            } else if (colSlug && categoryImageMap[colSlug]) {
+              const rawHeroUrl = categoryImageMap[colSlug];
+              const safeHeroImg = escapeHtml(optimizeSsrImage(rawHeroUrl, 900));
+              html = html.replace(
+                /<img([^>]*id="collection-hero-image"[^>]*)>/,
+                (_m, attrs: string) => `<img${attrs.replace(/\bsrc="[^"]*"/, `src="${safeHeroImg}"`)}>`
+              );
+              html = html.replace(
+                /<meta property="og:image" content="[^"]*">/,
+                () => `<meta property="og:image" content="${escapeHtml(rawHeroUrl)}">`
+              );
+              html = html.replace(
+                /<meta property="twitter:image" content="[^"]*">/,
+                () => `<meta property="twitter:image" content="${escapeHtml(rawHeroUrl)}">`
+              );
+              html = updateJsonLdNodes(html, 'Product', (node) => {
+                if (node.offers && node.offers['@type'] === 'AggregateOffer') {
+                  node.image = [rawHeroUrl];
+                }
+              });
+            }
             let matching = colSlug ? filterCollectionProducts(allProducts, colSlug) : allProducts;
             listingLastMod = toHttpDate(
               computeLatestContentDate(matching.length ? matching : allProducts, [])
@@ -1794,6 +1889,8 @@ export default {
             }
 
             const cardBadgeFor = (p: FeedProduct) => {
+              if (colSlug === 'anti-tarnish-jewellery-under-250' && p.pricePaise <= 25000) return 'Under ₹250';
+              if (colSlug === 'anti-tarnish-jewellery' || colSlug === 'daily-wear-anti-tarnish-jewellery') return 'Anti-Tarnish';
               if (colSlug === 'gifts-for-girlfriend-under-500' && p.pricePaise <= 49900) return 'Under ₹500';
               if (colSlug === 'earrings' || p.category === 'earrings') return 'Nickel-Free';
               if (colSlug === 'rings' || colSlug === 'anti-tarnish-minimal-rings') return '18K Gold Plated';

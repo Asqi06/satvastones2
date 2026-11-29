@@ -178,6 +178,7 @@ const faqSchema = {
               <img
                 src={upgradeImage(category.image, 700)}
                 alt={`${category.name} — ${category.tagline}`}
+                data-category-card-img={category.slug}
                 width="700"
                 height="933"
                 loading="lazy"
@@ -204,21 +205,21 @@ const faqSchema = {
 
       <!-- Curated SEO & High-Intent Edits -->
       <div class="mt-10 grid grid-cols-2 gap-3 border-t border-[#14110f]/10 pt-8 lg:grid-cols-4" data-reveal>
-        <a href="/collections/rings-under-100" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
-          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">Budget Edit</p>
-          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Rings Under ₹100 →</p>
+        <a href="/collections/anti-tarnish-jewellery" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
+          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">18K Gold PVD</p>
+          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Anti-Tarnish Jewellery →</p>
+        </a>
+        <a href="/collections/anti-tarnish-jewellery-under-250" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
+          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">Budget Edit · From ₹149</p>
+          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Anti-Tarnish Under ₹250 →</p>
+        </a>
+        <a href="/collections/daily-wear-anti-tarnish-jewellery" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
+          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">Shower &amp; Sweat Safe</p>
+          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Daily Wear Jewellery →</p>
         </a>
         <a href="/collections/gifts-for-girlfriend-under-500" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
           <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">Gifting</p>
-          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Gifts for Girlfriend Under ₹500 →</p>
-        </a>
-        <a href="/collections/anti-tarnish-minimal-rings" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
-          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">18K Gold PVD</p>
-          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Anti-Tarnish Minimal Rings →</p>
-        </a>
-        <a href="/collections/mystery-jewellery-jar" class="group border border-[#e5ded3] bg-[#fbf9f5] p-4 transition-colors hover:border-[#c5a059]">
-          <p class="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">Viral Unboxing</p>
-          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Mystery Jewellery Jar →</p>
+          <p class="mt-1 font-serif text-base text-[#14110f] group-hover:text-[#8d3f3d]">Gifts Under ₹500 →</p>
         </a>
       </div>
     </div>
@@ -454,5 +455,31 @@ const faqSchema = {
     homeSizerBtn?.addEventListener('click', () => {
       window.dispatchEvent(new CustomEvent('satvastones:open_ring_sizer'));
     });
+
+    // Hydrate admin-updated category showcase images (fallback for browser cache / local dev)
+    fetch('/api/settings?scope=categories', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.success) return;
+        const imgMap: Record<string, string> = {};
+        if (data.categoryImages && typeof data.categoryImages === 'object') {
+          Object.assign(imgMap, data.categoryImages);
+        }
+        if (Array.isArray(data.categories)) {
+          for (const c of data.categories) {
+            if (c?.slug && typeof c.image === 'string' && c.image.trim()) {
+              imgMap[c.slug] = c.image.trim();
+            }
+          }
+        }
+        document.querySelectorAll<HTMLImageElement>('img[data-category-card-img]').forEach((img) => {
+          const slug = img.dataset.categoryCardImg || '';
+          const liveUrl = imgMap[slug];
+          if (liveUrl && img.src !== liveUrl) {
+            img.src = liveUrl;
+          }
+        });
+      })
+      .catch(() => {});
   </script>
 </BaseLayout>

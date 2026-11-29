@@ -6,6 +6,100 @@ import type { BlogPost } from '../stores/blogStore';
  */
 export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
   {
+    id: 'guide-best-anti-tarnish-brands-india-2026',
+    title: '10 Best Anti-Tarnish Jewellery Brands in India (2026): Price, Metal & Waterproof Guide',
+    slug: 'best-anti-tarnish-jewellery-brands-in-india-2026',
+    excerpt:
+      'An honest 2026 comparison of India’s top anti-tarnish and waterproof jewellery brands — comparing base metals (316L steel vs 925 silver vs brass), realistic INR prices, and which brand fits your daily budget.',
+    category: 'Materials & Craft',
+    tags: [
+      'best anti-tarnish jewellery brands india',
+      'anti-tarnish jewellery',
+      'waterproof jewellery india',
+      'anti-tarnish jewellery under 250',
+      '316l stainless steel',
+      '18k gold pvd'
+    ],
+    author: 'Satvastones Editorial',
+    status: 'published',
+    isFeatured: true,
+    seoTitle: '10 Best Anti-Tarnish Jewellery Brands in India (2026) | Satvastones',
+    seoDescription:
+      'Compare the 10 best anti-tarnish jewellery brands in India for 2026 by base metal (316L steel vs brass vs silver), price (₹149–₹5,000+), and waterproof durability.',
+    coverImage: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    readTimeMinutes: 6,
+    publishedAt: '2026-11-29T06:00:00.000Z',
+    updatedAt: '2026-11-29T06:00:00.000Z',
+    content: `## What Is Anti-Tarnish Jewellery?
+
+**Anti-tarnish jewellery** uses corrosion-resistant base metals — such as **316L surgical stainless steel**, **titanium**, or **925 sterling silver** — paired with protective finishes like **18K gold vacuum PVD (Physical Vapor Deposition)** or thick micron plating so pieces resist sweat, water, and Indian humidity without darkening or leaving green marks on your skin.
+
+Not every brand in India uses the same base metal or price point. Below is a transparent 2026 breakdown of the 10 most searched anti-tarnish jewellery brands in India so you can choose based on durability and budget.
+
+## 10 Best Anti-Tarnish Jewellery Brands in India (2026)
+
+### 1. Satvastones — Best Affordable 316L Steel + 18K Gold PVD (From ₹149)
+- **Base Metal & Finish:** Medical-grade 316L surgical stainless steel + 18K gold vacuum PVD coating
+- **Typical Price Range:** ₹149 – ₹2,499 (with [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250) and 15% off 2+ stacks in [Stack Studio](/stack-builder))
+- **Best For:** Everyday waterproof earrings, cuffs, [18K gold plated rings](/collections/rings), [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500 — hand-inspected and dispatched in 24–48h from Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
+
+### 2. Palmonas — Popular Demi-Fine Everyday Staples
+- **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
+- **Typical Price Range:** ₹700 – ₹4,500+
+- **Best For:** Celebrity-backed minimalist chains, modern mangalsutras, and demi-fine office wear.
+
+### 3. GIVA — Certified 925 Sterling Silver
+- **Base Metal & Finish:** 925 sterling silver with rhodium or gold plating
+- **Typical Price Range:** ₹1,200 – ₹6,000+
+- **Best For:** Shoppers who specifically want precious sterling silver gifting with certification (note: silver can still naturally oxidize in humidity over time and needs periodic polishing).
+
+### 4. Salty — Trendy Gen-Z Layering & BOGO Bundles
+- **Base Metal & Finish:** Stainless steel and alloy fashion collections (check each SKU's base metal)
+- **Typical Price Range:** ₹300 – ₹1,200
+- **Best For:** Trend-driven charm necklaces, tennis bracelets, and playful everyday accessories.
+
+### 5. Aferando — Budget 18K Gold Plated Stainless Steel Basics
+- **Base Metal & Finish:** Stainless steel with 18K gold plating
+- **Typical Price Range:** ₹149 – ₹1,000
+- **Best For:** Simple everyday studs, minimal rings, and classic gold-toned chains.
+
+### 6. Estailo Fashion — Pocket-Friendly Korean & Minimal Styles
+- **Base Metal & Finish:** Mixed stainless steel and coated fashion alloys
+- **Typical Price Range:** ₹150 – ₹850
+- **Best For:** Affordable Korean earrings, hoops, and casual college jewellery sets.
+
+### 7. Zaisha — Contemporary Demi-Fine Rings & Bracelets
+- **Base Metal & Finish:** Stainless steel with 18K gold plating
+- **Typical Price Range:** ₹600 – ₹2,500
+- **Best For:** Sculptural zircon rings, geometric cuffs, and modern statement styles.
+
+### 8. Nuyug — Gold-Plated Brass with Anti-Tarnish E-Coat
+- **Base Metal & Finish:** Brass with 18K gold plating and protective e-coating
+- **Typical Price Range:** ₹500 – ₹2,200
+- **Best For:** Artistic and ethnic-fusion silhouettes where an e-coat helps extend brass polish life.
+
+### 9. Rubans — Ethnic & Festive Fashion Jewellery
+- **Base Metal & Finish:** Coated brass/alloy festive and everyday lines
+- **Typical Price Range:** ₹400 – ₹3,500
+- **Best For:** Heavy wedding-guest sets, Kundan, and traditional festive wear.
+
+### 10. Swashaa — Waterproof Everyday Gold & Silver Plated Rings
+- **Base Metal & Finish:** Stainless steel and silver-base plated pieces
+- **Typical Price Range:** ₹500 – ₹2,000
+- **Best For:** Minimalist daily finger rings and slim stacking bands.
+
+## Quick Answers to Common Buyer Questions
+
+### Which jewellery is truly tarnish proof?
+Solid gold, platinum, titanium, and **316L surgical stainless steel with 18K gold vacuum PVD** offer the highest resistance to tarnish. For affordable everyday Indian wear, 316L steel + vacuum PVD outperforms brass and even unplated silver in humid weather.
+
+### Can we wear anti-tarnish jewellery daily?
+Yes. Genuine 316L steel + 18K PVD [daily-wear anti-tarnish jewellery](/collections/daily-wear-anti-tarnish-jewellery) is engineered for everyday showers, sweat, handwashing, and office commutes. Keeping direct perfume sprays and pool chlorine off your pieces keeps them bright for years.
+
+### How do I start without overspending?
+Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250) — backed by free shipping above ₹499, Cash on Delivery, and a 7-day size exchange.`
+  },
+  {
     id: 'guide-gujarat-anti-tarnish',
     title: 'Anti-Tarnish Jewellery in Gujarat: Buyer Guide for Ahmedabad, Surat, Vadodara & Rajkot',
     slug: 'anti-tarnish-jewellery-in-gujarat-buyer-guide',
@@ -15,7 +109,7 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
     tags: ['anti-tarnish jewellery gujarat', 'ahmedabad', 'surat', 'vadodara', 'rajkot', 'vapi', '18k gold pvd'],
     author: 'Satvastones Editorial',
     status: 'published',
-    isFeatured: true,
+    isFeatured: false,
     seoTitle: 'Anti-Tarnish Jewellery in Gujarat: Buyer Guide | Satvastones',
     seoDescription:
       'Compare brass imitation vs waterproof 18K gold PVD anti-tarnish jewellery in Gujarat. 1–2 day delivery across Ahmedabad, Surat, Vadodara, Rajkot & Vapi.',

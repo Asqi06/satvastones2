@@ -37,6 +37,19 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       settings = JSON.parse((row as any).value_json);
     }
 
+    const url = new URL(request.url);
+    if (url.searchParams.get('scope') === 'categories') {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          categories: Array.isArray(settings.categories) ? settings.categories : [],
+          categoryImages:
+            settings.categoryImages && typeof settings.categoryImages === 'object' ? settings.categoryImages : {}
+        }),
+        { status: 200, headers: corsHeaders }
+      );
+    }
+
     // Dynamic environment fallback for Razorpay and Google Client ID
     if (!settings.razorpayKeyId && (env as any).PUBLIC_RAZORPAY_KEY_ID) {
       settings.razorpayKeyId = (env as any).PUBLIC_RAZORPAY_KEY_ID;

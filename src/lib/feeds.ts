@@ -97,6 +97,12 @@ export function inferProductColor(p: FeedProduct): string {
 
 export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: string): FeedProduct[] {
   if (!colSlug) return allProducts;
+  if (colSlug === 'anti-tarnish-jewellery' || colSlug === 'daily-wear-anti-tarnish-jewellery') {
+    return allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'anti-tarnish-jewellery-under-250') {
+    return allProducts.filter((p) => p.inStock && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
+  }
   if (colSlug === 'bestsellers' || colSlug === 'new-arrivals') return allProducts;
   if (colSlug === 'gifts-for-girlfriend-under-500') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
@@ -172,6 +178,9 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   ];
 
   const collectionSlugs: Array<{ slug: string; priority: string }> = [
+    { slug: 'anti-tarnish-jewellery', priority: '0.95' },
+    { slug: 'anti-tarnish-jewellery-under-250', priority: '0.9' },
+    { slug: 'daily-wear-anti-tarnish-jewellery', priority: '0.9' },
     { slug: 'rings', priority: '0.8' },
     { slug: 'necklaces', priority: '0.8' },
     { slug: 'bracelets', priority: '0.8' },
@@ -300,9 +309,11 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
       const lowerFeedTitle = baseFeedTitle.toLowerCase();
       const hasAntiTarnish = lowerFeedTitle.includes('anti-tarnish') || lowerFeedTitle.includes('anti tarnish');
       const hasGoldPlated = lowerFeedTitle.includes('18k') || lowerFeedTitle.includes('gold plated') || lowerFeedTitle.includes('gold-plated');
+      const hasSteel = lowerFeedTitle.includes('stainless steel') || lowerFeedTitle.includes('316l');
       const suffixParts = [
+        !hasAntiTarnish ? 'Anti-Tarnish' : '',
         !hasGoldPlated ? '18K Gold Plated' : '',
-        !hasAntiTarnish ? 'Anti-Tarnish Waterproof' : ''
+        !hasSteel ? 'Stainless Steel' : ''
       ].filter(Boolean);
       const enrichedTitle = suffixParts.length
         ? `${baseFeedTitle} — ${suffixParts.join(' ')} | Satvastones`
@@ -412,6 +423,9 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 ${productLines}
 
 ## High-Intent Pillar Guides & Collections
+- [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated 316L stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free earrings, cuffs, and daily wear essentials starting ₹149.
+- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/daily-wear-anti-tarnish-jewellery): Shower-safe, sweat-proof everyday 18K gold PVD jewellery for Indian weather.
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
 - [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
 - [18K Gold Plated & Anti-Tarnish Rings for Women](${SITE_URL}/collections/rings): Simple gold-look rings for women at a low price (starting ₹${minPrice.toLocaleString('en-IN')}).

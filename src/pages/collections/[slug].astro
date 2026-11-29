@@ -48,6 +48,54 @@ export function getStaticPaths() {
 
   const seoVirtualCollections = [
     {
+      params: { slug: 'anti-tarnish-jewellery' },
+      props: {
+        category: {
+          id: 'anti-tarnish-jewellery',
+          name: 'Anti-Tarnish Jewellery',
+          slug: 'anti-tarnish-jewellery',
+          tagline: '18K Gold PVD · 316L Surgical Steel · Starting at ₹149',
+          description:
+            'Shop 100% waterproof, sweat-proof anti-tarnish jewellery online in India. Hypoallergenic 18K gold plated rings, bracelets, necklaces & earrings crafted on medical-grade 316L stainless steel with free shipping over ₹499 & COD.',
+          image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'anti-tarnish-jewellery-under-250' },
+      props: {
+        category: {
+          id: 'anti-tarnish-jewellery-under-250',
+          name: 'Anti-Tarnish Jewellery Under ₹250',
+          slug: 'anti-tarnish-jewellery-under-250',
+          tagline: 'Starting at ₹149 · Waterproof & Nickel-Free Budget Edit',
+          description:
+            'Explore affordable anti-tarnish jewellery under ₹250 in India — waterproof 18K gold plated earrings, cuffs, and daily wear stainless steel pieces starting at ₹149 with COD and 24–48h dispatch.',
+          image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80',
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'daily-wear-anti-tarnish-jewellery' },
+      props: {
+        category: {
+          id: 'daily-wear-anti-tarnish-jewellery',
+          name: 'Daily Wear Anti-Tarnish Jewellery',
+          slug: 'daily-wear-anti-tarnish-jewellery',
+          tagline: 'Shower, Sweat & Office Safe · 316L Surgical Steel',
+          description:
+            'Waterproof anti-tarnish jewellery for daily use in India — built to survive hot showers, gym sweat, handwashing, and monsoon humidity without turning skin green or losing its 18K gold shine.',
+          image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80',
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
       params: { slug: 'rings-under-100' },
       props: {
         category: {
@@ -109,6 +157,9 @@ const { category, products } = Astro.props;
 
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 const seoTitles: Record<string, string> = {
+  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery Online India — 18K Gold | Satvastones',
+  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 Online India | Satvastones',
+  'daily-wear-anti-tarnish-jewellery': 'Anti-Tarnish Jewellery for Daily Use India | Satvastones',
   'rings-under-100': 'Rings Under ₹100 & Affordable 18K Gold Rings | Satvastones',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal 18K Gold Plated Rings | Satvastones',
@@ -125,6 +176,9 @@ const seoTitles: Record<string, string> = {
 };
 
 const seoDescriptions: Record<string, string> = {
+  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish jewellery online in India from ₹149. 18K gold plated 316L stainless steel rings, bracelets, necklaces & earrings. Free delivery > ₹499.',
+  'anti-tarnish-jewellery-under-250': 'Shop affordable anti-tarnish jewellery under ₹250 in India starting at ₹149. Waterproof, nickel-free 18K gold plated earrings, cuffs & daily staples. COD.',
+  'daily-wear-anti-tarnish-jewellery': 'Shop anti-tarnish jewellery for daily use in India — shower-safe, sweat-proof 18K gold PVD on 316L steel for office, college & everyday wear. Free delivery > ₹499.',
   'rings-under-100': 'Compare rings under ₹100 with waterproof 18K gold-plated anti-tarnish rings from ₹149. 316L surgical steel that never turns fingers green. COD available.',
   'gifts-for-girlfriend-under-500': 'Shop the best birthday & everyday jewellery gifts for girlfriend under ₹500 from ₹149. Waterproof 18K gold PVD rings, earrings & bracelets. COD available.',
   'anti-tarnish-minimal-rings': 'Shop simple low-price 18K gold-plated minimal rings in waterproof 316L steel from ₹149. Anti-tarnish daily rings that never turn fingers green. COD.',
@@ -171,7 +225,11 @@ const defaultLowPrice =
     ? '99'
     : '149';
 const defaultHighPrice =
-  category.slug === 'gifts-for-girlfriend-under-500' ? '499' : '2499';
+  category.slug === 'anti-tarnish-jewellery-under-250'
+    ? '249'
+    : category.slug === 'gifts-for-girlfriend-under-500'
+      ? '499'
+      : '2499';
 
 const aggregateOfferSchema = {
   '@context': 'https://schema.org',
@@ -195,6 +253,21 @@ const aggregateOfferSchema = {
 };
 
 const collectionBuyingGuides: Record<string, string[]> = {
+  'anti-tarnish-jewellery': [
+    'Anti-tarnish jewellery uses corrosion-resistant base metals—specifically medical-grade 316L surgical stainless steel—sealed with high-vacuum 18K gold PVD (Physical Vapor Deposition) coating so it resists water, sweat, and Indian humidity without fading or turning skin green.',
+    'Unlike cheap brass or zinc-alloy fashion pieces that darken within weeks, every Satvastones ring, bracelet, necklace, earring, and kada bangle is 100% waterproof, hypoallergenic, and nickel-free—starting at ₹149 with 15% automatic Stack Studio bundle savings.',
+    'Every order is hand-inspected at our Gujarat atelier, dispatched within 24–48 hours across 19,000+ Indian pin codes, and backed by free express delivery above ₹499, Cash on Delivery, 7-day size exchanges, and an official GST invoice.'
+  ],
+  'anti-tarnish-jewellery-under-250': [
+    'Looking for genuine anti-tarnish jewellery under ₹250 in India without settling for fragile ₹50 brass alloys that irritate your skin? Satvastones curates waterproof, nickel-free 18K gold plated essentials starting at ₹149—built on 316L surgical stainless steel for real everyday wear.',
+    'From featherlight Korean crystal studs and floral drop earrings to sculpted daisy solitaire cuffs, every budget piece in this collection stays bright through summer commutes, sweat, and monsoon humidity.',
+    'Combine any 2+ pieces under ₹250 in Stack Studio to unlock an automatic 15% discount, or cross ₹499 for free pan-India express delivery with UPI and Cash on Delivery.'
+  ],
+  'daily-wear-anti-tarnish-jewellery': [
+    'Daily wear jewellery in India faces hot showers, gym workouts, handwashing soap, sunscreen, and humid commutes. Traditional plated jewellery loses its finish in weeks under everyday friction.',
+    'Satvastones anti-tarnish jewellery for daily use pairs biocompatible 316L surgical stainless steel with molecularly bonded 18K vacuum gold PVD—giving you lightweight, skin-safe rings, bracelets, necklaces, and earrings you never have to take off.',
+    'Dispatched within 24–48 hours from Gujarat across India (1–2 days in Ahmedabad, Surat, Vadodara, Rajkot & Vapi; 2–4 days pan-India) with Cash on Delivery and 7-day easy exchanges.'
+  ],
   'rings-under-100': [
     'Searching for aesthetic rings under ₹100 or ₹50 in India usually leads to street-market brass or zinc alloy bands that look shiny on day one and turn your finger green within a week of handwashing, sanitizer, or monsoon humidity. If you buy five ₹80 fashion rings in a year, you still spend ₹400 while dealing with skin irritation and peeling color.',
     'At Satvastones, we design affordable everyday jewellery for women that bridges budget pricing with real longevity. Our waterproof, anti-tarnish collection uses medical-grade 316L surgical stainless steel bonded with 18K gold vacuum PVD—so whether you pick a budget ring, an everyday daisy cuff, or a minimal band, it stays sweat-proof, shower-safe, and nickel-free.',
@@ -246,6 +319,44 @@ const collectionBuyingGuides: Record<string, string[]> = {
 };
 
 const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
+  'anti-tarnish-jewellery': [
+    {
+      q: 'What is anti-tarnish jewelry?',
+      a: 'Anti-tarnish jewellery is everyday fashion or demi-fine jewellery engineered from non-oxidizing base metals like 316L surgical stainless steel or titanium and sealed with durable 18K gold PVD (Physical Vapor Deposition) coating. Unlike brass or copper alloys, it resists sweat, water, and humidity without darkening or turning skin green.'
+    },
+    {
+      q: 'Which is the best anti-tarnish jewellery in India?',
+      a: 'The best anti-tarnish jewellery in India combines a 316L surgical stainless steel base with vacuum 18K gold PVD plating and transparent pricing. Satvastones offers genuinely waterproof, nickel-free 316L + 18K PVD rings, bracelets, necklaces, and earrings starting at ₹149 with 15% bundle savings, free shipping over ₹499, COD, and official GST invoices.'
+    },
+    {
+      q: 'Which jewelry is tarnish proof?',
+      a: 'Solid gold, platinum, titanium, and medical-grade 316L surgical stainless steel with 18K gold vacuum PVD coating are the most tarnish-resistant materials for everyday wear. Among affordable options in India, 316L surgical steel + 18K PVD delivers the strongest resistance against water, sweat, and coastal humidity.'
+    },
+    {
+      q: 'Can we wear anti-tarnish jewellery daily?',
+      a: 'Yes. Genuine 316L stainless steel and 18K gold PVD anti-tarnish jewellery is specifically designed for daily use—safe for office commutes, college, handwashing, hot showers, and gym workouts. Simply rinse with fresh water after chlorinated pools and avoid spraying perfume directly onto pieces.'
+    }
+  ],
+  'anti-tarnish-jewellery-under-250': [
+    {
+      q: 'Can you buy genuine anti-tarnish jewellery under ₹250 in India?',
+      a: 'Yes. Satvastones offers nickel-free, waterproof 316L stainless steel earrings, crystal drops, and minimalist cuff bracelets starting from ₹149 to ₹249—giving you genuine sweat-proof daily shine without luxury markups.'
+    },
+    {
+      q: 'Is Cash on Delivery available on anti-tarnish jewellery under ₹250?',
+      a: 'Yes! Both UPI/Razorpay and Cash on Delivery are available across 19,000+ Indian pin codes. Orders above ₹499 get free express shipping, and bundling 2+ pieces in Stack Studio automatically unlocks 15% off.'
+    }
+  ],
+  'daily-wear-anti-tarnish-jewellery': [
+    {
+      q: 'Can we wear anti-tarnish jewellery daily in the shower and gym?',
+      a: 'Yes. Every daily-wear Satvastones piece is crafted on 316L surgical stainless steel with 18K gold vacuum PVD coating—built to handle daily showers, workout sweat, handwashing, and monsoon humidity without turning skin green.'
+    },
+    {
+      q: 'What is the best anti-tarnish jewellery for daily office and college wear?',
+      a: 'Featherlight nickel-free studs or huggie hoops (under 6g), comfort-fit 18K gold plated minimal rings, sleek cuff bracelets, and herringbone chains are the most practical everyday anti-tarnish staples.'
+    }
+  ],
   'rings-under-100': [
     {
       q: 'Can you get genuinely waterproof anti-tarnish rings under ₹50 or ₹100 in India?',
@@ -360,6 +471,9 @@ const collectionPageSchema = {
 };
 
 const collectionH1s: Record<string, string> = {
+  'anti-tarnish-jewellery': 'Anti-Tarnish & Waterproof Jewellery Online in India',
+  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250',
+  'daily-wear-anti-tarnish-jewellery': 'Anti-Tarnish Jewellery for Daily Use',
   'gifts-for-girlfriend-under-500': 'Best Jewelry Gifts for Girlfriend Under ₹500',
   'rings': '18K Gold Plated & Anti-Tarnish Rings for Women',
   'bracelets': '18K Gold Plated Anti-Tarnish Bracelets for Women',
@@ -373,6 +487,9 @@ const collectionH1s: Record<string, string> = {
 };
 
 const collectionHighlightPills: Record<string, string[]> = {
+  'anti-tarnish-jewellery': ['Starting at ₹149', '18K Gold Vacuum PVD', '316L Surgical Steel', 'Free Delivery > ₹499 · COD'],
+  'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹149', 'Waterproof & Anti-Tarnish', 'Nickel-Free', '15% Off 2+ Stack'],
+  'daily-wear-anti-tarnish-jewellery': ['Shower & Sweat Safe', 'Zero Green Skin Marks', 'Hypoallergenic 316L Steel', '7-Day Easy Exchange'],
   'gifts-for-girlfriend-under-500': ['Priced ₹149–₹499', '18K Gold Plated', 'Waterproof & Anti-Tarnish', 'COD Available'],
   'rings': ['18K Gold Plated', 'Anti-Tarnish', '316L Surgical Steel', 'Zero Green Marks'],
   'bracelets': ['18K Gold Plated', 'Waterproof & Sweat-Proof', '316L Surgical Steel', 'COD & Free Delivery > ₹499'],
@@ -443,6 +560,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         <div class="lg:col-span-5">
           <div class="media-frame aspect-[16/10] overflow-hidden bg-[#f1ece3] sm:aspect-[16/9] lg:aspect-[4/3]">
             <img
+              id="collection-hero-image"
+              data-collection-hero-image={category.slug}
               src={heroImage}
               alt={`${category.name} — anti-tarnish waterproof 18K gold jewellery by Satvastones`}
               width="900"
@@ -682,7 +801,11 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
 
       const all = getAllCatalogProducts();
       let matched: typeof all = [];
-      if (slug === 'bestsellers') {
+      if (slug === 'anti-tarnish-jewellery' || slug === 'daily-wear-anti-tarnish-jewellery') {
+        matched = all.filter((p) => p.inStock !== false).sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'anti-tarnish-jewellery-under-250') {
+        matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'bestsellers') {
         matched = all.filter((p) => p.isBestseller);
       } else if (slug === 'new-arrivals') {
         matched = all.filter((p) => p.isNewArrival);
@@ -795,15 +918,34 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     try {
       const slug = window.location.pathname.split('/').filter(Boolean).pop();
       if (slug) {
-        const settings = getSiteSettings();
-        const customCat = settings.categories?.find((c) => c.slug === slug);
-        if (customCat) {
+        const applyCategoryMeta = (
+          categoriesList: Array<{ slug?: string; tagline?: string; description?: string; image?: string }> | undefined,
+          categoryImagesMap?: Record<string, string>
+        ) => {
+          const customCat = categoriesList?.find((c) => c.slug === slug);
           const taglineEl = document.getElementById('collection-tagline');
           const descEl = document.getElementById('collection-desc');
+          const heroImgEl = document.getElementById('collection-hero-image') as HTMLImageElement | null;
 
-          if (taglineEl && customCat.tagline) taglineEl.textContent = `✦ ${customCat.tagline}`;
-          if (descEl && customCat.description) descEl.textContent = customCat.description;
-        }
+          if (taglineEl && customCat?.tagline) taglineEl.textContent = `✦ ${customCat.tagline}`;
+          if (descEl && customCat?.description) descEl.textContent = customCat.description;
+          const liveImg = (customCat?.image || categoryImagesMap?.[slug] || '').trim();
+          if (heroImgEl && liveImg && heroImgEl.src !== liveImg) {
+            heroImgEl.src = liveImg;
+          }
+        };
+
+        const settings = getSiteSettings();
+        applyCategoryMeta(settings.categories, settings.categoryImages);
+
+        fetch('/api/settings?scope=categories', { headers: { Accept: 'application/json' } })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data?.success) {
+              applyCategoryMeta(data.categories, data.categoryImages);
+            }
+          })
+          .catch(() => {});
       }
     } catch (e) {
       console.warn('Collection rehydration error:', e);
