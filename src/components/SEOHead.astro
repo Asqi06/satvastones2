@@ -35,8 +35,8 @@ const canonicalUrl =
     : rawCanonical;
 
 const {
-  title = 'Anti-Tarnish 18K Gold Plated Jewellery India | Satvastones',
-  description = 'Shop waterproof anti-tarnish 18K gold plated jewellery for women in India. 316L steel rings, bracelets, necklaces & earrings. Free shipping over ₹499.',
+  title = 'Satvastones: Waterproof Anti-Tarnish 18K Gold Jewellery India',
+  description = 'Shop waterproof anti-tarnish 18K gold plated jewellery for women in India from ₹99. 316L steel rings, necklaces, bracelets & earrings. Free delivery over ₹499.',
   ogImage = 'https://www.satvastones.in/satvastones-logo-clean.png',
   type = 'website',
   schema,
@@ -81,7 +81,7 @@ const organizationSchema = {
     'caption': 'Satvastones Jewellery'
   },
   'image': `${siteUrl}/satvastones-logo-clean.png`,
-  'description': 'Affordable anti-tarnish, waterproof, and non-tarnish jewellery brand in India offering 18K gold PVD plated rings, bracelets, necklaces, Korean crystal earrings, and bangles on medical-grade 316L surgical stainless steel starting from ₹179. Dispatched from Chala, Vapi, Gujarat in 24–48 hours across 19,000+ Indian pincodes.',
+  'description': 'Affordable anti-tarnish, waterproof, and non-tarnish jewellery brand in India offering 18K gold PVD plated rings, bracelets, necklaces, Korean crystal earrings, and bangles on medical-grade 316L surgical stainless steel starting from ₹99. Dispatched from Chala, Vapi, Gujarat in 24–48 hours across 19,000+ Indian pincodes.',
   'telephone': '+91 90167 03180',
   'email': 'support@satvastones.in',
   'contactPoint': [
@@ -118,7 +118,7 @@ const organizationSchema = {
   ],
   'currenciesAccepted': 'INR',
   'paymentAccepted': 'UPI, Google Pay, PhonePe, Paytm, RuPay, Visa, Mastercard, NetBanking, Razorpay, Cash on Delivery',
-  'priceRange': '₹179 – ₹2,499',
+  'priceRange': '₹99 – ₹2,499',
   'areaServed': [
     { '@type': 'Country', 'name': 'India' },
     { '@type': 'State', 'name': 'Gujarat' },
@@ -148,6 +148,7 @@ const organizationSchema = {
     '@type': 'OfferCatalog',
     'name': 'Satvastones Anti-Tarnish & Waterproof Jewellery Catalog',
     'itemListElement': [
+      { '@type': 'OfferCatalog', 'name': 'Anti-Tarnish Jewellery Online India', 'url': `${siteUrl}/collections/anti-tarnish-jewellery` },
       { '@type': 'OfferCatalog', 'name': '18K Gold Plated Anti-Tarnish Rings', 'url': `${siteUrl}/collections/rings` },
       { '@type': 'OfferCatalog', 'name': 'Waterproof Anti-Tarnish Bracelets', 'url': `${siteUrl}/collections/bracelets` },
       { '@type': 'OfferCatalog', 'name': 'Waterproof Anti-Tarnish Necklaces', 'url': `${siteUrl}/collections/necklaces` },
@@ -156,6 +157,67 @@ const organizationSchema = {
       { '@type': 'OfferCatalog', 'name': 'Anti-Tarnish Jewellery Sets', 'url': `${siteUrl}/collections/jewellery-set` }
     ]
   },
+  'hasShippingService': [
+    {
+      '@type': 'ShippingService',
+      'name': 'Free Express Shipping Over ₹499 (PAN India)',
+      'fulfillmentType': 'https://schema.org/FulfillmentTypeDelivery',
+      'shippingConditions': [
+        {
+          '@type': 'ShippingConditions',
+          'shippingDestination': {
+            '@type': 'DefinedRegion',
+            'addressCountry': 'IN'
+          },
+          'orderValue': {
+            '@type': 'MonetaryAmount',
+            'minValue': 499,
+            'currency': 'INR'
+          },
+          'shippingRate': {
+            '@type': 'MonetaryAmount',
+            'value': 0,
+            'currency': 'INR'
+          },
+          'transitTime': {
+            '@type': 'QuantitativeValue',
+            'minValue': 2,
+            'maxValue': 4,
+            'unitCode': 'DAY'
+          }
+        },
+        {
+          '@type': 'ShippingConditions',
+          'shippingDestination': {
+            '@type': 'DefinedRegion',
+            'addressCountry': 'IN'
+          },
+          'orderValue': {
+            '@type': 'MonetaryAmount',
+            'maxValue': 498.99,
+            'currency': 'INR'
+          },
+          'shippingRate': {
+            '@type': 'MonetaryAmount',
+            'value': 49,
+            'currency': 'INR'
+          },
+          'transitTime': {
+            '@type': 'QuantitativeValue',
+            'minValue': 2,
+            'maxValue': 4,
+            'unitCode': 'DAY'
+          }
+        }
+      ],
+      'handlingTime': {
+        '@type': 'QuantitativeValue',
+        'minValue': 1,
+        'maxValue': 2,
+        'unitCode': 'DAY'
+      }
+    }
+  ],
   'hasMerchantReturnPolicy': {
     '@type': 'MerchantReturnPolicy',
     'applicableCountry': 'IN',
@@ -227,9 +289,10 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content={noindex ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
 <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large"} />
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content="Satvastones" />
 <link rel="manifest" href="/site.webmanifest" />

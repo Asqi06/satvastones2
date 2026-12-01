@@ -1491,7 +1491,7 @@ export default {
           html = updateJsonLdNodes(html, 'BreadcrumbList', (node) => {
             node.itemListElement = [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+              { '@type': 'ListItem', position: 2, name: 'Anti-Tarnish Jewellery', item: `${SITE_URL}/collections/anti-tarnish-jewellery` },
               { '@type': 'ListItem', position: 3, name: category.replace(/-/g, ' '), item: `${SITE_URL}/collections/${category}` },
               { '@type': 'ListItem', position: 4, name: rawName, item: `${SITE_URL}/products/${safeSlug}` }
             ];
@@ -1926,6 +1926,11 @@ export default {
                 /<div[^>]*id="collection-products-grid"[^>]*>/,
                 buildCards(matching),
                 'data-ssr-hydrated="true"'
+              );
+              html = html.replace(
+                /(<p[^>]*id="collection-count-badge"[^>]*>)[\s\S]*?(<\/p>)/,
+                (_m, open: string, close: string) =>
+                  `${open}Showing ${matching.length} ${matching.length === 1 ? 'piece' : 'pieces'}${close}`
               );
               // Prevent empty category collections from triggering Soft 404 in Google Search Console
               if (matching.length === 0) {

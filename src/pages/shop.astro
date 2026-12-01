@@ -4,8 +4,8 @@ import ProductCard from '../components/ProductCard.astro';
 import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 
-const title = 'Shop Waterproof Anti-Tarnish Jewellery India | Satvastones';
-const description = 'Shop waterproof anti-tarnish 18K gold PVD jewellery from ₹179 — hypoallergenic earrings, rings, bracelets & necklaces. Free shipping > ₹499 & COD.';
+const title = 'Shop All Waterproof 18K Gold Plated Jewellery | Satvastones';
+const description = 'Browse the full Satvastones catalogue of waterproof 18K gold PVD jewellery from ₹99 — earrings, rings, bracelets & necklaces. Free delivery over ₹499 & COD.';
 
 const shopFaqs = [
   {
@@ -14,7 +14,7 @@ const shopFaqs = [
   },
   {
     q: 'What is the price range of Satvastones jewellery, and is Cash on Delivery available?',
-    a: 'Our live anti-tarnish jewellery catalogue starts at ₹179, with curated everyday pieces under ₹500. You also save 15% automatically on any 2+ items in Stack Studio, enjoy free express shipping across India above ₹499, and can pay via UPI, Cards, NetBanking, or Cash on Delivery.'
+    a: 'Our live anti-tarnish jewellery catalogue starts at ₹99, with curated everyday pieces under ₹500. You also save 15% automatically on any 2+ items in Stack Studio, enjoy free express shipping across India above ₹499, and can pay via UPI, Cards, NetBanking, or Cash on Delivery.'
   },
   {
     q: 'Is Satvastones jewellery safe for sensitive ears and skin allergies?',
@@ -85,7 +85,7 @@ const totalPieces = PRODUCTS.length;
         </div>
         <div class="lg:col-span-4 lg:pb-2">
           <p data-speakable class="max-w-sm text-[13px] leading-relaxed text-[#5f5851]">
-            100% waterproof 18K gold PVD over 316L surgical steel — starting at ₹179. Shower-safe, sweat-safe, hypoallergenic, and dispatched from Vapi in 24–48 hours.
+            100% waterproof 18K gold PVD over 316L surgical steel — starting at ₹99. Shower-safe, sweat-safe, hypoallergenic, and dispatched from Vapi in 24–48 hours.
           </p>
           <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
             <span>{totalPieces} pieces</span>
@@ -104,6 +104,12 @@ const totalPieces = PRODUCTS.length;
         <div class="scrollbar-none flex items-center gap-7 overflow-x-auto py-4 text-[10px] uppercase tracking-[0.16em]">
           <a href="/shop" aria-current="page" class="whitespace-nowrap border-b border-[#14110f] pb-0.5 text-[#14110f]">
             All pieces
+          </a>
+          <a
+            href="/collections/anti-tarnish-jewellery"
+            class="whitespace-nowrap pb-0.5 text-[#8d3f3d] transition-colors hover:text-[#14110f]"
+          >
+            Anti-Tarnish Jewellery
           </a>
           {CATEGORIES.map((cat) => (
             <a
@@ -341,7 +347,7 @@ const totalPieces = PRODUCTS.length;
             Every Satvastones piece is crafted from 316L surgical stainless steel and finished with 18K gold vacuum PVD — a combination that resists water, sweat and everyday perfume far better than traditional plating. Wear your rings through the shower, your necklace to the gym, your bangles through the monsoon.
           </p>
           <p>
-            Choose from sculptural <a href="/collections/rings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">rings</a>, herringbone <a href="/collections/necklaces" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">necklaces</a>, chunky <a href="/collections/bracelets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">bracelets</a>, huggies and <a href="/collections/earrings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">earrings</a>, or start with a curated <a href="/collections/gift-sets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">gift set</a>. Curious about the finish? Read <a href="/materials" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">our materials</a> or the <a href="/jewellery-care" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">jewellery care guide</a>.
+            Explore our flagship <a href="/collections/anti-tarnish-jewellery" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">anti-tarnish jewellery collection</a>, or browse sculptural <a href="/collections/rings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">rings</a>, herringbone <a href="/collections/necklaces" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">necklaces</a>, chunky <a href="/collections/bracelets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">bracelets</a>, huggies and <a href="/collections/earrings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">earrings</a>, or start with a curated <a href="/collections/gift-sets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">gift set</a>. Curious about the finish? Read <a href="/materials" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">our materials</a> or the <a href="/jewellery-care" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">jewellery care guide</a>.
           </p>
         </div>
       </section>
@@ -395,7 +401,7 @@ const totalPieces = PRODUCTS.length;
                 </tr>
                 <tr>
                   <th scope="row" class="px-4 py-3 font-medium text-[#14110f]">Typical price</th>
-                  <td class="px-4 py-3 font-medium text-[#14110f]">From ₹179 (15% off stacks)</td>
+                  <td class="px-4 py-3 font-medium text-[#14110f]">From ₹99 (15% off stacks)</td>
                   <td class="px-4 py-3">₹99–₹350 (frequent re-buy)</td>
                   <td class="px-4 py-3">₹1,500–₹6,000+</td>
                 </tr>

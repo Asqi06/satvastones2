@@ -59,7 +59,7 @@ const freeShippingRemainingPaise = Math.max(0, freeShippingThresholdPaise - prod
 
 const productBreadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Shop', url: '/shop' },
+  { name: 'Anti-Tarnish Jewellery', url: '/collections/anti-tarnish-jewellery' },
   { name: product.category, url: `/collections/${product.category}` },
   { name: product.name, url: `/products/${product.slug}` }
 ];
@@ -170,7 +170,7 @@ const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
         <ol class="flex items-center gap-2 whitespace-nowrap text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">
           <li><a href="/" class="transition-colors hover:text-[#14110f]">Home</a></li>
           <li aria-hidden="true" class="text-[#c5a059]">/</li>
-          <li><a href="/shop" class="transition-colors hover:text-[#14110f]">Shop</a></li>
+          <li><a href="/collections/anti-tarnish-jewellery" class="transition-colors hover:text-[#14110f]">Anti-Tarnish Jewellery</a></li>
           <li aria-hidden="true" class="text-[#c5a059]">/</li>
           <li>
             <a href={`/collections/${product.category}`} class="capitalize transition-colors hover:text-[#14110f]">

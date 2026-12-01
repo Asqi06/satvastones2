@@ -308,17 +308,36 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         .trim();
       const lowerFeedTitle = baseFeedTitle.toLowerCase();
       const hasAntiTarnish = lowerFeedTitle.includes('anti-tarnish') || lowerFeedTitle.includes('anti tarnish');
+      const hasWaterproof = lowerFeedTitle.includes('waterproof');
       const hasGoldPlated = lowerFeedTitle.includes('18k') || lowerFeedTitle.includes('gold plated') || lowerFeedTitle.includes('gold-plated');
       const hasSteel = lowerFeedTitle.includes('stainless steel') || lowerFeedTitle.includes('316l');
+      const isSilver = inferProductColor(p) === 'Silver';
+
+      // Front-load "Anti-Tarnish" within the first 70 chars so Google Shopping & Page 1 Popular Products
+      // carousels match the head keyword before visual truncation.
+      const prefix = hasAntiTarnish ? '' : 'Anti-Tarnish ';
       const suffixParts = [
-        !hasAntiTarnish ? 'Anti-Tarnish' : '',
-        !hasGoldPlated ? '18K Gold Plated' : '',
-        !hasSteel ? 'Stainless Steel' : ''
+        !hasWaterproof ? 'Waterproof' : '',
+        !hasGoldPlated && !isSilver ? '18K Gold Plated' : '',
+        !hasSteel ? '316L Stainless Steel' : ''
       ].filter(Boolean);
-      const enrichedTitle = suffixParts.length
-        ? `${baseFeedTitle} — ${suffixParts.join(' ')} | Satvastones`
-        : `${baseFeedTitle} | Satvastones`;
+      const coreTitle = `${prefix}${baseFeedTitle}`;
+      const enrichedTitle =
+        suffixParts.length && coreTitle.length < 115
+          ? `${coreTitle} — ${suffixParts.join(' ')} | Satvastones`
+          : `${coreTitle} | Satvastones`;
       const cleanTitle = enrichedTitle.slice(0, 150);
+      const priceBucket =
+        p.pricePaise <= 25000 ? 'Under 250' : p.pricePaise <= 50000 ? '250-500' : 'Over 500';
+      const productHighlights = [
+        '100% Waterproof & Anti-Tarnish — safe for daily showers, sweat & Indian humidity',
+        isSilver
+          ? 'Medical-grade 316L surgical stainless steel with high-luster silver finish'
+          : '18K Gold Vacuum PVD bonded over medical-grade 316L surgical stainless steel',
+        'Hypoallergenic & nickel-free — zero green marks or skin irritation',
+        'Free express PAN-India delivery over ₹499 & Cash on Delivery available',
+        '7-day easy exchanges & official GST invoice included'
+      ];
       const cleanDesc = String(
         p.description ||
           p.headline ||
@@ -352,6 +371,9 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         `      <g:color>${escapeXml(inferProductColor(p))}</g:color>`,
         `      <g:gender>female</g:gender>`,
         `      <g:age_group>adult</g:age_group>`,
+        `      <g:custom_label_0>${escapeXml(priceBucket)}</g:custom_label_0>`,
+        `      <g:custom_label_1>Anti-Tarnish</g:custom_label_1>`,
+        ...productHighlights.map((h) => `      <g:product_highlight>${escapeXml(h)}</g:product_highlight>`),
         ...(p.weightGrams && p.weightGrams > 0 ? [`      <g:shipping_weight>${p.weightGrams} g</g:shipping_weight>`] : []),
         `      <g:shipping>`,
         `        <g:country>IN</g:country>`,
@@ -384,7 +406,7 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
 export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): string {
   const published = products.filter((p) => p.isPublished !== false && p.slug && p.pricePaise > 0);
   const prices = published.map((p) => Math.round(p.pricePaise / 100)).filter((n) => n > 0);
-  const minPrice = prices.length ? Math.min(...prices) : 179;
+  const minPrice = prices.length ? Math.min(...prices) : 99;
   const maxPrice = prices.length ? Math.max(...prices) : 2499;
 
   const productLines = published.length
@@ -454,7 +476,7 @@ ${blogLines}
 export function generateLlmsFullTxt(products: FeedProduct[], blogs: FeedBlog[]): string {
   const published = products.filter((p) => p.isPublished !== false && p.slug && p.pricePaise > 0);
   const prices = published.map((p) => Math.round(p.pricePaise / 100)).filter((n) => n > 0);
-  const minPrice = prices.length ? Math.min(...prices) : 179;
+  const minPrice = prices.length ? Math.min(...prices) : 99;
 
   const detailedProducts = published.length
     ? published

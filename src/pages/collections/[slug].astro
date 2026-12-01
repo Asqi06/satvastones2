@@ -54,9 +54,9 @@ export function getStaticPaths() {
           id: 'anti-tarnish-jewellery',
           name: 'Anti-Tarnish Jewellery',
           slug: 'anti-tarnish-jewellery',
-          tagline: '18K Gold PVD · 316L Surgical Steel · Starting at ₹149',
+          tagline: '18K Gold PVD · 316L Surgical Steel · Starting at ₹99',
           description:
-            'Shop 100% waterproof, sweat-proof anti-tarnish jewellery online in India. Hypoallergenic 18K gold plated rings, bracelets, necklaces & earrings crafted on medical-grade 316L stainless steel with free shipping over ₹499 & COD.',
+            'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on 316L surgical steel — free delivery over ₹499, COD & 7-day easy returns.',
           image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
           itemCount: 0
         },
@@ -157,9 +157,9 @@ const { category, products } = Astro.props;
 
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 const seoTitles: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery Online India — 18K Gold | Satvastones',
+  'anti-tarnish-jewellery': 'Buy Anti-Tarnish Jewellery Online from ₹99 | Satvastones',
   'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 Online India | Satvastones',
-  'daily-wear-anti-tarnish-jewellery': 'Anti-Tarnish Jewellery for Daily Use India | Satvastones',
+  'daily-wear-anti-tarnish-jewellery': 'Daily Use Waterproof Jewellery for Office & College | Satvastones',
   'rings-under-100': 'Rings Under ₹100 & Affordable 18K Gold Rings | Satvastones',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal 18K Gold Plated Rings | Satvastones',
@@ -176,9 +176,9 @@ const seoTitles: Record<string, string> = {
 };
 
 const seoDescriptions: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish jewellery online in India from ₹149. 18K gold plated 316L steel rings, bracelets, necklaces & earrings. Free shipping > ₹499.',
-  'anti-tarnish-jewellery-under-250': 'Shop affordable anti-tarnish jewellery under ₹250 in India from ₹149. Waterproof, nickel-free 18K gold plated earrings, cuffs & daily wear. COD.',
-  'daily-wear-anti-tarnish-jewellery': 'Shop anti-tarnish jewellery for daily use in India — shower-safe, sweat-proof 18K gold PVD on 316L steel for office & college. Free delivery > ₹499.',
+  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish jewellery online in India from ₹99. 18K gold plated 316L steel necklaces, rings, earrings & bracelets. Free delivery over ₹499 & COD.',
+  'anti-tarnish-jewellery-under-250': 'Shop affordable anti-tarnish jewellery under ₹250 in India from ₹99. Waterproof, nickel-free 18K gold plated earrings, cuffs & daily wear with COD.',
+  'daily-wear-anti-tarnish-jewellery': 'Shop shower-safe, sweat-proof daily wear waterproof jewellery for office and college in India. 18K gold PVD on 316L steel with free delivery over ₹499.',
   'rings-under-100': 'Compare rings under ₹100 with waterproof 18K gold-plated anti-tarnish rings from ₹149. 316L surgical steel that never turns fingers green. COD.',
   'gifts-for-girlfriend-under-500': 'Shop birthday & everyday jewellery gifts for girlfriend under ₹500 from ₹149. Waterproof 18K gold PVD rings, earrings & bracelets. COD available.',
   'anti-tarnish-minimal-rings': 'Shop simple low-price 18K gold-plated minimal rings in waterproof 316L steel from ₹149. Anti-tarnish daily rings that never turn fingers green. COD.',
@@ -199,15 +199,23 @@ const pageDescription = seoDescriptions[category.slug] || category.description;
 
 const siteUrl = 'https://www.satvastones.in';
 
-const breadcrumbs = [
-  { name: 'Home', url: '/' },
-  { name: 'Shop', url: '/shop' },
-  { name: category.name, url: `/collections/${category.slug}` }
-];
+const breadcrumbs =
+  category.slug === 'anti-tarnish-jewellery'
+    ? [
+        { name: 'Home', url: '/' },
+        { name: 'Anti-Tarnish Jewellery', url: '/collections/anti-tarnish-jewellery' }
+      ]
+    : [
+        { name: 'Home', url: '/' },
+        { name: 'Anti-Tarnish Jewellery', url: '/collections/anti-tarnish-jewellery' },
+        { name: category.name, url: `/collections/${category.slug}` }
+      ];
 
+const itemListId = `${siteUrl}/collections/${category.slug}#catalog`;
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
+  '@id': itemListId,
   'name': `${category.name} Collection`,
   'description': pageDescription,
   'numberOfItems': products.length,
@@ -220,43 +228,11 @@ const itemListSchema = {
   }))
 };
 
-const defaultLowPrice =
-  category.slug === 'rings-under-100'
-    ? '99'
-    : '149';
-const defaultHighPrice =
-  category.slug === 'anti-tarnish-jewellery-under-250'
-    ? '249'
-    : category.slug === 'gifts-for-girlfriend-under-500'
-      ? '499'
-      : '2499';
-
-const aggregateOfferSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: `Satvastones ${category.name}`,
-  description: pageDescription,
-  image: [category.image],
-  brand: {
-    '@type': 'Brand',
-    name: 'Satvastones Jewellery'
-  },
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'INR',
-    lowPrice: defaultLowPrice,
-    highPrice: defaultHighPrice,
-    offerCount: Math.max(1, products.length),
-    availability: 'https://schema.org/InStock',
-    url: `${siteUrl}/collections/${category.slug}`
-  }
-};
-
 const collectionBuyingGuides: Record<string, string[]> = {
   'anti-tarnish-jewellery': [
-    'Anti-tarnish jewellery uses corrosion-resistant base metals—specifically medical-grade 316L surgical stainless steel—sealed with high-vacuum 18K gold PVD (Physical Vapor Deposition) coating so it resists water, sweat, and Indian humidity without fading or turning skin green.',
-    'Unlike cheap brass or zinc-alloy fashion pieces that darken within weeks, every Satvastones ring, bracelet, necklace, earring, and kada bangle is 100% waterproof, hypoallergenic, and nickel-free—starting at ₹149 with 15% automatic Stack Studio bundle savings.',
-    'Every order is hand-inspected at our Gujarat atelier, dispatched within 24–48 hours across 19,000+ Indian pin codes, and backed by free express delivery above ₹499, Cash on Delivery, 7-day size exchanges, and an official GST invoice.'
+    'Shop India’s most durable everyday waterproof anti-tarnish jewellery starting from ₹99 — curated across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Stack Studio bundle savings on 2+ pieces, free pan-India express delivery over ₹499, Cash on Delivery, and 7-day easy exchanges.',
+    'Every Satvastones piece is built on medical-grade 316L surgical stainless steel and finished with real 18K gold vacuum PVD (Physical Vapor Deposition). Unlike cheap brass or copper fashion alloys that darken and leave green skin marks within days, 316L steel + 18K PVD stays bright through Indian showers, gym sweat, and monsoon humidity.',
+    'Every order is hand-inspected at our Chala, Vapi atelier in Gujarat, dispatched within 24–48 hours across 19,000+ Indian pin codes, and delivered with a keepsake pouch, care card, and official GST invoice.'
   ],
   'anti-tarnish-jewellery-under-250': [
     'Looking for genuine anti-tarnish jewellery under ₹250 in India without settling for fragile ₹50 brass alloys that irritate your skin? Satvastones curates waterproof, nickel-free 18K gold plated essentials starting at ₹149—built on 316L surgical stainless steel for real everyday wear.',
@@ -326,7 +302,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Which is the best anti-tarnish jewellery in India?',
-      a: 'The best anti-tarnish jewellery in India combines a 316L surgical stainless steel base with vacuum 18K gold PVD plating and transparent pricing. Satvastones offers genuinely waterproof, nickel-free 316L + 18K PVD rings, bracelets, necklaces, and earrings starting at ₹149 with 15% bundle savings, free shipping over ₹499, COD, and official GST invoices.'
+      a: 'The best anti-tarnish jewellery in India combines a 316L surgical stainless steel base with vacuum 18K gold PVD plating and transparent pricing. Satvastones offers genuinely waterproof, nickel-free 316L + 18K PVD rings, bracelets, necklaces, and earrings starting at ₹99 with 15% bundle savings, free delivery over ₹499, COD, and official GST invoices.'
     },
     {
       q: 'Which jewelry is tarnish proof?',
@@ -467,13 +443,14 @@ const collectionPageSchema = {
   '@type': 'CollectionPage',
   name: pageTitle,
   description: pageDescription,
-  url: `https://www.satvastones.in/collections/${category.slug}`
+  url: `https://www.satvastones.in/collections/${category.slug}`,
+  mainEntity: { '@id': itemListId }
 };
 
 const collectionH1s: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Anti-Tarnish & Waterproof Jewellery Online in India',
+  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery Online in India',
   'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250',
-  'daily-wear-anti-tarnish-jewellery': 'Anti-Tarnish Jewellery for Daily Use',
+  'daily-wear-anti-tarnish-jewellery': 'Daily Use Waterproof Jewellery for Office & College',
   'gifts-for-girlfriend-under-500': 'Best Jewelry Gifts for Girlfriend Under ₹500',
   'rings': '18K Gold Plated & Anti-Tarnish Rings for Women',
   'bracelets': '18K Gold Plated Anti-Tarnish Bracelets for Women',
@@ -487,8 +464,8 @@ const collectionH1s: Record<string, string> = {
 };
 
 const collectionHighlightPills: Record<string, string[]> = {
-  'anti-tarnish-jewellery': ['Starting at ₹149', '18K Gold Vacuum PVD', '316L Surgical Steel', 'Free Delivery > ₹499 · COD'],
-  'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹149', 'Waterproof & Anti-Tarnish', 'Nickel-Free', '15% Off 2+ Stack'],
+  'anti-tarnish-jewellery': ['Starting at ₹99', '18K Gold Vacuum PVD', '316L Surgical Steel', 'Free Delivery Over ₹499 · COD'],
+  'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹99', 'Waterproof & Anti-Tarnish', 'Nickel-Free', '15% Off 2+ Stack'],
   'daily-wear-anti-tarnish-jewellery': ['Shower & Sweat Safe', 'Zero Green Skin Marks', 'Hypoallergenic 316L Steel', '7-Day Easy Exchange'],
   'gifts-for-girlfriend-under-500': ['Priced ₹149–₹499', '18K Gold Plated', 'Waterproof & Anti-Tarnish', 'COD Available'],
   'rings': ['18K Gold Plated', 'Anti-Tarnish', '316L Surgical Steel', 'Zero Green Marks'],
@@ -514,7 +491,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  schema={[collectionPageSchema, itemListSchema, aggregateOfferSchema, categoryFaqSchema]}
+  schema={[collectionPageSchema, itemListSchema, categoryFaqSchema]}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-[#fbf9f5] text-[#14110f]">
@@ -522,11 +499,16 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     <header class="mx-auto max-w-[1440px] px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10">
       <nav aria-label="Breadcrumb" class="mb-7">
         <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[10px] uppercase tracking-[0.16em] text-[#8a8279] scrollbar-none">
-          <li><a href="/" class="transition-colors hover:text-[#14110f]">Home</a></li>
-          <li aria-hidden="true" class="text-[#c5a059]">/</li>
-          <li><a href="/shop" class="transition-colors hover:text-[#14110f]">Shop</a></li>
-          <li aria-hidden="true" class="text-[#c5a059]">/</li>
-          <li aria-current="page" class="text-[#14110f]">{category.name}</li>
+          {breadcrumbs.map((crumb, idx) => (
+            <>
+              {idx > 0 && <li aria-hidden="true" class="text-[#c5a059]">/</li>}
+              {idx === breadcrumbs.length - 1 ? (
+                <li aria-current="page" class="text-[#14110f]">{crumb.name}</li>
+              ) : (
+                <li><a href={crumb.url} class="transition-colors hover:text-[#14110f]">{crumb.name}</a></li>
+              )}
+            </>
+          ))}
         </ol>
       </nav>
 
@@ -549,7 +531,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             </div>
           )}
           <p class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-            <span data-collection-starting-price>Starting at ₹149</span>
+            <span data-collection-starting-price>Starting at ₹99</span>
             <span aria-hidden="true" class="text-[#c5a059]">✦</span>
             <span>Free delivery over ₹499</span>
             <span aria-hidden="true" class="text-[#c5a059]">✦</span>
@@ -581,6 +563,17 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         <div class="scrollbar-none flex items-center gap-7 overflow-x-auto py-4 text-[10px] uppercase tracking-[0.16em]">
           <a href="/shop" class="whitespace-nowrap pb-0.5 text-[#7d756c] transition-colors hover:text-[#14110f]">
             All pieces
+          </a>
+          <a
+            href="/collections/anti-tarnish-jewellery"
+            aria-current={category.slug === 'anti-tarnish-jewellery' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-0.5 transition-colors hover:text-[#14110f] ${
+              category.slug === 'anti-tarnish-jewellery'
+                ? 'border-b border-[#14110f] text-[#14110f]'
+                : 'text-[#8d3f3d]'
+            }`}
+          >
+            Anti-Tarnish Jewellery
           </a>
           {CATEGORIES.map((cat) => (
             <a
