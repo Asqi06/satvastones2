@@ -84,6 +84,88 @@ function resolveAbsoluteImage(url?: string): string {
   return safeHttpUrl(url, DEFAULT_FALLBACK_IMAGE);
 }
 
+export function inferProductGender(p: FeedProduct): 'male' | 'female' | 'unisex' {
+  const haystack = `${p.name || ''} ${p.headline || ''} ${p.description || ''}`.toLowerCase();
+  if (/\b(couple|couples|unisex|men\s*&\s*women|men and women|him and her)\b/.test(haystack)) {
+    return 'unisex';
+  }
+  const hasMen = /\b(men|mens|men's|gents|boys|male)\b/.test(haystack);
+  const hasWomen = /\b(women|womens|women's|ladies|girls|girlfriend|bride|bridal|female)\b/.test(haystack);
+  if (hasMen && !hasWomen) return 'male';
+  if (hasMen && hasWomen) return 'unisex';
+  return 'female';
+}
+
+function truncateAtWordBoundary(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen).trim();
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return trimmed.replace(/[\s,|—–-]+$/, '').trim();
+}
+
+export function buildMerchantFeedTitle(p: FeedProduct): string {
+  const baseFeedTitle = String(p.name || p.seoTitle || '')
+    .replace(/\bJewelry\b/g, 'Jewellery')
+    .replace(/\bjewelry\b/g, 'jewellery')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const lowerFeedTitle = baseFeedTitle.toLowerCase();
+  const lowerAll = `${lowerFeedTitle} ${String(p.headline || '').toLowerCase()} ${String(p.description || '').toLowerCase()}`;
+  const isSilver = inferProductColor(p) === 'Silver';
+  const gender = inferProductGender(p);
+
+  const hasAntiTarnish = lowerFeedTitle.includes('anti-tarnish') || lowerFeedTitle.includes('anti tarnish');
+  const hasWaterproof = lowerFeedTitle.includes('waterproof');
+  const hasGoldPlated = lowerFeedTitle.includes('18k') || lowerFeedTitle.includes('gold plated') || lowerFeedTitle.includes('gold-plated');
+  const hasSteel = lowerFeedTitle.includes('stainless steel') || lowerFeedTitle.includes('316l');
+  const hasAudience = /\b(women|men|girls|boys|couple|couples|unisex|ladies)\b/.test(lowerFeedTitle);
+  const isRing = String(p.category || '').toLowerCase() === 'rings';
+  const isAdjustable = isRing && /\b(adjustable|open ring|free size)\b/.test(lowerAll) && !lowerFeedTitle.includes('adjustable');
+
+  const prefix = hasAntiTarnish ? '' : 'Anti-Tarnish ';
+  const coreBase = `${prefix}${baseFeedTitle}`;
+  const audienceTag = !hasAudience
+    ? gender === 'male'
+      ? 'for Men'
+      : gender === 'unisex'
+        ? 'for Couples & Unisex'
+        : 'for Women'
+    : '';
+
+  const optionalModifiers = [
+    isAdjustable ? 'Adjustable' : '',
+    audienceTag,
+    !hasWaterproof ? 'Waterproof' : '',
+    !hasGoldPlated && !isSilver ? '18K Gold Plated' : '',
+    !hasSteel ? '316L Stainless Steel' : ''
+  ].filter(Boolean);
+
+  const brandSuffix = ' | Satvastones';
+  const maxLen = 150;
+
+  // Build progressively so we maximize high-intent keywords without ever clipping mid-word
+  let result = coreBase;
+  const addedSuffix: string[] = [];
+  for (const mod of optionalModifiers) {
+    const candidateSuffix = [...addedSuffix, mod].join(' ');
+    const candidate = `${coreBase} — ${candidateSuffix}${brandSuffix}`;
+    if (candidate.length <= maxLen) {
+      addedSuffix.push(mod);
+    }
+  }
+
+  if (addedSuffix.length > 0) {
+    result = `${coreBase} — ${addedSuffix.join(' ')}${brandSuffix}`;
+  } else if ((coreBase + brandSuffix).length <= maxLen) {
+    result = `${coreBase}${brandSuffix}`;
+  } else {
+    result = truncateAtWordBoundary(coreBase, maxLen - brandSuffix.length) + brandSuffix;
+  }
+
+  return truncateAtWordBoundary(result, maxLen);
+}
+
 export function inferProductColor(p: FeedProduct): string {
   const haystack = `${p.name || ''} ${p.material || ''} ${p.finish || ''}`.toLowerCase();
   if (haystack.includes('rose gold')) return 'Rose Gold';
@@ -301,34 +383,24 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
       const salePrice = hasSale ? (p.pricePaise / 100).toFixed(2) : null;
       const shippingCost = p.pricePaise >= 49900 ? '0.00' : '49.00';
 
-      const baseFeedTitle = String(p.name || p.seoTitle || '')
-        .replace(/\bJewelry\b/g, 'Jewellery')
-        .replace(/\bjewelry\b/g, 'jewellery')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const lowerFeedTitle = baseFeedTitle.toLowerCase();
-      const hasAntiTarnish = lowerFeedTitle.includes('anti-tarnish') || lowerFeedTitle.includes('anti tarnish');
-      const hasWaterproof = lowerFeedTitle.includes('waterproof');
-      const hasGoldPlated = lowerFeedTitle.includes('18k') || lowerFeedTitle.includes('gold plated') || lowerFeedTitle.includes('gold-plated');
-      const hasSteel = lowerFeedTitle.includes('stainless steel') || lowerFeedTitle.includes('316l');
       const isSilver = inferProductColor(p) === 'Silver';
-
-      // Front-load "Anti-Tarnish" within the first 70 chars so Google Shopping & Page 1 Popular Products
-      // carousels match the head keyword before visual truncation.
-      const prefix = hasAntiTarnish ? '' : 'Anti-Tarnish ';
-      const suffixParts = [
-        !hasWaterproof ? 'Waterproof' : '',
-        !hasGoldPlated && !isSilver ? '18K Gold Plated' : '',
-        !hasSteel ? '316L Stainless Steel' : ''
-      ].filter(Boolean);
-      const coreTitle = `${prefix}${baseFeedTitle}`;
-      const enrichedTitle =
-        suffixParts.length && coreTitle.length < 115
-          ? `${coreTitle} — ${suffixParts.join(' ')} | Satvastones`
-          : `${coreTitle} | Satvastones`;
-      const cleanTitle = enrichedTitle.slice(0, 150);
+      const gender = inferProductGender(p);
+      const cleanTitle = buildMerchantFeedTitle(p);
+      const lowerAllText = `${p.name || ''} ${p.headline || ''} ${p.description || ''}`.toLowerCase();
       const priceBucket =
         p.pricePaise <= 25000 ? 'Under 250' : p.pricePaise <= 50000 ? '250-500' : 'Over 500';
+      const trendCluster =
+        gender === 'male'
+          ? 'Mens Anti-Tarnish'
+          : gender === 'unisex'
+            ? 'Couple & Unisex'
+            : p.category === 'rings' && /\b(adjustable|open)\b/.test(lowerAllText)
+              ? 'Adjustable Ring'
+              : p.category === 'rings' && /\b(band|stack)\b/.test(lowerAllText)
+                ? 'Band & Stack Ring'
+                : p.category === 'jewellery-set' || p.category === 'gift-sets'
+                  ? 'Jewellery & Gift Set'
+                  : 'Everyday Anti-Tarnish';
       const productHighlights = [
         '100% Waterproof & Anti-Tarnish — safe for daily showers, sweat & Indian humidity',
         isSilver
@@ -369,10 +441,11 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         `      <g:product_type>${escapeXml(`Jewellery > ${formatCategoryLabel(p.category)}`)}</g:product_type>`,
         `      <g:material>${escapeXml(p.material || '316L Surgical Stainless Steel, 18K Gold PVD')}</g:material>`,
         `      <g:color>${escapeXml(inferProductColor(p))}</g:color>`,
-        `      <g:gender>female</g:gender>`,
+        `      <g:gender>${gender}</g:gender>`,
         `      <g:age_group>adult</g:age_group>`,
         `      <g:custom_label_0>${escapeXml(priceBucket)}</g:custom_label_0>`,
         `      <g:custom_label_1>Anti-Tarnish</g:custom_label_1>`,
+        `      <g:custom_label_2>${escapeXml(trendCluster)}</g:custom_label_2>`,
         ...productHighlights.map((h) => `      <g:product_highlight>${escapeXml(h)}</g:product_highlight>`),
         ...(p.weightGrams && p.weightGrams > 0 ? [`      <g:shipping_weight>${p.weightGrams} g</g:shipping_weight>`] : []),
         `      <g:shipping>`,

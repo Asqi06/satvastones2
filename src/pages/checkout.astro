@@ -1122,6 +1122,60 @@ import DPDPNotice from '../components/DPDPNotice';
       try {
         localStorage.removeItem('satvastones_applied_coupon');
       } catch (_) {}
+
+      // Google Customer Reviews Survey Opt-In (Merchant ID: 5828181394)
+      try {
+        const customerEmail = (newOrder.email || '').trim();
+        if (customerEmail && customerEmail.includes('@')) {
+          const deliveryDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+          const istParts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(deliveryDate);
+
+          const gtinProducts = newOrder.items
+            .map((item: any) => String(item.gtin || '').trim())
+            .filter((gtin: string) => /^\d{8}$|^\d{12,14}$/.test(gtin))
+            .map((gtin: string) => ({ gtin }));
+
+          const surveyPayload: Record<string, any> = {
+            merchant_id: 5828181394,
+            order_id: newOrder.orderNumber,
+            email: customerEmail,
+            delivery_country: 'IN',
+            estimated_delivery_date: istParts,
+            opt_in_style: 'CENTER_DIALOG'
+          };
+          if (gtinProducts.length > 0) {
+            surveyPayload.products = gtinProducts;
+          }
+
+          (window as any).renderOptIn = function () {
+            try {
+              (window as any).gapi?.load('surveyoptin', function () {
+                (window as any).gapi?.surveyoptin?.render(surveyPayload);
+              });
+            } catch (err) {
+              console.warn('Google Customer Reviews render notice:', err);
+            }
+          };
+
+          if ((window as any).gapi) {
+            (window as any).renderOptIn();
+          } else if (!document.getElementById('google-customer-reviews-sdk')) {
+            const gcrScript = document.createElement('script');
+            gcrScript.id = 'google-customer-reviews-sdk';
+            gcrScript.src = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
+            gcrScript.async = true;
+            gcrScript.defer = true;
+            document.head.appendChild(gcrScript);
+          }
+        }
+      } catch (err) {
+        console.warn('Google Customer Reviews setup notice:', err);
+      }
     };
 
     // Primary CTA Button Click Handler
