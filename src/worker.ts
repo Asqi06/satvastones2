@@ -721,7 +721,7 @@ export default {
   async handleRequest(request: Request, env: Env, ctx: any): Promise<Response> {
     const url = new URL(request.url);
 
-    // 0. Canonical SEO 301 Redirects (Host, Trailing Slash, and Legacy Policy Aliases)
+    // 0. Canonical SEO & Legacy Migration Single-Hop 301 Redirects
     if ((request.method === 'GET' || request.method === 'HEAD') && !url.pathname.startsWith('/api/')) {
       const lowerHost = url.hostname.toLowerCase();
       const isNonCanonicalHost =
@@ -734,16 +734,72 @@ export default {
         '/policies/returns': '/refund-policy',
         '/policies/shipping': '/shipping-policy',
         '/policies/terms': '/terms-and-conditions',
-        '/gifts-for-girlfriend-under-500': '/collections/gifts-for-girlfriend-under-500'
+        '/gifts-for-girlfriend-under-500': '/collections/gifts-for-girlfriend-under-500',
+        '/blog': '/journal',
+        '/blogs': '/journal',
+        '/blog/best-jewelry-gifts-for-girlfriend-under-500':
+          '/journal/best-anti-tarnish-jewellery-gifts-for-girlfriend-under-500-india',
+        '/blog/top-raksha-bandhan-gifts-for-sister-jewellery-edition':
+          '/collections/gifts-for-girlfriend-under-500'
       };
-      const cleanPath = url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
-      const aliasTarget = policyAliasMap[cleanPath];
+
+      const cleanPath =
+        url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
+      const lowerCleanPath = cleanPath.toLowerCase();
       const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith('/');
 
-      if (isNonCanonicalHost || aliasTarget || hasTrailingSlash) {
+      let legacyTarget: string | null = policyAliasMap[lowerCleanPath] || null;
+      let stripSearch = false;
+
+      // Legacy /blogs/* or /blog/* -> matching /journal/<slug> or /journal (prevents redirect-to-404 chains)
+      if (!legacyTarget && lowerCleanPath.startsWith('/blogs/')) {
+        legacyTarget = '/journal';
+        stripSearch = true;
+      } else if (!legacyTarget && lowerCleanPath.startsWith('/blog/')) {
+        const blogSlug = cleanPath.slice('/blog/'.length).trim();
+        const matchesStaticGuide = STATIC_JOURNAL_GUIDES.some((g) => g.slug === blogSlug);
+        legacyTarget = matchesStaticGuide ? `/journal/${blogSlug}` : '/journal';
+        stripSearch = true;
+      }
+
+      // Legacy /shop?category=..., /shop?style=..., /shop?page=... and /shop/<subpath>
+      const mapLegacyCategory = (raw: string): string => {
+        const key = raw.toLowerCase().trim();
+        if (key.includes('necklace') || key.includes('pendant') || key.includes('chain')) return '/collections/necklaces';
+        if (key.includes('earring') || key.includes('hoop') || key.includes('stud') || key.includes('jhumka')) return '/collections/earrings';
+        if (key.includes('ring')) return '/collections/rings';
+        if (key.includes('bracelet') || key.includes('cuff')) return '/collections/bracelets';
+        if (key.includes('bangle') || key.includes('kada')) return '/collections/anti-tarnish-jewellery';
+        if (key.includes('gift') || key.includes('hamper')) return '/collections/gifts-for-girlfriend-under-500';
+        if (key.includes('jar') || key.includes('mystery')) return '/collections/mystery-jewellery-jar';
+        return '/collections/anti-tarnish-jewellery';
+      };
+
+      if (!legacyTarget && lowerCleanPath === '/shop') {
+        const catParam = url.searchParams.get('category');
+        const styleParam = url.searchParams.get('style');
+        const pageParam = url.searchParams.get('page');
+        if (catParam) {
+          legacyTarget = mapLegacyCategory(catParam);
+          stripSearch = true;
+        } else if (styleParam) {
+          legacyTarget = '/collections/anti-tarnish-jewellery';
+          stripSearch = true;
+        } else if (pageParam) {
+          legacyTarget = '/shop';
+          stripSearch = true;
+        }
+      } else if (!legacyTarget && lowerCleanPath.startsWith('/shop/')) {
+        const sub = lowerCleanPath.slice('/shop/'.length);
+        legacyTarget = mapLegacyCategory(sub);
+        stripSearch = true;
+      }
+
+      if (isNonCanonicalHost || legacyTarget || hasTrailingSlash) {
         const targetHost = isNonCanonicalHost ? 'www.satvastones.in' : url.host;
-        const targetPath = aliasTarget || cleanPath;
-        const targetUrl = `https://${targetHost}${targetPath}${url.search}`;
+        const targetPath = legacyTarget || cleanPath;
+        const targetSearch = stripSearch ? '' : url.search;
+        const targetUrl = `https://${targetHost}${targetPath}${targetSearch}`;
         return Response.redirect(targetUrl, 301);
       }
     }
@@ -1014,9 +1070,96 @@ export default {
       });
     }
 
+    // Helper: recover link equity for legacy /product/* and discontinued jewellery /products/* slugs
+    // Always verifies the destination collection or replacement product is live in D1 (never redirects to noindex/404).
+    const resolveDiscontinuedProductRedirect = async (
+      rawSlug: string,
+      forceRedirect: boolean
+    ): Promise<string | null> => {
+      const slug = rawSlug.toLowerCase().trim();
+      if (!slug || /\.(php|asp|aspx|jsp|env|git|xml|txt|json|js|css|map|ico|png|jpg|webp)$/i.test(slug)) {
+        return null;
+      }
+
+      const isMongoObjectId = /^[a-f0-9]{24}$/.test(slug);
+      const isJewellerySlug =
+        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|jar|hamper|gift|set|anti-tarnish|gold|silver|korean|minimalist|stainless|pearl|crystal|watch)\b/.test(
+          slug.replace(/-/g, ' ')
+        );
+
+      if (!forceRedirect && !isMongoObjectId && !isJewellerySlug) {
+        return null;
+      }
+
+      const liveProducts = env.DB ? await loadLivePublishedProducts(env.DB) : [];
+      const liveSlugSet = new Set(liveProducts.map((p) => p.slug.toLowerCase()));
+
+      // Exact live replacement product matches for high-impression historical URLs
+      const directReplacementMap: Array<{ match: RegExp; targetSlug: string }> = [
+        {
+          match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar)/,
+          targetSlug: 'hexagonal-glass-gift-jar-with-red-satin-ribbon-and-for-you-tag-small-decorative-keepsake-jar'
+        },
+        {
+          match: /(laurel|olive-leaf|wreath-ring)/,
+          targetSlug: 'gold-olive-branch-wrap-ring-adjustable-laurel-leaf-greek-goddess-jewelry-for-women'
+        },
+        {
+          match: /(open-hollow-heart-adjustable-ring|adjustable-gold-open-heart-ring)/,
+          targetSlug: 'gold-adjustable-heart-ring-with-white-marbled-enamel-dainty-open-band-jewelry-for-women'
+        }
+      ];
+      for (const entry of directReplacementMap) {
+        if (entry.match.test(slug) && liveSlugSet.has(entry.targetSlug)) {
+          return `${SITE_URL}/products/${entry.targetSlug}`;
+        }
+      }
+
+      // Infer closest collection and ensure it has live in-stock items (otherwise fall back to flagship pillar)
+      let candidateCol = 'anti-tarnish-jewellery';
+      if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
+      else if (/(hamper|gift|mothers|combo)/.test(slug)) candidateCol = 'gifts-for-girlfriend-under-500';
+      else if (/(earring|hoop|stud|jhumka|bali)/.test(slug)) candidateCol = 'earrings';
+      else if (/(necklace|pendant|chain|choker|amulet)/.test(slug)) candidateCol = 'necklaces';
+      else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';
+      else if (/(bangle|kada)/.test(slug)) candidateCol = 'bangles';
+      else if (/(ring|band|solitaire)/.test(slug)) candidateCol = 'rings';
+
+      const targetItems = filterCollectionProducts(liveProducts, candidateCol);
+      const finalCol = targetItems.length > 0 ? candidateCol : 'anti-tarnish-jewellery';
+      return `${SITE_URL}/collections/${finalCol}`;
+    };
+
+    // 2.5 Legacy singular /product/* URLs (MongoDB IDs & old slugs from previous storefront) -> Single-hop 301
+    if (url.pathname.startsWith('/product/')) {
+      const slug = url.pathname.replace('/product/', '').replace(/\/$/, '').trim();
+      if (!slug) {
+        return Response.redirect(`${SITE_URL}/collections/anti-tarnish-jewellery`, 301);
+      }
+      if (env.DB) {
+        try {
+          const exactRow: any = await env.DB.prepare(
+            'SELECT slug FROM products WHERE slug = ? OR id = ? LIMIT 1'
+          )
+            .bind(slug, slug)
+            .first();
+          if (exactRow?.slug) {
+            return Response.redirect(`${SITE_URL}/products/${exactRow.slug}`, 301);
+          }
+        } catch {
+          /* fall through to smart category redirect */
+        }
+      }
+      const recovered = await resolveDiscontinuedProductRedirect(slug, true);
+      if (recovered) {
+        return Response.redirect(recovered, 301);
+      }
+      return render404Response(request, env);
+    }
+
     // 3. Dynamic Product Detail Page (PDP) resolution from Cloudflare D1 (Edge Cached for 200 OK only)
-    // Authoritative: if a product is deleted from D1 or unpublished, return 404 (never cached) so
-    // Googlebot / Google Merchant Center immediately removes deleted mock products.
+    // If a discontinued/legacy jewellery product slug is requested, 301 redirect to its live replacement or
+    // closest populated collection to recover PageRank instead of accumulating 404s.
     if (url.pathname.startsWith('/products/')) {
       const slug = url.pathname.replace('/products/', '').replace(/\/$/, '').trim();
       if (slug && env.DB) {
@@ -1029,6 +1172,10 @@ export default {
             .first();
 
           if (!row) {
+            const recovered = await resolveDiscontinuedProductRedirect(slug, false);
+            if (recovered) {
+              return Response.redirect(recovered, 301);
+            }
             return render404Response(request, env);
           }
 
@@ -1048,6 +1195,10 @@ export default {
           }
 
           if (meta.isPublished === false) {
+            const recovered = await resolveDiscontinuedProductRedirect(slug, false);
+            if (recovered) {
+              return Response.redirect(recovered, 301);
+            }
             return render404Response(request, env);
           }
 
@@ -1187,12 +1338,12 @@ export default {
 
           const generatedRawDescription =
             category === 'earrings'
-              ? `Buy ${cleanNameForSeo} for ${priceText}. Nickel-free, hypoallergenic 18K gold-plated${isHoopOrBali ? ' Bali hoop' : ' anti-tarnish'} earrings. Free India shipping > ₹499 & COD.`
+              ? `Buy ${cleanNameForSeo} for ${priceText}. Nickel-free, hypoallergenic 18K gold-plated${isHoopOrBali ? ' Bali hoop' : ' anti-tarnish'} earrings. Free delivery over ₹499 & COD.`
               : category === 'rings'
-                ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish ring on 316L steel that never turns fingers green. Free delivery > ₹499 & COD.`
+                ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish ring on 316L steel that never turns fingers green. Free delivery over ₹499 & COD.`
                 : category === 'bracelets' || category === 'bangles'
-                  ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish bracelet on 316L surgical steel. Sweat-proof daily wear. Free shipping > ₹499 & COD.`
-                  : `Buy ${cleanNameForSeo} online in India for ${priceText}. Waterproof 18K gold-plated anti-tarnish 316L steel. Free PAN-India delivery > ₹499 & COD.`;
+                  ? `Buy ${cleanNameForSeo} for ${priceText}. Waterproof 18K gold-plated anti-tarnish bracelet on 316L surgical steel. Sweat-proof daily wear. Free delivery over ₹499 & COD.`
+                  : `Buy ${cleanNameForSeo} online in India for ${priceText}. Waterproof 18K gold-plated anti-tarnish 316L steel. Free PAN-India delivery over ₹499 & COD.`;
 
           const rawCustomDesc = typeof meta.seoDescription === 'string' ? meta.seoDescription.trim() : '';
           const steelContradictsBrass =
@@ -1942,6 +2093,27 @@ export default {
                   /<meta name="googlebot" content="[^"]*">/,
                   '<meta name="googlebot" content="noindex, follow">'
                 );
+              } else {
+                // Consolidate mirror virtual collections to their parent canonical when the rendered product set
+                // is 100% identical (prevents "Duplicate, Google chose different canonical" & "Crawled - not indexed").
+                const mirrorParentMap: Record<string, string> = {
+                  'daily-wear-anti-tarnish-jewellery': 'anti-tarnish-jewellery',
+                  bestsellers: 'anti-tarnish-jewellery',
+                  'new-arrivals': 'anti-tarnish-jewellery',
+                  'anti-tarnish-minimal-rings': 'rings'
+                };
+                const parentSlug = mirrorParentMap[colSlug];
+                if (parentSlug) {
+                  const parentItems = filterCollectionProducts(allProducts, parentSlug);
+                  const sig = (list: FeedProduct[]) => list.map((p) => p.id).sort().join(',');
+                  if (parentItems.length > 0 && sig(matching) === sig(parentItems)) {
+                    const parentCanonical = `${SITE_URL}/collections/${parentSlug}`;
+                    html = html.replace(
+                      /<link rel="canonical" href="[^"]*">/,
+                      () => `<link rel="canonical" href="${parentCanonical}">`
+                    );
+                  }
+                }
               }
             } else if (isLiveLandingPage) {
               html = replaceBalancedDiv(

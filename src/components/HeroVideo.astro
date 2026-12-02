@@ -10,19 +10,30 @@ const poster =
   class="hero relative isolate flex h-[100svh] min-h-[620px] w-full flex-col overflow-hidden bg-[#171310] text-[#f6f1e8]"
   aria-label="Satvastones fine jewellery"
 >
-  <!-- Background film -->
+  <!-- Instant-paint LCP hero poster (keeps Desktop & Mobile LCP fast before deferred 6MB video loads) -->
+  <img
+    src={poster}
+    alt="Satvastones waterproof anti-tarnish 18K gold plated jewellery India"
+    width="1920"
+    height="1080"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+
+  <!-- Background film (deferred after first paint so the 6.4 MB MP4 never delays LCP) -->
   <video
     id="hero-video"
-    class="absolute inset-0 h-full w-full object-cover"
-    src="/videos/hero.mp4"
+    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+    data-src="/videos/hero.mp4"
     poster={poster}
     width="1920"
     height="1080"
-    autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     data-autoplay
     aria-hidden="true"
     tabindex="-1"
@@ -164,12 +175,47 @@ const poster =
   };
 
   if (video && toggle) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean((navigator as any).connection?.saveData);
+
+    const hydrateHeroVideo = () => {
+      if (video.getAttribute('src')) return;
+      const deferredSrc = video.dataset.src;
+      if (!deferredSrc) return;
+      video.src = deferredSrc;
+      video.load();
+      video.addEventListener(
+        'canplay',
+        () => {
+          video.classList.remove('opacity-0');
+        },
+        { once: true }
+      );
+      if (!prefersReducedMotion && !saveData) {
+        video.play().catch(() => {});
+      }
+    };
+
+    // Defer 6.4 MB video download until after LCP/idle so Desktop & Mobile Core Web Vitals stay fast
+    if (!prefersReducedMotion && !saveData) {
+      if ('requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(hydrateHeroVideo, { timeout: 1500 });
+      } else {
+        window.setTimeout(hydrateHeroVideo, 600);
+      }
+    } else {
+      toggle.hidden = true;
+    }
+
     // If the file has not been supplied yet, keep the poster and drop the control.
     video.addEventListener('error', () => {
       toggle.hidden = true;
     });
 
     toggle.addEventListener('click', () => {
+      if (!video.getAttribute('src')) {
+        hydrateHeroVideo();
+      }
       if (video.paused) {
         video.play().catch(() => {});
       } else {

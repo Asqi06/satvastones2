@@ -240,47 +240,49 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   const staticPages: Array<{ path: string; changefreq: string; priority: string; lastmod?: string | null }> = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod },
     { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod },
-    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
-    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
-    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.9', lastmod: latestProductMod },
+    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
+    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
+    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
     { path: '/journal', changefreq: 'daily', priority: '0.9', lastmod: latestBlogMod },
-    { path: '/stack-builder', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
+    { path: '/stack-builder', changefreq: 'weekly', priority: '0.8', lastmod: latestProductMod },
     { path: '/about', changefreq: 'monthly', priority: '0.7' },
     { path: '/materials', changefreq: 'monthly', priority: '0.8' },
     { path: '/jewellery-care', changefreq: 'monthly', priority: '0.8' },
-    { path: '/faqs', changefreq: 'weekly', priority: '0.85' },
-    { path: '/contact', changefreq: 'monthly', priority: '0.6' },
-    { path: '/privacy-policy', changefreq: 'monthly', priority: '0.4' },
-    { path: '/terms-and-conditions', changefreq: 'monthly', priority: '0.4' },
-    { path: '/refund-policy', changefreq: 'monthly', priority: '0.4' },
-    { path: '/shipping-policy', changefreq: 'monthly', priority: '0.4' },
-    { path: '/grievance-redressal', changefreq: 'monthly', priority: '0.4' },
-    { path: '/privacy-rights', changefreq: 'monthly', priority: '0.4' },
-    { path: '/policies/warranty', changefreq: 'monthly', priority: '0.5' }
+    { path: '/faqs', changefreq: 'weekly', priority: '0.8' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.6' }
   ];
 
-  const collectionSlugs: Array<{ slug: string; priority: string }> = [
+  // Primary collections always included when populated; mirror virtual collections are only included
+  // once they contain a genuinely distinct subset (prevents "Crawled - currently not indexed" bloat).
+  const collectionSlugs: Array<{ slug: string; priority: string; isMirror?: boolean }> = [
     { slug: 'anti-tarnish-jewellery', priority: '0.95' },
-    { slug: 'anti-tarnish-jewellery-under-250', priority: '0.9' },
-    { slug: 'daily-wear-anti-tarnish-jewellery', priority: '0.9' },
-    { slug: 'rings', priority: '0.8' },
-    { slug: 'necklaces', priority: '0.8' },
-    { slug: 'bracelets', priority: '0.8' },
-    { slug: 'earrings', priority: '0.8' },
-    { slug: 'bangles', priority: '0.8' },
-    { slug: 'gift-sets', priority: '0.8' },
-    { slug: 'jewellery-set', priority: '0.8' },
+    { slug: 'rings', priority: '0.9' },
+    { slug: 'necklaces', priority: '0.9' },
+    { slug: 'bracelets', priority: '0.9' },
+    { slug: 'earrings', priority: '0.9' },
+    { slug: 'bangles', priority: '0.85' },
+    { slug: 'gift-sets', priority: '0.85' },
+    { slug: 'jewellery-set', priority: '0.85' },
     { slug: 'mystery-jewellery-jar', priority: '0.9' },
-    { slug: 'rings-under-100', priority: '0.9' },
+    { slug: 'anti-tarnish-jewellery-under-250', priority: '0.9' },
     { slug: 'gifts-for-girlfriend-under-500', priority: '0.9' },
-    { slug: 'anti-tarnish-minimal-rings', priority: '0.9' },
-    { slug: 'bestsellers', priority: '0.85' },
-    { slug: 'new-arrivals', priority: '0.85' }
+    { slug: 'rings-under-100', priority: '0.9' },
+    { slug: 'daily-wear-anti-tarnish-jewellery', priority: '0.8', isMirror: true },
+    { slug: 'anti-tarnish-minimal-rings', priority: '0.8', isMirror: true },
+    { slug: 'bestsellers', priority: '0.8', isMirror: true },
+    { slug: 'new-arrivals', priority: '0.8', isMirror: true }
   ];
+
+  const seenCollectionSignatures = new Set<string>();
 
   for (const col of collectionSlugs) {
     const colProducts = filterCollectionProducts(products, col.slug);
     if (colProducts.length > 0) {
+      const signature = colProducts.map((p) => p.id).sort().join(',');
+      if (col.isMirror && seenCollectionSignatures.has(signature)) {
+        continue;
+      }
+      seenCollectionSignatures.add(signature);
       const colDates = colProducts
         .map((p) => p.updatedAt)
         .filter(Boolean)
