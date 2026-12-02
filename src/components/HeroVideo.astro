@@ -2,32 +2,34 @@
 // HeroVideo.astro — full-bleed editorial video hero.
 // The video is eager (above the fold), muted, looped and poster-backed so the
 // section still reads beautifully before /videos/hero.mp4 is supplied.
-const poster =
-  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80&fm=webp';
+const posterBase =
+  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=75&fm=webp';
+const posterSrcset = `${posterBase}&w=640 640w, ${posterBase}&w=1080 1080w, ${posterBase}&w=1600 1600w`;
 ---
 
 <section
   class="hero relative isolate flex h-[100svh] min-h-[620px] w-full flex-col overflow-hidden bg-[#171310] text-[#f6f1e8]"
   aria-label="Satvastones fine jewellery"
 >
-  <!-- Instant-paint LCP hero poster (keeps Desktop & Mobile LCP fast before deferred 6MB video loads) -->
+  <!-- Instant-paint responsive LCP hero image (saves ~150 KiB on mobile & keeps LCP fast) -->
   <img
-    src={poster}
+    src={`${posterBase}&w=1080`}
+    srcset={posterSrcset}
+    sizes="100vw"
     alt="Satvastones waterproof anti-tarnish 18K gold plated jewellery India"
-    width="1920"
-    height="1080"
+    width="1600"
+    height="900"
     loading="eager"
     fetchpriority="high"
     decoding="async"
     class="absolute inset-0 h-full w-full object-cover"
   />
 
-  <!-- Background film (deferred after first paint so the 6.4 MB MP4 never delays LCP) -->
+  <!-- Background film (loaded only on desktop after first interaction so mobile 4G never downloads 6.4 MB) -->
   <video
     id="hero-video"
     class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
     data-src="/videos/hero.mp4"
-    poster={poster}
     width="1920"
     height="1080"
     muted
@@ -111,42 +113,40 @@ const poster =
 <style>
   .hero-wordmark-inner {
     display: inline-block;
-    animation: hero-wordmark-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both 0.15s;
+    animation: hero-wordmark-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .hero-fade {
-    animation: hero-fade-in 1.1s ease both 0.85s;
+    animation: hero-fade-in 0.55s ease both;
   }
 
   .hero-fade--delay {
-    animation-delay: 1s;
+    animation-delay: 0.08s;
   }
 
   .hero-fade--late {
-    animation-delay: 1.15s;
+    animation-delay: 0.14s;
   }
 
   @keyframes hero-wordmark-rise {
     from {
-      opacity: 0;
-      transform: translate3d(0, 42px, 0);
-      filter: blur(16px);
+      opacity: 0.92;
+      transform: translate3d(0, 12px, 0);
     }
     to {
       opacity: 1;
-      transform: none;
-      filter: blur(0);
+      transform: translate3d(0, 0, 0);
     }
   }
 
   @keyframes hero-fade-in {
     from {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
+      opacity: 0.92;
+      transform: translate3d(0, 8px, 0);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
     }
   }
 
@@ -176,6 +176,7 @@ const poster =
 
   if (video && toggle) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktopViewport = window.matchMedia('(min-width: 768px)').matches;
     const saveData = Boolean((navigator as any).connection?.saveData);
 
     const hydrateHeroVideo = () => {
@@ -196,13 +197,17 @@ const poster =
       }
     };
 
-    // Defer 6.4 MB video download until after LCP/idle so Desktop & Mobile Core Web Vitals stay fast
-    if (!prefersReducedMotion && !saveData) {
-      if ('requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(hydrateHeroVideo, { timeout: 1500 });
-      } else {
-        window.setTimeout(hydrateHeroVideo, 600);
-      }
+    // Load 6.4 MB ambient video only on desktop after first user gesture (never blocks mobile 4G or initial LCP)
+    if (isDesktopViewport && !prefersReducedMotion && !saveData) {
+      const onFirstInteraction = () => {
+        hydrateHeroVideo();
+        window.removeEventListener('pointerdown', onFirstInteraction);
+        window.removeEventListener('scroll', onFirstInteraction);
+        window.removeEventListener('keydown', onFirstInteraction);
+      };
+      window.addEventListener('pointerdown', onFirstInteraction, { passive: true, once: true });
+      window.addEventListener('scroll', onFirstInteraction, { passive: true, once: true });
+      window.addEventListener('keydown', onFirstInteraction, { passive: true, once: true });
     } else {
       toggle.hidden = true;
     }

@@ -105,8 +105,11 @@ export default function WelcomeOfferPopup() {
     }
 
     let cancelled = false;
-    const timer = window.setTimeout(async () => {
-      if (cancelled) return;
+    let triggered = false;
+    const openOffer = async () => {
+      if (cancelled || triggered) return;
+      triggered = true;
+      window.removeEventListener('scroll', onScrollTrigger);
       const { token, user } = getStoredAuth();
 
       if (token && user) {
@@ -136,11 +139,21 @@ export default function WelcomeOfferPopup() {
       }
 
       if (!cancelled) setIsOpen(true);
-    }, 3500);
+    };
+
+    const onScrollTrigger = () => {
+      if (window.scrollY > 260) {
+        openOffer();
+      }
+    };
+    window.addEventListener('scroll', onScrollTrigger, { passive: true });
+    // Delay auto-open to 9s so initial LCP & first paint are never hijacked on slow mobile 4G
+    const timer = window.setTimeout(openOffer, 9000);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScrollTrigger);
       window.removeEventListener('satvastones:open_welcome_offer', handleManualOpen);
     };
   }, []);
@@ -504,7 +517,7 @@ export default function WelcomeOfferPopup() {
                   className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
                     authMode === 'login'
                       ? 'border-[#14110f] text-[#14110f]'
-                      : 'border-transparent text-[#8a8279] hover:text-[#14110f]'
+                      : 'border-transparent text-[#5c554e] hover:text-[#14110f]'
                   }`}
                 >
                   Already have an account
@@ -663,7 +676,7 @@ export default function WelcomeOfferPopup() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="mt-3.5 block w-full cursor-pointer text-center text-[10px] uppercase tracking-[0.14em] text-[#8a8279] underline decoration-[#d8d0c4] underline-offset-4 transition-colors hover:text-[#14110f]"
+                className="mt-3.5 block w-full cursor-pointer text-center text-[10px] uppercase tracking-[0.14em] text-[#5c554e] underline decoration-[#b7aea2] underline-offset-4 transition-colors hover:text-[#14110f]"
               >
                 No thanks, continue browsing
               </button>

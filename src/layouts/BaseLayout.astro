@@ -33,8 +33,9 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index';
 const isSensitiveRoute =
   Astro.url.pathname.startsWith('/checkout') ||
   Astro.url.pathname.startsWith('/admin');
-const heroPosterUrl =
-  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80&fm=webp';
+const heroPosterBase =
+  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=75&fm=webp';
+const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080 1080w, ${heroPosterBase}&w=1600 1600w`;
 ---
 
 <!doctype html>
@@ -42,7 +43,14 @@ const heroPosterUrl =
   <head>
     <SEOHead {...props} />
     {isHome && (
-      <link rel="preload" as="image" href={heroPosterUrl} fetchpriority="high" />
+      <link
+        rel="preload"
+        as="image"
+        href={`${heroPosterBase}&w=1080`}
+        imagesrcset={heroPosterSrcset}
+        imagesizes="100vw"
+        fetchpriority="high"
+      />
     )}
     {!isSensitiveRoute && (
       <>

@@ -50,7 +50,7 @@ const discountPercent = product.compareAtPricePaise
         </span>
       )}
       {discountPercent > 0 && (
-        <span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-white">
+        <span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">
           −{discountPercent}%
         </span>
       )}
@@ -110,17 +110,17 @@ const discountPercent = product.compareAtPricePaise
         <h3 class="font-serif text-[15px] leading-snug text-[#14110f] transition-colors hover:text-[#8d3f3d] sm:text-base">
           <a href={`/products/${product.slug}`}>{product.name}</a>
         </h3>
-        <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#8b837a]">
+        <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">
           {product.material}
         </p>
       </div>
 
-      <div class="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] text-[#8b837a]">
+      <div class="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] text-[#5c554e]">
         <svg class="h-2.5 w-2.5 fill-[#c5a059]" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
         <span>{product.rating}</span>
-        <span class="text-[#b3aaa1]">({product.reviewCount})</span>
+        <span class="text-[#5c554e]">({product.reviewCount})</span>
       </div>
     </div>
 
@@ -130,7 +130,7 @@ const discountPercent = product.compareAtPricePaise
           {formatPrice(product.pricePaise)}
         </span>
         {product.compareAtPricePaise && (
-          <span class="text-[11px] font-normal text-[#a39a91] line-through">
+          <span class="text-[11px] font-normal text-[#5c554e] line-through">
             {formatPrice(product.compareAtPricePaise)}
           </span>
         )}

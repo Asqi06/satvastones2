@@ -268,10 +268,12 @@ const faqSchema = {
     <div class="grid lg:grid-cols-12">
       <div class="relative min-h-[62svh] overflow-hidden bg-[#e6ded1] lg:col-span-7 lg:min-h-[46rem]">
         <img
-          src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1400&q=80&fm=webp"
+          src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=960&q=75&fm=webp"
+          srcset="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=640&q=75&fm=webp 640w, https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=960&q=75&fm=webp 960w, https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1400&q=75&fm=webp 1400w"
+          sizes="(max-width: 1024px) 100vw, 58vw"
           alt="Gold jewellery worn every day, styled against warm skin"
-          width="1400"
-          height="1750"
+          width="960"
+          height="1200"
           loading="lazy"
           decoding="async"
           class="absolute inset-0 h-full w-full object-cover"
@@ -461,30 +463,50 @@ const faqSchema = {
       window.dispatchEvent(new CustomEvent('satvastones:open_ring_sizer'));
     });
 
-    // Hydrate admin-updated category showcase images (fallback for browser cache / local dev)
-    fetch('/api/settings?scope=categories', { headers: { Accept: 'application/json' } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data?.success) return;
-        const imgMap: Record<string, string> = {};
-        if (data.categoryImages && typeof data.categoryImages === 'object') {
-          Object.assign(imgMap, data.categoryImages);
+    // Hydrate admin-updated category showcase images only when not already SSR-hydrated by the Worker
+    const unhydratedCategoryImgs = Array.from(
+      document.querySelectorAll<HTMLImageElement>('img[data-category-card-img]')
+    ).filter((img) => img.dataset.ssrCategoryHydrated !== 'true');
+
+    if (unhydratedCategoryImgs.length > 0) {
+      const optimizeCatUrl = (url: string, width = 480) => {
+        if (url.includes('res.cloudinary.com') && url.includes('/image/upload/')) {
+          const parts = url.split('/image/upload/');
+          if (parts.length === 2) {
+            const rest = parts[1].replace(/^(?:(?:[a-z]{1,3}_[^/]+)(?:\/|$))+/i, '');
+            return `${parts[0]}/image/upload/f_auto,q_auto,w_${width},c_limit/${rest}`;
+          }
         }
-        if (Array.isArray(data.categories)) {
-          for (const c of data.categories) {
-            if (c?.slug && typeof c.image === 'string' && c.image.trim()) {
-              imgMap[c.slug] = c.image.trim();
+        return url;
+      };
+      fetch('/api/settings?scope=categories', { headers: { Accept: 'application/json' } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data?.success) return;
+          const imgMap: Record<string, string> = {};
+          if (data.categoryImages && typeof data.categoryImages === 'object') {
+            Object.assign(imgMap, data.categoryImages);
+          }
+          if (Array.isArray(data.categories)) {
+            for (const c of data.categories) {
+              if (c?.slug && typeof c.image === 'string' && c.image.trim()) {
+                imgMap[c.slug] = c.image.trim();
+              }
             }
           }
-        }
-        document.querySelectorAll<HTMLImageElement>('img[data-category-card-img]').forEach((img) => {
-          const slug = img.dataset.categoryCardImg || '';
-          const liveUrl = imgMap[slug];
-          if (liveUrl && img.src !== liveUrl) {
-            img.src = liveUrl;
-          }
-        });
-      })
-      .catch(() => {});
+          unhydratedCategoryImgs.forEach((img) => {
+            const slug = img.dataset.categoryCardImg || '';
+            const liveUrl = imgMap[slug];
+            if (liveUrl) {
+              const optimized = optimizeCatUrl(liveUrl, 480);
+              if (img.src !== optimized) {
+                img.src = optimized;
+                img.srcset = `${optimizeCatUrl(liveUrl, 320)} 320w, ${optimized} 480w, ${optimizeCatUrl(liveUrl, 640)} 640w`;
+              }
+            }
+          });
+        })
+        .catch(() => {});
+    }
   </script>
 </BaseLayout>

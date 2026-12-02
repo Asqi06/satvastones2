@@ -4,8 +4,7 @@
 
 <div
   id="movable-whatsapp-root"
-  class="fixed z-50 select-none touch-none"
-  style="right: 16px; bottom: 84px;"
+  class="fixed right-4 bottom-[84px] lg:bottom-6 z-50 select-none touch-none"
 >
   <div class="relative flex items-center group">
     <!-- Main Draggable Button -->
@@ -14,7 +13,7 @@
       href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20have%20an%20enquiry%20about%20your%20anti-tarnish%20jewellery%20and%20Vapi%20dispatch."
       target="_blank"
       rel="noopener noreferrer"
-      class="bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.45)] flex items-center gap-2.5 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-grab active:cursor-grabbing border border-white/30 backdrop-blur-xs"
+      class="bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-[0_8px_25px_rgba(21,128,61,0.4)] flex items-center gap-2.5 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-grab active:cursor-grabbing border border-white/30 backdrop-blur-xs"
       aria-label="Chat on WhatsApp (Draggable: move anywhere along screen sides)"
       title="Chat with our Vapi Concierge (Drag anywhere along screen sides)"
     >
@@ -82,11 +81,7 @@
       } catch (e) {
         // Fallback default
       }
-      // Default: bottom-right
-      root.style.right = '16px';
-      root.style.bottom = window.innerWidth >= 1024 ? '24px' : '84px';
-      root.style.top = 'auto';
-      root.style.left = 'auto';
+      // Default position is handled purely by CSS classes (right-4 bottom-[84px] lg:bottom-6) to avoid CLS
     };
 
     restorePosition();

@@ -595,7 +595,7 @@ function formatReadableDate(value?: string): string {
 }
 
 const HTML_CSP =
-  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com; frame-src 'self' https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://www.google.com; child-src 'self' blob: https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
+  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com; frame-src 'self' https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.merchant-center-analytics.goog https://accounts.google.com https://apis.google.com https://www.google.com https://cloudflareinsights.com; child-src 'self' blob: https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
 
 function optimizeSsrImage(url: string, width = 450): string {
   if (!url) return url;
@@ -647,25 +647,25 @@ function renderSsrProductCard(p: FeedProduct, badgeText = ''): string {
     : '';
   const discHtml =
     discountPercent > 0
-      ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-white">−${discountPercent}%</span>`
+      ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">−${discountPercent}%</span>`
       : '';
-  const img450 = escapeHtml(optimizeSsrImage(p.imageUrl, 450));
-  const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 300))} 300w, ${img450} 450w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 600))} 600w`;
+  const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
+  const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
   return `
     <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}">
       <div class="product-card group relative flex flex-col" data-product-card>
         <a href="/products/${encodeURIComponent(p.slug)}" class="relative block aspect-[3/4] overflow-hidden bg-[#f1ece3]" aria-label="${escapeHtml(p.name)}">
           ${badgeHtml || discHtml ? `<div class="absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">${badgeHtml}${discHtml}</div>` : ''}
-          <img src="${img450}" srcset="${srcset}" sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 320px" alt="${escapeHtml(p.name)}" width="400" height="533" loading="lazy" decoding="async" class="product-card-image h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="533" loading="lazy" decoding="async" class="product-card-image h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         </a>
         <div class="flex flex-1 flex-col gap-2 pt-3.5">
           <h3 class="font-serif text-[15px] leading-snug text-[#14110f] sm:text-base">
             <a href="/products/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a>
           </h3>
-          <p class="line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#8b837a]">${escapeHtml(p.material || '316L Surgical Stainless Steel + 18K Gold PVD')}</p>
+          <p class="line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">${escapeHtml(p.material || '316L Surgical Stainless Steel + 18K Gold PVD')}</p>
           <div class="mt-auto flex items-baseline gap-2">
             <span class="text-sm font-medium text-[#14110f]">₹${priceRupees.toLocaleString('en-IN')}</span>
-            ${compareRupees && compareRupees > priceRupees ? `<span class="text-[11px] text-[#a39a91] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
+            ${compareRupees && compareRupees > priceRupees ? `<span class="text-[11px] text-[#5c554e] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
           </div>
         </div>
       </div>
@@ -1975,14 +1975,15 @@ export default {
             // SSR-hydrate admin-updated category showcase images on homepage & collection pages
             if (normalizedPath === '/' && Object.keys(categoryImageMap).length > 0) {
               for (const [catSlug, rawCatUrl] of Object.entries(categoryImageMap)) {
-                const safeCatImg = escapeHtml(optimizeSsrImage(rawCatUrl, 700));
+                const safeCatImg = escapeHtml(optimizeSsrImage(rawCatUrl, 480));
+                const safeCatSrcset = `${escapeHtml(optimizeSsrImage(rawCatUrl, 320))} 320w, ${safeCatImg} 480w, ${escapeHtml(optimizeSsrImage(rawCatUrl, 640))} 640w`;
                 const imgPattern = new RegExp(
                   `<img([^>]*data-category-card-img="${catSlug.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}"[^>]*)>`,
                   'g'
                 );
                 html = html.replace(imgPattern, (_m, attrs: string) => {
                   const updatedAttrs = attrs.replace(/\bsrc="[^"]*"/, `src="${safeCatImg}"`);
-                  return `<img${updatedAttrs}>`;
+                  return `<img${updatedAttrs} srcset="${safeCatSrcset}" sizes="(max-width: 640px) 72vw, (max-width: 1024px) 38vw, 280px" data-ssr-category-hydrated="true">`;
                 });
               }
             } else if (colSlug && categoryImageMap[colSlug]) {
