@@ -25,11 +25,11 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
     isFeatured: true,
     seoTitle: 'Best Anti-Tarnish Jewellery Brands India 2026 | Satvastones',
     seoDescription:
-      'Compare 10 top anti-tarnish jewellery brands in India (2026) by base metal (316L steel vs brass vs silver), price (₹149–₹5,000+), and durability.',
+      'Compare 10 top anti-tarnish jewellery brands in India (2026) by base metal (316L steel vs brass vs silver), price (₹99–₹5,000+), and durability.',
     coverImage: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80&fm=webp',
     readTimeMinutes: 6,
     publishedAt: '2026-11-29T06:00:00.000Z',
-    updatedAt: '2026-11-29T06:00:00.000Z',
+    updatedAt: '2026-12-03T00:00:00.000Z',
     content: `## What Is Anti-Tarnish Jewellery?
 
 **Anti-tarnish jewellery** uses corrosion-resistant base metals — such as **316L surgical stainless steel**, **titanium**, or **925 sterling silver** — paired with protective finishes like **18K gold vacuum PVD (Physical Vapor Deposition)** or thick micron plating so pieces resist sweat, water, and Indian humidity without darkening or leaving green marks on your skin.
@@ -38,10 +38,10 @@ Not every brand in India uses the same base metal or price point. Below is a tra
 
 ## 10 Best Anti-Tarnish Jewellery Brands in India (2026)
 
-### 1. Satvastones — Best Affordable 316L Steel + 18K Gold PVD (From ₹149)
+### 1. Satvastones — Best Affordable 316L Steel + 18K Gold PVD (From ₹99)
 - **Base Metal & Finish:** Medical-grade 316L surgical stainless steel + 18K gold vacuum PVD coating
-- **Typical Price Range:** ₹149 – ₹2,499 (with [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250) and 15% off 2+ stacks in [Stack Studio](/stack-builder))
-- **Best For:** Everyday waterproof earrings, cuffs, [18K gold plated rings](/collections/rings), [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500 — hand-inspected and dispatched in 24–48h from Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
+- **Typical Price Range:** ₹99 – ₹2,499 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% off 2+ stacks in [Stack Studio](/stack-builder))
+- **Best For:** Everyday waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), hypoallergenic earrings, [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500 — hand-inspected and dispatched in 24–48h from Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
 
 ### 2. Palmonas — Popular Demi-Fine Everyday Staples
 - **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
@@ -449,5 +449,164 @@ Airy sarees shine brightest with fluid, luminous gold rather than heavy costume 
 - Because 18K vacuum PVD resists sweat and monsoon humidity, you won't come home from a wedding or Garba night with tarnished patches on your collarbone.
 
 Build your custom 3-piece combination in [Stack Studio](/stack-builder) and enjoy **15% off automatically** plus free shipping above ₹499.`
+  },
+  {
+    id: 'guide-korean-aesthetic-anti-tarnish-india',
+    title: 'Best Korean Aesthetic Anti-Tarnish Rings & Earrings in India Under ₹200 (2026 Guide)',
+    slug: 'korean-aesthetic-anti-tarnish-rings-earrings-india-guide',
+    excerpt:
+      'Where to buy waterproof Korean aesthetic rings, floral enamel studs, and dainty adjustable bands in India from ₹99 — crafted in 316L surgical stainless steel instead of skin-staining alloy.',
+    category: 'Trend & Style Guide',
+    tags: [
+      'korean aesthetic rings india',
+      'korean anti-tarnish jewellery',
+      'korean earrings under 200',
+      'adjustable anti-tarnish rings',
+      'rings under 100 india',
+      'waterproof 316l stainless steel'
+    ],
+    author: 'Satvastones Editorial',
+    status: 'published',
+    isFeatured: true,
+    seoTitle: 'Korean Aesthetic Anti-Tarnish Rings & Earrings India ₹99 | Satvastones',
+    seoDescription:
+      'Shop waterproof Korean aesthetic rings (₹99) & dainty floral earrings (₹149–₹199) in India. Nickel-free 316L steel + 18K gold PVD with COD & 15% stack off.',
+    coverImage: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    readTimeMinutes: 5,
+    publishedAt: '2026-12-02T08:00:00.000Z',
+    updatedAt: '2026-12-03T00:00:00.000Z',
+    content: `## Why Most Korean Aesthetic Jewellery in India Tarnishes in a Week
+
+Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty floral enamel drops, pavé swan studs, and butterfly statement rings — is India’s fastest-growing everyday aesthetic. The problem? Most ₹79–₹199 street-market and marketplace Korean jewellery uses hollow zinc or brass alloy that oxidizes after two handwashes and turns fingers green in Indian humidity.
+
+**Satvastones solves this with waterproof Korean aesthetic jewellery starting at ₹99:** every piece uses a corrosion-proof **316L surgical stainless steel** core with **18K gold vacuum PVD** or high-luster silver finish, so you get the soft Seoul minimalist silhouette with real daily-wear longevity.
+
+## Top Korean Aesthetic Styles Available Right Now (₹99 – ₹299)
+
+1. **Adjustable Open Heart & Enamel Rings (₹99):** Soft white marbled enamel hearts and dainty open-band silhouettes that adjust comfortably to Indian ring sizes 6–8 without pinching. Explore all [anti-tarnish rings from ₹99](/collections/rings).
+2. **Floral, Olive Branch & Butterfly Statement Rings (₹99):** Nature-inspired Greek olive leaf wraps, textured plumeria flower bands, and openwork butterfly rings — lightweight enough to stack 3 on one hand.
+3. **Dainty Korean Floral & Crystal Drop Earrings (₹149 – ₹199):** Featherlight nickel-free floral enamel dangles, ribbed croissant heart studs, and pavé crystal swan drops built specifically for sensitive ears. Browse [hypoallergenic earrings](/collections/earrings).
+4. **Dainty Enamel Heart Pendants & Double-Layer Charm Bracelets (₹199 – ₹299):** Minimalist collarbone pendants and paperclip-plus-curb chain bracelets designed for college, office, and coffee dates.
+
+## How to Spot Real Waterproof Korean Jewellery Online
+
+- **Check the base metal:** Look explicitly for **316L stainless steel** (not "mixed alloy", "fashion metal", or unsealed brass).
+- **Prefer adjustable open bands for gifting:** Adjustable Korean rings eliminate sizing guesswork and still include a **7-day easy exchange** at Satvastones.
+- **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Anti-Tarnish edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount** — or build a 5-piece ₹99 ring + earring bundle to unlock **Free Pan-India Express Delivery over ₹499** with UPI & Cash on Delivery.`
+  },
+  {
+    id: 'guide-mystery-jewellery-jar-india',
+    title: 'Mystery Jewellery Jar in India (₹599): What’s Inside, Real Value & Gifting Guide',
+    slug: 'mystery-jewellery-jar-india-whats-inside-guide',
+    excerpt:
+      'Everything you need to know about the viral Satvastones Mystery Jewellery Jar in India — what waterproof anti-tarnish pieces come inside, total retail value, gift readiness, and COD delivery.',
+    category: 'Gifting Guide',
+    tags: [
+      'mystery jewellery jar india',
+      'mystery jewelry jar gift',
+      'anti-tarnish mystery box india',
+      'gift for girlfriend under 600',
+      'waterproof jewellery hamper'
+    ],
+    author: 'Satvastones Editorial',
+    status: 'published',
+    isFeatured: true,
+    seoTitle: 'Mystery Jewellery Jar India (₹599): What’s Inside | Satvastones',
+    seoDescription:
+      'Curious what comes inside the ₹599 Satvastones Mystery Jewellery Jar? Curated waterproof anti-tarnish rings, earrings & keepsakes in a ribbon glass jar. COD.',
+    coverImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    readTimeMinutes: 4,
+    publishedAt: '2026-12-02T09:00:00.000Z',
+    updatedAt: '2026-12-03T00:00:00.000Z',
+    content: `## What Is Inside the Satvastones Mystery Jewellery Jar (₹599)?
+
+Unlike generic mystery boxes filled with leftover plastic or tarnishing brass trinkets, the **[Satvastones Mystery Jewellery Jar (₹599)](/collections/mystery-jewellery-jar)** is a hand-curated keepsake hexagonal glass jar tied with a red satin ribbon and a "For You" gift tag — packed with **wearable, waterproof, anti-tarnish everyday jewellery**.
+
+### Quick Breakdown of Your ₹599 Mystery Jar
+- **Curated Surprise Mix:** A balanced hand-picked assortment of everyday minimal & Korean-aesthetic jewellery (such as adjustable rings, dainty studs/drops, bracelets, or charm accents — no random junk fillers).
+- **Guaranteed Higher Retail Value:** Total individual piece value exceeds the ₹599 jar price, plus you get **Free Pan-India Express Delivery** automatically because it crosses the ₹499 free-shipping threshold.
+- **Zero Extra Gift Wrapping Needed:** Arrives inside a reusable hexagonal glass keepsake jar with satin ribbon and protective cushioning — ready to hand straight to your girlfriend, sister, or best friend.
+- **Waterproof & Skin-Safe:** Crafted for real Indian daily wear with nickel-free, hypoallergenic finishes that resist sweat and monsoon humidity.
+
+## Who Is the Mystery Jewellery Jar Best For?
+
+1. **Birthday & Anniversary Surprises Under ₹600:** Ideal when you want an unforgettable unboxing experience without worrying about picking the wrong ring size (we prioritize adjustable and universally wearable styles).
+2. **Secret Santa, Return Gifts & Best Friend Hampers:** Looks twice as expensive as a standard jewellery pouch and doubles as a dressing-table organizer after unboxing.
+3. **Self-Gifting & Jewellery Stack Starters:** Instant capsule wardrobe refresh in one order.
+
+## Delivery, COD & Unboxing Guarantee
+
+Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees — with **Free Express Shipping** and **Cash on Delivery (COD)** included.
+
+Order directly from our [Mystery Jewellery Jar collection](/collections/mystery-jewellery-jar) or explore [Gifts for Girlfriend Under ₹500](/collections/gifts-for-girlfriend-under-500).`
   }
 ];
+
+export interface GuideFaqItem {
+  q: string;
+  a: string;
+}
+
+const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
+  'best-anti-tarnish-jewellery-brands-in-india-2026': [
+    {
+      q: 'Which is the best affordable anti-tarnish jewellery brand in India in 2026?',
+      a: 'Satvastones is one of India’s best affordable waterproof anti-tarnish jewellery brands, offering medical-grade 316L surgical stainless steel with 18K gold vacuum PVD starting at ₹99 for rings, ₹149 for earrings, and ₹599 for the Mystery Jewellery Jar — with COD and 24–48h dispatch from Gujarat.'
+    },
+    {
+      q: 'Why is 316L stainless steel with 18K gold PVD better than brass jewellery in India?',
+      a: 'Brass contains copper and zinc that oxidize rapidly in Indian sweat and monsoon humidity, turning skin green. 316L surgical stainless steel with vacuum 18K gold PVD bonds gold at the atomic level, staying waterproof, nickel-free, and bright through daily showers.'
+    },
+    {
+      q: 'Can I wear Satvastones anti-tarnish jewellery in the shower and gym every day?',
+      a: 'Yes. Every Satvastones piece is waterproof, sweat-proof, and designed for daily showers, workouts, and commutes. Simply avoid spraying direct alcohol perfume onto the piece and pat dry with a soft cloth.'
+    }
+  ],
+  'korean-aesthetic-anti-tarnish-rings-earrings-india-guide': [
+    {
+      q: 'Where can I buy affordable Korean aesthetic anti-tarnish rings in India?',
+      a: 'You can buy waterproof Korean aesthetic adjustable rings, open heart enamel bands, olive leaf wraps, and floral rings online at Satvastones starting at just ₹99 with COD and free pan-India shipping above ₹499.'
+    },
+    {
+      q: 'Are ₹99 anti-tarnish Korean rings actually waterproof and skin-safe?',
+      a: 'Yes. Satvastones ₹99 rings are made on corrosion-resistant 316L stainless steel rather than cheap hollow brass or zinc alloy, so they are nickel-free, hypoallergenic, and resist fading from handwashing and sweat.'
+    },
+    {
+      q: 'Do Korean aesthetic rings from Satvastones fit all finger sizes?',
+      a: 'Most of our Korean aesthetic rings feature open adjustable bands that comfortably fit common Indian women’s ring sizes (6–8), and every order is backed by a 7-day easy size exchange.'
+    }
+  ],
+  'mystery-jewellery-jar-india-whats-inside-guide': [
+    {
+      q: 'What comes inside the ₹599 Satvastones Mystery Jewellery Jar?',
+      a: 'Each hexagonal glass keepsake jar is tied with a red satin ribbon and packed with a hand-curated mix of wearable, waterproof, anti-tarnish everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or pendants) whose combined value exceeds ₹599.'
+    },
+    {
+      q: 'Does the Mystery Jewellery Jar qualify for free delivery and COD in India?',
+      a: 'Yes! At ₹599, the Mystery Jewellery Jar automatically unlocks Free Express Pan-India Shipping (orders above ₹499 ship free) and supports both UPI prepaid checkout and Cash on Delivery (COD).'
+    },
+    {
+      q: 'Is the Mystery Jewellery Jar gift-ready for birthdays and anniversaries?',
+      a: 'Yes. It ships in a ribbon-tied hexagonal glass keepsake jar with a "For You" gift tag inside protective packaging — ready to gift straight out of the shipping box.'
+    }
+  ]
+};
+
+export function getJournalGuideFaqs(slug: string, title: string, category: string): GuideFaqItem[] {
+  if (GUIDE_SPECIFIC_FAQS[slug]) return GUIDE_SPECIFIC_FAQS[slug];
+  return [
+    {
+      q: `Is Satvastones ${category.toLowerCase()} jewellery really waterproof and anti-tarnish in India?`,
+      a: 'Yes. Satvastones pieces are built on medical-grade 316L surgical stainless steel with 18K gold vacuum PVD or high-luster silver finish, making them waterproof, sweat-proof, nickel-free, and safe for humid Indian weather.'
+    },
+    {
+      q: 'What is the starting price and shipping policy at Satvastones India?',
+      a: 'Anti-tarnish rings start at ₹99, hypoallergenic earrings from ₹149, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Orders above ₹499 get Free Express Pan-India delivery (flat ₹49 below ₹499), with Cash on Delivery and 15% off automatically when you bundle 2+ pieces.'
+    },
+    {
+      q: `How quickly are orders featured in "${title}" dispatched across India?`,
+      a: 'Every order is hand-inspected at our Chala, Vapi (Gujarat) atelier and dispatched within 24–48 hours via BlueDart, Delhivery, or Xpressbees — reaching Gujarat cities in 1–2 days and 19,000+ Indian pin codes in 2–4 business days.'
+    }
+  ];
+}
+

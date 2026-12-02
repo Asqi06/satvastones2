@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { STATIC_JOURNAL_GUIDES } from '../../data/journalGuides';
+import { STATIC_JOURNAL_GUIDES, getJournalGuideFaqs } from '../../data/journalGuides';
 import { renderEditorialMarkdown } from '../../lib/markdown';
 import type { BlogPost } from '../../stores/blogStore';
 
@@ -66,6 +66,25 @@ const articleSchema = {
     '@id': canonicalUrl || `${siteUrl}/journal`
   }
 };
+
+const guideFaqs = getJournalGuideFaqs(
+  guide?.slug || '',
+  guide?.title || title,
+  guide?.category || 'Anti-Tarnish Jewellery'
+);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guideFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
 ---
 
 <BaseLayout
@@ -74,7 +93,7 @@ const articleSchema = {
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
   type="article"
-  schema={articleSchema}
+  schema={[articleSchema, faqSchema]}
   breadcrumbs={breadcrumbs}
 >
   <article class="bg-[#fbf9f5] text-[#14110f]">
@@ -137,6 +156,27 @@ const articleSchema = {
           </button>
         </div>
       </div>
+
+      <!-- High-intent AI visitor quick-shop bar -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border border-[#ded5c7] bg-[#f4efe7] px-4 py-3 text-[11px] text-[#14110f]">
+        <p class="leading-snug">
+          <strong class="font-medium text-[#8d3f3d]">Quick shop:</strong> Waterproof 316L steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="#shop-this-guide"
+            class="bg-[#14110f] px-3.5 py-2 text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+          >
+            Shop pieces ↓
+          </a>
+          <a
+            href="/stack-builder"
+            class="border border-[#14110f] px-3.5 py-2 text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#14110f] transition-colors hover:bg-[#14110f] hover:text-[#f6f1e8]"
+          >
+            Stack &amp; save 15%
+          </a>
+        </div>
+      </div>
     </header>
 
     <!-- Cover image -->
@@ -166,6 +206,45 @@ const articleSchema = {
           </span>
         ))}
       </div>
+
+      <!-- Shoppable Live Products Mentioned in This Guide (SSR hydrated by Worker) -->
+      <section id="shop-this-guide" class="mt-12 border-t border-[#e5ded3] pt-10" aria-labelledby="journal-shop-heading">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-[#8d3f3d]">Shop this guide · Live stock</p>
+            <h2 id="journal-shop-heading" class="font-display mt-1.5 text-2xl text-[#14110f] sm:text-3xl">
+              Waterproof pieces from ₹99 — ready to ship today.
+            </h2>
+          </div>
+          <a href="/collections/rings" class="text-[10px] uppercase tracking-[0.16em] text-[#14110f] underline underline-offset-4 hover:text-[#8d3f3d]">
+            View all rings →
+          </a>
+        </div>
+        <div
+          id="journal-shoppable-grid"
+          data-journal-shoppable-grid
+          class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4"
+        ></div>
+      </section>
+
+      <!-- AI-Extractable Quick Answers / FAQs -->
+      <section class="mt-12 border-t border-[#e5ded3] pt-10" aria-labelledby="journal-faq-heading">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-[#8d3f3d]">Quick answers</p>
+        <h2 id="journal-faq-heading" class="font-display mt-1.5 text-2xl text-[#14110f] sm:text-3xl">
+          Frequently asked questions
+        </h2>
+        <div data-blog-faqs-list class="mt-5 divide-y divide-[#e5ded3] border-y border-[#e5ded3]">
+          {guideFaqs.map((faq) => (
+            <details open class="group py-4 [&_summary::-webkit-details-marker]:hidden">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                <h3 class="font-display text-[1.08rem] leading-snug text-[#14110f]">{faq.q}</h3>
+                <span class="text-base text-[#5c554e] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p data-speakable class="pt-2.5 text-[13px] leading-relaxed text-[#5c554e]">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <!-- Shop-the-Story Banner -->
       <div class="mt-12 border border-[#e0d7c9] bg-[#f4efe7] p-7 sm:p-9">
@@ -287,6 +366,30 @@ const articleSchema = {
       }
     });
   }
+
+  // Wire 1-click Add to Bag on SSR-injected shoppable guide cards
+  const shoppableGrid = document.getElementById('journal-shoppable-grid');
+  shoppableGrid?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    import('../../stores/cartStore').then(({ addToCart }) => {
+      addToCart({
+        productId: btn.dataset.addToBag || '',
+        name: btn.dataset.name || '',
+        slug: btn.dataset.slug || '',
+        pricePaise: Number(btn.dataset.price || 0),
+        image: btn.dataset.image || '',
+        quantity: 1
+      });
+      const prev = btn.textContent;
+      btn.textContent = 'Added ✓';
+      setTimeout(() => {
+        btn.textContent = prev || 'Add to bag';
+      }, 1500);
+    });
+  });
 
   // Load related stories
   fetchPublishedBlogs().then((blogs) => {

@@ -30,7 +30,7 @@ import {
 } from './lib/feeds';
 import { notifyIndexNow } from './lib/indexnow';
 import { estimateReadTimeMinutes, renderEditorialMarkdown } from './lib/markdown';
-import { STATIC_JOURNAL_GUIDES } from './data/journalGuides';
+import { STATIC_JOURNAL_GUIDES, getJournalGuideFaqs } from './data/journalGuides';
 
 export interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
@@ -876,6 +876,7 @@ export default {
                 '/collections/gift-sets',
                 '/collections/jewellery-set',
                 '/collections/mystery-jewellery-jar',
+                '/collections/korean-jewellery',
                 '/collections/rings-under-100',
                 '/collections/gifts-for-girlfriend-under-500',
                 '/collections/anti-tarnish-minimal-rings',
@@ -986,6 +987,7 @@ export default {
                 '/collections/gift-sets',
                 '/collections/jewellery-set',
                 '/collections/mystery-jewellery-jar',
+                '/collections/korean-jewellery',
                 '/collections/rings-under-100',
                 '/collections/gifts-for-girlfriend-under-500',
                 '/collections/anti-tarnish-minimal-rings',
@@ -1332,7 +1334,7 @@ export default {
             finalRawTitle =
               candidatePdpTitle.length + ' | Satvastones'.length <= 60
                 ? `${candidatePdpTitle} | Satvastones`
-                : buildBrandedTitle(`${cleanNameForSeo} (${priceText})`, ' | Satvastones', 60);
+                : buildBrandedTitle(cleanNameForSeo, ` (${priceText}) | Satvastones`, 60);
           }
           const title = escapeHtml(finalRawTitle);
 
@@ -1466,6 +1468,19 @@ export default {
           html = html.replace(
             /(<ul[^>]*data-pdp-specs[^>]*>)[\s\S]*?(<\/ul>)/,
             (_m, open: string, close: string) => `${open}${specRows}${close}`
+          );
+
+          const quickSpecRows = [
+            `<tr><th scope="row" class="w-[42%] bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Base Metal</th><td class="px-3.5 py-2 text-[#5c554e]">${material}</td></tr>`,
+            `<tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Plating / Finish</th><td class="px-3.5 py-2 text-[#5c554e]">${finish}</td></tr>`,
+            `<tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Waterproof &amp; Sweat-Proof</th><td class="px-3.5 py-2 text-[#5c554e]">Yes — safe for daily showers, workouts &amp; Indian humidity</td></tr>`,
+            `<tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Skin Safety</th><td class="px-3.5 py-2 text-[#5c554e]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>`,
+            `<tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 font-medium text-[#14110f]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
+            `<tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#5c554e]">24–48h from Vapi, Gujarat · ${pricePaise >= 49900 ? 'Free Express Shipping Included' : 'Free Express &gt; ₹499 (₹49 below)'} · COD</td></tr>`
+          ].join('');
+          html = html.replace(
+            /(<tbody[^>]*data-pdp-quick-specs[^>]*>)[\s\S]*?(<\/tbody>)/,
+            (_m, open: string, close: string) => `${open}${quickSpecRows}${close}`
           );
 
           if (careInstructions.length) {
@@ -1648,6 +1663,43 @@ export default {
             ];
           });
 
+          html = updateJsonLdNodes(html, 'FAQPage', (node) => {
+            node.mainEntity = [
+              {
+                '@type': 'Question',
+                name: `Is ${rawName} genuinely waterproof and anti-tarnish?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `Yes. ${rawName} is crafted on ${materialRaw} with ${finishRaw}, engineered to resist daily showers, sweat, and Indian humidity without losing color.`
+                }
+              },
+              {
+                '@type': 'Question',
+                name: `Will ${rawName} turn skin green or irritate sensitive skin?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'No. Satvastones pieces are 100% nickel-free, lead-free, and hypoallergenic — built for all-day comfort on sensitive skin with zero green marks.'
+                }
+              },
+              {
+                '@type': 'Question',
+                name: `What is the price, COD availability & delivery time for ${rawName} in India?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `${rawName} is priced at ${priceText}. Dispatched in 24–48 hours from Vapi, Gujarat (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 49900 ? 'Free Express Shipping is included' : 'Free Express Shipping above ₹499 (flat ₹49 below ₹499)'}, with UPI, Cards & Cash on Delivery available.`
+                }
+              },
+              {
+                '@type': 'Question',
+                name: 'How do I unlock 15% off and free shipping?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Stack Studio) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
+                }
+              }
+            ];
+          });
+
           const pdpHeaders: Record<string, string> = {
             'Content-Type': 'text/html; charset=utf-8',
             'X-Content-Type-Options': 'nosniff'
@@ -1819,7 +1871,78 @@ export default {
             (_m, open: string, close: string) => `${open}${tagsMarkup}${close}`
           );
 
-          // Update BlogPosting & BreadcrumbList JSON-LD
+          // SSR-inject live topic-matched shoppable product cards into the journal guide
+          const liveJournalProducts = (await loadLivePublishedProducts(env.DB)).filter((p) => p.inStock);
+          const slugLower = slug.toLowerCase();
+          let matchedGuideProducts: FeedProduct[] = [];
+          if (slugLower.includes('mystery') || slugLower.includes('jar')) {
+            const jarItems = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
+            const giftAddons = liveJournalProducts.filter((p) => p.category !== 'mystery-jewellery-jar' && p.pricePaise <= 29900);
+            matchedGuideProducts = [...jarItems, ...giftAddons].slice(0, 4);
+          } else if (slugLower.includes('korean')) {
+            matchedGuideProducts = filterCollectionProducts(liveJournalProducts, 'korean-jewellery').slice(0, 4);
+          } else if (slugLower.includes('ring')) {
+            matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 4);
+          } else if (slugLower.includes('earring')) {
+            matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'earrings').slice(0, 4);
+          } else if (slugLower.includes('bracelet')) {
+            const br = liveJournalProducts.filter((p) => p.category === 'bracelets' || p.category === 'bangles');
+            const extra = liveJournalProducts.filter((p) => p.category === 'rings');
+            matchedGuideProducts = [...br, ...extra].slice(0, 4);
+          } else if (slugLower.includes('gift')) {
+            const under500 = liveJournalProducts.filter((p) => p.pricePaise <= 49900);
+            const jar = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
+            matchedGuideProducts = [...under500.slice(0, 3), ...jar].slice(0, 4);
+          } else {
+            // Mix best rings, earrings, bracelet, mystery jar for broad comparison/brand guides
+            const rings = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 2);
+            const earrings = liveJournalProducts.filter((p) => p.category === 'earrings').slice(0, 1);
+            const jarOrOther = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar' || p.category === 'bracelets').slice(0, 1);
+            matchedGuideProducts = [...rings, ...earrings, ...jarOrOther].slice(0, 4);
+          }
+          if (matchedGuideProducts.length < 4) {
+            const seen = new Set(matchedGuideProducts.map((p) => p.id));
+            for (const p of liveJournalProducts) {
+              if (matchedGuideProducts.length >= 4) break;
+              if (!seen.has(p.id)) {
+                seen.add(p.id);
+                matchedGuideProducts.push(p);
+              }
+            }
+          }
+          if (matchedGuideProducts.length > 0) {
+            const guideCardsHtml = matchedGuideProducts
+              .map((p) => renderSsrProductCard(p, p.pricePaise <= 10000 ? '₹99 Pick' : 'Waterproof'))
+              .join('');
+            html = replaceBalancedDiv(
+              html,
+              /<div[^>]*data-journal-shoppable-grid[^>]*>/,
+              guideCardsHtml,
+              'data-ssr-hydrated="true"'
+            );
+          }
+
+          // Hydrate visible FAQs + FAQPage JSON-LD for AI Overviews extraction
+          const liveFaqs = getJournalGuideFaqs(slug, rawTitle, rawCategory);
+          const faqsMarkup = liveFaqs
+            .map(
+              (faq) =>
+                `<details open class="group py-4 [&_summary::-webkit-details-marker]:hidden"><summary class="flex cursor-pointer list-none items-center justify-between gap-4"><h3 class="font-display text-[1.08rem] leading-snug text-[#14110f]">${escapeHtml(faq.q)}</h3><span class="text-base text-[#5c554e] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span></summary><p data-speakable class="pt-2.5 text-[13px] leading-relaxed text-[#5c554e]">${escapeHtml(faq.a)}</p></details>`
+            )
+            .join('');
+          html = replaceBalancedDiv(html, /<div[^>]*data-blog-faqs-list[^>]*>/, faqsMarkup);
+
+          // Update BlogPosting, FAQPage & BreadcrumbList JSON-LD
+          html = updateJsonLdNodes(html, 'FAQPage', (node) => {
+            node.mainEntity = liveFaqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a
+              }
+            }));
+          });
           html = updateJsonLdNodes(html, 'BlogPosting', (node) => {
             node.headline = rawTitle;
             node.description = rawSeoDesc;

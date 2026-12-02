@@ -200,6 +200,13 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
       ? budgetRings
       : allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
   }
+  if (colSlug === 'korean-jewellery') {
+    const koreanPattern = /\b(korean|dainty|floral|flower|plumeria|heart|enamel|butterfly|olive|swan|crystal|star|tassel|open|adjustable)\b/i;
+    const matched = allProducts
+      .filter((p) => p.inStock && (p.category === 'rings' || p.category === 'earrings' || koreanPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`)))
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+    return matched.length ? matched : allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise);
+  }
   return allProducts.filter((p) => p.category === colSlug);
 }
 
@@ -264,6 +271,7 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { slug: 'gift-sets', priority: '0.85' },
     { slug: 'jewellery-set', priority: '0.85' },
     { slug: 'mystery-jewellery-jar', priority: '0.9' },
+    { slug: 'korean-jewellery', priority: '0.9' },
     { slug: 'anti-tarnish-jewellery-under-250', priority: '0.9' },
     { slug: 'gifts-for-girlfriend-under-500', priority: '0.9' },
     { slug: 'rings-under-100', priority: '0.9' },
@@ -521,13 +529,16 @@ ${productLines}
 
 ## High-Intent Pillar Guides & Collections
 - [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated 316L stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
-- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free earrings, cuffs, and daily wear essentials starting ₹149.
+- [Anti-Tarnish Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, Korean floral bands & 18K gold-plated daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof 316L stainless steel rings at ₹99 — zero green skin marks, 15% off 2+ stack.
+- [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹149–₹325).
+- [Mystery Jewellery Jar (₹599 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
+- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹149), cuffs (₹179) & pendants (₹199).
 - [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/daily-wear-anti-tarnish-jewellery): Shower-safe, sweat-proof everyday 18K gold PVD jewellery for Indian weather.
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
 - [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
-- [18K Gold Plated & Anti-Tarnish Rings for Women](${SITE_URL}/collections/rings): Simple gold-look rings for women at a low price (starting ₹${minPrice.toLocaleString('en-IN')}).
-- [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets.
-- [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + classic daily sona bali hoop styles.
+- [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets from ₹179.
+- [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + Korean floral & crystal drops from ₹149.
 - [Affordable Anti-Tarnish Jewellery in India — Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Metallurgy comparison (316L + 18K PVD vs brass vs silver) and price guide.
 - [Anti-Tarnish Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1–2 day Gujarat express delivery for waterproof 18K gold plated rings, bracelets & earrings.
 - [Anti-Tarnish Jewellery Shop in Vapi, Gujarat](${SITE_URL}/anti-tarnish-jewellery-vapi): Local Chala/Vapi, Daman, Silvassa, Valsad & Surat express delivery details.

@@ -155,12 +155,52 @@ const formatSeoDesc = (name: string, pricePaise: number) => {
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
+const productPriceDisplay = formatPrice(product.pricePaise);
+
+const pdpFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `Is ${product.name} genuinely waterproof and anti-tarnish?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes. ${product.name} is crafted on ${product.material || '316L surgical stainless steel'} with ${product.finish || '18K gold vacuum PVD'}, engineered to resist daily showers, sweat, and Indian humidity without losing color.`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: `Will ${product.name} turn skin green or irritate sensitive skin?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Satvastones pieces are 100% nickel-free, lead-free, and hypoallergenic — built for all-day comfort on sensitive ears and fingers with zero green skin marks.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: `What is the price, COD availability & delivery time for ${product.name} in India?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${product.name} is priced at ${productPriceDisplay}. Dispatched in 24–48 hours from Vapi, Gujarat (1–2 days across Gujarat, 2–4 days pan-India). Free Express Shipping above ₹499 (flat ₹49 below ₹499), with UPI, Cards & Cash on Delivery available.`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I unlock 15% off and free shipping?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Add any 2 or more Satvastones pieces to your bag (or use Stack Studio) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
+      }
+    }
+  ]
+};
 ---
 
 <BaseLayout
   title={productMetaTitle}
   description={productMetaDescription}
-  schema={productSchema}
+  schema={[productSchema, pdpFaqSchema]}
   breadcrumbs={productBreadcrumbs}
 >
   <div class="bg-[#fbf9f5] text-[#14110f]">
@@ -456,6 +496,23 @@ const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
             <span><strong class="block font-medium text-[#14110f]">7-day returns</strong>Easy size exchanges</span>
           </li>
         </ul>
+
+        <!-- Always-visible AI-extractable Quick Specifications Table -->
+        <div class="mt-6 overflow-x-auto border border-[#e5ded3] bg-white">
+          <table class="w-full border-collapse text-left text-[11.5px]">
+            <caption class="border-b border-[#e5ded3] bg-[#f4efe7] px-3.5 py-2 text-left text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#5c554e]">
+              Quick Specifications · Waterproof Anti-Tarnish Guarantee
+            </caption>
+            <tbody data-pdp-quick-specs class="divide-y divide-[#eee8de]">
+              <tr><th scope="row" class="w-[42%] bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Base Metal</th><td class="px-3.5 py-2 text-[#5c554e]">{product.material}</td></tr>
+              <tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Plating / Finish</th><td class="px-3.5 py-2 text-[#5c554e]">{product.finish}</td></tr>
+              <tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Waterproof &amp; Sweat-Proof</th><td class="px-3.5 py-2 text-[#5c554e]">Yes — safe for daily showers, workouts &amp; Indian humidity</td></tr>
+              <tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Skin Safety</th><td class="px-3.5 py-2 text-[#5c554e]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>
+              <tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 text-[#14110f] font-medium">{productPriceDisplay} · 15% off automatically on 2+ pieces</td></tr>
+              <tr><th scope="row" class="bg-[#fbf9f5] px-3.5 py-2 font-medium text-[#14110f]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#5c554e]">24–48h from Vapi, Gujarat · Free Express &gt; ₹499 · COD</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <!-- PIN checker -->
         <div class="mt-6">

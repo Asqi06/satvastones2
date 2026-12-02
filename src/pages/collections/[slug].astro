@@ -134,9 +134,25 @@ export function getStaticPaths() {
           id: 'anti-tarnish-minimal-rings',
           name: 'Anti-Tarnish Minimal Rings',
           slug: 'anti-tarnish-minimal-rings',
-          tagline: '18K Gold PVD · Waterproof & Nickel-Free',
+          tagline: 'Starting at ₹99 · 18K Gold PVD & Silver · Waterproof & Nickel-Free',
           description:
-            'Minimalist anti-tarnish rings crafted in 316L surgical stainless steel with 18K gold vacuum PVD. Shower-safe, sweat-proof daily rings for women that never turn fingers green.',
+            'Minimalist anti-tarnish rings from ₹99 crafted in 316L surgical stainless steel with 18K gold vacuum PVD or silver finish. Shower-safe, sweat-proof daily rings for women that never turn fingers green.',
+          image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'korean-jewellery' },
+      props: {
+        category: {
+          id: 'korean-jewellery',
+          name: 'Korean Aesthetic Anti-Tarnish Jewellery',
+          slug: 'korean-jewellery',
+          tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99 · Waterproof',
+          description:
+            'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), dainty floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic 316L steel + 18K gold PVD with COD & 15% stack savings.',
           image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
           itemCount: 0
         },
@@ -160,15 +176,16 @@ const seoTitles: Record<string, string> = {
   'anti-tarnish-jewellery': 'Buy Anti-Tarnish Jewellery Online from ₹99 | Satvastones',
   'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 Online India | Satvastones',
   'daily-wear-anti-tarnish-jewellery': 'Daily Use Waterproof Jewellery for Office & College | Satvastones',
-  'rings-under-100': 'Rings Under ₹100 & Affordable 18K Gold Rings | Satvastones',
+  'rings-under-100': 'Anti-Tarnish Rings Under ₹100 (₹99) India | Satvastones',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
-  'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal 18K Gold Plated Rings | Satvastones',
-  'mystery-jewellery-jar': 'Mystery Jewellery Jar Online India | Satvastones',
-  'bracelets': '18K Gold Plated Anti-Tarnish Bracelets India | Satvastones',
+  'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal Rings From ₹99 India | Satvastones',
+  'korean-jewellery': 'Korean Aesthetic Anti-Tarnish Jewellery ₹99 | Satvastones',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar India (₹599) | Satvastones',
+  'bracelets': '18K Gold Plated Anti-Tarnish Bracelets ₹179 | Satvastones',
   'jewellery-set': 'Anti-Tarnish & 18K Gold Plated Jewellery Sets | Satvastones',
-  'necklaces': '18K Gold Plated Anti-Tarnish Necklaces India | Satvastones',
-  'rings': '18K Gold Plated Anti-Tarnish Rings India | Satvastones',
-  'earrings': 'Nickel-Free Anti-Tarnish & Gold Bali Earrings | Satvastones',
+  'necklaces': '18K Gold Plated Anti-Tarnish Necklaces ₹199 | Satvastones',
+  'rings': 'Anti-Tarnish Rings From ₹99 Online India | Satvastones',
+  'earrings': 'Nickel-Free Anti-Tarnish Earrings From ₹149 | Satvastones',
   'bangles': '18K Gold Plated Anti-Tarnish Kada Bangles | Satvastones',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets India | Satvastones',
   'bestsellers': 'Bestselling Anti-Tarnish Jewellery India | Satvastones',
@@ -179,10 +196,11 @@ const seoDescriptions: Record<string, string> = {
   'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish jewellery online in India from ₹99. 18K gold plated 316L steel necklaces, rings, earrings & bracelets. Free delivery over ₹499 & COD.',
   'anti-tarnish-jewellery-under-250': 'Shop affordable anti-tarnish jewellery under ₹250 in India from ₹99. Waterproof, nickel-free 18K gold plated earrings, cuffs & daily wear with COD.',
   'daily-wear-anti-tarnish-jewellery': 'Shop shower-safe, sweat-proof daily wear waterproof jewellery for office and college in India. 18K gold PVD on 316L steel with free delivery over ₹499.',
-  'rings-under-100': 'Compare rings under ₹100 with waterproof 18K gold-plated anti-tarnish rings from ₹149. 316L surgical steel that never turns fingers green. COD.',
+  'rings-under-100': 'Shop waterproof anti-tarnish adjustable & minimal rings at ₹99 in India. Skin-safe 316L stainless steel that never turns fingers green. 15% off 2+ & COD.',
   'gifts-for-girlfriend-under-500': 'Shop birthday & everyday jewellery gifts for girlfriend or best friend under ₹500 from ₹99. Waterproof 18K gold PVD rings, earrings & bracelets. COD.',
   'anti-tarnish-minimal-rings': 'Shop simple low-price 18K gold-plated & silver band adjustable rings in waterproof 316L steel from ₹99. Stackable anti-tarnish daily rings with COD.',
-  'mystery-jewellery-jar': 'Unbox the Satvastones Mystery Jewellery Jar in India. Waterproof anti-tarnish 18K gold PVD rings, necklaces & earrings in a keepsake jar. COD.',
+  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), dainty floral enamel drops & pavé swan earrings in India. Nickel-free 316L steel with COD & 15% stack off.',
+  'mystery-jewellery-jar': 'Unbox the ₹599 Satvastones Mystery Jewellery Jar in India. Curated waterproof anti-tarnish rings & earrings in a keepsake ribbon glass jar. Free delivery & COD.',
   'bracelets': 'Shop 18K gold plated anti-tarnish bracelets & waterproof cuffs for women in India from ₹179. Sweat-proof 316L steel that never fades. COD available.',
   'jewellery-set': 'Shop affordable 18K gold plated & pearl anti-tarnish jewellery sets for women in India. Waterproof necklace & earring sets for saree, wedding & daily wear.',
   'necklaces': 'Shop 18K gold plated waterproof anti-tarnish necklaces & chains for women in India — herringbone, clover & pearl pendants. Free delivery over ₹499.',
@@ -335,12 +353,22 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   ],
   'rings-under-100': [
     {
-      q: 'Can you get genuinely waterproof anti-tarnish rings under ₹50 or ₹100 in India?',
-      a: 'Honest answer: ₹50–₹99 rings are typically thin electroplated brass that loses color in 1–2 weeks. True 316L surgical stainless steel with 18K gold vacuum PVD starts slightly higher (around ₹179–₹499), lasts years through showers and sweat, and costs less per wear than repeatedly replacing cheap rings.'
+      q: 'Can you get genuinely waterproof anti-tarnish rings at ₹99 in India?',
+      a: 'Yes! Satvastones offers waterproof, skin-safe adjustable and floral band rings on corrosion-resistant 316L stainless steel starting at ₹99 — engineered to resist daily handwashing, sweat, and Indian humidity without turning fingers green.'
     },
     {
-      q: 'How can I get the lowest price on Satvastones rings & jewellery?',
-      a: 'Browse our lowest-priced pieces right here, use Stack Studio to save 15% automatically when bundling 2+ pieces, and get free express shipping across India on orders above ₹499 with Cash on Delivery available.'
+      q: 'How can I get free shipping and extra discounts on ₹99 rings?',
+      a: 'Add any 2+ rings or jewellery pieces to your bag (or build a bundle in Stack Studio) to automatically save 15% off. Orders above ₹499 unlock Free Express Pan-India delivery with UPI and Cash on Delivery available.'
+    }
+  ],
+  'korean-jewellery': [
+    {
+      q: 'Where can I buy waterproof Korean aesthetic anti-tarnish rings & earrings in India?',
+      a: 'Satvastones curates Seoul-inspired Korean aesthetic open heart rings, olive leaf wrap rings, plumeria floral bands (₹99), and featherlight crystal & floral enamel drop earrings (₹149–₹199) in waterproof, nickel-free 316L stainless steel with COD across India.'
+    },
+    {
+      q: 'Will Korean aesthetic rings from Satvastones turn my fingers green or irritate sensitive ears?',
+      a: 'No. Unlike ₹79 alloy street-market jewellery, our Korean aesthetic collection is crafted on corrosion-resistant 316L surgical stainless steel with hypoallergenic, nickel-free finishes safe for daily showers, sweat, and sensitive skin.'
     }
   ],
   'gifts-for-girlfriend-under-500': [
@@ -366,11 +394,11 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   rings: [
     {
       q: 'What is a good simple gold ring for women price in India if I want daily wear on a budget?',
-      a: 'While a solid 18K or 22K gold ring for women costs ₹18,000 to ₹45,000+, an authentic 18K gold-plated anti-tarnish ring on 316L surgical stainless steel costs ₹149–₹499—giving you the exact warm look of real gold with waterproof, sweat-proof durability and zero green finger marks.'
+      a: 'While a solid 18K or 22K gold ring for women costs ₹18,000 to ₹45,000+, an authentic anti-tarnish ring on 316L surgical stainless steel at Satvastones starts at just ₹99 — giving you warm everyday shine with waterproof, sweat-proof durability and zero green finger marks.'
     },
     {
       q: 'Are Satvastones 18K gold-plated rings safe for daily handwashing and showers?',
-      a: 'Yes. Every minimal ring, dome band, and solitaire ring in our collection is 100% waterproof, anti-tarnish, and nickel-free so you never have to take it off while washing hands, working out, or commuting.'
+      a: 'Yes. Every adjustable open ring, floral band, and 18K gold-plated ring in our collection is waterproof, anti-tarnish, and nickel-free so you never have to take it off while washing hands, working out, or commuting.'
     }
   ],
   earrings: [
@@ -391,8 +419,12 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   ],
   'mystery-jewellery-jar': [
     {
-      q: 'What is inside the Satvastones Mystery Jewellery Jar / Mystery Box?',
-      a: 'Each Satvastones Mystery Jewellery Jar contains 3 curated, 100% waterproof anti-tarnish 18K gold PVD pieces (such as necklaces, rings, bracelets, or earrings) packed in a keepsake jar — ideal as a surprise gift or self-treat.'
+      q: 'What is inside the ₹599 Satvastones Mystery Jewellery Jar?',
+      a: 'Each ₹599 Satvastones Mystery Jewellery Jar arrives in a reusable hexagonal glass jar tied with a red satin ribbon and "For You" gift tag — packed with curated waterproof, anti-tarnish everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or charm accents) with total retail value higher than ₹599.'
+    },
+    {
+      q: 'Does the Mystery Jewellery Jar include free shipping and COD in India?',
+      a: 'Yes. Because the Mystery Jewellery Jar is priced at ₹599 (above our ₹499 threshold), it automatically unlocks Free Express Pan-India delivery (24–48h dispatch from Vapi, Gujarat) with both UPI and Cash on Delivery available.'
     }
   ],
   bracelets: [
@@ -458,8 +490,10 @@ const collectionH1s: Record<string, string> = {
   'bangles': '18K Gold Plated Anti-Tarnish Kada & Bangles',
   'jewellery-set': '18K Gold Plated Anti-Tarnish Jewellery Sets',
   'gift-sets': 'Anti-Tarnish 18K Gold Plated Gift Sets',
-  'anti-tarnish-minimal-rings': 'Simple 18K Gold Plated Minimal Rings for Women',
-  'rings-under-100': 'Budget Aesthetic & 18K Gold Plated Rings',
+  'anti-tarnish-minimal-rings': 'Simple 18K Gold Plated Minimal Rings From ₹99',
+  'rings-under-100': 'Anti-Tarnish & Aesthetic Rings Under ₹100 (₹99)',
+  'korean-jewellery': 'Korean Aesthetic Anti-Tarnish Rings & Earrings',
+  'mystery-jewellery-jar': 'The Mystery Jewellery Jar — Curated Keepsake Gift (₹599)',
   'earrings': 'Nickel-Free & Hypoallergenic Gold-Plated Earrings'
 };
 
@@ -467,13 +501,15 @@ const collectionHighlightPills: Record<string, string[]> = {
   'anti-tarnish-jewellery': ['Starting at ₹99', '18K Gold Vacuum PVD', '316L Surgical Steel', 'Free Delivery Over ₹499 · COD'],
   'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹99', 'Waterproof & Anti-Tarnish', 'Nickel-Free', '15% Off 2+ Stack'],
   'daily-wear-anti-tarnish-jewellery': ['Shower & Sweat Safe', 'Zero Green Skin Marks', 'Hypoallergenic 316L Steel', '7-Day Easy Exchange'],
-  'gifts-for-girlfriend-under-500': ['Priced ₹149–₹499', '18K Gold Plated', 'Waterproof & Anti-Tarnish', 'COD Available'],
+  'gifts-for-girlfriend-under-500': ['Priced ₹99–₹499', '18K Gold Plated', 'Waterproof & Anti-Tarnish', 'COD Available'],
   'rings': ['Starting at ₹99', 'Adjustable & Band Rings', '18K Gold PVD & Silver', 'Zero Green Marks'],
+  'korean-jewellery': ['Starting at ₹99', 'Seoul Minimal & Floral Styles', 'Waterproof 316L Steel', '15% Off 2+ Stack'],
+  'mystery-jewellery-jar': ['₹599 · Free Express Delivery', 'Ribbon Glass Keepsake Jar', 'Waterproof Anti-Tarnish Mix', 'COD Available'],
   'bracelets': ['18K Gold Plated', 'Waterproof & Sweat-Proof', '316L Surgical Steel', 'COD & Free Delivery > ₹499'],
   'necklaces': ['18K Gold PVD', 'Shower & Sweat Safe', 'Hypoallergenic 316L Steel', 'Pan-India Express'],
   'bangles': ['18K Gold Plated Kada', 'Anti-Tarnish', 'Sweat & Humidity Proof', 'COD Available'],
-  'anti-tarnish-minimal-rings': ['18K Gold Plated', 'Anti-Tarnish', '316L Steel', 'Zero Green Marks'],
-  'rings-under-100': ['18K Gold Plated', 'Anti-Tarnish', '15% Off 2+ Stack', 'COD Available'],
+  'anti-tarnish-minimal-rings': ['Starting at ₹99', '18K Gold PVD & Silver', '316L Steel', 'Zero Green Marks'],
+  'rings-under-100': ['₹99 Anti-Tarnish Rings', 'Adjustable Open Bands', '15% Off 2+ Stack', 'COD Available'],
   'earrings': ['Nickel-Free & Hypoallergenic (Safe for Sensitive Ears)', 'Gold-Plated Bali Hoop & Stud Styles', 'Starting at ₹149']
 };
 
@@ -482,6 +518,8 @@ const highlightPills = collectionHighlightPills[category.slug] || [];
 const isRingCluster = ['rings', 'anti-tarnish-minimal-rings', 'rings-under-100'].includes(category.slug);
 const isBraceletCluster = ['bracelets', 'bangles'].includes(category.slug);
 const isEarringCluster = category.slug === 'earrings';
+const isKoreanCluster = category.slug === 'korean-jewellery';
+const isMysteryJar = category.slug === 'mystery-jewellery-jar';
 
 const heroImage = category.image.replace(/w=\d+/, 'w=900');
 const staticSignature = products.map((p) => `${p.id}:${p.pricePaise}`).join('|');
@@ -575,6 +613,17 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           >
             Anti-Tarnish Jewellery
           </a>
+          <a
+            href="/collections/korean-jewellery"
+            aria-current={category.slug === 'korean-jewellery' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-0.5 transition-colors hover:text-[#14110f] ${
+              category.slug === 'korean-jewellery'
+                ? 'border-b border-[#14110f] text-[#14110f]'
+                : 'text-[#5c554e]'
+            }`}
+          >
+            Korean Aesthetic
+          </a>
           {CATEGORIES.map((cat) => (
             <a
               href={`/collections/${cat.slug}`}
@@ -599,16 +648,16 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             <div class="lg:col-span-7">
               <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Smart real-gold alternative · Price transparency</p>
               <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
-                Simple gold ring look for everyday wear — without ₹25,000+ bullion prices.
+                Waterproof anti-tarnish rings starting at ₹99 — without ₹25,000+ bullion prices.
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5f5851]">
-                Looking for a <strong>simple gold ring for women at a low price</strong>? Our <strong>18K Gold Plated</strong>, <strong>Anti-Tarnish</strong> rings start at <strong data-collection-low-inline>₹149</strong>—crafted on waterproof, skin-safe 316L steel so you get warm real-gold brilliance through showers and handwashing without green finger marks.
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
+                Looking for a <strong>simple anti-tarnish ring for women at a low price</strong>? Our <strong>316L Stainless Steel</strong>, <strong>Waterproof &amp; Anti-Tarnish</strong> rings start at <strong data-collection-low-inline>₹99</strong>—crafted for daily handwashing, showers, and Indian humidity with zero green finger marks. Add any 2+ pieces for <strong>15% off automatically</strong>.
               </p>
             </div>
             <div class="overflow-x-auto lg:col-span-5">
               <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
                 <thead>
-                  <tr class="border-b border-[#ded5c7] bg-[#fbf9f5] text-[9px] uppercase tracking-[0.14em] text-[#6f675f]">
+                  <tr class="border-b border-[#ded5c7] bg-[#fbf9f5] text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">
                     <th scope="col" class="px-3 py-2">Ring Type</th>
                     <th scope="col" class="px-3 py-2">Typical Price</th>
                     <th scope="col" class="px-3 py-2">Daily Wear</th>
@@ -616,20 +665,72 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
                 </thead>
                 <tbody class="divide-y divide-[#ded5c7]">
                   <tr class="font-medium text-[#14110f]">
-                    <td class="px-3 py-2 text-[#8d3f3d]">Satvastones 18K PVD</td>
-                    <td class="px-3 py-2">₹149 – ₹499</td>
+                    <td class="px-3 py-2 text-[#8d3f3d]">Satvastones 316L Steel</td>
+                    <td class="px-3 py-2">₹99 – ₹499</td>
                     <td class="px-3 py-2">Waterproof · Anti-tarnish</td>
                   </tr>
-                  <tr class="text-[#5f5851]">
-                    <td class="px-3 py-2">Solid 18K/22K Gold</td>
-                    <td class="px-3 py-2">₹18,000 – ₹45,000+</td>
-                    <td class="px-3 py-2">High theft/loss risk</td>
+                  <tr class="text-[#5c554e]">
+                    <td class="px-3 py-2">Branded Demi-Fine</td>
+                    <td class="px-3 py-2">₹999 – ₹2,499</td>
+                    <td class="px-3 py-2">3×–10× higher markup</td>
                   </tr>
-                  <tr class="text-[#5f5851]">
+                  <tr class="text-[#5c554e]">
                     <td class="px-3 py-2">Local Brass Ring</td>
                     <td class="px-3 py-2">₹50 – ₹99</td>
                     <td class="px-3 py-2">Turns finger green</td>
                   </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {isKoreanCluster && (
+        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Korean aesthetic anti-tarnish jewellery guide">
+          <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Seoul-inspired everyday edit · Starting at ₹99</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+                Korean Aesthetic Anti-Tarnish Rings &amp; Earrings Built for Indian Humidity.
+              </h2>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
+                Love dainty open hearts, floral enamel drops, olive branch wraps, and pavé crystal silhouettes without cheap alloy fading? Our <strong>Korean aesthetic waterproof jewellery</strong> starts at <strong data-collection-low-inline>₹99</strong> on skin-safe 316L steel.
+              </p>
+            </div>
+            <div class="overflow-x-auto lg:col-span-5">
+              <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
+                <tbody class="divide-y divide-[#ded5c7]">
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Rings</th><td class="px-3 py-2 text-[#5c554e]">₹99 · Adjustable open &amp; floral bands</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Earrings</th><td class="px-3 py-2 text-[#5c554e]">₹149–₹325 · Nickel-free studs &amp; drops</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Base Metal</th><td class="px-3 py-2 text-[#5c554e]">316L Surgical Steel · Waterproof</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Bundle Offer</th><td class="px-3 py-2 text-[#8d3f3d] font-medium">15% off 2+ pieces · Free shipping &gt; ₹499</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {isMysteryJar && (
+        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Mystery Jewellery Jar value breakdown">
+          <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Gift-ready keepsake · Free express shipping included</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+                What’s Inside the ₹599 Satvastones Mystery Jewellery Jar?
+              </h2>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
+                Every ribbon-tied hexagonal glass jar is hand-packed in Vapi with curated <strong>waterproof, anti-tarnish everyday jewellery</strong> (adjustable rings, dainty earrings, or charms) worth more than ₹599 — ready to gift with <strong>Free Pan-India Express Delivery &amp; COD</strong>.
+              </p>
+            </div>
+            <div class="overflow-x-auto lg:col-span-5">
+              <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
+                <tbody class="divide-y divide-[#ded5c7]">
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Price</th><td class="px-3 py-2 font-medium text-[#8d3f3d]">₹599 (Free Express Shipping Included)</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Packaging</th><td class="px-3 py-2 text-[#5c554e]">Reusable glass jar + red satin ribbon</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Sizing</th><td class="px-3 py-2 text-[#5c554e]">Adjustable &amp; universally wearable styles</td></tr>
+                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Dispatch</th><td class="px-3 py-2 text-[#5c554e]">24–48h from Gujarat · UPI &amp; COD</td></tr>
                 </tbody>
               </table>
             </div>
@@ -678,6 +779,14 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           </div>
         </aside>
       )}
+
+      <!-- Above-the-fold Bundle & Free Delivery Conversion Bar -->
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border border-[#ded5c7] bg-[#14110f] px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#f6f1e8]">
+        <span>✦ Add any 2+ pieces for <strong class="text-[#c5a059]">15% Off</strong> automatically · Free Express Shipping over ₹499 &amp; COD</span>
+        <a href="/stack-builder" class="underline decoration-[#c5a059] underline-offset-4 hover:text-[#c5a059]">
+          Open Stack Studio →
+        </a>
+      </div>
 
       <!-- Toolbar -->
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -813,6 +922,11 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           : all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'anti-tarnish-minimal-rings') {
         matched = all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'korean-jewellery') {
+        const koreanPattern = /\b(korean|dainty|floral|flower|plumeria|heart|enamel|butterfly|olive|swan|crystal|star|tassel|open|adjustable)\b/i;
+        matched = all
+          .filter((p) => p.inStock !== false && (p.category === 'rings' || p.category === 'earrings' || koreanPattern.test(`${p.name} ${p.slug}`)))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
       } else {
         matched = all.filter((p) => p.category === slug);
       }
@@ -855,7 +969,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
                   <div class="absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
                     ${product.isBestseller ? `<span class="bg-[#14110f] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#f6f1e8]">Bestseller</span>` : ''}
                     ${product.isNewArrival && !product.isBestseller ? `<span class="bg-[#f6f1e8] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#14110f]">New</span>` : ''}
-                    ${discountPercent > 0 ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-white">−${discountPercent}%</span>` : ''}
+                    ${discountPercent > 0 ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">−${discountPercent}%</span>` : ''}
                   </div>
                   <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                 </a>
@@ -864,12 +978,12 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
                     <h3 class="font-serif text-[15px] leading-snug text-[#14110f] sm:text-base">
                       <a href="/products/${product.slug}">${product.name}</a>
                     </h3>
-                    <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#8b837a]">${product.material || product.category || '18K gold PVD'}</p>
+                    <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">${product.material || product.category || '18K gold PVD'}</p>
                   </div>
                   <div class="mt-auto space-y-2.5">
                     <div class="flex items-baseline gap-2">
                       <span class="text-sm font-medium text-[#14110f] sm:text-[15px]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                      ${compareRupees ? `<span class="text-[11px] text-[#a39a91] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
+                      ${compareRupees ? `<span class="text-[11px] text-[#5c554e] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
                     </div>
                     <button
                       type="button"
