@@ -635,7 +635,7 @@ function replaceBalancedDiv(html: string, openTagRegex: RegExp, newInnerHtml: st
   return html.slice(0, openStart) + openTag + newInnerHtml + html.slice(closeStart);
 }
 
-function renderSsrProductCard(p: FeedProduct, badgeText = ''): string {
+function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = false): string {
   const priceRupees = Math.round(p.pricePaise / 100);
   const compareRupees = p.compareAtPricePaise ? Math.round(p.compareAtPricePaise / 100) : null;
   const discountPercent =
@@ -651,6 +651,9 @@ function renderSsrProductCard(p: FeedProduct, badgeText = ''): string {
       : '';
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
+  const quickAddHtml = includeQuickAdd
+    ? `<button type="button" data-add-to-bag="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}" data-slug="${escapeHtml(p.slug)}" data-price="${p.pricePaise}" data-image="${img360}" class="custom-add-to-bag mt-2 w-full cursor-pointer border border-[#14110f]/30 py-2.5 text-[9px] font-medium uppercase tracking-[0.18em] text-[#14110f] transition-colors duration-300 hover:border-[#14110f] hover:bg-[#14110f] hover:text-[#f6f1e8]">Add to bag</button>`
+    : '';
   return `
     <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}">
       <div class="product-card group relative flex flex-col" data-product-card>
@@ -667,6 +670,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = ''): string {
             <span class="text-sm font-medium text-[#14110f]">₹${priceRupees.toLocaleString('en-IN')}</span>
             ${compareRupees && compareRupees > priceRupees ? `<span class="text-[11px] text-[#5c554e] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
           </div>
+          ${quickAddHtml}
         </div>
       </div>
     </div>`;
@@ -1912,7 +1916,7 @@ export default {
           }
           if (matchedGuideProducts.length > 0) {
             const guideCardsHtml = matchedGuideProducts
-              .map((p) => renderSsrProductCard(p, p.pricePaise <= 10000 ? '₹99 Pick' : 'Waterproof'))
+              .map((p) => renderSsrProductCard(p, p.pricePaise <= 10000 ? '₹99 Pick' : 'Waterproof', true))
               .join('');
             html = replaceBalancedDiv(
               html,
