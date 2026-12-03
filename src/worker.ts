@@ -75,10 +75,15 @@ function getDefaultCache(): Cache | null {
   }
 }
 
+const EDGE_CACHE_VERSION = 'v2';
+
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
   const u = new URL(requestUrl);
   const canonicalPath = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname;
-  const keyUrl = preserveSearch ? `${u.origin}${canonicalPath}${u.search}` : `${u.origin}${canonicalPath}`;
+  const sep = preserveSearch && u.search ? '&' : '?';
+  const keyUrl = preserveSearch
+    ? `${u.origin}${canonicalPath}${u.search}${sep}__cv=${EDGE_CACHE_VERSION}`
+    : `${u.origin}${canonicalPath}?__cv=${EDGE_CACHE_VERSION}`;
   return new Request(keyUrl, { method: 'GET' });
 }
 
