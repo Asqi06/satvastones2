@@ -2200,19 +2200,32 @@ export default {
                 (_m, open: string, close: string) => `${open}${matching.length}${close}`
               );
             } else if (colSlug) {
+              const isEmptyCollection = matching.length === 0;
+              // Empty category: keep visitors shopping with live in-stock picks instead of a dead-end page
+              const fallbackPicks = isEmptyCollection
+                ? allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 8)
+                : [];
+              const gridMarkup = isEmptyCollection && fallbackPicks.length
+                ? `<div class="col-span-full mb-2 border border-[#e0d7c9] bg-[#f4efe7] px-4 py-3 text-[12.5px] leading-relaxed text-[#14110f]"><strong class="font-medium">New pieces for this edit are being hand-finished in our Vapi atelier.</strong> Meanwhile, shop our live waterproof anti-tarnish bestsellers — from ₹${Math.round(fallbackPicks[0].pricePaise / 100).toLocaleString('en-IN')}, 15% off on 2+ pieces.</div>` +
+                  fallbackPicks.map((p) => renderSsrProductCard(p, cardBadgeFor(p), true)).join('')
+                : buildCards(matching);
               html = replaceBalancedDiv(
                 html,
                 /<div[^>]*id="collection-products-grid"[^>]*>/,
-                buildCards(matching),
+                gridMarkup,
                 'data-ssr-hydrated="true"'
               );
               html = html.replace(
                 /(<p[^>]*id="collection-count-badge"[^>]*>)[\s\S]*?(<\/p>)/,
                 (_m, open: string, close: string) =>
-                  `${open}Showing ${matching.length} ${matching.length === 1 ? 'piece' : 'pieces'}${close}`
+                  isEmptyCollection
+                    ? `${open}Restocking soon · ${fallbackPicks.length} live picks below${close}`
+                    : `${open}Showing ${matching.length} ${matching.length === 1 ? 'piece' : 'pieces'}${close}`
               );
-              // Prevent empty category collections from triggering Soft 404 in Google Search Console
-              if (matching.length === 0) {
+              // Prevent empty category collections from triggering Soft 404 in Google Search Console.
+              // Noindex pages must not carry a self-canonical or hreflang (Screaming Frog: Non-Indexable Canonical /
+              // Noindex Return Links), so both are stripped.
+              if (isEmptyCollection) {
                 html = html.replace(
                   /<meta name="robots" content="[^"]*">/,
                   '<meta name="robots" content="noindex, follow">'
@@ -2221,6 +2234,8 @@ export default {
                   /<meta name="googlebot" content="[^"]*">/,
                   '<meta name="googlebot" content="noindex, follow">'
                 );
+                html = html.replace(/<link rel="canonical" href="[^"]*">\s*/g, '');
+                html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, '');
               } else {
                 // Consolidate mirror virtual collections to their parent canonical when the rendered product set
                 // is 100% identical (prevents "Duplicate, Google chose different canonical" & "Crawled - not indexed").
@@ -2239,6 +2254,12 @@ export default {
                     html = html.replace(
                       /<link rel="canonical" href="[^"]*">/,
                       () => `<link rel="canonical" href="${parentCanonical}">`
+                    );
+                    // Canonicalised pages must not self-declare hreflang (Screaming Frog: Hreflang Not Using Canonical)
+                    html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, '');
+                    html = html.replace(
+                      /<meta property="og:url" content="[^"]*">/,
+                      () => `<meta property="og:url" content="${parentCanonical}">`
                     );
                   }
                 }
