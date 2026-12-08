@@ -159,6 +159,102 @@ export function getStaticPaths() {
         },
         products: []
       }
+    },
+    {
+      params: { slug: 'adjustable-rings-for-women' },
+      props: {
+        category: {
+          id: 'adjustable-rings-for-women',
+          name: 'Adjustable Rings for Women',
+          slug: 'adjustable-rings-for-women',
+          tagline: 'Free-Size Open Bands · Gold & Silver · Starting at ₹99',
+          description:
+            'Shop adjustable gold and silver rings for women and girls from ₹99. Easy free-size fit with heart, floral, snake, signet, and open-band designs in waterproof 316L and 304 stainless steel. 15% off any 2+ pieces & COD.',
+          image: PROMO_IMAGES.homeRings,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'signet-and-statement-rings' },
+      props: {
+        category: {
+          id: 'signet-and-statement-rings',
+          name: 'Gold Signet, Snake & Stackable Rings',
+          slug: 'signet-and-statement-rings',
+          tagline: 'Bold Everyday Gold Rings · Waterproof Steel · From ₹99',
+          description:
+            'Explore gold signet rings, snake rings, multi-band stackable rings, crater-textured open rings, and sculptural everyday finger rings for women from ₹99. Waterproof, nickel-free stainless steel with COD across India.',
+          image: PROMO_IMAGES.homeRings,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'earrings-under-200' },
+      props: {
+        category: {
+          id: 'earrings-under-200',
+          name: 'Earrings for Women Under ₹200',
+          slug: 'earrings-under-200',
+          tagline: 'Pearl Studs ₹99 · Floral Drops · Gold Hoops · Nickel-Free',
+          description:
+            'Shop everyday earrings under ₹200 in India: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and heart studs made in skin-safe, waterproof stainless steel. 15% off 2+ & COD.',
+          image: PROMO_IMAGES.homeEarrings,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'bracelets-for-women-under-300' },
+      props: {
+        category: {
+          id: 'bracelets-for-women-under-300',
+          name: 'Bracelets & Cuffs for Women Under ₹300',
+          slug: 'bracelets-for-women-under-300',
+          tagline: 'Clover Bangles · Daisy Cuffs · Tennis Bracelets · Waterproof',
+          description:
+            'Shop gold and silver bracelets for women under ₹300: daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and double-layer charm chains in waterproof stainless steel. 15% off 2+ & COD.',
+          image: PROMO_IMAGES.homeBracelets,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'floral-and-heart-jewellery' },
+      props: {
+        category: {
+          id: 'floral-and-heart-jewellery',
+          name: 'Heart, Floral & Butterfly Jewellery',
+          slug: 'floral-and-heart-jewellery',
+          tagline: 'Dainty Everyday & Gifting Picks · Starting at ₹99',
+          description:
+            'Shop heart rings, daisy cuffs, clover heart pendants, butterfly bangles, and floral drop earrings for women and girls from ₹99. Waterproof, nickel-free stainless steel with 15% off any 2+ pieces and COD.',
+          image: PROMO_IMAGES.homeMostGifted,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'silver-rings-for-girls' },
+      props: {
+        category: {
+          id: 'silver-rings-for-girls',
+          name: 'Silver Rings & Jewellery for Girls',
+          slug: 'silver-rings-for-girls',
+          tagline: 'Waterproof Silver-Tone Steel · Oxidized Jhumkas · From ₹99',
+          description:
+            'Shop waterproof silver rings for girls and women from ₹99, oxidized silver crystal jhumka earrings, silver heart charm bracelets, and everyday silver-finish stainless steel jewellery that never tarnishes or turns skin green.',
+          image: PROMO_IMAGES.homeRings,
+          itemCount: 0
+        },
+        products: []
+      }
     }
   ];
 
@@ -173,44 +269,57 @@ interface Props {
 const { category, products } = Astro.props;
 
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
+// Combines normal buyer search intent (rings, earrings, bracelets, gifts, jar) with waterproof/anti-tarnish USP.
 const seoTitles: Record<string, string> = {
   'anti-tarnish-jewellery': 'Anti-Tarnish Waterproof Jewellery From ₹99 | Satvastones',
-  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 From ₹99 | Satvastones',
+  'anti-tarnish-jewellery-under-250': 'Waterproof Jewellery Under ₹250 (From ₹99) | Satvastones',
   'daily-wear-anti-tarnish-jewellery': 'Daily Wear Waterproof Jewellery From ₹99 | Satvastones',
-  'rings-under-100': 'Waterproof Rings at ₹99 (Under ₹100) India | Satvastones',
-  'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
-  'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal Rings From ₹99 India | Satvastones',
-  'korean-jewellery': 'Korean Aesthetic Anti-Tarnish Jewellery ₹99 | Satvastones',
-  'mystery-jewellery-jar': 'Mystery Jewellery Jar ₹599 (Free Shipping) | Satvastones',
-  'bracelets': 'Waterproof Anti-Tarnish Bracelets From ₹179 | Satvastones',
-  'jewellery-set': 'Anti-Tarnish Jewellery Sets Online India | Satvastones',
-  'necklaces': 'Waterproof Anti-Tarnish Necklaces From ₹199 | Satvastones',
-  'rings': 'Waterproof Anti-Tarnish Rings From ₹99 India | Satvastones',
-  'earrings': 'Nickel-Free Earrings for Sensitive Ears ₹149 | Satvastones',
-  'bangles': 'Waterproof Anti-Tarnish Bangles & Cuffs | Satvastones',
-  'gift-sets': 'Anti-Tarnish Jewellery Gift Sets India | Satvastones',
-  'bestsellers': 'Bestselling Anti-Tarnish Jewellery From ₹99 | Satvastones',
-  'new-arrivals': 'New Anti-Tarnish Jewellery Drops From ₹99 | Satvastones'
+  'rings-under-100': 'Rings Under ₹100 (₹99 Waterproof Steel) | Satvastones',
+  'gifts-for-girlfriend-under-500': 'Gifts for Girlfriend & Best Friend Under ₹500 | Satvastones',
+  'anti-tarnish-minimal-rings': 'Minimal Gold & Silver Rings From ₹99 India | Satvastones',
+  'korean-jewellery': 'Korean Rings & Aesthetic Earrings From ₹99 | Satvastones',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 (Free Ship) | Satvastones',
+  'bracelets': 'Gold Bracelets, Cuffs & Tennis Bracelets | Satvastones',
+  'jewellery-set': 'Gold Plated Everyday Jewellery Sets India | Satvastones',
+  'necklaces': 'Dainty Gold Necklaces & Pendants From ₹199 | Satvastones',
+  'rings': 'Gold & Silver Rings for Women From ₹99 | Satvastones',
+  'earrings': 'Daily Wear & Stud Earrings for Women ₹99+ | Satvastones',
+  'bangles': 'Gold Plated Bangles & Hinged Cuffs From ₹179 | Satvastones',
+  'gift-sets': 'Jewellery Gift Sets & Mystery Jar India | Satvastones',
+  'bestsellers': 'Bestselling Rings, Earrings & Mystery Jar | Satvastones',
+  'new-arrivals': 'New Gold & Silver Jewellery Drops From ₹99 | Satvastones',
+  'adjustable-rings-for-women': 'Adjustable Gold & Silver Rings From ₹99 | Satvastones',
+  'signet-and-statement-rings': 'Gold Signet, Snake & Stackable Rings ₹99+ | Satvastones',
+  'earrings-under-200': 'Earrings for Women Under ₹200 (From ₹99) | Satvastones',
+  'bracelets-for-women-under-300': 'Gold Bracelets & Cuffs Under ₹300 India | Satvastones',
+  'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹99+ | Satvastones',
+  'silver-rings-for-girls': 'Silver Rings & Jewellery for Girls From ₹99 | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Shop waterproof rings (₹99), nickel-free earrings (₹149) & bracelets on 316L steel. Never fades or turns skin green. 15% off any 2+, free shipping > ₹499 & COD.',
-  'anti-tarnish-jewellery-under-250': 'Affordable waterproof jewellery under ₹250: ₹99 rings, ₹149 earrings, ₹179 cuffs & ₹199 pendants on 316L steel. Save 15% on any 2+, COD across India.',
-  'daily-wear-anti-tarnish-jewellery': 'Wear-every-day waterproof jewellery from ₹99 built for showers, sweat & humid Indian weather. 316L steel never turns skin green. 15% off 2+ & COD.',
-  'rings-under-100': 'Buy waterproof 316L steel rings at ₹99 (under ₹100). Adjustable floral, heart & olive leaf bands that never turn fingers green. 15% off 2+ & COD.',
-  'gifts-for-girlfriend-under-500': 'Waterproof jewellery gifts under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 heart necklaces & ₹299 bracelets. Free shipping > ₹499 & COD.',
-  'anti-tarnish-minimal-rings': 'Simple waterproof 316L steel minimal rings at ₹99. Shower-safe adjustable bands & textured rings that never stain skin. 15% off any 2+ & COD.',
-  'korean-jewellery': 'Korean aesthetic waterproof rings (₹99), dainty floral enamel drops & pavé swan earrings (₹149–₹325) in nickel-free 316L steel. 15% off 2+ & COD.',
-  'mystery-jewellery-jar': 'What’s inside the ₹599 Mystery Jewellery Jar? 3–4 waterproof anti-tarnish pieces worth over ₹599 in a ribbon glass keepsake jar. Free delivery & COD.',
-  'bracelets': 'Sweat-proof, waterproof 316L steel bracelets & daisy cuffs from ₹179. Won’t tarnish or turn wrists green in humid weather. 15% off any 2+ & COD.',
-  'jewellery-set': 'Coordinated anti-tarnish jewellery sets crafted on waterproof 316L surgical steel. Skin-safe everyday and festive pieces with COD across India.',
-  'necklaces': 'Dainty waterproof necklaces & heart enamel pendants from ₹199. Shower-safe, sweat-proof 316L steel that never dulls. 15% off 2+ & COD.',
-  'rings': 'Anti-tarnish adjustable & floral band rings at ₹99. Waterproof 316L surgical steel that never turns fingers green. 15% off any 2+ & COD.',
-  'earrings': 'Nickel-free earrings for sensitive ears from ₹149. Itch-free, waterproof 316L steel floral drops, heart studs & gold hoops. 15% off 2+ & COD.',
-  'bangles': 'Waterproof 316L steel cuffs & daily bangles built for humid Indian weather. Nickel-free, sweat-proof finish with COD & 24–48h Gujarat dispatch.',
-  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets including the ₹599 Mystery Jewellery Jar. Free pan-India delivery above ₹499 & COD.',
-  'bestsellers': 'Shop customer favorites starting at ₹99: waterproof rings, nickel-free earrings & the ₹599 Mystery Jar. 15% off any 2+ & COD.',
-  'new-arrivals': 'Latest waterproof 316L steel drops from ₹99: Korean floral rings, heart studs & charm bracelets. Dispatched in 24–48h from Vapi, Gujarat.'
+  'anti-tarnish-jewellery': 'Shop waterproof rings (₹99), nickel-free earrings (₹99+) & bracelets on 316L/304 steel. Never fades or turns skin green. 15% off any 2+, free shipping > ₹499 & COD.',
+  'anti-tarnish-jewellery-under-250': 'Affordable waterproof jewellery under ₹250: ₹99 rings & pearl studs, ₹149 floral earrings, ₹179 cuffs & ₹199 pendants. Save 15% on any 2+, COD across India.',
+  'daily-wear-anti-tarnish-jewellery': 'Wear-every-day waterproof jewellery from ₹99 built for showers, office, college & humid Indian weather. Stainless steel never turns skin green. 15% off 2+ & COD.',
+  'rings-under-100': 'Buy waterproof stainless steel rings under ₹100 (₹99 each). Adjustable heart, floral, butterfly & olive leaf bands that never turn fingers green. 15% off 2+ & COD.',
+  'gifts-for-girlfriend-under-500': 'Lasting jewellery gifts for girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹99 pearl studs, ₹149 floral drops & ₹199 heart pendants. Free ship > ₹499 & COD.',
+  'anti-tarnish-minimal-rings': 'Simple gold & silver minimal rings for women from ₹99. Shower-safe adjustable bands & textured rings that never stain skin. 15% off any 2+ & COD.',
+  'korean-jewellery': 'Shop Korean aesthetic rings (₹99), floral enamel drop earrings, pavé swan studs & dainty pendants (₹99–₹325) in nickel-free waterproof steel. 15% off 2+ & COD.',
+  'mystery-jewellery-jar': 'Buy the ₹599 Mystery Jewellery Jar in India: 3–4 waterproof rings, earrings or bracelets inside a ribbon glass keepsake jar. Free express shipping & COD.',
+  'bracelets': 'Shop gold tennis bracelets, clover bangles, daisy cuffs & enamel bracelets for women from ₹179. Waterproof stainless steel that never turns wrists green. 15% off 2+ & COD.',
+  'jewellery-set': 'Coordinated gold plated everyday and festive jewellery sets on waterproof stainless steel. Skin-safe, nickel-free & shipped with COD across India.',
+  'necklaces': 'Dainty gold necklaces, moon & heart enamel pendants from ₹199. Shower-safe, sweat-proof stainless steel that never dulls. 15% off 2+ & COD.',
+  'rings': 'Shop gold & silver rings for women from ₹99: adjustable signet, snake, heart, flower & stackable bands in waterproof stainless steel. 15% off any 2+ & COD.',
+  'earrings': 'Shop daily wear earrings for women from ₹99: pearl studs, floral drops, oxidized silver jhumkas & gold hoops. Nickel-free for sensitive ears, 15% off 2+ & COD.',
+  'bangles': 'Gold plated openable bangles, clover & butterfly kadas, and crystal cuff bracelets from ₹179. Waterproof stainless steel for daily wear. 15% off 2+ & COD.',
+  'gift-sets': 'Gift-ready waterproof jewellery sets including the ₹599 Mystery Jewellery Jar. Free pan-India delivery above ₹499 & COD.',
+  'bestsellers': 'Shop customer favorites starting at ₹99: adjustable gold rings, pearl studs, daisy cuffs & the ₹599 Mystery Jewellery Jar. 15% off any 2+ & COD.',
+  'new-arrivals': 'Latest waterproof gold & silver drops from ₹99: signet rings, floral studs, clover bangles & charm bracelets. Dispatched in 24–48h from Vapi, Gujarat.',
+  'adjustable-rings-for-women': 'Free-size adjustable gold & silver rings for women and girls from ₹99. Signet, heart, snake, floral & open bands in waterproof steel. 15% off 2+ & COD.',
+  'signet-and-statement-rings': 'Gold signet rings, snake rings, multi-band stackable & wavy sculptural rings from ₹99. Waterproof 304/316L stainless steel with 15% off 2+ & COD.',
+  'earrings-under-200': 'Daily wear earrings under ₹200 in India: ₹99 pearl studs, floral drops, oxidized silver jhumkas & gold hoops. Nickel-free & waterproof. 15% off 2+ & COD.',
+  'bracelets-for-women-under-300': 'Gold bracelets, daisy cuffs, clover bangles & enamel hinged bracelets under ₹300. Waterproof stainless steel that never tarnishes. 15% off 2+ & COD.',
+  'floral-and-heart-jewellery': 'Cute heart rings, floral drop earrings, daisy cuffs, clover pendants & butterfly bangles from ₹99. Waterproof everyday gifting picks with 15% off 2+ & COD.',
+  'silver-rings-for-girls': 'Waterproof silver rings for girls from ₹99, oxidized silver crystal jhumkas & silver heart charm bracelets. Skin-safe steel that never darkens. 15% off 2+ & COD.'
 };
 
 const pageTitle = seoTitles[category.slug] || `Buy ${category.name} Online India | Satvastones`;
@@ -226,7 +335,7 @@ const breadcrumbs =
       ]
     : [
         { name: 'Home', url: '/' },
-        { name: 'Anti-Tarnish Jewellery', url: '/collections/anti-tarnish-jewellery' },
+        { name: 'Shop', url: '/shop' },
         { name: category.name, url: `/collections/${category.slug}` }
       ];
 
@@ -310,6 +419,36 @@ const collectionBuyingGuides: Record<string, string[]> = {
     'The ₹599 Satvastones Mystery Jewellery Jar arrives inside a reusable hexagon glass jar tied with a red satin ribbon and a "For You" gift tag, packed with wearable waterproof jewellery worth more than ₹599.',
     'Instead of plastic novelty fillers, each jar mixes everyday 316L stainless steel & 18K gold-plated staples (primarily adjustable rings, dainty earrings, bracelets, or charm accents so sizing is easy to gift).',
     'Packed by hand at our Chala, Vapi workshop and shipped in 24–48 hours. Because ₹599 crosses our ₹499 free shipping bar, it ships free across India with UPI or Cash on Delivery. Looking for a smaller gift under ₹200–₹450? Mix two or three ₹99 rings or ₹149 earrings to save 15% automatically in your bag.'
+  ],
+  'adjustable-rings-for-women': [
+    'Adjustable open-band rings take all the guesswork out of ring sizing, whether you are buying for daily stacking or gifting to a friend. Every adjustable ring here starts at ₹99 and flexes gently to fit most Indian finger sizes.',
+    'Unlike thin brass open rings that bend out of shape or leave green marks after handwashing, these pieces use solid 316L and 304 stainless steel with waterproof gold or silver finishes.',
+    'Add any 2 or more rings to your bag to unlock 15% off automatically, with Cash on Delivery and 24–48 hour dispatch from Vapi, Gujarat.'
+  ],
+  'signet-and-statement-rings': [
+    'Shop bold gold signet rings, coiled snake rings, multi-band stackable rings, crater-textured open bands, and wavy sculptural rings built for everyday wear from ₹99.',
+    'Each ring is crafted on corrosion-resistant stainless steel with an 18K gold finish so it holds its polish through office typing, handwashing, and humid Indian summers.',
+    'Stack a gold signet ring with a slim textured band and save 15% automatically on any 2+ pieces, with free express delivery above ₹499 and Cash on Delivery.'
+  ],
+  'earrings-under-200': [
+    'Find everyday earrings under ₹200 that feel light on your ears and stay bright after repeated wear: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and daily heart studs.',
+    'All posts and clasps are nickel-free and safe for sensitive ears, so you can wear them through college lectures, workdays, and evening outings without irritation.',
+    'Pair any 2 earrings or rings for an automatic 15% discount in your bag, with UPI and Cash on Delivery across 19,000+ Indian pin codes.'
+  ],
+  'bracelets-for-women-under-300': [
+    'Upgrade your wrist stack under ₹300 with waterproof daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and silver heart charm chains.',
+    'Each piece sits comfortably alongside a wristwatch and resists sweat, sanitizer, and water far better than flash-plated alloy bracelets.',
+    'Pick any 2 pieces to save 15% automatically in your bag, and cross ₹499 for free pan-India express shipping with Cash on Delivery.'
+  ],
+  'floral-and-heart-jewellery': [
+    'Browse our romantic heart rings, daisy cuffs, convertible clover heart necklaces, butterfly bangles, and floral drop earrings starting at ₹99.',
+    'Ideal for everyday feminine styling, college outfits, or thoughtful birthday gifts for your girlfriend or best friend without worrying about tarnishing.',
+    'Every order ships in a protective keepsake pouch within 24–48 hours, with automatic 15% savings on any 2+ pieces and Cash on Delivery.'
+  ],
+  'silver-rings-for-girls': [
+    'Love cool-toned silver jewellery that never darkens in humid weather? Shop waterproof silver-finish stainless steel rings from ₹99, oxidized silver crystal jhumka earrings, and silver heart paperclip bracelets.',
+    'Because stainless steel does not oxidize like silver-plated brass or raw sterling silver, these pieces stay bright with zero polishing required.',
+    'Mix any 2 silver or gold pieces to save 15% automatically in your bag, with Cash on Delivery and free delivery over ₹499.'
   ]
 };
 
@@ -412,6 +551,46 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
       a: 'Traditional solid-gold sona bali hoops typically cost ₹8,000–₹22,000+, whereas Satvastones 18K Gold-Plated Bali Hoop Earrings and daily anti-tarnish hoops give you the same classic golden bali look starting from ₹149–₹399—waterproof, lightweight, and tarnish-free.'
     }
   ],
+  'adjustable-rings-for-women': [
+    {
+      q: 'Do adjustable rings fit all finger sizes comfortably?',
+      a: 'Yes. Open-band adjustable rings flex gently across standard Indian ring sizes (roughly size 10 to 16), making them easy to wear on index, middle, or ring fingers and hassle-free to gift without knowing someone’s exact size.'
+    },
+    {
+      q: 'Will ₹99 adjustable gold rings turn my fingers green?',
+      a: 'No. These rings are made from 316L and 304 stainless steel rather than copper or brass alloy, so they stay waterproof and leave zero green marks after handwashing.'
+    }
+  ],
+  'signet-and-statement-rings': [
+    {
+      q: 'Can I wear gold signet and snake rings every day?',
+      a: 'Yes. Built on waterproof 304 and 316L stainless steel with a durable gold finish, our signet, snake, and multi-band rings handle daily handwashing, sweat, and commutes without peeling.'
+    }
+  ],
+  'earrings-under-200': [
+    {
+      q: 'Are earrings under ₹200 safe for sensitive ears?',
+      a: 'Yes. Every pair from our ₹99 pearl studs to floral drops and gold hoops uses nickel-free stainless steel posts that stay lightweight and comfortable all day.'
+    }
+  ],
+  'bracelets-for-women-under-300': [
+    {
+      q: 'Do openable hinged bangles and cuffs fit most wrist sizes?',
+      a: 'Yes. Our free-size openable bangles and adjustable cuffs are sized for everyday Indian wrists and can be worn solo or stacked next to a watch.'
+    }
+  ],
+  'floral-and-heart-jewellery': [
+    {
+      q: 'Are heart and floral pieces good gifts for a girlfriend or best friend?',
+      a: 'Yes. Starting at ₹99, waterproof heart rings, daisy cuffs, clover pendants, and floral drops are popular everyday gifts under ₹500 that last through daily wear.'
+    }
+  ],
+  'silver-rings-for-girls': [
+    {
+      q: 'Do silver-finish stainless steel rings tarnish like regular artificial silver?',
+      a: 'No. Waterproof stainless steel holds its bright silver tone through water, sweat, and humidity without turning black or needing polishing.'
+    }
+  ],
   'gift-sets': [
     {
       q: 'What are the best jewellery gifts for a girlfriend under ₹500 in India?',
@@ -421,7 +600,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'mystery-jewellery-jar': [
     {
       q: 'What is inside the ₹599 Satvastones Mystery Jewellery Jar?',
-      a: 'Each ₹599 jar arrives in a ribbon-tied hexagon glass keepsake jar with a curated mix of wearable waterproof everyday jewellery (such as adjustable rings, dainty earrings, or charms) worth more than ₹599 individually.'
+      a: 'Each ₹599 jar arrives in a ribbon-tied hexagon glass keepsake jar with a mix of wearable waterproof everyday jewellery (such as adjustable rings, dainty earrings, or charms) worth more than ₹599 individually.'
     },
     {
       q: 'Can I get a mystery jewellery jar under ₹100 or ₹500 in India?',
@@ -614,25 +793,53 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             Rings ₹99
           </a>
           <a
-            href="/collections/earrings"
-            aria-current={category.slug === 'earrings' ? 'page' : undefined}
-            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'earrings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+            href="/collections/adjustable-rings-for-women"
+            aria-current={category.slug === 'adjustable-rings-for-women' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'adjustable-rings-for-women' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
-            Earrings
+            Adjustable Rings
           </a>
           <a
-            href="/collections/necklaces"
-            aria-current={category.slug === 'necklaces' ? 'page' : undefined}
-            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'necklaces' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+            href="/collections/signet-and-statement-rings"
+            aria-current={category.slug === 'signet-and-statement-rings' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'signet-and-statement-rings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
-            Necklaces
+            Signet Rings
           </a>
           <a
-            href="/collections/bracelets"
-            aria-current={category.slug === 'bracelets' ? 'page' : undefined}
-            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'bracelets' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+            href="/collections/silver-rings-for-girls"
+            aria-current={category.slug === 'silver-rings-for-girls' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'silver-rings-for-girls' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
-            Bracelets
+            Silver Rings
+          </a>
+          <a
+            href="/collections/earrings-under-200"
+            aria-current={category.slug === 'earrings-under-200' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'earrings-under-200' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Earrings &lt; ₹200
+          </a>
+          <a
+            href="/collections/bangles"
+            aria-current={category.slug === 'bangles' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'bangles' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Bangles &amp; Cuffs
+          </a>
+          <a
+            href="/collections/bracelets-for-women-under-300"
+            aria-current={category.slug === 'bracelets-for-women-under-300' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'bracelets-for-women-under-300' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Bracelets &lt; ₹300
+          </a>
+          <a
+            href="/collections/floral-and-heart-jewellery"
+            aria-current={category.slug === 'floral-and-heart-jewellery' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'floral-and-heart-jewellery' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Floral &amp; Heart
           </a>
           <a
             href="/collections/korean-jewellery"
@@ -945,6 +1152,43 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           : all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'anti-tarnish-minimal-rings') {
         matched = all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'bangles') {
+        const banglePattern = /\b(bangle|cuff|kada|hinged)\b/i;
+        matched = all
+          .filter(
+            (p) =>
+              p.inStock !== false &&
+              (p.category === 'bangles' || (p.category === 'bracelets' && banglePattern.test(`${p.name} ${p.slug} ${p.headline || ''}`)))
+          )
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'adjustable-rings-for-women') {
+        const adjPattern = /\b(adjustable|open|wrap|free size)\b/i;
+        matched = all
+          .filter((p) => p.inStock !== false && p.category === 'rings' && adjPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'signet-and-statement-rings') {
+        const stmtPattern = /\b(signet|snake|multi-band|stack|statement|triple|crater|textured|wavy|chain|crown|wide|feather|hugging|seashell)\b/i;
+        matched = all
+          .filter((p) => p.inStock !== false && p.category === 'rings' && stmtPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'earrings-under-200') {
+        matched = all
+          .filter((p) => p.inStock !== false && p.category === 'earrings' && p.pricePaise <= 20000)
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'floral-and-heart-jewellery') {
+        const motifPattern = /\b(heart|flower|floral|daisy|clover|butterfly|plumeria|leaf|botanical)\b/i;
+        matched = all
+          .filter((p) => p.inStock !== false && motifPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'bracelets-for-women-under-300') {
+        matched = all
+          .filter((p) => p.inStock !== false && (p.category === 'bracelets' || p.category === 'bangles') && p.pricePaise <= 30000)
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'silver-rings-for-girls') {
+        const silverPattern = /\b(silver|oxidized|oxidised|white pearl)\b/i;
+        matched = all
+          .filter((p) => p.inStock !== false && silverPattern.test(`${p.name} ${p.slug} ${p.finish || ''} ${p.color || ''}`))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'korean-jewellery') {
         const koreanPattern = /\b(korean|dainty|floral|flower|plumeria|heart|enamel|butterfly|olive|swan|crystal|star|tassel|open|adjustable)\b/i;
         matched = all

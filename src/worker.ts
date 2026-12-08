@@ -81,7 +81,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v14';
+const EDGE_CACHE_VERSION = 'v15';
 
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
   const u = new URL(requestUrl);
@@ -2262,6 +2262,13 @@ export default {
             }
 
             const cardBadgeFor = (p: FeedProduct) => {
+              if (colSlug === 'earrings-under-200' && p.pricePaise <= 20000) return 'Under ₹200';
+              if (colSlug === 'bracelets-for-women-under-300' && p.pricePaise <= 30000) return 'Under ₹300';
+              if (colSlug === 'adjustable-rings-for-women') return 'Adjustable';
+              if (colSlug === 'signet-and-statement-rings') return '18K Gold Steel';
+              if (colSlug === 'silver-rings-for-girls') return 'Waterproof Silver';
+              if (colSlug === 'floral-and-heart-jewellery') return 'Waterproof';
+              if (colSlug === 'bangles') return 'Hinged Cuff';
               if (colSlug === 'anti-tarnish-jewellery-under-250' && p.pricePaise <= 25000) return 'Under ₹250';
               if (colSlug === 'anti-tarnish-jewellery' || colSlug === 'daily-wear-anti-tarnish-jewellery') return 'Anti-Tarnish';
               if (colSlug === 'gifts-for-girlfriend-under-500' && p.pricePaise <= 49900) return 'Under ₹500';

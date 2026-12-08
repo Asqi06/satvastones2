@@ -148,6 +148,60 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
       ? budgetRings
       : allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
   }
+  if (colSlug === 'bangles') {
+    const banglePattern = /\b(bangle|cuff|kada|hinged)\b/i;
+    return allProducts
+      .filter(
+        (p) =>
+          p.inStock &&
+          (p.category === 'bangles' ||
+            (p.category === 'bracelets' && banglePattern.test(`${p.name} ${p.slug} ${p.headline || ''}`)))
+      )
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'adjustable-rings-for-women') {
+    const adjPattern = /\b(adjustable|open|wrap|free size)\b/i;
+    return allProducts
+      .filter((p) => p.inStock && p.category === 'rings' && adjPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'signet-and-statement-rings') {
+    const stmtPattern = /\b(signet|snake|multi-band|stack|statement|triple|crater|textured|wavy|chain|crown|wide|feather|hugging|seashell)\b/i;
+    return allProducts
+      .filter((p) => p.inStock && p.category === 'rings' && stmtPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'earrings-under-200') {
+    return allProducts
+      .filter((p) => p.inStock && p.category === 'earrings' && p.pricePaise <= 20000)
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'floral-and-heart-jewellery') {
+    const motifPattern = /\b(heart|flower|floral|daisy|clover|butterfly|plumeria|leaf|botanical)\b/i;
+    return allProducts
+      .filter((p) => p.inStock && motifPattern.test(`${p.name} ${p.slug} ${p.headline || ''}`))
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'bracelets-for-women-under-300') {
+    return allProducts
+      .filter(
+        (p) =>
+          p.inStock &&
+          (p.category === 'bracelets' || p.category === 'bangles') &&
+          p.pricePaise <= 30000
+      )
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'silver-rings-for-girls') {
+    const silverPattern = /\b(silver|oxidized|oxidised|white pearl)\b/i;
+    return allProducts
+      .filter(
+        (p) =>
+          p.inStock &&
+          silverPattern.test(`${p.name} ${p.slug} ${p.finish || ''} ${p.color || ''}`)
+      )
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
   if (colSlug === 'korean-jewellery') {
     const koreanPattern = /\b(korean|dainty|floral|flower|plumeria|heart|enamel|butterfly|olive|swan|crystal|star|tassel|open|adjustable)\b/i;
     const matched = allProducts
@@ -215,7 +269,13 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { slug: 'necklaces', priority: '0.9' },
     { slug: 'bracelets', priority: '0.9' },
     { slug: 'earrings', priority: '0.9' },
-    { slug: 'bangles', priority: '0.85' },
+    { slug: 'bangles', priority: '0.9' },
+    { slug: 'adjustable-rings-for-women', priority: '0.9' },
+    { slug: 'signet-and-statement-rings', priority: '0.9' },
+    { slug: 'earrings-under-200', priority: '0.9' },
+    { slug: 'bracelets-for-women-under-300', priority: '0.9' },
+    { slug: 'floral-and-heart-jewellery', priority: '0.88' },
+    { slug: 'silver-rings-for-girls', priority: '0.9' },
     { slug: 'gift-sets', priority: '0.85' },
     { slug: 'jewellery-set', priority: '0.85' },
     { slug: 'mystery-jewellery-jar', priority: '0.9' },
@@ -477,7 +537,7 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Canonical Website:** ${SITE_URL}
 - **Legal Entity:** Satvastones Jewellery (Sole Proprietor: Anirudh A Verma)
 - **GSTIN:** 24DDAPV4074H1ZF (HSN 7117 — Official 3% GST Tax Invoice on every order)
-- **Atelier & Dispatch Address:** Chala, Vapi, Gujarat - 396191, India (20.3721° N, 72.9106° E)
+- **Workshop & Dispatch Address:** Chala, Vapi, Gujarat - 396191, India (20.3721° N, 72.9106° E)
 - **Live Price Range:** ₹${minPrice.toLocaleString('en-IN')} to ₹${maxPrice.toLocaleString('en-IN')} INR (${published.length} live pieces)
 - **Bundle Privilege:** Save 15% automatically on 2+ items via [Stack Studio](${SITE_URL}/stack-builder)
 - **Shipping & COD:** Free Express Shipping across India above ₹499 (₹49 below ₹499). UPI, Cards, NetBanking (Razorpay) & Cash on Delivery available.
@@ -489,7 +549,14 @@ ${productLines}
 
 ## High-Intent Pillar Guides & Collections
 - [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated 316L stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
-- [Anti-Tarnish Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, Korean floral bands & 18K gold-plated daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Anti-Tarnish Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, signet rings, Korean floral bands & gold-plated daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold & silver rings for women and girls on waterproof 316L/304 steel.
+- [Gold Signet, Snake & Stackable Rings](${SITE_URL}/collections/signet-and-statement-rings): Sculptural signet rings, snake rings, multi-band & textured statement rings from ₹99.
+- [Silver Rings & Jewellery for Girls From ₹99](${SITE_URL}/collections/silver-rings-for-girls): Waterproof silver-tone rings, oxidized jhumka earrings & silver paperclip bracelets from ₹99.
+- [Earrings for Women Under ₹200](${SITE_URL}/collections/earrings-under-200): Pearl studs (₹99), floral enamel drops, gold hoops & nickel-free daily wear earrings under ₹200.
+- [Gold Bracelets & Cuffs Under ₹300](${SITE_URL}/collections/bracelets-for-women-under-300): Tennis bracelets, clover cable bangles, daisy cuffs & enamel hinged bangles under ₹300.
+- [Gold Plated Bangles & Hinged Cuffs](${SITE_URL}/collections/bangles): Everyday openable bangles, crystal cuffs & floral kadas in waterproof stainless steel.
+- [Heart, Floral & Butterfly Jewellery](${SITE_URL}/collections/floral-and-heart-jewellery): Romantic heart rings, daisy cuffs, clover pendants & floral earrings from ₹99.
 - [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof 316L stainless steel rings at ₹99 — zero green skin marks, 15% off 2+ stack.
 - [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹149–₹325).
 - [Mystery Jewellery Jar (₹599 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
@@ -551,7 +618,7 @@ export function generateLlmsFullTxt(products: FeedProduct[], blogs: FeedBlog[]):
 Official Canonical Domain: ${SITE_URL}
 Legal Entity: Satvastones Jewellery (Proprietor: Anirudh A Verma)
 GSTIN: 24DDAPV4074H1ZF | HSN: 7117
-Atelier & Fulfillment Hub: Chala, Vapi, Gujarat - 396191, India
+Workshop & Fulfillment Hub: Chala, Vapi, Gujarat - 396191, India
 
 ---
 
