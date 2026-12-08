@@ -1,205 +1,254 @@
 ---
-// Footer.astro — dark editorial closing chapter.
+// Footer.astro — Exact Missoma soft off-white (#faf7f4) Sign Up + Accordion Footer
+const footerGroups = [
+  {
+    title: 'HELP',
+    links: [
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Shipping & Delivery', href: '/shipping-policy' },
+      { label: 'Returns & Exchanges', href: '/refund-policy' },
+      { label: 'Track Your Order', href: '/track-order', nofollow: true },
+      { label: 'Materials & Care', href: '/materials' },
+      { label: 'Jewellery Care Guide', href: '/jewellery-care' },
+      { label: 'Contact Us', href: '/contact' }
+    ]
+  },
+  {
+    title: 'SHOP',
+    links: [
+      { label: 'Best Sellers', href: '/collections/bestsellers' },
+      { label: 'Waterproof Rings (₹99)', href: '/collections/rings' },
+      { label: 'Nickel-Free Earrings', href: '/collections/earrings' },
+      { label: 'Waterproof Necklaces', href: '/collections/necklaces' },
+      { label: 'Anti-Tarnish Bracelets', href: '/collections/bracelets' },
+      { label: 'Mystery Jewellery Jar (₹599)', href: '/collections/mystery-jewellery-jar' },
+      { label: 'Save With Sets (15% Off)', href: '/stack-builder' },
+      { label: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' }
+    ]
+  },
+  {
+    title: 'ABOUT US',
+    links: [
+      { label: 'About Satvastones', href: '/about' },
+      { label: 'The Journal', href: '/journal' },
+      { label: 'Best Anti-Tarnish Brands India', href: '/journal/best-anti-tarnish-jewellery-brands-in-india-2026' },
+      { label: 'Mystery Jar Unboxing Guide', href: '/journal/mystery-jewellery-jar-india-whats-inside-guide' },
+      { label: 'Anti-Tarnish Jewellery India', href: '/affordable-anti-tarnish-jewellery-india' },
+      { label: 'Anti-Tarnish Jewellery Gujarat', href: '/anti-tarnish-jewellery-gujarat' },
+      { label: 'Vapi Workshop', href: '/anti-tarnish-jewellery-vapi' }
+    ]
+  },
+  {
+    title: 'MORE INFO',
+    links: [
+      { label: 'Korean Minimal Edit', href: '/collections/korean-jewellery' },
+      { label: 'Rings Under ₹100', href: '/collections/rings-under-100' },
+      { label: 'Anti-Tarnish Under ₹250', href: '/collections/anti-tarnish-jewellery-under-250' },
+      { label: 'Privacy Policy (DPDP)', href: '/privacy-policy' },
+      { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+      { label: 'Grievance Redressal', href: '/grievance-redressal' },
+      { label: 'Privacy Rights', href: '/privacy-rights' }
+    ]
+  }
+];
 ---
 
-<footer class="relative overflow-hidden bg-[#12100e] pb-24 text-[#f4efe7] lg:pb-0">
-  <div class="mx-auto max-w-[1440px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10">
-    <div class="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-12 lg:gap-8">
-      <!-- Brand -->
+<footer class="bg-[#faf7f4] pb-24 text-[#121212] lg:pb-12">
+  <div class="mx-auto max-w-[1440px] px-5 pt-10 sm:px-8 lg:px-10 lg:pt-14">
+    <!-- Missoma Sign Up Block integrated into footer -->
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-4">
-        <a href="/" class="inline-block" aria-label="Satvastones Fine Jewellery Homepage">
-          <img
-            src="/satvastones-logo-white.png"
-            alt="Satvastones Fine Jewellery"
-            width="168"
-            height="52"
-            class="h-9 w-auto object-contain sm:h-11"
-          />
+        <h2 class="text-[20px] font-bold uppercase tracking-[0.02em] text-[#121212]">
+          SIGN UP FOR 10% OFF
+        </h2>
+
+        <form id="footer-signup-form" class="mt-6">
+          <label for="footer-signup-email" class="sr-only">Enter your email address</label>
+          <div class="flex items-center border-b border-[#121212] pb-2">
+            <input
+              id="footer-signup-email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Enter your email address"
+              class="w-full bg-transparent text-[15px] text-[#121212] placeholder:text-[#2a2a2a] focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Submit email for 10% off"
+              class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#121212] transition-transform hover:translate-x-1"
+            >
+              <svg class="h-5 w-5 stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+
+          <label class="mt-4 flex cursor-pointer items-start gap-3 text-[12.5px] leading-snug text-[#2a2a2a]">
+            <input type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]" />
+            <span>
+              By signing up, you agree to our <a href="/privacy-policy" class="underline underline-offset-2">Security &amp; Privacy</a>.*
+            </span>
+          </label>
+          <p id="footer-signup-status" class="mt-2.5 text-[12px] font-medium text-[#18603e]" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Mobile Accordions (< lg) -->
+      <div class="divide-y divide-[#dedad4] border-y border-[#dedad4] lg:hidden">
+        {footerGroups.map((group) => (
+          <details class="group">
+            <summary class="flex min-h-[54px] cursor-pointer list-none items-center justify-between py-3 text-[13px] font-bold uppercase tracking-[0.04em] text-[#121212]">
+              <span>{group.title}</span>
+              <svg class="h-4 w-4 text-[#121212] transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <ul class="space-y-2.5 pb-5 pt-1 text-[13px] text-[#3a3a3a]">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="block py-0.5 hover:text-[#121212]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              {group.title === 'HELP' && (
+                <li>
+                  <button type="button" class="footer-ring-sizer-trigger cursor-pointer py-0.5 text-left hover:text-[#121212]">
+                    Ring Size Guide
+                  </button>
+                </li>
+              )}
+            </ul>
+          </details>
+        ))}
+      </div>
+
+      <!-- Desktop 4 Columns (>= lg) -->
+      <div class="hidden grid-cols-4 gap-8 lg:col-span-8 lg:grid">
+        {footerGroups.map((group) => (
+          <div>
+            <h3 class="text-[12px] font-bold uppercase tracking-[0.06em] text-[#121212]">{group.title}</h3>
+            <ul class="mt-4 space-y-2.5 text-[13px] text-[#3a3a3a]">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="hover:text-[#121212] hover:underline hover:underline-offset-4">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              {group.title === 'HELP' && (
+                <li>
+                  <button type="button" class="footer-ring-sizer-trigger cursor-pointer text-left hover:text-[#121212] hover:underline hover:underline-offset-4">
+                    Ring Size Guide
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Country / Currency Indicator Box (Missoma-style) -->
+    <div class="mt-8 flex flex-col items-center gap-6 border-t border-[#e5e1db] pt-7">
+      <div class="flex w-full max-w-xs items-center justify-between border border-[#121212]/40 bg-white px-4 py-2.5 text-[13px] text-[#121212]">
+        <span>India (INR ₹) · Pan-India Express</span>
+        <button type="button" id="footer-cookie-pref-btn" class="cursor-pointer text-[11px] underline underline-offset-2">
+          Cookies
+        </button>
+      </div>
+
+      <!-- Payment Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#121212]">
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">UPI</span>
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">GPay</span>
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Visa</span>
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Mastercard</span>
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Razorpay</span>
+        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">COD</span>
+      </div>
+
+      <!-- Circular Social Icons (Real Brand Logos) -->
+      <div class="flex items-center justify-center gap-4">
+        <a
+          href="https://www.instagram.com/satvastonesjewellery/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Satvastones Instagram"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#121212] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+        >
+          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
         </a>
-
-        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/75">
-          Everyday anti-tarnish jewellery in 316L surgical steel and 18K gold PVD. Waterproof, nickel-free and hand-inspected in Vapi, Gujarat.
-        </p>
-
-        <ul class="mt-7 space-y-2.5 text-[10px] uppercase tracking-[0.16em] text-white/75">
-          <li class="flex items-center gap-3">
-            <span class="h-1 w-1 rounded-full bg-[#c5a059]"></span>
-            <span>Dispatched in 24–48 hours</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <span class="h-1 w-1 rounded-full bg-[#c5a059]"></span>
-            <span>Free express shipping above ₹499</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <span class="h-1 w-1 rounded-full bg-[#c5a059]"></span>
-            <span>7-day size exchange</span>
-          </li>
-        </ul>
-
+        <a
+          href="https://in.pinterest.com/satvastones/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Satvastones Pinterest"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#121212] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+        >
+          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+          </svg>
+        </a>
         <a
           href="https://wa.me/919016703180"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-line mt-8 text-[11px] uppercase tracking-[0.16em] text-[#e3c98d]"
+          aria-label="Satvastones WhatsApp"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#121212] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
         >
-          +91 90167 03180
+          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2C6.498 2 2 6.498 2 12.031c0 1.771.463 3.499 1.341 5.016L2 22l5.093-1.335a9.98 9.98 0 004.938 1.304h.004c5.532 0 10.03-4.498 10.03-10.031C22.065 6.498 17.563 2 12.031 2zm5.847 14.172c-.246.693-1.441 1.326-1.992 1.409-.506.076-1.148.108-1.852-.116-.426-.135-.972-.317-1.671-.619-2.938-1.269-4.857-4.249-5.004-4.445-.147-.196-1.196-1.592-1.196-3.038 0-1.446.757-2.156 1.025-2.451.269-.294.587-.368.782-.368.195 0 .391.002.562.01.181.009.423-.069.662.505.246.588.832 2.034.906 2.181.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.635 2.033 1.124 1.002 2.072 1.313 2.366 1.46.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.195-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.489.22.562.343.074.122.074.71-.171 1.403z" />
+          </svg>
         </a>
-
-        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-white/75">
-          <a
-            href="https://www.instagram.com/satvastonesjewellery/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-[#e3c98d]"
-          >
-            Instagram
-          </a>
-          <span aria-hidden="true" class="text-white/20">·</span>
-          <a
-            href="https://in.pinterest.com/satvastones/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-[#e3c98d]"
-          >
-            Pinterest
-          </a>
-          <span aria-hidden="true" class="text-white/20">·</span>
-          <a
-            href="https://share.google/5mu0zcTqwqz6VQZ3G"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-[#e3c98d]"
-          >
-            Google Profile
-          </a>
-        </div>
+        <a
+          href="https://share.google/5mu0zcTqwqz6VQZ3G"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Satvastones Google Profile"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#121212] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+        >
+          <svg class="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+          </svg>
+        </a>
       </div>
 
-      <!-- Link columns -->
-      <div class="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:gap-8">
-        <div>
-          <h3 class="text-[9px] uppercase tracking-[0.22em] text-white/70">Shop</h3>
-          <ul class="mt-5 space-y-2.5 text-[13px] text-white/80">
-            <li><a href="/shop" class="transition-colors hover:text-[#e3c98d]">All jewellery</a></li>
-            <li><a href="/collections/anti-tarnish-jewellery" class="transition-colors hover:text-[#e3c98d]">Anti-tarnish jewellery</a></li>
-            <li><a href="/collections/anti-tarnish-jewellery-under-250" class="transition-colors hover:text-[#e3c98d]">Under ₹250 edit</a></li>
-            <li><a href="/collections/daily-wear-anti-tarnish-jewellery" class="transition-colors hover:text-[#e3c98d]">Daily wear jewellery</a></li>
-            <li><a href="/collections/new-arrivals" class="transition-colors hover:text-[#e3c98d]">New in</a></li>
-            <li><a href="/collections/rings" class="transition-colors hover:text-[#e3c98d]">Rings</a></li>
-            <li><a href="/collections/necklaces" class="transition-colors hover:text-[#e3c98d]">Necklaces</a></li>
-            <li><a href="/collections/bracelets" class="transition-colors hover:text-[#e3c98d]">Bracelets</a></li>
-            <li><a href="/collections/earrings" class="transition-colors hover:text-[#e3c98d]">Earrings</a></li>
-            <li><a href="/collections/bangles" class="transition-colors hover:text-[#e3c98d]">Bangles</a></li>
-            <li><a href="/collections/rings-under-100" class="transition-colors hover:text-[#e3c98d]">Rings under ₹100</a></li>
-            <li><a href="/collections/gifts-for-girlfriend-under-500" class="transition-colors hover:text-[#e3c98d]">Gifts for girlfriend under ₹500</a></li>
-            <li><a href="/collections/anti-tarnish-minimal-rings" class="transition-colors hover:text-[#e3c98d]">Anti-tarnish minimal rings</a></li>
-            <li><a href="/collections/mystery-jewellery-jar" class="transition-colors hover:text-[#e3c98d]">Mystery jewellery jar</a></li>
-            <li><a href="/collections/gift-sets" class="transition-colors hover:text-[#e3c98d]">Gift sets</a></li>
-            <li>
-              <a href="/stack-builder" class="flex items-center gap-2 font-medium text-white transition-colors hover:text-[#e3c98d]">
-                Stack Studio
-                <span class="border border-[#c5a059]/40 bg-[#c5a059]/10 px-1.5 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] text-[#e3c98d]">15% off</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-[9px] uppercase tracking-[0.22em] text-white/70">Concierge</h3>
-          <ul class="mt-5 space-y-2.5 text-[13px] text-white/80">
-            <li><a href="/track-order" rel="nofollow" class="transition-colors hover:text-[#e3c98d]">Track order</a></li>
-            <li><button type="button" class="footer-ring-sizer-trigger cursor-pointer text-left transition-colors hover:text-[#e3c98d]">Ring sizer</button></li>
-            <li><a href="/faqs" class="transition-colors hover:text-[#e3c98d]">FAQs</a></li>
-            <li><a href="/jewellery-care" class="transition-colors hover:text-[#e3c98d]">Care guide</a></li>
-            <li><a href="/materials" class="transition-colors hover:text-[#e3c98d]">Materials</a></li>
-            <li><a href="/shipping-policy" class="transition-colors hover:text-[#e3c98d]">Shipping</a></li>
-            <li><a href="/refund-policy" class="transition-colors hover:text-[#e3c98d]">Returns &amp; exchanges</a></li>
-            <li><a href="/policies/warranty" class="transition-colors hover:text-[#e3c98d]">Quality standards</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-[9px] uppercase tracking-[0.22em] text-white/70">The fine print</h3>
-          <ul class="mt-5 space-y-2.5 text-[13px] text-white/80">
-            <li><a href="/journal" class="transition-colors hover:text-[#e3c98d]">Journal &amp; guides</a></li>
-            <li><a href="/collections/gifts-for-girlfriend-under-500" class="transition-colors hover:text-[#e3c98d]">Best gifts under ₹500</a></li>
-            <li><a href="/affordable-anti-tarnish-jewellery-india" class="transition-colors hover:text-[#e3c98d]">Anti-tarnish jewellery India</a></li>
-            <li><a href="/anti-tarnish-jewellery-gujarat" class="transition-colors hover:text-[#e3c98d]">Anti-tarnish jewellery Gujarat</a></li>
-            <li><a href="/anti-tarnish-jewellery-vapi" class="transition-colors hover:text-[#e3c98d]">Vapi jewellery atelier</a></li>
-            <li><a href="/about" class="transition-colors hover:text-[#e3c98d]">Our story</a></li>
-            <li><a href="/contact" class="transition-colors hover:text-[#e3c98d]">Contact</a></li>
-            <li><a href="/privacy-policy" class="transition-colors hover:text-[#e3c98d]">Privacy (DPDP)</a></li>
-            <li><a href="/terms-and-conditions" class="transition-colors hover:text-[#e3c98d]">Terms</a></li>
-            <li><a href="/grievance-redressal" class="transition-colors hover:text-[#e3c98d]">Grievance redressal</a></li>
-            <li><a href="/privacy-rights" class="transition-colors hover:text-[#e3c98d]">Privacy rights</a></li>
-            <li>
-              <button
-                type="button"
-                id="footer-cookie-pref-btn"
-                class="flex cursor-pointer items-center gap-2 text-left transition-colors hover:text-[#e3c98d]"
-              >
-                <span>Cookie preferences</span>
-                <span class="border border-white/25 px-1 py-0.5 font-mono text-[8px] text-white/75">DPDP</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+      <!-- Centered Copyright & GSTIN -->
+      <div class="space-y-1 text-center text-[11px] text-[#4a4a4a]">
+        <p class="font-semibold tracking-[0.12em] text-[#121212] uppercase">SATVASTONES</p>
+        <p>© 2026 All Rights Reserved · Anirudh A Verma · GSTIN: 24DDAPV4074H1ZF · Chala, Vapi, Gujarat</p>
       </div>
     </div>
-
-    <!-- Legal -->
-    <div class="flex flex-col gap-5 py-8 text-[10px] leading-relaxed text-white/70 md:flex-row md:items-start md:justify-between">
-      <div class="max-w-2xl space-y-1">
-        <p>© 2026 Satvastones Fine Jewellery. All rights reserved.</p>
-        <p>
-          Operated as a registered Indian sole proprietorship under the legal name of
-          <strong class="font-medium text-white/90">Anirudh A Verma</strong>
-          (GSTIN: <strong class="font-medium text-white/90">24DDAPV4074H1ZF</strong>).
-          Fulfilment from Chala, Vapi, Gujarat — 396191, India.
-        </p>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <span class="text-[9px] uppercase tracking-[0.16em] text-white/70">Secured via Razorpay</span>
-        <div class="flex items-center gap-2 border border-white/20 px-3 py-1.5 text-[10px] font-medium text-white/80">
-          <span>UPI</span>
-          <span class="text-white/40">·</span>
-          <span>Cards</span>
-          <span class="text-white/40">·</span>
-          <span>NetBanking</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Closing decorative wordmark (SVG avoids Axe HTML text-contrast false positive on subtle watermark) -->
-  <div class="pointer-events-none select-none overflow-hidden px-4" aria-hidden="true">
-    <svg viewBox="0 0 1200 210" class="-mb-[0.16em] block w-full h-auto" role="presentation" focusable="false">
-      <text
-        x="50%"
-        y="182"
-        text-anchor="middle"
-        fill="rgba(255,255,255,0.06)"
-        font-family="'Instrument Serif', Georgia, serif"
-        font-size="228"
-        letter-spacing="-8"
-      >
-        satvastones
-      </text>
-    </svg>
   </div>
 </footer>
 
 <script>
-  const ringSizerTriggers = document.querySelectorAll('.footer-ring-sizer-trigger');
-  ringSizerTriggers.forEach((btn) => {
+  document.querySelectorAll('.footer-ring-sizer-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
       window.dispatchEvent(new CustomEvent('satvastones:open_ring_sizer'));
     });
   });
 
-  const cookiePrefBtn = document.getElementById('footer-cookie-pref-btn');
-  cookiePrefBtn?.addEventListener('click', () => {
+  document.getElementById('footer-cookie-pref-btn')?.addEventListener('click', () => {
     window.dispatchEvent(new CustomEvent('satvastones:open_cookie_preferences'));
+  });
+
+  const signupForm = document.getElementById('footer-signup-form') as HTMLFormElement | null;
+  const signupStatus = document.getElementById('footer-signup-status');
+  signupForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = (document.getElementById('footer-signup-email') as HTMLInputElement | null)?.value.trim();
+    if (!email) return;
+    try {
+      localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
+    } catch {}
+    if (signupStatus) {
+      signupStatus.textContent = 'Welcome! Use code SATVA10 for 10% off (no minimum), or pick 2+ pieces for auto 15% off.';
+    }
+    signupForm.reset();
   });
 </script>

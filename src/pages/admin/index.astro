@@ -927,9 +927,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div id="panel-categories" class="hidden p-5 sm:p-6 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
               <div>
-                <h2 class="text-base font-bold text-gray-900">Storefront Category Management &amp; Visuals</h2>
+                <h2 class="text-base font-bold text-gray-900">Storefront Collections &amp; Visuals</h2>
                 <p class="text-xs text-gray-500">
-                  Edit collection names, marketing taglines, descriptions, and photography across all 8 jewellery categories.
+                  Edit collection names, taglines, descriptions, and hero photography across all 8 core categories and SEO landing collections (such as Gifts Under ₹500 &amp; Rings Under ₹100).
                 </p>
               </div>
             </div>
@@ -1116,6 +1116,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </div>
 
             <!-- Stats Strip -->
+            <div id="wa-leads-feedback" class="hidden border-l-2 border-[#2f7d5a] bg-[#f0f7f2] px-4 py-2.5 text-[11.5px] text-[#2f7d5a]"></div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div class="border border-[#e5ded3] bg-white p-3.5">
                 <p class="text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">Total Numbers</p>
@@ -1169,7 +1170,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Autonomous Conversion &amp; Informing Agent · Cron Every 10 Mins</p>
                 <h2 class="font-display mt-1 text-xl leading-none text-[#14110f]">Funnel Analytics, Customer Intent &amp; Store Manager</h2>
                 <p class="mt-1.5 text-[11px] text-[#6f675f]">
-                  Tracks live shopper interactions, triggers instant checkout exit rescue (<code>STAY10</code>), recovers abandoned carts via WAHA / Webhook / Email in 10–15 mins, and sends you urgent alerts &amp; nightly reports.
+                  Tracks live shopper interactions, triggers instant checkout exit rescue (<code>STAY10</code>), runs automated AiSensy WhatsApp API Campaign v2 funnel &amp; order flows, and sends you urgent alerts &amp; nightly reports.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -1297,11 +1298,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <form id="growth-config-form" class="space-y-5 border border-[#e5ded3] bg-white p-5">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee8df] pb-3">
                 <div>
-                  <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[#14110f]">
-                    Autonomous Agent Channels (WAHA / Webhook / Resend / Brevo) &amp; Owner Alerts
-                  </h3>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[#14110f]">
+                      WhatsApp Business API (AiSensy Campaign v2), Email &amp; Automation Rules
+                    </h3>
+                    <span id="gc-aisensy-status-badge" class="border border-[#e5ded3] bg-[#f4efe7] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#6f675f]">
+                      Loading status…
+                    </span>
+                  </div>
                   <p class="mt-0.5 text-[11px] text-[#6f675f]">
-                    Connect WAHA HTTP API or any webhook for WhatsApp (use a secondary SIM + daily cap) and Resend/Brevo for instant customer recovery + owner daily reports.
+                    Paste your AiSensy API Key, map your approved API Campaign Names to each funnel trigger below, and run live test pings directly from here.
                   </p>
                 </div>
                 <label class="inline-flex cursor-pointer items-center gap-2 text-[11px] font-semibold text-[#14110f]">
@@ -1315,16 +1321,52 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="space-y-3 border border-[#e5ded3] bg-[#fbf9f5] p-4">
                   <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2f7d5a]">1. WhatsApp Transport</p>
                   <div>
-                    <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">Provider</label>
+                    <label for="gc-wa-provider" class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">Provider</label>
                     <select id="gc-wa-provider" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs">
+                      <option value="aisensy">AiSensy API Campaign v2 (Official BSP — Recommended)</option>
                       <option value="copilot">Co-Pilot (Draft + 1-Click Manual)</option>
-                      <option value="meta">Meta WhatsApp Cloud API (Official)</option>
+                      <option value="meta">Meta WhatsApp Cloud API (Direct)</option>
                       <option value="waha">WAHA (Self-Hosted WhatsApp HTTP API)</option>
                       <option value="webhook">Custom Webhook (Evolution / n8n / Make)</option>
                     </select>
                   </div>
-                  <div class="space-y-2 border border-[#cfe3d6] bg-white p-2.5">
-                    <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#2f7d5a]">Meta Cloud API (Official)</p>
+
+                  <!-- AiSensy API Key & Core Settings -->
+                  <div id="gc-provider-aisensy" class="space-y-2.5 border border-[#cfe3d6] bg-[#f3faf6] p-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#2f7d5a]">AiSensy API Campaign Key</p>
+                      <span class="font-mono text-[9px] text-[#4f6459]">API v2</span>
+                    </div>
+                    <div>
+                      <div class="mb-0.5 flex items-center justify-between">
+                        <label for="gc-aisensy-key" class="block text-[9.5px] uppercase text-[#4f6459]">AiSensy API Key *</label>
+                        <button id="gc-aisensy-key-toggle" type="button" class="cursor-pointer text-[9.5px] font-medium text-[#2f7d5a] underline">Show</button>
+                      </div>
+                      <input id="gc-aisensy-key" type="password" autocomplete="off" placeholder="Paste AiSensy API Key (eyJhbGci...)" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px] focus:border-[#2f7d5a] focus:outline-none" />
+                      <p id="gc-aisensy-key-hint" class="mt-1 text-[9.5px] text-[#4f6459]">
+                        Copy from AiSensy Dashboard → Manage → API Key.
+                      </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label for="gc-aisensy-source" class="mb-0.5 block text-[9.5px] uppercase text-[#4f6459]">Source Tag</label>
+                        <input id="gc-aisensy-source" type="text" placeholder="satvastones-store" class="w-full border border-[#c5dccd] bg-white px-2 py-1.5 text-[11px]" />
+                      </div>
+                      <div>
+                        <label for="gc-exit-coupon" class="mb-0.5 block text-[9.5px] uppercase text-[#4f6459]">Recovery Coupon</label>
+                        <input id="gc-exit-coupon" type="text" placeholder="STAY10" class="w-full border border-[#c5dccd] bg-white px-2 py-1.5 font-mono text-[11px] uppercase" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Co-Pilot Info -->
+                  <div id="gc-provider-copilot" class="hidden border border-[#e6d6bb] bg-[#faf3e6] p-2.5 text-[10.5px] leading-relaxed text-[#7c511d]">
+                    Co-Pilot queues ready-to-send WhatsApp drafts in the Outreach Log below so you can send them manually in 1 click. Switch to <strong>AiSensy API Campaign v2</strong> for hands-free automation.
+                  </div>
+
+                  <!-- Meta Direct (hidden unless selected) -->
+                  <div id="gc-provider-meta" class="hidden space-y-2 border border-[#e5ded3] bg-white p-2.5">
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6f675f]">Meta Cloud API (Direct)</p>
                     <div class="grid grid-cols-2 gap-2">
                       <div>
                         <label class="mb-0.5 block text-[9px] uppercase text-[#6f675f]">Phone Number ID</label>
@@ -1350,27 +1392,51 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                       <input id="gc-meta-verify-token" type="text" placeholder="satvastones_wa_verify_2026" class="w-full border border-[#d8d0c4] bg-white px-2 py-1.5 text-[11px]" />
                     </div>
                   </div>
-                  <div>
-                    <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA Base URL</label>
-                    <input id="gc-waha-url" type="url" placeholder="https://waha.yourdomain.com" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
+
+                  <!-- WAHA (hidden unless selected) -->
+                  <div id="gc-provider-waha" class="hidden space-y-2 border border-[#e5ded3] bg-white p-2.5">
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6f675f]">WAHA HTTP API</p>
                     <div>
-                      <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA Session</label>
-                      <input id="gc-waha-session" type="text" placeholder="default" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
+                      <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA Base URL</label>
+                      <input id="gc-waha-url" type="url" placeholder="https://waha.yourdomain.com" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
                     </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA Session</label>
+                        <input id="gc-waha-session" type="text" placeholder="default" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
+                      </div>
+                      <div>
+                        <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA API Key</label>
+                        <input id="gc-waha-key" type="password" placeholder="X-Api-Key" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Custom Webhook (hidden unless selected) -->
+                  <div id="gc-provider-webhook" class="hidden space-y-2 border border-[#e5ded3] bg-white p-2.5">
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6f675f]">Custom Webhook</p>
                     <div>
-                      <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">WAHA API Key</label>
-                      <input id="gc-waha-key" type="password" placeholder="X-Api-Key" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
+                      <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">Webhook URL</label>
+                      <input id="gc-webhook-url" type="url" placeholder="https://hook.make.com/..." class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
                     </div>
                   </div>
-                  <div>
-                    <label class="mb-1 block text-[10px] uppercase tracking-[0.1em] text-[#6f675f]">Custom Webhook URL</label>
-                    <input id="gc-webhook-url" type="url" placeholder="https://hook.make.com/..." class="w-full border border-[#d8d0c4] bg-white px-2.5 py-2 text-xs" />
-                  </div>
-                  <div class="flex gap-2 pt-1">
-                    <input id="gc-test-wa-phone" type="tel" placeholder="Test 10-digit WA" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-1.5 text-xs" />
-                    <button id="gc-test-wa-btn" type="button" class="shrink-0 cursor-pointer border border-[#14110f] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.1em] hover:bg-[#14110f] hover:text-white">Test</button>
+
+                  <!-- Live Test Ping Box -->
+                  <div class="space-y-2 border-t border-[#e5ded3] pt-2.5">
+                    <p class="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#5f5851]">Test Live WhatsApp Ping</p>
+                    <select id="gc-test-wa-campaign" class="w-full border border-[#d8d0c4] bg-white px-2 py-1.5 text-[11px]">
+                      <option value="cartRecovery">Test Campaign: Cart &amp; Checkout Recovery</option>
+                      <option value="welcomeOffer">Test Campaign: Welcome Offer (WELCOME15FREE)</option>
+                      <option value="browseRecovery">Test Campaign: Browse Abandonment</option>
+                      <option value="orderConfirmed">Test Campaign: Order Confirmed</option>
+                      <option value="orderShipped">Test Campaign: Order Shipped / AWB</option>
+                    </select>
+                    <div class="flex gap-2">
+                      <input id="gc-test-wa-phone" type="tel" placeholder="10-digit WhatsApp (e.g. 9016703180)" class="w-full border border-[#d8d0c4] bg-white px-2.5 py-1.5 text-xs" />
+                      <button id="gc-test-wa-btn" type="button" class="shrink-0 cursor-pointer border border-[#14110f] bg-white px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.1em] transition-colors hover:bg-[#14110f] hover:text-white">
+                        Test Ping
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1440,9 +1506,150 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 </div>
               </div>
 
-              <div class="flex justify-end">
+              <!-- AiSensy Funnel & Automation Campaigns Matrix -->
+              <div id="gc-aisensy-campaigns-section" class="space-y-3 border border-[#cfe3d6] bg-[#f7fbf8] p-4">
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#dbece1] pb-3">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2f7d5a]">
+                      AiSensy Funnel &amp; Lifecycle Automation Campaigns
+                    </p>
+                    <p class="mt-0.5 text-[11px] text-[#4f6459]">
+                      Toggle ON each trigger after creating a matching <strong>API Campaign</strong> in your AiSensy Dashboard. Campaign Names are case-sensitive.
+                    </p>
+                  </div>
+                  <span class="border border-[#cfe3d6] bg-white px-2.5 py-1 font-mono text-[9.5px] text-[#2f7d5a]">
+                    POST backend.aisensy.com/campaign/t1/api/v2
+                  </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[780px] text-left text-xs">
+                    <thead class="border-b border-[#dbece1] text-[9.5px] uppercase tracking-[0.12em] text-[#4f6459]">
+                      <tr>
+                        <th class="py-2 pr-3">Active</th>
+                        <th class="px-2 py-2">Funnel / Automation Trigger</th>
+                        <th class="px-2 py-2">AiSensy API Campaign Name</th>
+                        <th class="px-2 py-2">Template Params (&#123;&#123;1&#125;&#125;, &#123;&#123;2&#125;&#125;…)</th>
+                        <th class="py-2 pl-2">Media URL (Optional)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#e3efe7]">
+                      <tr>
+                        <td class="py-2.5 pr-3 align-middle">
+                          <input id="gc-ai-cart-enabled" type="checkbox" checked class="h-4 w-4 accent-[#2f7d5a]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <p class="font-semibold text-[#14110f]">Cart &amp; Checkout Recovery</p>
+                          <p class="text-[10px] text-[#5f7268]">Cron 10–15m, 6h, 24h + Nudge · DPDP Consent</p>
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-cart-name" type="text" placeholder="satva_cart_recovery" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-cart-params" type="text" placeholder="name, item, total, coupon" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="py-2.5 pl-2 align-middle">
+                          <input id="gc-ai-cart-media" type="text" placeholder="https://... or product_image" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 text-[11px]" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 align-middle">
+                          <input id="gc-ai-welcome-enabled" type="checkbox" class="h-4 w-4 accent-[#2f7d5a]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <p class="font-semibold text-[#14110f]">Welcome Offer &amp; 48h Reminder</p>
+                          <p class="text-[10px] text-[#5f7268]">Instant popup signup + 48h unused · DPDP Consent</p>
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-welcome-name" type="text" placeholder="satva_welcome_offer" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-welcome-params" type="text" placeholder="name, coupon" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="py-2.5 pl-2 align-middle">
+                          <input id="gc-ai-welcome-media" type="text" placeholder="https://... (optional)" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 text-[11px]" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 align-middle">
+                          <input id="gc-ai-browse-enabled" type="checkbox" class="h-4 w-4 accent-[#2f7d5a]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <p class="font-semibold text-[#14110f]">High-Intent Browse Recovery</p>
+                          <p class="text-[10px] text-[#5f7268]">Viewed same piece 2+ times in 24h · DPDP Consent</p>
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-browse-name" type="text" placeholder="satva_browse_recovery" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-browse-params" type="text" placeholder="name, item, coupon" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="py-2.5 pl-2 align-middle">
+                          <input id="gc-ai-browse-media" type="text" placeholder="https://... (optional)" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 text-[11px]" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 align-middle">
+                          <input id="gc-ai-order-enabled" type="checkbox" class="h-4 w-4 accent-[#2f7d5a]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <p class="font-semibold text-[#14110f]">Order Confirmed</p>
+                          <p class="text-[10px] text-[#5f7268]">Instant on checkout completion · Utility Template</p>
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-order-name" type="text" placeholder="satva_order_confirmed" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-order-params" type="text" placeholder="name, orderNumber, total, item" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="py-2.5 pl-2 align-middle">
+                          <input id="gc-ai-order-media" type="text" placeholder="https://... (optional)" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 text-[11px]" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 align-middle">
+                          <input id="gc-ai-shipped-enabled" type="checkbox" class="h-4 w-4 accent-[#2f7d5a]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <p class="font-semibold text-[#14110f]">Order Dispatched / Shipped</p>
+                          <p class="text-[10px] text-[#5f7268]">Instant when status set to Shipped · Utility Template</p>
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-shipped-name" type="text" placeholder="satva_order_shipped" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="px-2 py-2.5 align-middle">
+                          <input id="gc-ai-shipped-params" type="text" placeholder="name, orderNumber, courier, trackingNumber" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 font-mono text-[11px]" />
+                        </td>
+                        <td class="py-2.5 pl-2 align-middle">
+                          <input id="gc-ai-shipped-media" type="text" placeholder="https://... (optional)" class="w-full border border-[#c5dccd] bg-white px-2.5 py-1.5 text-[11px]" />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#dbece1] pt-2.5 text-[10px] text-[#4f6459]">
+                  <p>
+                    <strong>Dynamic Tokens:</strong>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">name</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">item</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">total</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">coupon</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">orderNumber</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">courier</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">trackingNumber</code>
+                    <code class="mx-0.5 bg-white px-1 py-0.5">link</code>
+                    — leave Template Params empty if your template has 0 variables.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="text-[10.5px] text-[#6f675f]">
+                  Saved securely in Cloudflare D1. Promotional flows automatically verify DPDP consent &amp; IST quiet hours.
+                </p>
                 <button type="submit" class="cursor-pointer bg-[#14110f] px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]">
-                  Save Agent Configuration →
+                  Save AiSensy &amp; Agent Configuration →
                 </button>
               </div>
             </form>
@@ -1468,8 +1675,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- ========================================== -->
   <!-- MODAL: ADD / EDIT PRODUCT                  -->
   <!-- ========================================== -->
-  <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-3xl p-6 sm:p-8 shadow-2xl border border-[#e5ded3] space-y-5 max-h-[92vh] overflow-y-auto">
+  <div id="product-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div data-lenis-prevent class="bg-white w-full max-w-3xl p-6 sm:p-8 shadow-2xl border border-[#e5ded3] space-y-5 max-h-[92vh] overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between border-b border-[#e5ded3] pb-3">
         <div>
           <p class="text-[9px] uppercase tracking-[0.2em] text-[#8b837a]">Catalogue editor</p>
@@ -1577,8 +1784,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Full Description</label>
-          <textarea id="prod-description" rows="3" placeholder="Tell the story: craftsmanship, styling, why it survives Indian humidity…" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"></textarea>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="prod-description" class="block text-xs font-bold text-gray-700">Full Description <span class="font-normal text-gray-400">(500–1,000 chars, short paragraphs)</span></label>
+            <span id="prod-desc-counter" class="text-[10px] font-mono text-gray-500">0 / 1000 chars</span>
+          </div>
+          <textarea id="prod-description" rows="4" placeholder="Short paragraph 1: Craftsmanship, texture, fit & style details.&#10;&#10;Short paragraph 2: Base material, plating durability & everyday wear occasions." class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"></textarea>
         </div>
 
         <div>
@@ -1674,6 +1884,134 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <input id="prod-tags" type="text" placeholder="waterproof, gift, everyday, gold" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
         </div>
 
+        <fieldset class="border border-[#d8c3a6] bg-[#fdfaf5] p-3.5 rounded-xl space-y-3">
+          <legend class="px-1 text-[10px] font-bold uppercase tracking-wider text-[#8d3f3d]">Google Shopping &amp; Merchant Center</legend>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <label for="prod-merchant-title" class="block text-xs font-bold text-gray-800">
+                Google Shopping Title <span class="font-normal text-gray-500">(max 150 chars · front-load key terms in first 70)</span>
+              </label>
+              <button
+                type="button"
+                id="build-merchant-title-btn"
+                class="cursor-pointer rounded-lg bg-[#8d3f3d] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#733230]"
+              >
+                Build Formula Title
+              </button>
+            </div>
+            <input
+              id="prod-merchant-title"
+              type="text"
+              maxlength="150"
+              placeholder="Satvastones Women's Olive Branch Adjustable Ring 18K Gold Plated 316L Stainless Steel"
+              class="w-full bg-white border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"
+            />
+            <div class="mt-1.5 rounded-lg border border-amber-200/80 bg-white px-3 py-2 text-[11px] space-y-1">
+              <p class="text-gray-600">
+                <strong class="text-gray-800">Title Formula:</strong>
+                <code>[Brand] + [Gender/Age Group] + [Product Type/Design] + [Key Material/Finish] + [Color/Size/Pattern]</code>
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                <span class="text-gray-600">Mobile (first 70 chars): <strong id="prod-title-mobile-preview" class="text-gray-900">—</strong></span>
+                <span id="prod-title-counter" class="font-mono font-bold text-gray-600">0 / 150</span>
+              </div>
+              <p id="prod-title-warnings" class="hidden text-[10px] font-semibold text-[#8d3f3d]"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="prod-brand" class="block text-xs font-bold text-gray-700 mb-1">Brand</label>
+              <input id="prod-brand" type="text" value="Satvastones" placeholder="Satvastones" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+            </div>
+            <div class="col-span-2">
+              <label for="prod-product-type" class="block text-xs font-bold text-gray-700 mb-1">Product Type <span class="font-normal text-gray-400">(multi-level)</span></label>
+              <input id="prod-product-type" type="text" list="gmc-product-types" placeholder="Jewelry > Rings > Adjustable Rings" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+              <datalist id="gmc-product-types">
+                <option value="Jewelry > Rings > Adjustable Rings"></option>
+                <option value="Jewelry > Rings > Statement Rings"></option>
+                <option value="Jewelry > Rings > Band Rings"></option>
+                <option value="Jewelry > Earrings > Stud Earrings"></option>
+                <option value="Jewelry > Earrings > Hoop Earrings"></option>
+                <option value="Jewelry > Earrings > Drop Earrings"></option>
+                <option value="Jewelry > Necklaces > Pendant Necklaces"></option>
+                <option value="Jewelry > Necklaces > Chain Necklaces"></option>
+                <option value="Jewelry > Bracelets > Charm &amp; Chain Bracelets"></option>
+                <option value="Jewelry > Bracelets > Cuff Bracelets"></option>
+                <option value="Jewelry > Bracelets > Bangle &amp; Kada Bracelets"></option>
+                <option value="Jewelry > Jewelry Sets > Mystery Jewelry Gift Jars"></option>
+                <option value="Jewelry > Jewelry Sets > Fashion Jewelry Sets"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="prod-color" class="block text-xs font-bold text-gray-700 mb-1">Color</label>
+              <input id="prod-color" type="text" placeholder="Gold" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+            </div>
+            <div>
+              <label for="prod-gender" class="block text-xs font-bold text-gray-700 mb-1">Gender</label>
+              <select id="prod-gender" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl">
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="unisex">Unisex</option>
+              </select>
+            </div>
+            <div>
+              <label for="prod-age-group" class="block text-xs font-bold text-gray-700 mb-1">Age Group</label>
+              <select id="prod-age-group" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl">
+                <option value="adult">Adult</option>
+                <option value="kids">Kids</option>
+                <option value="toddler">Toddler</option>
+                <option value="infant">Infant</option>
+              </select>
+            </div>
+            <div>
+              <label for="prod-condition" class="block text-xs font-bold text-gray-700 mb-1">Condition</label>
+              <select id="prod-condition" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs rounded-xl">
+                <option value="new">New</option>
+                <option value="refurbished">Refurbished</option>
+                <option value="used">Used</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="prod-gtin" class="block text-xs font-bold text-gray-700 mb-1">GTIN (UPC / EAN Barcode)</label>
+              <input id="prod-gtin" type="text" placeholder="Leave blank if private-label" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs font-mono rounded-xl" />
+            </div>
+            <div>
+              <label for="prod-mpn" class="block text-xs font-bold text-gray-700 mb-1">MPN <span class="font-normal text-gray-400">(defaults to SKU)</span></label>
+              <input id="prod-mpn" type="text" placeholder="Same as SKU if blank" class="w-full bg-white border border-gray-200 px-3 py-2 text-xs font-mono rounded-xl" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <label for="prod-highlights" class="block text-xs font-bold text-gray-800">
+                Product Highlights <span class="font-normal text-gray-500">(4–6 bullets, &lt;150 chars each, no repeated title phrases)</span>
+              </label>
+              <button
+                type="button"
+                id="suggest-highlights-btn"
+                class="cursor-pointer rounded-lg border border-[#8d3f3d]/30 bg-white px-2.5 py-1 text-[10px] font-bold text-[#8d3f3d] hover:bg-[#f4efe7]"
+              >
+                Suggest 5 Highlights
+              </button>
+            </div>
+            <textarea
+              id="prod-highlights"
+              rows="4"
+              placeholder="Vacuum PVD gold coating resists humidity, sweat, and everyday handwashing&#10;Nickel-free 316L steel base prevents green marks on sensitive fingers&#10;Open-back shank gently flexes for a comfortable adjustable fit&#10;Wipe clean with a soft dry cloth after workouts or monsoon wear"
+              class="w-full bg-white border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"
+            ></textarea>
+            <p id="prod-highlights-status" class="mt-1 text-[10px] text-gray-500">0 highlights · Target: 4–6 concise bullets under 150 chars</p>
+          </div>
+        </fieldset>
+
         <fieldset class="border border-gray-200 p-3.5 rounded-xl">
           <legend class="px-1 text-[10px] font-bold uppercase tracking-wider text-gray-500">Search engine preview</legend>
           <div class="space-y-3">
@@ -1706,8 +2044,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- ========================================== -->
   <!-- MODAL: ADD / EDIT COUPON                   -->
   <!-- ========================================== -->
-  <div id="coupon-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-200 space-y-5">
+  <div id="coupon-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div data-lenis-prevent class="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-200 space-y-5 max-h-[92vh] overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between border-b border-gray-100 pb-3">
         <h3 id="coupon-modal-title" class="text-base font-bold text-gray-900">Create New Coupon</h3>
         <button id="close-coupon-modal" class="text-gray-400 hover:text-black cursor-pointer">
@@ -1765,8 +2103,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- ========================================== -->
   <!-- MODAL: UPDATE FULFILLMENT & AWB            -->
   <!-- ========================================== -->
-  <div id="fulfillment-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-200 space-y-5">
+  <div id="fulfillment-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div data-lenis-prevent class="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-200 space-y-5 max-h-[92vh] overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between border-b border-gray-100 pb-3">
         <div>
           <h3 class="text-base font-bold text-gray-900">Update Order Fulfillment</h3>
@@ -1827,8 +2165,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- ========================================== -->
   <!-- MODAL: ADD / EDIT BLOG ARTICLE             -->
   <!-- ========================================== -->
-  <div id="blog-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-4xl p-6 sm:p-8 shadow-2xl border border-[#e5ded3] space-y-5 max-h-[92vh] overflow-y-auto">
+  <div id="blog-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div data-lenis-prevent class="bg-white w-full max-w-4xl p-6 sm:p-8 shadow-2xl border border-[#e5ded3] space-y-5 max-h-[92vh] overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between border-b border-[#e5ded3] pb-3">
         <div>
           <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Editorial Desk</p>
@@ -1994,6 +2332,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     removeDemoProducts,
     syncCouponsFromCloudflare,
     updateAdminCategory,
+    updateAdminCategoryAsync,
     toggleStackStudioProduct,
     updateCloudinaryConfig,
     getDamageClaims,
@@ -2016,6 +2355,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     type BlogPost
   } from '../../stores/blogStore';
   import { renderEditorialMarkdown } from '../../lib/markdown';
+  import {
+    buildOptimizedMerchantTitle,
+    inferGmcColor,
+    inferGmcProductType,
+    normalizeGmcAgeGroup,
+    normalizeGmcCondition,
+    normalizeGmcGender,
+    suggestProductHighlights,
+    validateMerchantTitle
+  } from '../../lib/merchant';
   import { openCloudinaryWidget, optimizeCloudinaryUrl, testCloudinaryConnection, uploadToCloudinaryDirect } from '../../utils/cloudinary';
   import {
     fetchAllOrdersFromCloudflare,
@@ -2246,7 +2595,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     renderGrowthManager();
 
     // Edge Sync from Cloudflare D1
-    syncSiteSettingsFromCloudflare().then(() => populateSettingsForm());
+    syncSiteSettingsFromCloudflare().then(() => {
+      populateSettingsForm();
+      renderCategories();
+    });
     syncProductsFromCloudflare().then(() => {
       renderProducts();
       hideSyncBanner();
@@ -2701,6 +3053,36 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   // Product Modal Handling
   const productModal = document.getElementById('product-modal');
+  const adminModalIds = ['product-modal', 'coupon-modal', 'fulfillment-modal', 'blog-modal'];
+  const syncAdminModalBodyLock = () => {
+    const anyOpen = adminModalIds.some((mid) => {
+      const el = document.getElementById(mid);
+      return Boolean(el && !el.classList.contains('hidden'));
+    });
+    document.body.style.overflow = anyOpen ? 'hidden' : '';
+  };
+  for (const mid of adminModalIds) {
+    const modalEl = document.getElementById(mid);
+    if (!modalEl) continue;
+    new MutationObserver(syncAdminModalBodyLock).observe(modalEl, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    modalEl.addEventListener('click', (ev) => {
+      if (ev.target === modalEl) {
+        modalEl.classList.add('hidden');
+      }
+    });
+  }
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    for (const mid of adminModalIds) {
+      const el = document.getElementById(mid);
+      if (el && !el.classList.contains('hidden')) {
+        el.classList.add('hidden');
+      }
+    }
+  });
   const productForm = document.getElementById('product-form');
   const prodModalTitle = document.getElementById('product-modal-title');
   const prodFormError = document.getElementById('prod-form-error');
@@ -2735,6 +3117,105 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const prodTagsInput = document.getElementById('prod-tags') as HTMLInputElement;
   const prodSeoTitleInput = document.getElementById('prod-seo-title') as HTMLInputElement;
   const prodSeoDescriptionInput = document.getElementById('prod-seo-description') as HTMLTextAreaElement;
+  const prodMerchantTitleInput = document.getElementById('prod-merchant-title') as HTMLInputElement;
+  const prodBrandInput = document.getElementById('prod-brand') as HTMLInputElement;
+  const prodProductTypeInput = document.getElementById('prod-product-type') as HTMLInputElement;
+  const prodColorInput = document.getElementById('prod-color') as HTMLInputElement;
+  const prodGenderInput = document.getElementById('prod-gender') as HTMLSelectElement;
+  const prodAgeGroupInput = document.getElementById('prod-age-group') as HTMLSelectElement;
+  const prodConditionInput = document.getElementById('prod-condition') as HTMLSelectElement;
+  const prodGtinInput = document.getElementById('prod-gtin') as HTMLInputElement;
+  const prodMpnInput = document.getElementById('prod-mpn') as HTMLInputElement;
+  const prodHighlightsInput = document.getElementById('prod-highlights') as HTMLTextAreaElement;
+  const prodDescCounter = document.getElementById('prod-desc-counter');
+  const prodTitleCounter = document.getElementById('prod-title-counter');
+  const prodTitleMobilePreview = document.getElementById('prod-title-mobile-preview');
+  const prodTitleWarnings = document.getElementById('prod-title-warnings');
+  const prodHighlightsStatus = document.getElementById('prod-highlights-status');
+  const buildMerchantTitleBtn = document.getElementById('build-merchant-title-btn');
+  const suggestHighlightsBtn = document.getElementById('suggest-highlights-btn');
+
+  function getGmcDraftSource() {
+    return {
+      name: prodNameInput?.value.trim() || '',
+      headline: prodHeadlineInput?.value.trim() || '',
+      description: prodDescriptionInput?.value.trim() || '',
+      category: prodCatInput?.value || 'rings',
+      material: prodMaterialInput?.value.trim() || '',
+      finish: prodFinishInput?.value.trim() || '',
+      dimensions: prodDimensionsInput?.value.trim() || '',
+      sku: prodSkuInput?.value.trim() || '',
+      brand: prodBrandInput?.value.trim() || 'Satvastones',
+      productType: prodProductTypeInput?.value.trim() || '',
+      color: prodColorInput?.value.trim() || '',
+      gender: prodGenderInput?.value || 'female',
+      ageGroup: prodAgeGroupInput?.value || 'adult',
+      condition: prodConditionInput?.value || 'new'
+    };
+  }
+
+  function updateMerchantCoachUI() {
+    const descLen = (prodDescriptionInput?.value || '').trim().length;
+    if (prodDescCounter) {
+      prodDescCounter.textContent = `${descLen} / 1000 chars${descLen > 0 && descLen < 500 ? ' (add more detail)' : descLen > 1000 ? ' (over 1,000)' : descLen >= 500 ? ' (ideal)' : ''}`;
+      prodDescCounter.className = `text-[10px] font-mono ${descLen >= 500 && descLen <= 1000 ? 'text-emerald-700 font-bold' : descLen > 1000 ? 'text-[#8d3f3d] font-bold' : 'text-gray-500'}`;
+    }
+
+    const titleVal = prodMerchantTitleInput?.value.trim() || '';
+    const titleCheck = validateMerchantTitle(titleVal);
+    if (prodTitleCounter) {
+      prodTitleCounter.textContent = `${titleCheck.length} / 150`;
+      prodTitleCounter.className = `font-mono font-bold ${titleCheck.ok ? 'text-emerald-700' : 'text-[#8d3f3d]'}`;
+    }
+    if (prodTitleMobilePreview) {
+      prodTitleMobilePreview.textContent = titleCheck.first70 || 'Type or click Build Formula Title above';
+    }
+    if (prodTitleWarnings) {
+      if (titleVal && titleCheck.warnings.length > 0) {
+        prodTitleWarnings.textContent = titleCheck.warnings.join(' · ');
+        prodTitleWarnings.classList.remove('hidden');
+      } else {
+        prodTitleWarnings.textContent = '';
+        prodTitleWarnings.classList.add('hidden');
+      }
+    }
+
+    const bullets = linesToArray(prodHighlightsInput?.value || '');
+    const overLen = bullets.filter((b) => b.length > 150).length;
+    if (prodHighlightsStatus) {
+      const notes: string[] = [`${bullets.length} / 6 bullets`];
+      if (bullets.length > 0 && bullets.length < 4) notes.push('add at least 4 bullets');
+      if (bullets.length > 6) notes.push('keep max 6 bullets');
+      if (overLen > 0) notes.push(`${overLen} over 150 chars`);
+      prodHighlightsStatus.textContent = notes.join(' · ');
+      prodHighlightsStatus.className = `mt-1 text-[10px] ${bullets.length >= 4 && bullets.length <= 6 && overLen === 0 ? 'text-emerald-700 font-semibold' : 'text-gray-500'}`;
+    }
+  }
+
+  prodDescriptionInput?.addEventListener('input', updateMerchantCoachUI);
+  prodMerchantTitleInput?.addEventListener('input', updateMerchantCoachUI);
+  prodHighlightsInput?.addEventListener('input', updateMerchantCoachUI);
+
+  buildMerchantTitleBtn?.addEventListener('click', () => {
+    const draft = getGmcDraftSource();
+    if (prodColorInput && !prodColorInput.value.trim()) prodColorInput.value = inferGmcColor(draft);
+    if (prodProductTypeInput && !prodProductTypeInput.value.trim()) {
+      prodProductTypeInput.value = inferGmcProductType(draft);
+    }
+    if (prodMerchantTitleInput) {
+      prodMerchantTitleInput.value = buildOptimizedMerchantTitle(getGmcDraftSource());
+    }
+    updateMerchantCoachUI();
+  });
+
+  suggestHighlightsBtn?.addEventListener('click', () => {
+    const draft = getGmcDraftSource();
+    const titleVal = prodMerchantTitleInput?.value.trim() || buildOptimizedMerchantTitle(draft);
+    if (prodHighlightsInput) {
+      prodHighlightsInput.value = suggestProductHighlights(draft, titleVal).join('\n');
+    }
+    updateMerchantCoachUI();
+  });
 
   const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80';
   const prodImgPreview = document.getElementById('prod-img-preview') as HTMLImageElement | null;
@@ -2911,6 +3392,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       prodTagsInput.value = (product.tags || []).join(', ');
       prodSeoTitleInput.value = product.seoTitle || '';
       prodSeoDescriptionInput.value = product.seoDescription || '';
+      if (prodBrandInput) prodBrandInput.value = product.brand || 'Satvastones';
+      if (prodProductTypeInput) prodProductTypeInput.value = product.productType || inferGmcProductType(product);
+      if (prodColorInput) prodColorInput.value = product.color || inferGmcColor(product);
+      if (prodGenderInput) prodGenderInput.value = normalizeGmcGender(product.gender, product);
+      if (prodAgeGroupInput) prodAgeGroupInput.value = normalizeGmcAgeGroup(product.ageGroup);
+      if (prodConditionInput) prodConditionInput.value = normalizeGmcCondition(product.condition);
+      if (prodGtinInput) prodGtinInput.value = product.gtin || '';
+      if (prodMpnInput) prodMpnInput.value = product.mpn || product.sku || '';
+      if (prodMerchantTitleInput) {
+        prodMerchantTitleInput.value = product.merchantTitle || buildOptimizedMerchantTitle(product);
+      }
+      if (prodHighlightsInput) {
+        const hl = Array.isArray(product.productHighlights) && product.productHighlights.length
+          ? product.productHighlights
+          : suggestProductHighlights(product, prodMerchantTitleInput?.value || '');
+        prodHighlightsInput.value = hl.join('\n');
+      }
     } else {
       if (prodModalTitle) prodModalTitle.textContent = 'Add New Product';
       prodIdInput.value = '';
@@ -2924,8 +3422,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       prodGstInput.value = '3';
       prodStockInput.checked = true;
       prodPublishedInput.checked = true;
+      if (prodBrandInput) prodBrandInput.value = 'Satvastones';
+      if (prodGenderInput) prodGenderInput.value = 'female';
+      if (prodAgeGroupInput) prodAgeGroupInput.value = 'adult';
+      if (prodConditionInput) prodConditionInput.value = 'new';
+      if (prodMerchantTitleInput) prodMerchantTitleInput.value = '';
+      if (prodHighlightsInput) prodHighlightsInput.value = '';
     }
     syncProductImagePreviews();
+    updateMerchantCoachUI();
     productModal.classList.remove('hidden');
   }
 
@@ -2982,11 +3487,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const image = allRealImages[0] || rawPrimary || DEFAULT_IMAGE;
     const gallery = allRealImages.slice(1);
 
+    const rawSku = prodSkuInput.value.trim().toUpperCase() || `SAT-${id.slice(-4).toUpperCase()}`;
+    const rawHighlights = linesToArray(prodHighlightsInput?.value || '')
+      .map((line) => line.slice(0, 150))
+      .slice(0, 6);
+    const rawBrand = prodBrandInput?.value.trim() || 'Satvastones';
+    const rawColor = prodColorInput?.value.trim() || inferGmcColor({
+      name,
+      headline: prodHeadlineInput.value.trim(),
+      description: prodDescriptionInput.value.trim(),
+      material: prodMaterialInput.value.trim(),
+      finish: prodFinishInput.value.trim()
+    });
+    const rawProductType = prodProductTypeInput?.value.trim() || inferGmcProductType({
+      name,
+      headline: prodHeadlineInput.value.trim(),
+      category: prodCatInput.value
+    });
+    const rawGender = normalizeGmcGender(prodGenderInput?.value, {
+      name,
+      headline: prodHeadlineInput.value.trim(),
+      description: prodDescriptionInput.value.trim()
+    });
+    const rawAgeGroup = normalizeGmcAgeGroup(prodAgeGroupInput?.value);
+    const rawCondition = normalizeGmcCondition(prodConditionInput?.value);
+    const rawMerchantTitle =
+      prodMerchantTitleInput?.value.trim().slice(0, 150) ||
+      buildOptimizedMerchantTitle({
+        name,
+        headline: prodHeadlineInput.value.trim(),
+        description: prodDescriptionInput.value.trim(),
+        category: prodCatInput.value,
+        material: prodMaterialInput.value.trim(),
+        finish: prodFinishInput.value.trim(),
+        brand: rawBrand,
+        color: rawColor,
+        gender: rawGender,
+        ageGroup: rawAgeGroup
+      });
+
     const prodData: AdminProduct = {
       id,
       name,
       slug,
-      sku: prodSkuInput.value.trim().toUpperCase() || `SAT-${id.slice(-4).toUpperCase()}`,
+      sku: rawSku,
       category: prodCatInput.value,
       collection: prodCollectionInput.value || 'everyday-luxury',
       pricePaise,
@@ -3014,7 +3558,26 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       gstRate: prodGstInput.value ? Number(prodGstInput.value) : undefined,
       tags: commaToArray(prodTagsInput.value),
       seoTitle: prodSeoTitleInput.value.trim() || undefined,
-      seoDescription: prodSeoDescriptionInput.value.trim() || undefined
+      seoDescription: prodSeoDescriptionInput.value.trim() || undefined,
+      brand: rawBrand,
+      productType: rawProductType,
+      color: rawColor,
+      gender: rawGender,
+      ageGroup: rawAgeGroup,
+      gtin: prodGtinInput?.value.trim() || undefined,
+      mpn: prodMpnInput?.value.trim() || rawSku,
+      condition: rawCondition,
+      merchantTitle: rawMerchantTitle,
+      productHighlights: rawHighlights.length
+        ? rawHighlights
+        : suggestProductHighlights({
+            name,
+            headline: prodHeadlineInput.value.trim(),
+            description: prodDescriptionInput.value.trim(),
+            category: prodCatInput.value,
+            dimensions: prodDimensionsInput.value.trim(),
+            color: rawColor
+          }, rawMerchantTitle)
     };
 
     // Preserve values that this form does not edit.
@@ -3434,87 +3997,162 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const container = document.getElementById('categories-cards-container');
     if (!container) return;
 
+    const coreSlugs = new Set([
+      'rings',
+      'bracelets',
+      'necklaces',
+      'earrings',
+      'bangles',
+      'gift-sets',
+      'jewellery-set',
+      'mystery-jewellery-jar'
+    ]);
+
     container.innerHTML = categories
-      .map(
-        (cat) => `
+      .map((cat) => {
+        const isCore = coreSlugs.has(cat.slug);
+        const typeBadge = isCore
+          ? '<span class="rounded bg-gray-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gray-600">Core</span>'
+          : '<span class="rounded bg-[#f4efe7] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8d3f3d]">SEO / Curated</span>';
+        const imgVal = escapeAdminHtml(cat.image || settings.categoryImages?.[cat.slug] || '');
+        return `
       <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4">
-        <div class="flex items-center justify-between border-b border-gray-200 pb-2.5">
-          <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#8d3f3d]"></span>
-            <h3 class="font-bold text-sm text-gray-900">${cat.name}</h3>
-            <span class="text-[10px] font-mono text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">/collections/${cat.slug}</span>
+            <h3 class="font-bold text-sm text-gray-900">${escapeAdminHtml(cat.name)}</h3>
+            ${typeBadge}
           </div>
+          <a href="/collections/${encodeURIComponent(cat.slug)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono text-[#8d3f3d] bg-white px-2 py-0.5 rounded border border-gray-200 hover:border-[#8d3f3d]">/collections/${escapeAdminHtml(cat.slug)} ↗</a>
         </div>
 
         <div class="space-y-3">
           <div>
             <label class="block text-[11px] font-bold text-gray-700 mb-1">Collection Title</label>
-            <input id="cat-name-${cat.slug}" type="text" value="${cat.name}" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
+            <input id="cat-name-${cat.slug}" type="text" value="${escapeAdminHtml(cat.name)}" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
           </div>
 
           <div>
             <label class="block text-[11px] font-bold text-gray-700 mb-1">Marketing Tagline</label>
-            <input id="cat-tagline-${cat.slug}" type="text" value="${cat.tagline || ''}" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
+            <input id="cat-tagline-${cat.slug}" type="text" value="${escapeAdminHtml(cat.tagline || '')}" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
           </div>
 
           <div>
             <label class="block text-[11px] font-bold text-gray-700 mb-1">SEO Description</label>
-            <textarea id="cat-desc-${cat.slug}" rows="2" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl leading-relaxed">${cat.description || ''}</textarea>
+            <textarea id="cat-desc-${cat.slug}" rows="2" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl leading-relaxed">${escapeAdminHtml(cat.description || '')}</textarea>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-gray-700 mb-1">Showcase Photography URL</label>
-            <div class="flex gap-2">
-              <input id="cat-image-${cat.slug}" type="url" value="${cat.image || ''}" class="w-full bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Hero &amp; Showcase Photography URL</label>
+            <div class="flex flex-wrap gap-2">
+              <input id="cat-image-${cat.slug}" data-cat-img-input="${cat.slug}" type="url" value="${imgVal}" class="min-w-0 flex-1 bg-white border border-gray-200 px-3 py-1.5 text-xs rounded-xl" />
+              <label class="shrink-0 bg-[#14110f] hover:bg-[#8d3f3d] text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors">
+                <span id="cat-file-label-${cat.slug}">Upload Photo</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="hidden cat-file-upload-input" data-slug="${cat.slug}" />
+              </label>
               <button
                 type="button"
                 class="cloudinary-upload-btn shrink-0 bg-[#f4efe7] hover:bg-[#f0e6d8] text-[#8d3f3d] border border-[#e5ded3] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
                 data-target="cat-image-${cat.slug}"
                 data-preview="cat-preview-${cat.slug}"
               >
-                <span>Upload</span>
+                <span>Cloudinary</span>
               </button>
             </div>
-            <div class="mt-2.5 flex items-center justify-between">
+            <div class="mt-2.5 flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
-                <img id="cat-preview-${cat.slug}" src="${cat.image || ''}" alt="${cat.name}" class="w-14 h-14 rounded-xl object-cover border border-gray-200" />
+                <img id="cat-preview-${cat.slug}" src="${imgVal}" alt="${escapeAdminHtml(cat.name)}" class="w-16 h-12 rounded-xl object-cover border border-gray-200 bg-white" />
                 <button
                   type="button"
                   class="save-category-btn bg-black hover:bg-gray-800 text-white px-4 py-1.5 rounded-xl text-xs font-bold uppercase transition-all cursor-pointer"
                   data-slug="${cat.slug}"
                 >
-                  Update Category
+                  Save Collection
                 </button>
               </div>
-              <span id="cat-feedback-${cat.slug}" class="text-xs font-bold text-emerald-700 hidden">Updated!</span>
+              <span id="cat-feedback-${cat.slug}" class="text-xs font-bold text-emerald-700 hidden">Saved to D1 ✓</span>
             </div>
           </div>
         </div>
       </div>
-    `
-      )
+    `;
+      })
       .join('');
 
-    // Wire Category Save Buttons
-    document.querySelectorAll('.save-category-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const slug = (e.currentTarget as HTMLElement).dataset.slug || '';
+    // Keep thumbnail previews live when typing/pasting URL
+    container.querySelectorAll<HTMLInputElement>('[data-cat-img-input]').forEach((input) => {
+      input.addEventListener('input', () => {
+        const slug = input.dataset.catImgInput || '';
+        const preview = document.getElementById(`cat-preview-${slug}`) as HTMLImageElement | null;
+        if (preview && input.value.trim()) preview.src = input.value.trim();
+      });
+    });
+
+    // Direct R2 upload (/api/upload) works immediately without requiring extra Cloudinary setup
+    container.querySelectorAll<HTMLInputElement>('.cat-file-upload-input').forEach((fileInput) => {
+      fileInput.addEventListener('change', async () => {
+        const slug = fileInput.dataset.slug || '';
+        const file = fileInput.files?.[0];
+        if (!file || !slug) return;
+        const label = document.getElementById(`cat-file-label-${slug}`);
+        if (label) label.textContent = 'Uploading...';
+        try {
+          const fd = new FormData();
+          fd.append('file', file);
+          const token = getSavedToken();
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            credentials: 'include',
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+            body: fd
+          });
+          const data = await res.json();
+          if (res.ok && data?.url) {
+            const urlInput = document.getElementById(`cat-image-${slug}`) as HTMLInputElement | null;
+            const preview = document.getElementById(`cat-preview-${slug}`) as HTMLImageElement | null;
+            if (urlInput) urlInput.value = data.url;
+            if (preview) preview.src = data.url;
+          } else {
+            alert(data?.error || 'Could not upload image.');
+          }
+        } catch {
+          alert('Network error while uploading image.');
+        } finally {
+          if (label) label.textContent = 'Upload Photo';
+          fileInput.value = '';
+        }
+      });
+    });
+
+    // Wire Category Save Buttons with D1 confirmation
+    container.querySelectorAll<HTMLButtonElement>('.save-category-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const slug = btn.dataset.slug || '';
         const nameInput = document.getElementById(`cat-name-${slug}`) as HTMLInputElement;
         const taglineInput = document.getElementById(`cat-tagline-${slug}`) as HTMLInputElement;
         const descInput = document.getElementById(`cat-desc-${slug}`) as HTMLTextAreaElement;
         const imgInput = document.getElementById(`cat-image-${slug}`) as HTMLInputElement;
         const feedback = document.getElementById(`cat-feedback-${slug}`);
 
-        updateAdminCategory(slug, {
+        const orig = btn.textContent || 'Save Collection';
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        const ok = await updateAdminCategoryAsync(slug, {
           name: nameInput?.value.trim(),
           tagline: taglineInput?.value.trim(),
           description: descInput?.value.trim(),
           image: imgInput?.value.trim()
         });
 
+        btn.disabled = false;
+        btn.textContent = orig;
+
         if (feedback) {
+          feedback.textContent = ok ? 'Saved to D1 ✓' : 'Saved locally (retry D1 sync)';
+          feedback.className = `text-xs font-bold ${ok ? 'text-emerald-700' : 'text-[#8d3f3d]'}`;
           feedback.classList.remove('hidden');
-          setTimeout(() => feedback.classList.add('hidden'), 2500);
+          setTimeout(() => feedback.classList.add('hidden'), 3000);
         }
       });
     });
@@ -4193,6 +4831,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         const featuredBadge = b.isFeatured
           ? '<span class="bg-[#14110f] text-[#e3c98d] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">Featured</span>'
           : '';
+        const sourceBadge = b.isBuiltIn
+          ? '<span class="border border-[#d8c3a6] bg-[#fdf8f0] text-[#8b837a] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider">Built-in</span>'
+          : '<span class="border border-sky-200 bg-sky-50 text-sky-800 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider">D1 Live</span>';
         const dateLabel = b.publishedAt
           ? new Date(b.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
           : '';
@@ -4208,6 +4849,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${statusBadge}
                   ${featuredBadge}
+                  ${sourceBadge}
                   <span class="text-[9.5px] uppercase tracking-[0.14em] text-[#8d3f3d]">${escapeBlogHtml(b.category)}</span>
                 </div>
                 <h3 class="font-display mt-2 text-lg leading-snug text-[#14110f]">${escapeBlogHtml(b.title)}</h3>
@@ -4221,8 +4863,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                     : `<span class="text-[10px] text-gray-400">Draft only</span>`
                 }
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-edit-blog="${escapeBlogHtml(b.id)}" class="edit-blog-btn cursor-pointer border border-[#e5ded3] px-2.5 py-1 text-[10px] font-semibold text-[#14110f] hover:border-[#14110f]">Edit</button>
-                  <button type="button" data-delete-blog="${escapeBlogHtml(b.id)}" data-delete-title="${escapeBlogHtml(b.title)}" class="delete-blog-btn cursor-pointer border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-700 hover:bg-red-600 hover:text-white">Delete</button>
+                  <button type="button" data-edit-blog="${escapeBlogHtml(b.id)}" class="edit-blog-btn cursor-pointer border border-[#e5ded3] px-2.5 py-1 text-[10px] font-semibold text-[#14110f] hover:border-[#14110f]">${b.isBuiltIn ? 'Edit / Cover' : 'Edit'}</button>
+                  ${
+                    b.isBuiltIn
+                      ? ''
+                      : `<button type="button" data-delete-blog="${escapeBlogHtml(b.id)}" data-delete-title="${escapeBlogHtml(b.title)}" data-is-override="${b.id.startsWith('guide-') ? '1' : '0'}" class="delete-blog-btn cursor-pointer border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-700 hover:bg-red-600 hover:text-white">${b.id.startsWith('guide-') ? 'Revert' : 'Delete'}</button>`
+                  }
                 </div>
               </div>
             </div>
@@ -4242,8 +4888,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       btn.addEventListener('click', async () => {
         const id = btn.dataset.deleteBlog;
         const title = btn.dataset.deleteTitle || 'this article';
+        const isOverride = btn.dataset.isOverride === '1';
         if (!id) return;
-        if (!confirm(`Delete "${title}"? This will also remove it from /journal and /sitemap.xml.`)) return;
+        const msg = isOverride
+          ? `Revert "${title}" back to its original built-in template?`
+          : `Delete "${title}"? This will also remove it from /journal and /sitemap.xml.`;
+        if (!confirm(msg)) return;
         const res = await deleteAdminBlog(id);
         if (!res.ok) {
           alert(res.error || 'Could not delete article.');
@@ -4349,7 +4999,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         } catch {}
 
         const waAction = lead.promoConsent
-          ? `<a href="https://wa.me/91${encodeURIComponent(lead.whatsappNumber)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#2f7d5a] underline underline-offset-2 hover:text-[#14110f]">WhatsApp ↗</a>`
+          ? `<button type="button" data-wa-aisensy="${escapeAdminHtml(lead.id)}" class="cursor-pointer border border-[#cfe3d6] bg-[#f0f7f2] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#2f7d5a] transition-colors hover:bg-[#2f7d5a] hover:text-white">AiSensy ▶</button>
+             <a href="https://wa.me/91${encodeURIComponent(lead.whatsappNumber)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#2f7d5a] underline underline-offset-2 hover:text-[#14110f]">WA ↗</a>`
           : `<span class="text-[10px] text-[#9a938b]">Promo Blocked</span>`;
 
         return `
@@ -4377,6 +5028,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         `;
       })
       .join('');
+
+    tbody.querySelectorAll<HTMLButtonElement>('[data-wa-aisensy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const leadId = btn.dataset.waAisensy;
+        const token = getSavedToken();
+        if (!leadId || !token) return;
+        const feedbackEl = document.getElementById('wa-leads-feedback');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/growth-agent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            credentials: 'include',
+            body: JSON.stringify({ action: 'send_lead_campaign', leadId, automationKey: 'welcomeOffer' })
+          });
+          const data = await res.json();
+          if (feedbackEl) {
+            const ok = Boolean(data?.success);
+            feedbackEl.className = ok
+              ? 'border-l-2 border-[#2f7d5a] bg-[#f0f7f2] px-4 py-2.5 text-[11.5px] text-[#2f7d5a]'
+              : 'border-l-2 border-[#8d3f3d] bg-[#f8eeee] px-4 py-2.5 text-[11.5px] text-[#8d3f3d]';
+            feedbackEl.textContent = ok
+              ? `AiSensy campaign sent (${data.result?.campaignName || 'welcomeOffer'} · ${data.result?.status || 'SENT'}).`
+              : `AiSensy send failed: ${data.result?.error || data.error || 'Check AiSensy API Key & Welcome Offer campaign name in Analytics & AI Manager.'}`;
+            feedbackEl.classList.remove('hidden');
+          }
+        } catch {
+          if (feedbackEl) {
+            feedbackEl.className = 'border-l-2 border-[#8d3f3d] bg-[#f8eeee] px-4 py-2.5 text-[11.5px] text-[#8d3f3d]';
+            feedbackEl.textContent = 'Network error sending AiSensy campaign.';
+            feedbackEl.classList.remove('hidden');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'AiSensy ▶';
+        }
+      });
+    });
 
     tbody.querySelectorAll<HTMLButtonElement>('[data-wa-toggle]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -4482,6 +5172,94 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const growthReportBtn = document.getElementById('growth-send-report-btn') as HTMLButtonElement | null;
   const growthFeedback = document.getElementById('growth-action-feedback');
   const growthConfigForm = document.getElementById('growth-config-form') as HTMLFormElement | null;
+  const gcWaProviderSelect = document.getElementById('gc-wa-provider') as HTMLSelectElement | null;
+
+  function syncWhatsappProviderPanels(apiKeySaved?: boolean) {
+    const provider = gcWaProviderSelect?.value || 'aisensy';
+    const panelMap: Record<string, string> = {
+      aisensy: 'gc-provider-aisensy',
+      copilot: 'gc-provider-copilot',
+      meta: 'gc-provider-meta',
+      waha: 'gc-provider-waha',
+      webhook: 'gc-provider-webhook'
+    };
+    Object.entries(panelMap).forEach(([key, id]) => {
+      document.getElementById(id)?.classList.toggle('hidden', key !== provider);
+    });
+    document.getElementById('gc-aisensy-campaigns-section')?.classList.toggle('hidden', provider !== 'aisensy');
+    document.getElementById('gc-test-wa-campaign')?.classList.toggle('hidden', provider !== 'aisensy');
+
+    const badge = document.getElementById('gc-aisensy-status-badge');
+    const keyInput = document.getElementById('gc-aisensy-key') as HTMLInputElement | null;
+    const keyHint = document.getElementById('gc-aisensy-key-hint');
+    const hasKey = apiKeySaved !== undefined ? apiKeySaved : Boolean(keyInput?.value?.trim());
+
+    if (badge) {
+      if (provider === 'aisensy' && hasKey) {
+        badge.textContent = 'AiSensy Live · Key Saved';
+        badge.className = 'border border-[#cfe3d6] bg-[#f0f7f2] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#2f7d5a]';
+      } else if (provider === 'aisensy') {
+        badge.textContent = 'AiSensy · Paste API Key';
+        badge.className = 'border border-[#e6d6bb] bg-[#faf3e6] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#8a5314]';
+      } else {
+        badge.textContent = `Active Provider: ${provider.toUpperCase()}`;
+        badge.className = 'border border-[#e5ded3] bg-[#f4efe7] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#6f675f]';
+      }
+    }
+    if (keyHint && apiKeySaved !== undefined) {
+      keyHint.textContent = apiKeySaved
+        ? 'API Key saved securely in Cloudflare D1 — leave masked (••••••••) to keep current key, or paste a new key to rotate.'
+        : 'Copy from AiSensy Dashboard → Manage → API Key, then click Save below.';
+    }
+  }
+
+  gcWaProviderSelect?.addEventListener('change', () => syncWhatsappProviderPanels());
+
+  document.getElementById('gc-aisensy-key-toggle')?.addEventListener('click', () => {
+    const input = document.getElementById('gc-aisensy-key') as HTMLInputElement | null;
+    const btn = document.getElementById('gc-aisensy-key-toggle');
+    if (!input || !btn) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+  });
+
+  function readAisensyCampaignsFromForm() {
+    const gv = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value?.trim() || '';
+    const gc = (id: string) => Boolean((document.getElementById(id) as HTMLInputElement | null)?.checked);
+    return {
+      cartRecovery: {
+        enabled: gc('gc-ai-cart-enabled'),
+        campaignName: gv('gc-ai-cart-name') || 'satva_cart_recovery',
+        paramMapping: gv('gc-ai-cart-params'),
+        mediaUrl: gv('gc-ai-cart-media')
+      },
+      welcomeOffer: {
+        enabled: gc('gc-ai-welcome-enabled'),
+        campaignName: gv('gc-ai-welcome-name') || 'satva_welcome_offer',
+        paramMapping: gv('gc-ai-welcome-params'),
+        mediaUrl: gv('gc-ai-welcome-media')
+      },
+      browseRecovery: {
+        enabled: gc('gc-ai-browse-enabled'),
+        campaignName: gv('gc-ai-browse-name') || 'satva_browse_recovery',
+        paramMapping: gv('gc-ai-browse-params'),
+        mediaUrl: gv('gc-ai-browse-media')
+      },
+      orderConfirmed: {
+        enabled: gc('gc-ai-order-enabled'),
+        campaignName: gv('gc-ai-order-name') || 'satva_order_confirmed',
+        paramMapping: gv('gc-ai-order-params'),
+        mediaUrl: gv('gc-ai-order-media')
+      },
+      orderShipped: {
+        enabled: gc('gc-ai-shipped-enabled'),
+        campaignName: gv('gc-ai-shipped-name') || 'satva_order_shipped',
+        paramMapping: gv('gc-ai-shipped-params'),
+        mediaUrl: gv('gc-ai-shipped-media')
+      }
+    };
+  }
 
   function showGrowthFeedback(msg: string, isError = false) {
     if (!growthFeedback) return;
@@ -4518,8 +5296,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         const el = document.getElementById(id) as HTMLInputElement | null;
         if (el) el.checked = Boolean(v);
       };
+      const ac = cfg.aisensyCampaigns || {};
       setChk('gc-enabled', cfg.enabled !== false);
-      setVal('gc-wa-provider', cfg.whatsappProvider || 'copilot');
+      setVal('gc-wa-provider', cfg.whatsappProvider || 'aisensy');
+      setVal('gc-aisensy-key', cfg.aisensyApiKey || '');
+      setVal('gc-aisensy-source', cfg.aisensySource || 'satvastones-store');
+      setVal('gc-exit-coupon', cfg.exitOfferCouponCode || 'STAY10');
+
+      setChk('gc-ai-cart-enabled', ac.cartRecovery?.enabled !== false);
+      setVal('gc-ai-cart-name', ac.cartRecovery?.campaignName || cfg.aisensyCampaignName || 'satva_cart_recovery');
+      setVal('gc-ai-cart-params', ac.cartRecovery?.paramMapping ?? 'name, item, total, coupon');
+      setVal('gc-ai-cart-media', ac.cartRecovery?.mediaUrl || '');
+
+      setChk('gc-ai-welcome-enabled', Boolean(ac.welcomeOffer?.enabled));
+      setVal('gc-ai-welcome-name', ac.welcomeOffer?.campaignName || 'satva_welcome_offer');
+      setVal('gc-ai-welcome-params', ac.welcomeOffer?.paramMapping ?? 'name, coupon');
+      setVal('gc-ai-welcome-media', ac.welcomeOffer?.mediaUrl || '');
+
+      setChk('gc-ai-browse-enabled', Boolean(ac.browseRecovery?.enabled));
+      setVal('gc-ai-browse-name', ac.browseRecovery?.campaignName || 'satva_browse_recovery');
+      setVal('gc-ai-browse-params', ac.browseRecovery?.paramMapping ?? 'name, item, coupon');
+      setVal('gc-ai-browse-media', ac.browseRecovery?.mediaUrl || '');
+
+      setChk('gc-ai-order-enabled', Boolean(ac.orderConfirmed?.enabled));
+      setVal('gc-ai-order-name', ac.orderConfirmed?.campaignName || 'satva_order_confirmed');
+      setVal('gc-ai-order-params', ac.orderConfirmed?.paramMapping ?? 'name, orderNumber, total, item');
+      setVal('gc-ai-order-media', ac.orderConfirmed?.mediaUrl || '');
+
+      setChk('gc-ai-shipped-enabled', Boolean(ac.orderShipped?.enabled));
+      setVal('gc-ai-shipped-name', ac.orderShipped?.campaignName || 'satva_order_shipped');
+      setVal('gc-ai-shipped-params', ac.orderShipped?.paramMapping ?? 'name, orderNumber, courier, trackingNumber');
+      setVal('gc-ai-shipped-media', ac.orderShipped?.mediaUrl || '');
+
       setVal('gc-meta-phone-id', cfg.metaPhoneNumberId || '');
       setVal('gc-meta-token', cfg.metaAccessToken || '');
       setVal('gc-meta-template', cfg.metaTemplateName || 'hello_world');
@@ -4540,6 +5348,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       setChk('gc-urgent-enabled', cfg.ownerUrgentAlertsEnabled !== false);
       setChk('gc-daily-enabled', cfg.dailyReportEnabled !== false);
       setChk('gc-quiet-hours', cfg.quietHoursEnabled !== false);
+
+      syncWhatsappProviderPanels(Boolean(cfg.aisensyApiKeySet));
 
       // Counts & Badges
       const abandonedCount = Array.isArray(a.abandonedCarts) ? a.abandonedCarts.length : 0;
@@ -4829,6 +5639,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     if (!token) return;
     const getVal = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement)?.value || '';
     const getChk = (id: string) => Boolean((document.getElementById(id) as HTMLInputElement)?.checked);
+    const aisensyCampaigns = readAisensyCampaignsFromForm();
 
     try {
       const res = await fetch('/api/growth-agent', {
@@ -4838,6 +5649,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         body: JSON.stringify({
           enabled: getChk('gc-enabled'),
           whatsappProvider: getVal('gc-wa-provider'),
+          aisensyApiKey: getVal('gc-aisensy-key'),
+          aisensyCampaignName: aisensyCampaigns.cartRecovery.campaignName,
+          aisensySource: getVal('gc-aisensy-source') || 'satvastones-store',
+          aisensyCampaigns,
+          exitOfferCouponCode: getVal('gc-exit-coupon') || 'STAY10',
           metaPhoneNumberId: getVal('gc-meta-phone-id'),
           metaAccessToken: getVal('gc-meta-token'),
           metaTemplateName: getVal('gc-meta-template'),
@@ -4862,6 +5678,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       });
       const data = await res.json();
       showGrowthFeedback(data.success ? data.message : data.error || 'Failed to save.', !data.success);
+      if (data.success && data.config) {
+        const keyEl = document.getElementById('gc-aisensy-key') as HTMLInputElement | null;
+        if (keyEl && data.config.aisensyApiKey) keyEl.value = data.config.aisensyApiKey;
+        syncWhatsappProviderPanels(Boolean(data.config.aisensyApiKeySet));
+      }
     } catch {
       showGrowthFeedback('Network error saving agent settings.', true);
     }
@@ -4870,24 +5691,70 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   document.getElementById('gc-test-wa-btn')?.addEventListener('click', async () => {
     const token = getSavedToken();
     const phone = (document.getElementById('gc-test-wa-phone') as HTMLInputElement)?.value.trim();
+    const testBtn = document.getElementById('gc-test-wa-btn') as HTMLButtonElement | null;
     if (!token || !phone) {
       showGrowthFeedback('Enter a 10-digit WhatsApp number to test.', true);
       return;
     }
-    const res = await fetch('/api/growth-agent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      credentials: 'include',
-      body: JSON.stringify({ action: 'test_whatsapp', phone })
-    });
-    const data = await res.json();
-    showGrowthFeedback(
-      data.success
-        ? `WhatsApp test status: ${data.result?.status}`
-        : `WhatsApp test failed: ${data.result?.error || data.error}`,
-      !data.success
-    );
-    await renderGrowthManager();
+
+    const provider = (document.getElementById('gc-wa-provider') as HTMLSelectElement | null)?.value || 'aisensy';
+    const automationKey =
+      ((document.getElementById('gc-test-wa-campaign') as HTMLSelectElement | null)?.value as
+        | 'cartRecovery'
+        | 'welcomeOffer'
+        | 'browseRecovery'
+        | 'orderConfirmed'
+        | 'orderShipped') || 'cartRecovery';
+    const campaigns = readAisensyCampaignsFromForm();
+    const selectedRule = campaigns[automationKey];
+    const currentKeyVal = (document.getElementById('gc-aisensy-key') as HTMLInputElement | null)?.value.trim() || '';
+
+    if (testBtn) {
+      testBtn.disabled = true;
+      testBtn.textContent = 'Sending…';
+    }
+    try {
+      const payload: Record<string, any> = {
+        action: 'test_whatsapp',
+        phone,
+        whatsappProvider: provider,
+        automationKey
+      };
+      if (provider === 'aisensy') {
+        payload.campaignName = selectedRule.campaignName;
+        payload.paramMapping = selectedRule.paramMapping;
+        payload.mediaUrl = selectedRule.mediaUrl;
+        if (currentKeyVal && currentKeyVal !== '••••••••') {
+          payload.apiKey = currentKeyVal;
+        }
+      }
+      const res = await fetch('/api/growth-agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const paramsSummary =
+        Array.isArray(data.result?.templateParams) && data.result.templateParams.length
+          ? ` · Params: [${data.result.templateParams.join(', ')}]`
+          : '';
+      const campSummary = data.result?.campaignName ? ` · Campaign: ${data.result.campaignName}` : '';
+      showGrowthFeedback(
+        data.success
+          ? `WhatsApp test ${data.result?.status || 'SENT'}${campSummary}${paramsSummary}`
+          : `WhatsApp test failed: ${data.result?.error || data.error}`,
+        !data.success
+      );
+      await renderGrowthManager();
+    } catch {
+      showGrowthFeedback('Network error running WhatsApp test.', true);
+    } finally {
+      if (testBtn) {
+        testBtn.disabled = false;
+        testBtn.textContent = 'Test Ping';
+      }
+    }
   });
 
   document.getElementById('gc-test-email-btn')?.addEventListener('click', async () => {

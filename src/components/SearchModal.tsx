@@ -3,7 +3,40 @@ import { formatPrice } from '../data/products';
 import { ensureCatalog } from '../stores/catalogStore';
 import type { Product } from '../types/ecommerce';
 
-const POPULAR = ['Waterproof necklace', 'Snake chain', 'Croissant ring', 'Kada bangle', 'Baroque pearl', 'Gift set'];
+const POPULAR = ['₹99 rings', 'Mystery jar', 'Korean earrings', 'Heart', 'Floral', 'Bracelet'];
+
+function normalizeSearchQuery(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/jewelry/g, 'jewellery')
+    .replace(/₹/g, '')
+    .trim();
+}
+
+function matchesSearchQuery(p: Product, q: string): boolean {
+  const norm = normalizeSearchQuery(q);
+  if (!norm) return false;
+  if (norm === '99' || norm === '99 rings' || norm.includes('under 100') || norm.includes('below 100')) {
+    if (norm.includes('ring') && p.category !== 'rings') return false;
+    return p.pricePaise <= 10000;
+  }
+  if (norm.includes('under 200') || norm.includes('below 200')) {
+    return p.pricePaise <= 20000;
+  }
+  if (norm.includes('under 250') || norm.includes('below 250')) {
+    return p.pricePaise <= 25000;
+  }
+  if (norm.includes('under 500') || norm.includes('below 500') || norm === 'gift') {
+    return p.pricePaise <= 59900;
+  }
+
+  const hay = `${p.name} ${p.category} ${p.sku} ${p.material} ${p.headline || ''} ${p.slug}`
+    .toLowerCase()
+    .replace(/jewelry/g, 'jewellery')
+    .replace(/cuff/g, 'cuff bangle bracelet');
+  const tokens = norm.split(/\s+/).filter(Boolean);
+  return tokens.every((tok) => hay.includes(tok));
+}
 
 export default function SearchModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -89,20 +122,13 @@ export default function SearchModal() {
   }, [isOpen]);
 
   useEffect(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     if (!q) {
       setResults([]);
       return;
     }
 
-    const filtered = catalog.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
-        p.material.toLowerCase().includes(q) ||
-        p.headline.toLowerCase().includes(q)
-    );
+    const filtered = catalog.filter((p) => matchesSearchQuery(p, q));
     setResults(filtered.slice(0, 8));
   }, [query, catalog]);
 
@@ -118,13 +144,13 @@ export default function SearchModal() {
     >
       <div
         ref={panelRef}
-        className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden border border-[#e5ded3] bg-[#fbf9f5] shadow-2xl"
+        className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#e6e6e6] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search header */}
-        <div className="flex items-center gap-3 border-b border-[#e5ded3] bg-white px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-3 border-b border-[#e6e6e6] bg-white px-4 py-3.5 sm:px-5">
           <svg
-            className="h-4 w-4 shrink-0 text-[#c5a059]"
+            className="h-4 w-4 shrink-0 text-[#4a090c]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -140,12 +166,12 @@ export default function SearchModal() {
             aria-label="Search jewellery collections"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-[13.5px] text-[#14110f] placeholder:text-[#9a938b] focus:outline-none"
+            className="w-full bg-transparent text-[14px] text-[#121212] placeholder:text-[#8c8c8c] focus:outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="cursor-pointer px-1 text-[11px] uppercase tracking-[0.1em] text-[#8a8279] transition-colors hover:text-[#14110f]"
+              className="cursor-pointer px-1 text-[11px] font-medium text-[#666666] transition-colors hover:text-[#121212]"
               aria-label="Clear search"
             >
               Clear
@@ -154,7 +180,7 @@ export default function SearchModal() {
           <button
             onClick={() => setIsOpen(false)}
             aria-label="Close search"
-            className="shrink-0 cursor-pointer border border-[#e5ded3] bg-[#fbf9f5] px-2 py-1 text-[9px] uppercase tracking-[0.12em] text-[#6f675f] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+            className="shrink-0 cursor-pointer rounded-md border border-[#e6e6e6] bg-[#faf7f4] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
           >
             Esc
           </button>
@@ -162,14 +188,14 @@ export default function SearchModal() {
 
         {/* Suggestions */}
         {!query && (
-          <div className="border-b border-[#e5ded3] bg-[#f4efe7] px-4 py-4 sm:px-5">
-            <span className="mb-2.5 block text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">Popular searches</span>
+          <div className="border-b border-[#e6e6e6] bg-[#faf7f4] px-4 py-4 sm:px-5">
+            <span className="mb-2.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Popular searches</span>
             <div className="flex flex-wrap gap-2">
               {POPULAR.map((tag) => (
                 <button
                   key={tag}
                   onClick={() => setQuery(tag)}
-                  className="cursor-pointer border border-[#ded5c7] bg-[#fbf9f5] px-3 py-1.5 text-[10.5px] text-[#4a443f] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+                  className="cursor-pointer rounded-full border border-[#e6e6e6] bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
                 >
                   {tag}
                 </button>
@@ -179,52 +205,52 @@ export default function SearchModal() {
         )}
 
         {/* Results */}
-        <div className="flex-1 overflow-y-auto">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain">
           {query && results.length === 0 ? (
             <div className="px-5 py-14 text-center">
-              <p className="font-display text-[1.3rem] text-[#14110f]">Nothing matched “{query}”.</p>
-              <p className="mx-auto mt-1.5 max-w-xs text-[11.5px] leading-relaxed text-[#6f675f]">
-                Try a category like necklace, ring or bangle — or browse the full collection.
+              <p className="font-display text-[22px] text-[#121212]">Nothing matched “{query}”.</p>
+              <p className="mx-auto mt-1.5 max-w-xs text-[12.5px] leading-relaxed text-[#555555]">
+                Try a category like necklace, ring, or bangle, or browse all pieces.
               </p>
               <a
                 href="/shop"
                 onClick={() => setIsOpen(false)}
-                className="mt-5 inline-flex items-center gap-2 bg-[#14110f] px-5 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8]"
+                className="mt-5 inline-flex h-10 items-center rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white"
               >
-                Shop all pieces <span aria-hidden="true">→</span>
+                Shop All Pieces
               </a>
             </div>
           ) : (
-            <ul className="divide-y divide-[#e5ded3]">
+            <ul className="divide-y divide-[#ececec]">
               {results.map((product) => (
                 <li key={product.id}>
                   <a
                     href={`/products/${product.slug}`}
                     onClick={() => setIsOpen(false)}
-                    className="group flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[#f4efe7] sm:px-5"
+                    className="group flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[#faf7f4] sm:px-5"
                   >
                     <img
                       src={product.images[0]?.url}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="h-16 w-[3.25rem] shrink-0 border border-[#e5ded3] bg-[#f1ece3] object-cover"
+                      className="h-16 w-[3.25rem] shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[8.5px] uppercase tracking-[0.16em] text-[#8a8279]">
+                      <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#666666]">
                         {product.category}
                       </span>
-                      <h4 className="mt-0.5 truncate text-[12.5px] text-[#14110f] transition-colors group-hover:text-[#8d3f3d]">
+                      <h4 className="mt-0.5 truncate text-[13px] font-semibold text-[#121212] transition-colors group-hover:text-[#4a090c]">
                         {product.name}
                       </h4>
-                      <p className="mt-0.5 truncate text-[10.5px] text-[#8a8279]">{product.material}</p>
+                      <p className="mt-0.5 truncate text-[11.5px] text-[#666666]">{product.material}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <span className="text-[12.5px] font-medium text-[#14110f]">
+                      <span className="text-[13px] font-semibold text-[#121212]">
                         {formatPrice(product.pricePaise)}
                       </span>
                       {product.compareAtPricePaise && (
-                        <span className="block text-[10px] text-[#9a938b] line-through">
+                        <span className="block text-[11px] text-[#8c8c8c] line-through">
                           {formatPrice(product.compareAtPricePaise)}
                         </span>
                       )}
@@ -237,11 +263,8 @@ export default function SearchModal() {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#e5ded3] bg-[#f4efe7] px-4 py-3 text-[9px] uppercase tracking-[0.12em] text-[#6f675f] sm:px-5">
-          <span className="flex items-center gap-1.5">
-            <span className="text-[#c5a059]" aria-hidden="true">✦</span>
-            Free express delivery over ₹499
-          </span>
+        <div className="flex items-center justify-between gap-3 border-t border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#555555] sm:px-5">
+          <span>Free express delivery over ₹499</span>
           <span className="hidden sm:inline">Dispatched from Vapi</span>
         </div>
       </div>

@@ -229,6 +229,47 @@ export function devApi() {
         store.consent ||= [];
         store.privacyRequests ||= [];
         store.blogs ||= [];
+        store.whatsappLeads ||= [];
+        store.funnelEvents ||= [];
+        store.abandonedCarts ||= [];
+        store.outreachLogs ||= [];
+        store.growthConfig ||= {
+          enabled: true,
+          whatsappProvider: 'aisensy',
+          aisensyApiKey: '',
+          aisensyCampaignName: 'satva_cart_recovery',
+          aisensySource: 'satvastones-store',
+          aisensyCampaigns: {
+            cartRecovery: { enabled: true, campaignName: 'satva_cart_recovery', paramMapping: 'name, item, total, coupon', mediaUrl: '' },
+            welcomeOffer: { enabled: false, campaignName: 'satva_welcome_offer', paramMapping: 'name, coupon', mediaUrl: '' },
+            browseRecovery: { enabled: false, campaignName: 'satva_browse_recovery', paramMapping: 'name, item, coupon', mediaUrl: '' },
+            orderConfirmed: { enabled: false, campaignName: 'satva_order_confirmed', paramMapping: 'name, orderNumber, total, item', mediaUrl: '' },
+            orderShipped: { enabled: false, campaignName: 'satva_order_shipped', paramMapping: 'name, orderNumber, courier, trackingNumber', mediaUrl: '' }
+          },
+          metaPhoneNumberId: '',
+          metaAccessToken: '',
+          metaTemplateName: 'hello_world',
+          metaTemplateLang: 'en_US',
+          metaWebhookVerifyToken: 'satvastones_wa_verify_2026',
+          wahaBaseUrl: '',
+          wahaApiKey: '',
+          wahaSession: 'default',
+          webhookUrl: '',
+          webhookSecret: '',
+          emailProvider: 'off',
+          emailApiKey: '',
+          emailFrom: 'Satvastones Jewellery <hello@satvastones.in>',
+          ownerEmail: 'support@satvastones.in',
+          ownerUrgentAlertsEnabled: true,
+          urgentCartThresholdPaise: 79900,
+          dailyReportEnabled: true,
+          dailyReportHourIst: 21,
+          maxDailyWhatsapp: 30,
+          quietHoursEnabled: true,
+          checkoutAbandonDelayMins: 12,
+          exitOfferCouponCode: 'STAY10',
+          lastDailyReportDateIst: ''
+        };
         return store;
       }
 
@@ -699,6 +740,226 @@ export function devApi() {
               await fs.mkdir(dir, { recursive: true });
               await fs.writeFile(path.join(dir, key), payload);
               return send(json(201, { success: true, key, url: `/uploads/${key}` }));
+            }
+          }
+
+          // ---- Funnel events (dev) -----------------------------------------
+          if (route === '/api/funnel-events' && method === 'POST') {
+            const ev = parseJsonBody(bodyText);
+            db.funnelEvents.unshift({
+              id: `ev-${Date.now()}`,
+              sessionId: String(ev.sessionId || 'dev-session').slice(0, 10),
+              contact: ev.email || ev.whatsappNumber || 'Guest visitor',
+              eventType: String(ev.eventType || 'page_view'),
+              pagePath: String(ev.pagePath || '/'),
+              productName: String(ev.productName || ''),
+              valuePaise: Number(ev.valuePaise) || 0,
+              createdAt: new Date().toISOString()
+            });
+            db.funnelEvents = db.funnelEvents.slice(0, 200);
+            await persist();
+            return send(json(200, { success: true }));
+          }
+
+          // ---- WhatsApp leads (dev) ----------------------------------------
+          if (route === '/api/whatsapp-leads') {
+            if (method === 'GET') {
+              if (url.searchParams.get('me') === '1') {
+                return send(json(200, { success: true, authenticated: false, lead: null }));
+              }
+              if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
+              const leads = db.whatsappLeads || [];
+              return send(json(200, {
+                success: true,
+                leads,
+                stats: {
+                  total: leads.length,
+                  consented: leads.filter((l) => l.promoConsent).length,
+                  declined: leads.filter((l) => !l.promoConsent).length,
+                  redeemed: leads.filter((l) => l.firstOrderUsed).length
+                }
+              }));
+            }
+            if (method === 'PUT') {
+              if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
+              const body = parseJsonBody(bodyText);
+              const lead = (db.whatsappLeads || []).find((l) => l.id === body.id);
+              if (lead) {
+                lead.promoConsent = Boolean(body.promoConsent);
+                lead.consentTimestampUtc = new Date().toISOString();
+                await persist();
+              }
+              return send(json(200, { success: true }));
+            }
+            if (method === 'DELETE') {
+              if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
+              const id = url.searchParams.get('id');
+              db.whatsappLeads = (db.whatsappLeads || []).filter((l) => l.id !== id);
+              await persist();
+              return send(json(200, { success: true }));
+            }
+          }
+
+          // ---- Growth Agent & AiSensy config/test (dev) --------------------
+          if (route === '/api/growth-agent') {
+            if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
+            const maskConfig = (cfg) => ({
+              ...cfg,
+              aisensyApiKeySet: Boolean(cfg.aisensyApiKey),
+              metaAccessTokenSet: Boolean(cfg.metaAccessToken),
+              wahaApiKeySet: Boolean(cfg.wahaApiKey),
+              webhookSecretSet: Boolean(cfg.webhookSecret),
+              emailApiKeySet: Boolean(cfg.emailApiKey),
+              aisensyApiKey: cfg.aisensyApiKey ? '••••••••' : '',
+              metaAccessToken: cfg.metaAccessToken ? '••••••••' : '',
+              wahaApiKey: cfg.wahaApiKey ? '••••••••' : '',
+              webhookSecret: cfg.webhookSecret ? '••••••••' : '',
+              emailApiKey: cfg.emailApiKey ? '••••••••' : ''
+            });
+            if (method === 'GET') {
+              const events = db.funnelEvents || [];
+              const logs = db.outreachLogs || [];
+              const stats = logs.reduce((acc, o) => {
+                acc[o.status] = (acc[o.status] || 0) + 1;
+                return acc;
+              }, {});
+              return send(json(200, {
+                success: true,
+                config: maskConfig(db.growthConfig),
+                analytics: {
+                  days: Number(url.searchParams.get('days')) || 7,
+                  funnel: {
+                    pageViews: events.filter((e) => e.eventType === 'page_view').length,
+                    productViews: events.filter((e) => e.eventType === 'product_view').length,
+                    addToCarts: events.filter((e) => e.eventType === 'add_to_cart').length,
+                    checkoutStarts: events.filter((e) => e.eventType === 'checkout_started').length,
+                    exitOffersShown: events.filter((e) => e.eventType === 'exit_offer_shown').length,
+                    exitOffersAccepted: events.filter((e) => e.eventType === 'exit_offer_accepted').length,
+                    ordersCompleted: (db.orders || []).length,
+                    revenuePaise: (db.orders || []).reduce((s, o) => s + (Number(o.totalPaise) || 0), 0),
+                    recoveredCount: 0,
+                    recoveredValuePaise: 0
+                  },
+                  productIntent: [],
+                  abandonedCarts: db.abandonedCarts || [],
+                  recentEvents: events.slice(0, 35),
+                  outreachLogs: logs.slice(0, 50),
+                  outreachStats: stats,
+                  managerInsights: ['Local dev mode active — AiSensy configuration & live test pings work end-to-end.']
+                }
+              }));
+            }
+            if (method === 'PUT') {
+              const body = parseJsonBody(bodyText);
+              const keep = (val, prev) => {
+                const s = String(val ?? '').trim();
+                return !s || s === '••••••••' ? prev : s;
+              };
+              const prev = db.growthConfig;
+              db.growthConfig = {
+                ...prev,
+                ...body,
+                aisensyApiKey: body.clearAisensyApiKey ? '' : keep(body.aisensyApiKey, prev.aisensyApiKey),
+                metaAccessToken: keep(body.metaAccessToken, prev.metaAccessToken),
+                wahaApiKey: keep(body.wahaApiKey, prev.wahaApiKey),
+                webhookSecret: keep(body.webhookSecret, prev.webhookSecret),
+                emailApiKey: keep(body.emailApiKey, prev.emailApiKey),
+                aisensyCampaigns: body.aisensyCampaigns
+                  ? { ...prev.aisensyCampaigns, ...body.aisensyCampaigns }
+                  : prev.aisensyCampaigns
+              };
+              if (db.growthConfig.aisensyCampaigns?.cartRecovery?.campaignName) {
+                db.growthConfig.aisensyCampaignName = db.growthConfig.aisensyCampaigns.cartRecovery.campaignName;
+              }
+              await persist();
+              return send(json(200, {
+                success: true,
+                message: 'Growth Manager & AiSensy configuration saved (local dev store).',
+                config: maskConfig(db.growthConfig)
+              }));
+            }
+            if (method === 'POST') {
+              const body = parseJsonBody(bodyText);
+              const cfg = db.growthConfig;
+              if (body.action === 'test_whatsapp') {
+                const digits = String(body.phone || '').replace(/[^0-9]/g, '').slice(-10);
+                if (!/^[6-9]\d{9}$/.test(digits)) {
+                  return send(json(400, { success: false, result: { ok: false, status: 'FAILED', error: 'Invalid 10-digit Indian mobile number.' } }));
+                }
+                const autoKey = body.automationKey || 'cartRecovery';
+                const rule = cfg.aisensyCampaigns?.[autoKey] || {};
+                const apiKey = body.apiKey && body.apiKey !== '••••••••' ? String(body.apiKey).trim() : cfg.aisensyApiKey;
+                const campaignName = String(body.campaignName ?? rule.campaignName ?? cfg.aisensyCampaignName ?? '').trim();
+                const mapping = String(body.paramMapping ?? rule.paramMapping ?? '').trim();
+                const activeProvider = body.whatsappProvider || cfg.whatsappProvider;
+                if (activeProvider === 'aisensy') {
+                  if (!apiKey) {
+                    return send(json(502, { success: false, result: { ok: false, status: 'FAILED', error: 'AiSensy API Key is empty.' } }));
+                  }
+                  if (!campaignName) {
+                    return send(json(502, { success: false, result: { ok: false, status: 'FAILED', error: `Campaign Name is empty for ${autoKey}.` } }));
+                  }
+                  const ctx = {
+                    name: 'Anirudh',
+                    item: 'Elysian Croissant Ring',
+                    total: '₹899',
+                    coupon: autoKey === 'welcomeOffer' ? 'WELCOME15FREE' : cfg.exitOfferCouponCode || 'STAY10',
+                    ordernumber: 'SAT-2026-1042',
+                    trackingnumber: 'BD78451290IN',
+                    courier: 'BlueDart Air Express',
+                    link: 'https://www.satvastones.in/checkout'
+                  };
+                  const templateParams = mapping
+                    ? mapping.split(',').map((s) => s.trim()).filter(Boolean).map((tok) => {
+                        const k = tok.replace(/^\{\{|\}\}$/g, '').replace(/^\$/, '').trim().toLowerCase();
+                        return ctx[k] || tok;
+                      })
+                    : [];
+                  const mediaUrl = String(body.mediaUrl ?? rule.mediaUrl ?? '').trim();
+                  const media = mediaUrl && /^https?:\/\//i.test(mediaUrl)
+                    ? { url: mediaUrl, filename: mediaUrl.split('?')[0].split('/').filter(Boolean).pop() || 'satvastones.jpg' }
+                    : {};
+                  const r = await fetch('https://backend.aisensy.com/campaign/t1/api/v2', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      apiKey,
+                      campaignName,
+                      destination: `+91${digits}`,
+                      userName: 'Anirudh',
+                      source: cfg.aisensySource || 'satvastones-store',
+                      media,
+                      templateParams,
+                      tags: ['satvastones', autoKey, 'admin_test'],
+                      paramsFallbackValue: { FirstName: 'Anirudh' }
+                    })
+                  });
+                  const rawText = await r.text().catch(() => '');
+                  let parsed = null;
+                  try { parsed = rawText ? JSON.parse(rawText) : null; } catch {}
+                  const ok = r.ok && parsed?.success !== false;
+                  const errMsg = ok ? null : `AiSensy HTTP ${r.status}: ${String(parsed?.message || rawText).slice(0, 240)}`;
+                  db.outreachLogs.unshift({
+                    id: `out-${Date.now()}`,
+                    channel: 'whatsapp',
+                    provider: 'aisensy',
+                    triggerType: `admin_test_${autoKey}`,
+                    recipientName: 'Anirudh',
+                    recipientContact: digits,
+                    messageBody: `[AiSensy: ${campaignName} | Params: ${templateParams.length ? templateParams.join(' · ') : 'none'}] Admin test ping`,
+                    status: ok ? 'SENT' : 'FAILED',
+                    errorMessage: errMsg,
+                    createdAt: new Date().toISOString()
+                  });
+                  await persist();
+                  return send(json(ok ? 200 : 502, {
+                    success: ok,
+                    result: { ok, status: ok ? 'SENT' : 'FAILED', error: errMsg || undefined, campaignName, templateParams }
+                  }));
+                }
+                return send(json(200, { success: true, result: { ok: true, status: 'COPILOT_DRAFT' } }));
+              }
+              return send(json(200, { success: true, summary: { cartsChecked: 0, whatsappSentOrDrafted: 0, emailsSentOrDrafted: 0, urgentOwnerAlerts: 0 }, report: { status: 'DEV_OK', subject: 'Local Dev Preview' } }));
             }
           }
 

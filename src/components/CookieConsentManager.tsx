@@ -149,48 +149,61 @@ export default function CookieConsentManager() {
 
   return (
     <>
-      {/* 1. MAIN BANNER: Equal prominence, no dark patterns, and it never blocks the buy box */}
+      {/* 1. MAIN BANNER: Ultra-compact on mobile above bottom nav & anchored right on desktop */}
       {isOpen && !isPreferencesOpen && (
         <div
           role="region"
           aria-label="Digital Personal Data Protection Consent Banner"
-          className="fixed bottom-[4.5rem] left-4 right-4 z-[9999] border border-[#e0d7c9] bg-[#fbf9f5] p-4 shadow-[0_18px_50px_rgba(20,17,15,0.18)] sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[340px]"
+          className="fixed bottom-[3.75rem] left-2 right-2 z-[9999] rounded-xl border border-[#e6e6e6] bg-white/98 p-3 shadow-[0_12px_36px_rgba(0,0,0,0.12)] sm:bottom-5 sm:left-auto sm:right-20 sm:max-w-[340px] sm:p-4"
         >
-          <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#8d3f3d]">
-            Your privacy, your choice
-          </p>
-          <p className="mt-1.5 text-[11.5px] leading-[1.6] text-[#4a443f]">
-            Essential cookies power your bag, payments and GST invoices. Optional analytics stay off until you consent, under India's{' '}
-            <strong className="font-medium text-[#14110f]">DPDP Act, 2023</strong>. We never sell your data.
-          </p>
-          <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[9.5px] text-[#6f675f]">
-            <a href="/privacy-policy" className="underline decoration-[#d8c3a6] underline-offset-2 hover:text-[#14110f]">
-              Privacy policy
-            </a>
-            <a href="/grievance-redressal" className="underline decoration-[#d8c3a6] underline-offset-2 hover:text-[#14110f]">
-              Grievance officer
-            </a>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+              Cookie preferences
+            </p>
+            <span className="text-[10px] text-[#666666] sm:hidden">
+              <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
+                Privacy
+              </a>
+              {' · '}
+              <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#121212]">
+                Support
+              </a>
+            </span>
+          </div>
+          <p className="mt-0.5 text-[11.5px] leading-[1.4] text-[#444444] sm:mt-1">
+            <span className="sm:hidden">Essential cookies keep bag &amp; checkout working.</span>
+            <span className="hidden sm:inline">
+              Essential cookies keep your bag and checkout working. Analytics stay off unless you allow them ({' '}
+              <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
+                Privacy policy
+              </a>
+              {' · '}
+              <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#121212]">
+                Support
+              </a>
+              ).
+            </span>
           </p>
 
-          <div className="mt-3 grid grid-cols-3 gap-1.5">
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5 sm:mt-3">
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="h-8 cursor-pointer bg-[#14110f] text-[8.5px] font-medium uppercase tracking-[0.1em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+              className="h-8 cursor-pointer rounded-lg bg-[#000000] text-[10px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
               Accept all
             </button>
             <button
               type="button"
               onClick={handleRejectAll}
-              className="h-8 cursor-pointer border border-[#cfc5b6] bg-transparent text-[8.5px] font-medium uppercase tracking-[0.1em] text-[#14110f] transition-colors hover:bg-[#f1ece3]"
+              className="h-8 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white text-[10px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
             >
               Reject all
             </button>
             <button
               type="button"
               onClick={() => setIsPreferencesOpen(true)}
-              className="h-8 cursor-pointer border border-[#cfc5b6] bg-transparent text-[8.5px] font-medium uppercase tracking-[0.1em] text-[#14110f] transition-colors hover:bg-[#f1ece3]"
+              className="h-8 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white text-[10px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
             >
               Preferences
             </button>
@@ -204,27 +217,27 @@ export default function CookieConsentManager() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cookie-pref-title"
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#14110f]/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setIsPreferencesOpen(false)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden border border-[#e5ded3] bg-[#fbf9f5] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[#e6e6e6] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#e5ded3] px-5 py-4 sm:px-6">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e6e6e6] px-5 py-4 sm:px-6">
               <div>
-                <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#c5a059]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
                   Granular consent controls
                 </p>
-                <h2 id="cookie-pref-title" className="font-display mt-1 text-[1.5rem] leading-none text-[#14110f]">
+                <h2 id="cookie-pref-title" className="font-display mt-1 text-[24px] leading-none text-[#121212]">
                   Cookie &amp; privacy preferences
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPreferencesOpen(false)}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#d8d0c4] text-[#6f675f] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
                 aria-label="Close preferences modal"
               >
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -234,30 +247,30 @@ export default function CookieConsentManager() {
             </div>
 
             {/* Modal Body */}
-            <div className="space-y-3 overflow-y-auto px-5 py-5 text-[11.5px] leading-relaxed text-[#4a443f] sm:px-6">
+            <div data-lenis-prevent className="space-y-3 overflow-y-auto overscroll-contain px-5 py-5 text-[12px] leading-relaxed text-[#444444] sm:px-6">
               <p>
-                Under <strong className="font-medium text-[#14110f]">Rules 3 and 4 of the Digital Personal Data Protection Rules, 2025</strong>, you control what is processed on your device. Toggle each category below.
+                Under <strong className="font-semibold text-[#121212]">Rules 3 and 4 of the Digital Personal Data Protection Rules, 2025</strong>, you control what is processed on your device. Toggle each category below.
               </p>
 
               {/* Category 1: Strictly Necessary (Locked) */}
-              <div className="border border-[#e5ded3] bg-white p-4">
+              <div className="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-medium text-[#14110f]">Strictly necessary</span>
-                  <span className="border border-[#e5ded3] bg-[#f4efe7] px-2 py-0.5 text-[8px] uppercase tracking-[0.14em] text-[#6f675f]">
+                  <span className="text-[12.5px] font-semibold text-[#121212]">Strictly necessary</span>
+                  <span className="rounded-full border border-[#e6e6e6] bg-white px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#555555]">
                     Always active
                   </span>
                 </div>
-                <p className="mt-1.5 text-[10.5px] leading-relaxed text-[#8a8279]">
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#555555]">
                   Required for bag persistence, CSRF security, Razorpay checkout authorisation and GST invoice generation. Cannot be switched off.
                 </p>
               </div>
 
               {/* Category 2: Analytics */}
-              <div className="border border-[#e5ded3] bg-white p-4">
+              <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="block text-[11.5px] font-medium text-[#14110f]">Analytics &amp; performance</span>
-                    <span className="mt-1 block text-[10.5px] leading-relaxed text-[#8a8279]">
+                    <span className="block text-[12.5px] font-semibold text-[#121212]">Analytics &amp; performance</span>
+                    <span className="mt-1 block text-[11.5px] leading-relaxed text-[#555555]">
                       Aggregated, privacy-safe metrics on site speed and checkout reliability.
                     </span>
                   </div>
@@ -268,19 +281,19 @@ export default function CookieConsentManager() {
                       onChange={(e) => setAnalytics(e.target.checked)}
                       className="peer sr-only"
                     />
-                    <span className="h-5 w-10 border border-[#cfc5b6] bg-[#f1ece3] transition-colors peer-checked:border-[#14110f] peer-checked:bg-[#14110f] peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#14110f]"></span>
-                    <span className="pointer-events-none absolute left-[3px] top-[3px] h-[14px] w-[14px] bg-white transition-transform peer-checked:translate-x-5"></span>
+                    <span className="h-5 w-10 rounded-full border border-[#d8d8d8] bg-[#ececec] transition-colors peer-checked:border-[#121212] peer-checked:bg-[#121212]"></span>
+                    <span className="pointer-events-none absolute left-[3px] top-[3px] h-[14px] w-[14px] rounded-full bg-white transition-transform peer-checked:translate-x-5"></span>
                   </label>
                 </div>
               </div>
 
               {/* Category 3: Marketing */}
-              <div className="border border-[#e5ded3] bg-white p-4">
+              <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="block text-[11.5px] font-medium text-[#14110f]">Marketing &amp; re-targeting</span>
-                    <span className="mt-1 block text-[10.5px] leading-relaxed text-[#8a8279]">
-                      Used only with consent, for festive offers and styling capsules on Meta and Google.
+                    <span className="block text-[12.5px] font-semibold text-[#121212]">Marketing &amp; re-targeting</span>
+                    <span className="mt-1 block text-[11.5px] leading-relaxed text-[#555555]">
+                      Used only with consent, for festive offers and product updates on Meta and Google.
                     </span>
                   </div>
                   <label className="relative mt-0.5 inline-flex shrink-0 cursor-pointer items-center">
@@ -290,23 +303,23 @@ export default function CookieConsentManager() {
                       onChange={(e) => setMarketing(e.target.checked)}
                       className="peer sr-only"
                     />
-                    <span className="h-5 w-10 border border-[#cfc5b6] bg-[#f1ece3] transition-colors peer-checked:border-[#14110f] peer-checked:bg-[#14110f] peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#14110f]"></span>
-                    <span className="pointer-events-none absolute left-[3px] top-[3px] h-[14px] w-[14px] bg-white transition-transform peer-checked:translate-x-5"></span>
+                    <span className="h-5 w-10 rounded-full border border-[#d8d8d8] bg-[#ececec] transition-colors peer-checked:border-[#121212] peer-checked:bg-[#121212]"></span>
+                    <span className="pointer-events-none absolute left-[3px] top-[3px] h-[14px] w-[14px] rounded-full bg-white transition-transform peer-checked:translate-x-5"></span>
                   </label>
                 </div>
               </div>
 
-              <div className="border-l-2 border-[#c5a059] bg-[#faf3e6] px-3.5 py-3 text-[10.5px] leading-relaxed text-[#6b4a1c]">
-                <strong className="font-medium text-[#6b4a1c]">Proof of consent:</strong> your choices generate a tamper-evident audit record in our edge database, retained for one year per Indian DPDP rules. You can change or revoke consent any time via the Cookie Preferences link in the footer.
+              <div className="rounded-lg border-l-2 border-[#4a090c] bg-[#faf7f4] px-3.5 py-3 text-[11.5px] leading-relaxed text-[#444444]">
+                <strong className="font-semibold text-[#121212]">Proof of consent:</strong> your choices generate an audit record retained for one year per Indian DPDP rules. You can change or revoke consent any time via Cookie Preferences in the footer.
               </div>
             </div>
 
             {/* Modal Footer Actions (Equal Prominence) */}
-            <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#e5ded3] bg-[#f4efe7] px-5 py-4 sm:flex-row sm:px-6">
+            <div className="flex flex-col items-center justify-between gap-2.5 border-t border-[#e6e6e6] bg-[#faf7f4] px-5 py-4 sm:flex-row sm:px-6">
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="w-full cursor-pointer border border-[#14110f] px-4 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:bg-[#fbf9f5] sm:w-auto"
+                className="w-full cursor-pointer rounded-lg border border-[#121212] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6] sm:w-auto"
               >
                 Reject all optional
               </button>
@@ -315,14 +328,14 @@ export default function CookieConsentManager() {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="w-full cursor-pointer border border-[#cfc5b6] bg-white px-4 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f] sm:w-auto"
+                  className="w-full cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#121212] transition-colors hover:border-[#121212] sm:w-auto"
                 >
                   Accept all
                 </button>
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="w-full cursor-pointer bg-[#14110f] px-5 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] sm:w-auto"
+                  className="w-full cursor-pointer rounded-lg bg-[#000000] px-5 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] sm:w-auto"
                 >
                   Save choices
                 </button>

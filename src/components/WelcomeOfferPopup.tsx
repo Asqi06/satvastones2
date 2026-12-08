@@ -141,14 +141,35 @@ export default function WelcomeOfferPopup() {
       if (!cancelled) setIsOpen(true);
     };
 
+    const canAutoOpenNow = () => {
+      // Never interrupt a customer while their bag, search modal, or cookie banner is open
+      const cartOpen = document.querySelector('[aria-labelledby="cart-title"][aria-hidden="false"]');
+      const dpdpBannerVisible = !localStorage.getItem('satvastones_dpdp_consent');
+      return !cartOpen && !dpdpBannerVisible;
+    };
+
+    let timerElapsed = false;
+    let scrolledDeep = false;
+
+    const tryAutoOpen = () => {
+      if (timerElapsed && scrolledDeep && canAutoOpenNow()) {
+        void openOffer();
+      }
+    };
+
     const onScrollTrigger = () => {
-      if (window.scrollY > 260) {
-        openOffer();
+      // Only consider after meaningful browsing (well past the product grid), never on first swipe
+      if (window.scrollY > 1200) {
+        scrolledDeep = true;
+        tryAutoOpen();
       }
     };
     window.addEventListener('scroll', onScrollTrigger, { passive: true });
-    // Delay auto-open to 9s so initial LCP & first paint are never hijacked on slow mobile 4G
-    const timer = window.setTimeout(openOffer, 9000);
+    // Wait at least 45 seconds of active browsing before auto-showing so new visitors can shop uninterrupted
+    const timer = window.setTimeout(() => {
+      timerElapsed = true;
+      tryAutoOpen();
+    }, 45000);
 
     return () => {
       cancelled = true;
@@ -421,11 +442,11 @@ export default function WelcomeOfferPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-offer-heading"
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#14110f]/75 p-3 backdrop-blur-xs sm:p-5"
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 p-3 backdrop-blur-xs sm:p-5"
       onClick={handleDismiss}
     >
       <div
-        className="relative grid max-h-[92vh] w-full max-w-[780px] overflow-y-auto border border-[#d8d0c4] bg-[#fbf9f5] text-[#14110f] shadow-2xl sm:grid-cols-12"
+        className="relative grid max-h-[92vh] w-full max-w-[780px] overflow-y-auto rounded-2xl border border-[#e6e6e6] bg-white text-[#121212] shadow-2xl sm:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
         data-lenis-prevent
       >
@@ -434,47 +455,37 @@ export default function WelcomeOfferPopup() {
           type="button"
           onClick={handleDismiss}
           aria-label="Close welcome offer"
-          className="absolute right-3 top-3 z-20 flex h-8 w-8 cursor-pointer items-center justify-center border border-[#d8d0c4] bg-[#fbf9f5]/95 text-[#6f675f] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+          className="absolute right-3 top-3 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] bg-white/95 text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
         >
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        {/* Left Editorial Brand Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-[#14110f] p-6 text-[#f6f1e8] sm:col-span-5 sm:p-7">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#c5a059]/15 blur-2xl" />
+        {/* Left Editorial Brand Panel (Missoma Deep Burgundy) */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-[#4a090c] p-6 text-white sm:col-span-5 sm:p-7">
           <div className="relative">
-            <p className="text-[9px] font-medium uppercase tracking-[0.24em] text-[#e3c98d]">
-              First-order privilege
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
+              First-Order Offer
             </p>
             <h2
               id="welcome-offer-heading"
-              className="font-display mt-3 text-[2rem] leading-[1.02] tracking-[-0.02em] text-[#fbf9f5] sm:text-[2.35rem]"
+              className="font-display mt-3 text-[30px] leading-[1.06] tracking-[-0.015em] text-white sm:text-[36px]"
             >
               15% off &amp; free delivery.
             </h2>
-            <p className="mt-3 text-[12px] leading-relaxed text-white/70">
-              Sign in or create your Satvastones account and opt in on WhatsApp to unlock your welcome code on your first order.
+            <p className="mt-3 text-[12.5px] leading-relaxed text-white/80">
+              Create your account or sign in and opt in on WhatsApp to receive your first-order code.
             </p>
           </div>
 
-          <div className="relative mt-6 space-y-2.5 border-t border-white/15 pt-5 text-[10.5px] text-white/80">
-            <div className="flex items-center gap-2.5">
-              <span className="text-[#c5a059]" aria-hidden="true">✦</span>
-              <span><strong className="font-medium text-white">15% OFF</strong> your entire first bag</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-[#c5a059]" aria-hidden="true">✦</span>
-              <span><strong className="font-medium text-white">Free express delivery</strong> (even under ₹499)</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-[#c5a059]" aria-hidden="true">✦</span>
-              <span>18K gold PVD · 316L waterproof steel</span>
-            </div>
+          <div className="relative mt-6 space-y-2 border-t border-white/15 pt-5 text-[11.5px] text-white/85">
+            <div><strong className="font-semibold text-white">15% OFF</strong> your entire first bag</div>
+            <div><strong className="font-semibold text-white">Free express delivery</strong> (even under ₹499)</div>
+            <div>316L waterproof surgical steel · Vapi dispatch</div>
           </div>
 
-          <p className="relative mt-5 text-[9.5px] leading-relaxed text-white/45">
+          <p className="relative mt-5 text-[10px] leading-relaxed text-white/60">
             Your WhatsApp consent choice is recorded under India's DPDP Act, 2023. Withdraw anytime.
           </p>
         </div>
@@ -484,7 +495,7 @@ export default function WelcomeOfferPopup() {
           {error && (
             <div
               role="alert"
-              className="mb-4 border-l-2 border-[#8d3f3d] bg-[#f8eeee] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#8d3f3d]"
+              className="mb-4 rounded-lg border-l-2 border-[#4a090c] bg-[#fdf4f4] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#4a090c]"
             >
               {error}
             </div>
@@ -493,17 +504,17 @@ export default function WelcomeOfferPopup() {
           {/* STEP 1: REGISTER OR SIGN IN */}
           {step === 'auth' && (
             <div>
-              <div className="mb-4 flex border-b border-[#e5ded3]">
+              <div className="mb-4 flex border-b border-[#e6e6e6]">
                 <button
                   type="button"
                   onClick={() => {
                     setAuthMode('register');
                     setError('');
                   }}
-                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
                     authMode === 'register'
-                      ? 'border-[#14110f] text-[#14110f]'
-                      : 'border-transparent text-[#8a8279] hover:text-[#14110f]'
+                      ? 'border-[#121212] text-[#121212]'
+                      : 'border-transparent text-[#666666] hover:text-[#121212]'
                   }`}
                 >
                   New customer
@@ -514,13 +525,13 @@ export default function WelcomeOfferPopup() {
                     setAuthMode('login');
                     setError('');
                   }}
-                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
                     authMode === 'login'
-                      ? 'border-[#14110f] text-[#14110f]'
-                      : 'border-transparent text-[#5c554e] hover:text-[#14110f]'
+                      ? 'border-[#121212] text-[#121212]'
+                      : 'border-transparent text-[#666666] hover:text-[#121212]'
                   }`}
                 >
-                  Already have an account
+                  Sign in
                 </button>
               </div>
 
@@ -528,7 +539,7 @@ export default function WelcomeOfferPopup() {
                 <form onSubmit={handleRegisterAndClaim} className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="wo-name" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                      <label htmlFor="wo-name" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                         Full name *
                       </label>
                       <input
@@ -539,11 +550,11 @@ export default function WelcomeOfferPopup() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Priya Sharma"
-                        className="h-9 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="wo-email" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                      <label htmlFor="wo-email" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                         Email address *
                       </label>
                       <input
@@ -554,18 +565,18 @@ export default function WelcomeOfferPopup() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="priya@gmail.com"
-                        className="h-9 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="wo-wa" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                      <label htmlFor="wo-wa" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                         WhatsApp number *
                       </label>
                       <div className="flex">
-                        <span className="flex h-9 items-center border border-r-0 border-[#d8d0c4] bg-[#f4efe7] px-2.5 text-[11px] font-medium text-[#5f5851]">
+                        <span className="flex h-10 items-center rounded-l-lg border border-r-0 border-[#d8d8d8] bg-[#faf7f4] px-2.5 text-[12px] font-medium text-[#555555]">
                           +91
                         </span>
                         <input
@@ -578,12 +589,12 @@ export default function WelcomeOfferPopup() {
                           value={whatsappNumber}
                           onChange={(e) => setWhatsappNumber(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
                           placeholder="9876543210"
-                          className="h-9 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                          className="h-10 w-full rounded-r-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                         />
                       </div>
                     </div>
                     <div>
-                      <label htmlFor="wo-pwd" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                      <label htmlFor="wo-pwd" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                         Create password *
                       </label>
                       <input
@@ -595,25 +606,25 @@ export default function WelcomeOfferPopup() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Min 8 characters"
-                        className="h-9 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Explicit DPDP WhatsApp Promotional Consent Checkbox */}
-                  <label className="flex cursor-pointer items-start gap-2.5 border border-[#e5ded3] bg-[#f4efe7]/70 p-3 text-[11px] leading-relaxed text-[#4a443f]">
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 text-[11.5px] leading-relaxed text-[#444444]">
                     <input
                       type="checkbox"
                       checked={promoConsent}
                       onChange={(e) => setPromoConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#14110f]"
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
                     />
                     <span>
-                      <strong className="font-medium text-[#14110f]">
+                      <strong className="font-semibold text-[#121212]">
                         Yes, send me promotional offers &amp; new drops on WhatsApp.
                       </strong>{' '}
-                      Consent is required to unlock the <strong className="font-medium text-[#14110f]">15% OFF + Free Delivery</strong> code. Your choice (Yes/No) is stored per our{' '}
-                      <a href="/privacy-policy" className="underline decoration-[#c5a059] underline-offset-2 hover:text-[#14110f]">
+                      Required for the <strong className="font-semibold text-[#121212]">15% OFF + Free Delivery</strong> code. Your choice is stored per our{' '}
+                      <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
                         Privacy Policy
                       </a>.
                     </span>
@@ -622,19 +633,19 @@ export default function WelcomeOfferPopup() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading
                       ? 'Registering…'
                       : promoConsent
-                        ? 'Unlock 15% off + free delivery →'
-                        : 'Create account (without promo messages) →'}
+                        ? 'Get 15% Off + Free Delivery'
+                        : 'Create Account'}
                   </button>
                 </form>
               ) : (
                 <form onSubmit={handleLogin} className="space-y-3.5">
                   <div>
-                    <label htmlFor="wo-login-id" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                    <label htmlFor="wo-login-id" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                       Email or mobile number *
                     </label>
                     <input
@@ -645,11 +656,11 @@ export default function WelcomeOfferPopup() {
                       value={loginIdentifier}
                       onChange={(e) => setLoginIdentifier(e.target.value)}
                       placeholder="priya@gmail.com or 9876543210"
-                      className="h-10 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="wo-login-pwd" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                    <label htmlFor="wo-login-pwd" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                       Password *
                     </label>
                     <input
@@ -660,15 +671,15 @@ export default function WelcomeOfferPopup() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="h-10 w-full border border-[#d8d0c4] bg-white px-3 text-[12px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] disabled:opacity-60"
+                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-60"
                   >
-                    {loading ? 'Signing in…' : 'Sign in & continue →'}
+                    {loading ? 'Signing in…' : 'Sign In & Continue'}
                   </button>
                 </form>
               )}
@@ -676,7 +687,7 @@ export default function WelcomeOfferPopup() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="mt-3.5 block w-full cursor-pointer text-center text-[10px] uppercase tracking-[0.14em] text-[#5c554e] underline decoration-[#b7aea2] underline-offset-4 transition-colors hover:text-[#14110f]"
+                className="mt-3.5 block w-full cursor-pointer text-center text-[12px] text-[#666666] underline underline-offset-4 transition-colors hover:text-[#121212]"
               >
                 No thanks, continue browsing
               </button>
@@ -687,23 +698,23 @@ export default function WelcomeOfferPopup() {
           {step === 'whatsapp' && (
             <form onSubmit={handleWhatsappSubmit} className="space-y-4">
               <div>
-                <p className="text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#2f7d5a]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#18603e]">
                   ✓ Signed in as {signedInUser?.fullName || signedInUser?.name || signedInUser?.email || 'Member'}
                 </p>
-                <h3 className="font-display mt-1.5 text-[1.6rem] leading-tight text-[#14110f]">
+                <h3 className="font-display mt-1.5 text-[26px] leading-tight text-[#121212]">
                   Confirm your WhatsApp number.
                 </h3>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-[#5f5851]">
-                  Enter your WhatsApp number and choose whether you'd like promotional updates from Satvastones.
+                <p className="mt-1 text-[12.5px] leading-relaxed text-[#555555]">
+                  Enter your WhatsApp number and choose whether you would like promotional updates from Satvastones.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="wo-wa-step2" className="mb-1 block text-[9px] uppercase tracking-[0.15em] text-[#6f675f]">
+                <label htmlFor="wo-wa-step2" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                   WhatsApp mobile number *
                 </label>
                 <div className="flex">
-                  <span className="flex h-10 items-center border border-r-0 border-[#d8d0c4] bg-[#f4efe7] px-3 text-[11.5px] font-medium text-[#5f5851]">
+                  <span className="flex h-10 items-center rounded-l-lg border border-r-0 border-[#d8d8d8] bg-[#faf7f4] px-3 text-[12px] font-medium text-[#555555]">
                     +91
                   </span>
                   <input
@@ -715,36 +726,36 @@ export default function WelcomeOfferPopup() {
                     value={whatsappNumber}
                     onChange={(e) => setWhatsappNumber(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
                     placeholder="9876543210"
-                    className="h-10 w-full border border-[#d8d0c4] bg-white px-3 text-[12.5px] text-[#14110f] placeholder:text-[#9a938b] focus:border-[#14110f] focus:outline-none"
+                    className="h-10 w-full rounded-r-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 border border-[#e5ded3] bg-[#f4efe7]/70 p-3 text-[11px] leading-relaxed text-[#4a443f]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 text-[11.5px] leading-relaxed text-[#444444]">
                 <input
                   type="checkbox"
                   checked={promoConsent}
                   onChange={(e) => setPromoConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#14110f]"
+                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
                 />
                 <span>
-                  <strong className="font-medium text-[#14110f]">
+                  <strong className="font-semibold text-[#121212]">
                     Yes, I consent to receive promotional offers, new drops &amp; styling alerts on WhatsApp.
                   </strong>{' '}
-                  Required to unlock <strong className="font-medium text-[#14110f]">15% OFF + Free Delivery</strong> on your first purchase.
+                  Required for <strong className="font-semibold text-[#121212]">15% OFF + Free Delivery</strong> on your first purchase.
                 </span>
               </label>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] disabled:opacity-60"
+                className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-60"
               >
                 {loading
                   ? 'Saving preference…'
                   : promoConsent
-                    ? 'Unlock 15% off + free delivery →'
-                    : 'Save WhatsApp (Do not send promos) →'}
+                    ? 'Get 15% Off + Free Delivery'
+                    : 'Save WhatsApp (No Promos)'}
               </button>
             </form>
           )}
@@ -754,47 +765,47 @@ export default function WelcomeOfferPopup() {
             <div className="space-y-4">
               {result.eligibleForCoupon && result.couponCode ? (
                 <>
-                  <p className="text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#2f7d5a]">
-                    ✓ Welcome privilege unlocked
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#18603e]">
+                    ✓ First-order offer ready
                   </p>
-                  <h3 className="font-display text-[1.9rem] leading-[1.05] text-[#14110f]">
+                  <h3 className="font-display text-[28px] leading-[1.08] text-[#121212]">
                     15% off + free delivery is yours.
                   </h3>
-                  <p className="text-[12px] leading-relaxed text-[#5f5851]">
-                    We've registered <strong className="font-medium text-[#14110f]">+91 {result.whatsappNumber}</strong> with your WhatsApp promotional consent and automatically saved your welcome code to your bag.
+                  <p className="text-[13px] leading-relaxed text-[#4a4a4a]">
+                    We have registered <strong className="font-semibold text-[#121212]">+91 {result.whatsappNumber}</strong> with your WhatsApp preference and saved your welcome code to your bag.
                   </p>
 
-                  <div className="flex items-center justify-between gap-3 border border-[#c5a059] bg-[#f4efe7] px-4 py-3.5">
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3.5">
                     <div>
-                      <p className="text-[8.5px] uppercase tracking-[0.2em] text-[#8a8279]">First-purchase code</p>
-                      <p className="mt-0.5 font-mono text-lg font-semibold tracking-[0.14em] text-[#14110f]">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#666666]">First-purchase code</p>
+                      <p className="mt-0.5 font-mono text-lg font-semibold tracking-[0.14em] text-[#121212]">
                         {result.couponCode}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={handleCopyCode}
-                      className="cursor-pointer border border-[#14110f] bg-[#14110f] px-4 py-2 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] hover:border-[#8d3f3d]"
+                      className="cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                     >
-                      {copied ? 'Copied ✓' : 'Copy code'}
+                      {copied ? 'Copied ✓' : 'Copy Code'}
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-[#2f7d5a]">
-                    ✦ Applied automatically — add any piece to your bag to see 15% OFF &amp; ₹0 shipping.
+                  <p className="text-[12px] text-[#18603e]">
+                    Applied automatically. Add any piece to your bag to see 15% OFF and ₹0 shipping.
                   </p>
 
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                   >
-                    Start shopping →
+                    Start Shopping
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#8d3f3d]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
                     Preference recorded
                   </p>
                   <h3 className="font-display text-[1.65rem] leading-tight text-[#14110f]">

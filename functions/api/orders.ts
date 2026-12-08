@@ -2,7 +2,13 @@
 // Connects directly to Cloudflare D1 (SQLite) binding: context.env.DB
 import { verifyAdminAuth } from '../../src/lib/server-auth';
 import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
-import { formatRupees, notifyOwnerUrgent } from '../../src/lib/growth-agent';
+import {
+  dispatchWhatsapp,
+  ensureGrowthTables,
+  formatRupees,
+  loadGrowthConfig,
+  notifyOwnerUrgent
+} from '../../src/lib/growth-agent';
 
 interface Env {
   DB: any; // D1Database
@@ -236,6 +242,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const items: Array<Record<string, any>> = [];
     const stockUpdates: Array<{ productId: string; quantity: number }> = [];
     let subtotalPaise = 0;
+    let autoStackDiscountPaise = 0;
 
     for (const item of rawItems) {
       const productId = String(item?.productId || item?.id || '').trim();
@@ -281,8 +288,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
 
       let pricePaise = Number(product.price_paise);
-      if (eligibleForStack && /^(stack|bundle)-\d+off$/.test(variantId)) {
+      const isPreBundled = /^(stack|bundle)-\d+off$/i.test(variantId);
+      if (eligibleForStack && isPreBundled) {
         pricePaise = Math.round(pricePaise * (1 - stackDiscountPercent / 100));
+      } else if (eligibleForStack && stackDiscountPercent > 0) {
+        autoStackDiscountPaise += Math.round(pricePaise * (stackDiscountPercent / 100)) * quantity;
       }
 
       subtotalPaise += pricePaise * quantity;
@@ -309,11 +319,12 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       0,
       Number(settings.shippingChargePaise ?? env?.SHIPPING_CHARGE_PAISE) || 4900
     );
-    let shippingPaise = subtotalPaise >= freeShippingThreshold ? 0 : shippingChargePaise;
+    const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
+    let shippingPaise = postStackSubtotalPaise >= freeShippingThreshold ? 0 : shippingChargePaise;
 
     // Coupon discounts (and first-order free delivery for WELCOME15FREE) are recomputed server-side.
     const couponCode = String(data.couponCode || '').trim().toUpperCase();
-    let discountPaise = 0;
+    let couponDiscountPaise = 0;
     let welcomeCouponRedeemed = false;
     if (couponCode) {
       const coupon = await lookupCoupon(db, couponCode);
@@ -338,7 +349,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           }
         }
         if (couponAllowed) {
-          discountPaise = coupon.discountPercent
+          couponDiscountPaise = coupon.discountPercent
             ? Math.round((subtotalPaise * Math.min(100, Math.max(0, coupon.discountPercent))) / 100)
             : Math.min(subtotalPaise, Math.max(0, coupon.flatDiscountPaise || 0));
           if (coupon.freeShipping) {
@@ -350,6 +361,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         }
       }
     }
+
+    const discountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
 
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
     const isCod = /cod|cash on delivery/i.test(paymentMethod);
@@ -536,8 +549,39 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           Payment: `${paymentMethod} (${paymentStatus})`
         }
       });
+
+      // Transactional AiSensy Order Confirmed WhatsApp (if enabled in Admin)
+      if (phone) {
+        await ensureGrowthTables(db);
+        const growthCfg = await loadGrowthConfig(db, env);
+        if (
+          growthCfg.enabled &&
+          growthCfg.whatsappProvider === 'aisensy' &&
+          growthCfg.aisensyApiKey &&
+          growthCfg.aisensyCampaigns?.orderConfirmed?.enabled
+        ) {
+          await dispatchWhatsapp(db, growthCfg, {
+            phone10: phone,
+            recipientName: customerName,
+            message: `Thank you ${customerName} ✨ Your Satvastones order *${orderNumber}* (${formatRupees(totalPaise)}) for ${itemSummary} is confirmed! Track anytime: https://www.satvastones.in/track-order`,
+            triggerType: 'order_confirmed',
+            automationKey: 'orderConfirmed',
+            skipIfDisabled: true,
+            metadata: {
+              items,
+              itemSummary,
+              subtotalPaise: totalPaise,
+              totalFormatted: formatRupees(totalPaise),
+              orderNumber,
+              trackingNumber,
+              courierPartner,
+              link: 'https://www.satvastones.in/track-order'
+            }
+          });
+        }
+      }
     } catch {
-      /* non-fatal owner notification */
+      /* non-fatal owner / customer notification */
     }
 
     return new Response(
@@ -592,6 +636,11 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
       );
     }
 
+    const prevOrder: any = await db
+      .prepare('SELECT * FROM orders WHERE order_number = ? LIMIT 1')
+      .bind(orderNumber)
+      .first();
+
     await db.prepare(`
       UPDATE orders
       SET fulfillment_status = ?,
@@ -601,8 +650,69 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
       WHERE order_number = ?
     `).bind(fulfillmentStatus, courierPartner || null, trackingNumber || null, orderNumber).run();
 
+    // Transactional AiSensy Order Dispatched / Shipped WhatsApp when marked SHIPPED or OUT_FOR_DELIVERY
+    let whatsappShippingStatus: string | undefined;
+    try {
+      const nextStatusUpper = String(fulfillmentStatus || '').toUpperCase();
+      const prevStatusUpper = String(prevOrder?.fulfillment_status || '').toUpperCase();
+      const isShippingTransition =
+        (nextStatusUpper === 'SHIPPED' || nextStatusUpper === 'OUT_FOR_DELIVERY') &&
+        (prevStatusUpper !== nextStatusUpper ||
+          (trackingNumber && trackingNumber !== prevOrder?.tracking_number));
+
+      if (isShippingTransition && prevOrder?.phone) {
+        await ensureGrowthTables(db);
+        const growthCfg = await loadGrowthConfig(db, env);
+        if (
+          growthCfg.enabled &&
+          growthCfg.whatsappProvider === 'aisensy' &&
+          growthCfg.aisensyApiKey &&
+          growthCfg.aisensyCampaigns?.orderShipped?.enabled
+        ) {
+          const finalCourier = String(courierPartner || prevOrder.courier_partner || 'BlueDart Air Express');
+          const finalAwb = String(trackingNumber || prevOrder.tracking_number || 'Pending AWB');
+          const customerName = String(prevOrder.customer_name || 'Valued Patron');
+          let parsedItems: any[] = [];
+          try {
+            parsedItems = JSON.parse(prevOrder.items_json || '[]');
+          } catch {}
+          const itemSummary =
+            parsedItems
+              .map((i: any) => `${i.name} × ${i.quantity || 1}`)
+              .join(', ')
+              .slice(0, 120) || 'your Satvastones order';
+
+          const waRes = await dispatchWhatsapp(db, growthCfg, {
+            phone10: String(prevOrder.phone),
+            recipientName: customerName,
+            message: `Good news ${customerName} ✨ Your Satvastones order *${orderNumber}* has been dispatched via *${finalCourier}* (AWB: ${finalAwb}). Track live: https://www.satvastones.in/track-order`,
+            triggerType: 'order_shipped',
+            automationKey: 'orderShipped',
+            skipIfDisabled: true,
+            metadata: {
+              items: parsedItems,
+              itemSummary,
+              subtotalPaise: Number(prevOrder.total_paise) || 0,
+              totalFormatted: formatRupees(Number(prevOrder.total_paise) || 0),
+              orderNumber,
+              courierPartner: finalCourier,
+              trackingNumber: finalAwb,
+              link: 'https://www.satvastones.in/track-order'
+            }
+          });
+          whatsappShippingStatus = waRes.status;
+        }
+      }
+    } catch {
+      /* non-fatal shipping WhatsApp notification */
+    }
+
     return new Response(
-      JSON.stringify({ success: true, message: `Order ${orderNumber} updated successfully in Cloudflare D1.` }),
+      JSON.stringify({
+        success: true,
+        whatsappShippingStatus,
+        message: `Order ${orderNumber} updated successfully in Cloudflare D1.`
+      }),
       { status: 200, headers: corsHeaders }
     );
   } catch (err: any) {

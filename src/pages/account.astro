@@ -18,28 +18,27 @@ const breadcrumbs = [
   <!-- Interactive GST Tax Invoice Modal -->
   <GSTInvoiceModal client:load />
 
-  <div class="bg-[#fbf9f5] text-[#14110f]">
+  <div class="bg-white text-[#121212]">
     <PageIntro
-      eyebrow="Atelier circle"
-      title="Your account."
-      lede="Order history, live courier tracking, saved delivery details and GST invoices — held in one place, secured at the edge."
+      eyebrow="Member Account"
+      title="Your Account"
+      lede="Order history, live courier tracking, saved delivery details, and GST invoices in one place."
       crumbs={breadcrumbs}
     />
 
-    <div class="mx-auto max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-10">
+    <div class="mx-auto max-w-[1440px] px-4 pb-20 pt-8 sm:px-6 lg:px-10">
       <!-- STATE 1: GUEST / UNAUTHENTICATED -->
       <div id="auth-gate-view" class="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <aside class="lg:col-span-5">
-          <p class="eyebrow text-[#8d3f3d]">Members only</p>
-          <h2 class="font-display mt-2 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
-            Everything you've<br class="hidden sm:block" /> bought, in one place.
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Account Benefits</p>
+          <h2 class="font-display mt-2 text-[28px] leading-[1.1] text-[#121212] sm:text-[34px]">
+            Everything you have<br class="hidden sm:block" /> ordered, in one place.
           </h2>
-          <p class="mt-3 max-w-sm text-[12.5px] leading-relaxed text-[#5f5851]">
-            No newsletters, no noise. An account simply keeps your dispatch history and delivery
-            details ready for the next order.
+          <p class="mt-3 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
+            No noise or spam. An account keeps your order history, GST invoices, and delivery address ready for your next checkout.
           </p>
 
-          <ul class="mt-7 divide-y divide-[#e5ded3] border-y border-[#e5ded3]">
+          <ul class="mt-7 divide-y divide-[#e6e6e6] border-y border-[#e6e6e6]">
             {[
               { t: 'Order history', d: 'Every dispatch with its live courier status.' },
               { t: 'Saved address', d: 'Pre-fills checkout so you never retype it.' },
@@ -47,38 +46,37 @@ const breadcrumbs = [
               { t: 'DPDP data rights', d: 'Access, correct or erase your data at any time.' }
             ].map((item, i) => (
               <li class="flex gap-3 py-3.5">
-                <span class="mt-0.5 font-display text-[11px] leading-none text-[#c5a059]">
+                <span class="mt-0.5 font-display text-[13px] leading-none text-[#4a090c]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <p class="text-[12px] font-medium text-[#14110f]">{item.t}</p>
-                  <p class="mt-0.5 text-[11px] leading-relaxed text-[#8a8279]">{item.d}</p>
+                  <p class="text-[13px] font-semibold text-[#121212]">{item.t}</p>
+                  <p class="mt-0.5 text-[12px] leading-relaxed text-[#555555]">{item.d}</p>
                 </div>
               </li>
             ))}
           </ul>
 
-          <p class="mt-5 flex items-start gap-2 text-[10px] leading-relaxed text-[#8a8279]">
-            <span class="mt-0.5 text-[#c5a059]" aria-hidden="true">✦</span>
-            <span>PBKDF2 100k iterations · 256-bit edge encryption · DPDP Act 2023 compliant.</span>
+          <p class="mt-5 text-[11px] leading-relaxed text-[#666666]">
+            PBKDF2 100k iterations · 256-bit edge encryption · DPDP Act 2023 compliant.
           </p>
         </aside>
 
         <div class="lg:col-span-7">
-          <div class="border border-[#e5ded3] bg-white">
+          <div class="overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
             <!-- Tab Switcher -->
-            <div class="flex border-b border-[#e5ded3]">
+            <div class="flex border-b border-[#e6e6e6]">
               <button
                 type="button"
                 id="tab-btn-signin"
-                class="flex-1 cursor-pointer border-b-2 border-[#14110f] px-4 py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#14110f] transition-colors"
+                class="flex-1 cursor-pointer border-b-2 border-[#121212] px-4 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#121212] transition-colors"
               >
                 Sign in
               </button>
               <button
                 type="button"
                 id="tab-btn-register"
-                class="flex-1 cursor-pointer border-b-2 border-transparent px-4 py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#8a8279] transition-colors hover:text-[#14110f]"
+                class="flex-1 cursor-pointer border-b-2 border-transparent px-4 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#666666] transition-colors hover:text-[#121212]"
               >
                 Create account
               </button>
@@ -86,14 +84,14 @@ const breadcrumbs = [
 
             <div class="p-5 sm:p-8">
               <!-- Alert Notification -->
-              <div id="auth-alert" class="mb-4 hidden border-l-2 px-3.5 py-3 text-[11px] leading-relaxed"></div>
+              <div id="auth-alert" class="mb-4 hidden rounded-lg border-l-2 px-3.5 py-3 text-[12px] leading-relaxed"></div>
 
               <!-- Form 1: Sign In -->
               <form id="form-signin" class="space-y-4">
                 <div>
-                  <h2 class="font-display text-[1.7rem] leading-none text-[#14110f]">Welcome back.</h2>
-                  <p class="mt-1.5 text-[11.5px] leading-relaxed text-[#6f675f]">
-                    Access your orders, tracking and saved addresses.
+                  <h2 class="font-display text-[26px] leading-none text-[#121212]">Welcome back.</h2>
+                  <p class="mt-1.5 text-[13px] leading-relaxed text-[#555555]">
+                    Access your orders, tracking, and saved addresses.
                   </p>
                 </div>
 
@@ -101,7 +99,7 @@ const breadcrumbs = [
                 <button
                   type="button"
                   id="google-signin-btn"
-                  class="flex w-full cursor-pointer items-center justify-center gap-3 border border-[#d8d0c4] bg-white px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f] hover:bg-[#f8f5f0]"
+                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#d8d8d8] bg-white px-4 text-[13px] font-medium text-[#121212] transition-colors hover:border-[#121212] hover:bg-[#faf7f4]"
                   aria-label="Continue with Google"
                 >
                   <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -114,13 +112,13 @@ const breadcrumbs = [
                 </button>
 
                 <div class="flex items-center gap-3">
-                  <span class="h-px flex-1 bg-[#e5ded3]"></span>
-                  <span class="text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">or use a password</span>
-                  <span class="h-px flex-1 bg-[#e5ded3]"></span>
+                  <span class="h-px flex-1 bg-[#e6e6e6]"></span>
+                  <span class="text-[10px] uppercase tracking-[0.12em] text-[#666666]">or use a password</span>
+                  <span class="h-px flex-1 bg-[#e6e6e6]"></span>
                 </div>
 
                 <div>
-                  <label for="signin-identifier" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                  <label for="signin-identifier" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                     Mobile number or email *
                   </label>
                   <input
@@ -135,14 +133,14 @@ const breadcrumbs = [
 
                 <div>
                   <div class="mb-1.5 flex items-center justify-between gap-3">
-                    <label for="signin-password" class="block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                    <label for="signin-password" class="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                       Password *
                     </label>
                     <a
                       href="https://wa.me/919016703180?text=Hello%20Satvastones%2C%20I%20need%20help%20logging%20in%20to%20my%20account"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[10px] text-[#8d3f3d] underline decoration-[#d8c3a6] underline-offset-2 hover:text-[#14110f]"
+                      class="text-[11px] font-medium text-[#4a090c] underline underline-offset-2 hover:text-[#121212]"
                     >
                       Forgot?
                     </a>
@@ -159,7 +157,7 @@ const breadcrumbs = [
                     <button
                       type="button"
                       id="toggle-signin-pwd"
-                      class="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center text-[#8a8279] transition-colors hover:text-[#14110f]"
+                      class="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center text-[#666666] transition-colors hover:text-[#121212]"
                       aria-label="Toggle password visibility"
                     >
                       <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
@@ -173,14 +171,14 @@ const breadcrumbs = [
                 <button
                   type="submit"
                   id="signin-submit-btn"
-                  class="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-6 py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                  class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#000000] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
-                  Sign in <span aria-hidden="true">→</span>
+                  Sign In
                 </button>
 
-                <p class="pt-1 text-center text-[11px] text-[#8a8279]">
+                <p class="pt-1 text-center text-[12px] text-[#555555]">
                   New to Satvastones?{' '}
-                  <button type="button" id="switch-to-register" class="cursor-pointer text-[#14110f] underline decoration-[#d8c3a6] underline-offset-2 hover:text-[#8d3f3d]">
+                  <button type="button" id="switch-to-register" class="cursor-pointer font-semibold text-[#121212] underline underline-offset-2 hover:text-[#4a090c]">
                     Create an account
                   </button>
                 </p>
@@ -189,8 +187,8 @@ const breadcrumbs = [
               <!-- Form 2: Register -->
               <form id="form-register" class="hidden space-y-4">
                 <div>
-                  <h2 class="font-display text-[1.7rem] leading-none text-[#14110f]">Create your account.</h2>
-                  <p class="mt-1.5 text-[11.5px] leading-relaxed text-[#6f675f]">
+                  <h2 class="font-display text-[26px] leading-none text-[#121212]">Create your account.</h2>
+                  <p class="mt-1.5 text-[13px] leading-relaxed text-[#555555]">
                     Save delivery addresses and follow every dispatch in real time.
                   </p>
                 </div>
@@ -198,7 +196,7 @@ const breadcrumbs = [
                 <button
                   type="button"
                   id="google-register-btn"
-                  class="flex w-full cursor-pointer items-center justify-center gap-3 border border-[#d8d0c4] bg-white px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f] hover:bg-[#f8f5f0]"
+                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#d8d8d8] bg-white px-4 text-[13px] font-medium text-[#121212] transition-colors hover:border-[#121212] hover:bg-[#faf7f4]"
                   aria-label="Sign up with Google"
                 >
                   <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -211,13 +209,13 @@ const breadcrumbs = [
                 </button>
 
                 <div class="flex items-center gap-3">
-                  <span class="h-px flex-1 bg-[#e5ded3]"></span>
-                  <span class="text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">or register with mobile</span>
-                  <span class="h-px flex-1 bg-[#e5ded3]"></span>
+                  <span class="h-px flex-1 bg-[#e6e6e6]"></span>
+                  <span class="text-[10px] uppercase tracking-[0.12em] text-[#666666]">or register with mobile</span>
+                  <span class="h-px flex-1 bg-[#e6e6e6]"></span>
                 </div>
 
                 <div>
-                  <label for="reg-name" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                  <label for="reg-name" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                     Full legal name *
                   </label>
                   <input type="text" id="reg-name" required autocomplete="name" placeholder="Priya Sharma" class="account-input" />
@@ -225,13 +223,13 @@ const breadcrumbs = [
 
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label for="reg-phone" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                    <label for="reg-phone" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                       Mobile (+91) *
                     </label>
                     <input type="tel" id="reg-phone" required maxlength="10" autocomplete="tel" placeholder="10-digit mobile" class="account-input" />
                   </div>
                   <div>
-                    <label for="reg-email" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                    <label for="reg-email" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                       Email *
                     </label>
                     <input type="email" id="reg-email" required autocomplete="email" placeholder="priya@gmail.com" class="account-input" />
@@ -239,14 +237,14 @@ const breadcrumbs = [
                 </div>
 
                 <div>
-                  <label for="reg-password" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                  <label for="reg-password" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                     Password · minimum 8 characters *
                   </label>
                   <input type="password" id="reg-password" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="account-input" />
                 </div>
 
-                <div class="space-y-2.5 border-t border-[#e5ded3] pt-4">
-                  <span class="block text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">
+                <div class="space-y-2.5 border-t border-[#e6e6e6] pt-4">
+                  <span class="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">
                     Default shipping address <span class="normal-case tracking-normal">(optional)</span>
                   </span>
                   <input type="text" id="reg-address" placeholder="Flat / building / street" class="account-input" />
@@ -257,25 +255,25 @@ const breadcrumbs = [
                   </div>
                 </div>
 
-                <label class="flex cursor-pointer items-start gap-2.5 pt-1 text-[10.5px] leading-relaxed text-[#6f675f]">
-                  <input type="checkbox" id="reg-consent" required class="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[#14110f]" />
+                <label class="flex cursor-pointer items-start gap-2.5 pt-1 text-[11.5px] leading-relaxed text-[#555555]">
+                  <input type="checkbox" id="reg-consent" required class="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[#121212]" />
                   <span>
                     I consent to my contact and delivery data being processed for order fulfilment under the DPDP Act, 2023 and the{' '}
-                    <a href="/privacy-policy" target="_blank" class="text-[#14110f] underline decoration-[#d8c3a6] underline-offset-2">Privacy Policy</a>.
+                    <a href="/privacy-policy" target="_blank" class="text-[#121212] underline underline-offset-2">Privacy Policy</a>.
                   </span>
                 </label>
 
                 <button
                   type="submit"
                   id="reg-submit-btn"
-                  class="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-6 py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                  class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#000000] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
-                  Create account <span aria-hidden="true">→</span>
+                  Create Account
                 </button>
 
-                <p class="pt-1 text-center text-[11px] text-[#8a8279]">
+                <p class="pt-1 text-center text-[12px] text-[#555555]">
                   Already have an account?{' '}
-                  <button type="button" id="switch-to-signin" class="cursor-pointer text-[#14110f] underline decoration-[#d8c3a6] underline-offset-2 hover:text-[#8d3f3d]">
+                  <button type="button" id="switch-to-signin" class="cursor-pointer font-semibold text-[#121212] underline underline-offset-2 hover:text-[#4a090c]">
                     Sign in
                   </button>
                 </p>
@@ -290,40 +288,40 @@ const breadcrumbs = [
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
           <!-- Sidebar -->
           <div class="space-y-3">
-            <div class="border border-[#e5ded3] bg-white p-5">
+            <div class="rounded-xl border border-[#e6e6e6] bg-white p-5">
               <div class="flex items-center gap-3">
                 <div
                   id="cust-avatar"
-                  class="flex h-11 w-11 items-center justify-center border border-[#d8c3a6] bg-[#f4efe7] font-display text-[15px] leading-none text-[#8d3f3d]"
+                  class="flex h-11 w-11 items-center justify-center rounded-full bg-[#faf7f4] font-display text-[16px] leading-none text-[#4a090c]"
                 >
                   S
                 </div>
                 <div class="min-w-0 flex-1">
-                  <p class="text-[8.5px] uppercase tracking-[0.18em] text-[#8a8279]">Welcome back</p>
-                  <h2 id="cust-name-display" class="truncate font-display text-[1.15rem] leading-tight text-[#14110f]">
-                    Satvastones Patron
+                  <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">Welcome back</p>
+                  <h2 id="cust-name-display" class="truncate font-display text-[20px] leading-tight text-[#121212]">
+                    Satvastones Member
                   </h2>
                 </div>
               </div>
 
-              <div class="mt-4 space-y-1.5 border-t border-[#e5ded3] pt-3 text-[11px] text-[#6f675f]">
+              <div class="mt-4 space-y-1.5 border-t border-[#e6e6e6] pt-3 text-[12px] text-[#555555]">
                 <p id="cust-phone-display" class="flex items-center gap-2 truncate">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-[#8a8279]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                   <span>+91 90167 03180</span>
                 </p>
                 <p id="cust-email-display" class="flex items-center gap-2 truncate">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-[#8a8279]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                   <span>customer@example.com</span>
                 </p>
               </div>
 
-              <div class="mt-3 border-t border-[#e5ded3] pt-3">
-                <span class="inline-flex items-center gap-1.5 border border-[#e6d6bb] bg-[#faf3e6] px-2.5 py-1 text-[8.5px] uppercase tracking-[0.12em] text-[#8a5314]">
-                  <span aria-hidden="true">★</span> Atelier member tier
+              <div class="mt-3 border-t border-[#e6e6e6] pt-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
+                  Member Account
                 </span>
               </div>
             </div>
@@ -333,7 +331,7 @@ const breadcrumbs = [
               <button
                 type="button"
                 id="menu-btn-orders"
-                class="flex w-full cursor-pointer items-center gap-2.5 border border-[#14110f] bg-[#14110f] p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors"
+                class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[#121212] bg-[#121212] p-3.5 text-left text-[12px] font-semibold text-white transition-colors"
               >
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
@@ -344,9 +342,9 @@ const breadcrumbs = [
               <button
                 type="button"
                 id="menu-btn-address"
-                class="flex w-full cursor-pointer items-center gap-2.5 border border-[#e5ded3] bg-white p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f]"
+                class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[#e6e6e6] bg-white p-3.5 text-left text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
               >
-                <svg class="h-4 w-4 shrink-0 text-[#8a8279]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                 </svg>
@@ -355,9 +353,9 @@ const breadcrumbs = [
 
               <a
                 href="/wishlist"
-                class="flex w-full items-center gap-2.5 border border-[#e5ded3] bg-white p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f]"
+                class="flex w-full items-center gap-2.5 rounded-lg border border-[#e6e6e6] bg-white p-3.5 text-left text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
               >
-                <svg class="h-4 w-4 shrink-0 text-[#8a8279]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                 </svg>
                 <span>Wishlist</span>
@@ -365,9 +363,9 @@ const breadcrumbs = [
 
               <a
                 href="/privacy-rights"
-                class="flex w-full items-center gap-2.5 border border-[#e5ded3] bg-white p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#14110f]"
+                class="flex w-full items-center gap-2.5 rounded-lg border border-[#e6e6e6] bg-white p-3.5 text-left text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
               >
-                <svg class="h-4 w-4 shrink-0 text-[#2f7d5a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0 text-[#18603e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
                 <span>DPDP data rights</span>
@@ -376,7 +374,7 @@ const breadcrumbs = [
               <button
                 type="button"
                 id="cust-logout-btn"
-                class="flex w-full cursor-pointer items-center gap-2.5 border border-[#e5ded3] bg-white p-3.5 pt-3 text-left text-[10px] uppercase tracking-[0.14em] text-[#8d3f3d] transition-colors hover:border-[#8d3f3d] hover:bg-[#f8eeee]"
+                class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-[#e6e6e6] bg-white p-3.5 text-left text-[12px] font-medium text-[#4a090c] transition-colors hover:border-[#4a090c] hover:bg-[#fdf4f4]"
               >
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
@@ -390,55 +388,55 @@ const breadcrumbs = [
           <div class="space-y-6 md:col-span-2">
             <!-- Orders -->
             <div id="section-orders" class="space-y-4">
-              <div class="flex items-end justify-between gap-3 border-b border-[#e5ded3] pb-3">
+              <div class="flex items-end justify-between gap-3 border-b border-[#e6e6e6] pb-3">
                 <div>
-                  <p class="text-[9px] uppercase tracking-[0.18em] text-[#c5a059]">Cloudflare D1 verified</p>
-                  <h2 class="font-display mt-1.5 text-[1.5rem] leading-none text-[#14110f]">
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Verified Orders</p>
+                  <h2 class="font-display mt-1 text-[24px] leading-none text-[#121212]">
                     Order history &amp; tracking
                   </h2>
                 </div>
-                <span class="text-[9px] uppercase tracking-[0.14em] text-[#8a8279]">Atelier dispatches</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">Vapi dispatches</span>
               </div>
 
               <div id="orders-container" class="space-y-4">
-                <div class="border border-[#e5ded3] bg-white px-5 py-10 text-center text-[11.5px] text-[#8a8279]">
+                <div class="rounded-xl border border-[#e6e6e6] bg-white px-5 py-10 text-center text-[12.5px] text-[#666666]">
                   Loading verified customer orders…
                 </div>
               </div>
             </div>
 
             <!-- Address -->
-            <div id="section-address" class="hidden space-y-5 border border-[#e5ded3] bg-white p-5 sm:p-7">
-              <div class="border-b border-[#e5ded3] pb-3">
-                <p class="text-[9px] uppercase tracking-[0.18em] text-[#c5a059]">Fast pan-India checkout</p>
-                <h2 class="font-display mt-1.5 text-[1.5rem] leading-none text-[#14110f]">
+            <div id="section-address" class="hidden space-y-5 rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-7">
+              <div class="border-b border-[#e6e6e6] pb-3">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Fast pan-India checkout</p>
+                <h2 class="font-display mt-1 text-[24px] leading-none text-[#121212]">
                   Saved delivery address
                 </h2>
-                <p class="mt-1.5 text-[11px] leading-relaxed text-[#8a8279]">
+                <p class="mt-1.5 text-[12px] leading-relaxed text-[#666666]">
                   This address pre-fills your checkout details.
                 </p>
               </div>
 
-              <div id="address-alert" class="hidden px-3.5 py-2.5 text-[11px] font-medium"></div>
+              <div id="address-alert" class="hidden rounded-lg px-3.5 py-2.5 text-[12px] font-medium"></div>
 
               <form id="form-address-update" class="space-y-3.5">
                 <div>
-                  <label for="edit-address" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">
+                  <label for="edit-address" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">
                     House / flat / street *
                   </label>
                   <input type="text" id="edit-address" required placeholder="Flat 402, Green Glen Layout, Bellandur" class="account-input" />
                 </div>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <label for="edit-city" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">City *</label>
+                    <label for="edit-city" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">City *</label>
                     <input type="text" id="edit-city" required placeholder="Bengaluru" class="account-input" />
                   </div>
                   <div>
-                    <label for="edit-state" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">State *</label>
+                    <label for="edit-state" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">State *</label>
                     <input type="text" id="edit-state" required placeholder="Karnataka" class="account-input" />
                   </div>
                   <div>
-                    <label for="edit-pincode" class="mb-1.5 block text-[9px] uppercase tracking-[0.16em] text-[#6f675f]">PIN code *</label>
+                    <label for="edit-pincode" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">PIN code *</label>
                     <input type="text" id="edit-pincode" required maxlength="6" placeholder="560103" class="account-input" />
                   </div>
                 </div>
@@ -446,21 +444,21 @@ const breadcrumbs = [
                 <button
                   type="submit"
                   id="btn-save-address"
-                  class="cursor-pointer bg-[#14110f] px-6 py-3 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                  class="flex h-11 cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
-                  Save address changes
+                  Save Address Changes
                 </button>
               </form>
             </div>
 
-            <!-- Concierge -->
-            <div class="flex flex-col items-start justify-between gap-4 border border-[#e5ded3] bg-[#f4efe7] p-5 sm:flex-row sm:items-center sm:p-6">
+            <!-- Support -->
+            <div class="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:flex-row sm:items-center sm:p-6">
               <div>
-                <h3 class="font-display text-[1.2rem] leading-tight text-[#14110f]">
+                <h3 class="font-display text-[20px] leading-tight text-[#121212]">
                   Need help with an order?
                 </h3>
-                <p class="mt-1 text-[11px] leading-relaxed text-[#6f675f]">
-                  Message the Vapi atelier directly — a real person replies.
+                <p class="mt-1 text-[12.5px] leading-relaxed text-[#555555]">
+                  Message our Vapi workshop directly. A real person replies.
                 </p>
               </div>
               <div class="flex items-center gap-2">
@@ -468,9 +466,9 @@ const breadcrumbs = [
                   href="https://wa.me/919016703180?text=Hello%20Satvastones%2C%20I%20need%20help%20with%20my%20order"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center gap-1.5 whitespace-nowrap bg-[#14110f] px-4 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors hover:bg-[#2f7d5a]"
+                  class="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
-                  WhatsApp concierge
+                  WhatsApp Support
                 </a>
               </div>
             </div>
@@ -675,8 +673,8 @@ const breadcrumbs = [
       if (!authAlert) return;
       authAlert.textContent = msg;
       authAlert.className = isError
-        ? 'mb-4 border-l-2 border-[#8d3f3d] bg-[#f8eeee] px-3.5 py-3 text-[11px] leading-relaxed text-[#8d3f3d]'
-        : 'mb-4 border-l-2 border-[#2f7d5a] bg-[#f0f7f2] px-3.5 py-3 text-[11px] leading-relaxed text-[#2f7d5a]';
+        ? 'mb-4 rounded-lg border-l-2 border-[#4a090c] bg-[#fdf4f4] px-3.5 py-3 text-[12px] leading-relaxed text-[#4a090c]'
+        : 'mb-4 rounded-lg border-l-2 border-[#18603e] bg-[#f0f7f2] px-3.5 py-3 text-[12px] leading-relaxed text-[#18603e]';
       authAlert.classList.remove('hidden');
     }
 
@@ -888,50 +886,50 @@ const breadcrumbs = [
             });
 
             const statusColors: Record<string, string> = {
-              'VERIFIED': 'border-[#cfe3d6] bg-[#f0f7f2] text-[#2f7d5a]',
+              'VERIFIED': 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]',
               'DISPATCHED_FROM_VAPI': 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]',
-              'IN_TRANSIT': 'border-[#e6d6bb] bg-[#faf3e6] text-[#8a5314]',
-              'DELIVERED': 'border-[#e5ded3] bg-[#f4efe7] text-[#6f675f]'
+              'IN_TRANSIT': 'border-[#e6e6e6] bg-[#faf7f4] text-[#4a090c]',
+              'DELIVERED': 'border-[#e6e6e6] bg-[#f6f6f6] text-[#121212]'
             };
 
-            const statusClass = statusColors[order.fulfillmentStatus] || 'border-[#e5ded3] bg-[#f4efe7] text-[#6f675f]';
+            const statusClass = statusColors[order.fulfillmentStatus] || 'border-[#e6e6e6] bg-[#faf7f4] text-[#555555]';
 
             return `
-              <article class="border border-[#e5ded3] bg-white">
-                <div class="flex flex-col justify-between gap-2 border-b border-[#e5ded3] px-5 py-4 sm:flex-row sm:items-center">
+              <article class="overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
+                <div class="flex flex-col justify-between gap-2 border-b border-[#e6e6e6] px-5 py-4 sm:flex-row sm:items-center">
                   <div>
-                    <span class="text-[12px] font-medium text-[#14110f]">${order.orderNumber}</span>
-                    <p class="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8a8279]">Placed ${dateStr} · ${order.courierPartner}</p>
+                    <span class="text-[13px] font-semibold text-[#121212]">${order.orderNumber}</span>
+                    <p class="mt-0.5 text-[11px] text-[#666666]">Placed ${dateStr} · ${order.courierPartner}</p>
                   </div>
-                  <span class="self-start border px-2.5 py-1 text-[8.5px] uppercase tracking-[0.12em] sm:self-auto ${statusClass}">
+                  <span class="self-start rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] sm:self-auto ${statusClass}">
                     ${order.fulfillmentStatus.replace(/_/g, ' ')}
                   </span>
                 </div>
 
-                <div class="divide-y divide-[#eee8df] px-5">
+                <div class="divide-y divide-[#ececec] px-5">
                   ${(order.items || []).map((item: any) => `
                     <div class="flex items-center gap-3.5 py-3">
-                      <img src="${item.image || '/images/satvastones-logo.png'}" alt="${item.title || item.name}" class="h-14 w-12 shrink-0 border border-[#e5ded3] bg-[#f4efe7] object-cover" />
+                      <img src="${item.image || '/images/satvastones-logo.png'}" alt="${item.title || item.name}" class="h-14 w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover" />
                       <div class="min-w-0 flex-1">
-                        <h4 class="truncate text-[12px] font-medium text-[#14110f]">${item.title || item.name}</h4>
-                        <p class="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8a8279]">Qty ${item.quantity || 1}</p>
+                        <h4 class="truncate text-[13px] font-medium text-[#121212]">${item.title || item.name}</h4>
+                        <p class="mt-0.5 text-[11px] text-[#666666]">Qty ${item.quantity || 1}</p>
                       </div>
-                      <p class="shrink-0 text-[12px] font-medium text-[#14110f]">₹${((item.pricePaise || 0) / 100).toLocaleString('en-IN')}</p>
+                      <p class="shrink-0 text-[13px] font-semibold text-[#121212]">₹${((item.pricePaise || 0) / 100).toLocaleString('en-IN')}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5ded3] bg-[#f4efe7] px-5 py-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#e6e6e6] bg-[#faf7f4] px-5 py-3.5">
                   <div>
-                    <span class="text-[10px] uppercase tracking-[0.12em] text-[#8a8279]">Total paid</span>
-                    <span class="ml-1.5 text-[13px] font-medium text-[#14110f]">₹${((order.totalPaise || 0) / 100).toLocaleString('en-IN')}</span>
+                    <span class="text-[11px] uppercase tracking-[0.1em] text-[#666666]">Total paid</span>
+                    <span class="ml-1.5 text-[14px] font-semibold text-[#121212]">₹${((order.totalPaise || 0) / 100).toLocaleString('en-IN')}</span>
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2">
-                    <a href="/track-order?ref=${encodeURIComponent(order.orderNumber)}" class="border border-[#14110f] px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#14110f] transition-colors hover:bg-[#14110f] hover:text-[#f6f1e8]">
+                    <a href="/track-order?ref=${encodeURIComponent(order.orderNumber)}" class="rounded-lg border border-[#121212] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">
                       Track courier →
                     </a>
-                    <button type="button" class="view-invoice-btn cursor-pointer border border-[#e6d6bb] bg-[#faf3e6] px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#8a5314] transition-colors hover:bg-[#f4e7d2]" data-order='${JSON.stringify(order).replace(/'/g, "&apos;")}'>
+                    <button type="button" class="view-invoice-btn cursor-pointer rounded-lg border border-[#e6e6e6] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#4a090c] transition-colors hover:border-[#4a090c]" data-order='${JSON.stringify(order).replace(/'/g, "&apos;")}'>
                       GST invoice
                     </button>
                   </div>
@@ -951,22 +949,22 @@ const breadcrumbs = [
 
         } else {
           container.innerHTML = `
-            <div class="border border-dashed border-[#d8d0c4] bg-white px-6 py-12 text-center">
-              <span class="mx-auto flex h-11 w-11 items-center justify-center border border-[#d8c3a6] bg-[#f4efe7] text-[#8d3f3d]" aria-hidden="true">
+            <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-12 text-center">
+              <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#4a090c]" aria-hidden="true">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                 </svg>
               </span>
-              <h3 class="font-display mt-4 text-[1.5rem] leading-tight text-[#14110f]">No orders yet.</h3>
-              <p class="mx-auto mt-1.5 max-w-sm text-[11.5px] leading-relaxed text-[#8a8279]">When you order, every dispatch and tracking number will appear here.</p>
-              <a href="/shop" class="mt-5 inline-flex items-center gap-2 bg-[#14110f] px-5 py-2.5 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]">
-                Shop the collection <span aria-hidden="true">→</span>
+              <h3 class="font-display mt-4 text-[24px] leading-tight text-[#121212]">No orders yet.</h3>
+              <p class="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-[#555555]">When you order, every dispatch and tracking number will appear here.</p>
+              <a href="/shop" class="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+                Shop All Pieces
               </a>
             </div>
           `;
         }
       } catch (err) {
-        container.innerHTML = `<div class="border border-[#e5ded3] bg-[#f8eeee] px-4 py-3 text-[11px] leading-relaxed text-[#8d3f3d]">Could not retrieve live order history. Please try again.</div>`;
+        container.innerHTML = `<div class="rounded-lg border border-[#e6e6e6] bg-[#fdf4f4] px-4 py-3 text-[12px] leading-relaxed text-[#4a090c]">Could not retrieve live order history. Please try again.</div>`;
       }
     }
 
@@ -991,21 +989,21 @@ const breadcrumbs = [
   .account-input {
     display: block;
     width: 100%;
-    border: 1px solid #d8d0c4;
-    border-radius: 0;
+    border: 1px solid #d8d8d8;
+    border-radius: 0.5rem;
     background-color: #ffffff;
     padding: 0.7rem 0.875rem;
-    font-size: 12.5px;
-    color: #14110f;
+    font-size: 13px;
+    color: #121212;
     outline: none;
     transition: border-color 0.2s ease;
   }
 
   .account-input::placeholder {
-    color: #9a938b;
+    color: #8c8c8c;
   }
 
   .account-input:focus {
-    border-color: #14110f;
+    border-color: #121212;
   }
 </style>

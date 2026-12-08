@@ -34,7 +34,17 @@ const META_FIELDS = [
   'variants',
   'isDemo',
   'rating',
-  'reviewCount'
+  'reviewCount',
+  'brand',
+  'productType',
+  'color',
+  'gender',
+  'ageGroup',
+  'gtin',
+  'mpn',
+  'condition',
+  'merchantTitle',
+  'productHighlights'
 ] as const;
 
 async function ensureMetaTable(db: any): Promise<void> {

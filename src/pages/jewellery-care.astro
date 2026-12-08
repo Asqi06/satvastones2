@@ -55,7 +55,7 @@ const steps = [
   },
   {
     title: 'Soft-bristle clean',
-    body: 'Use an ultra-soft baby toothbrush to reach prong settings, clasps and chain links. Gentle circles only — no scrubbing at the surface.'
+    body: 'Use an ultra-soft baby toothbrush to reach prong settings, clasps, and chain links. Gentle circles only, with no harsh scrubbing.'
   },
   {
     title: 'Fresh water rinse',
@@ -89,24 +89,24 @@ const rules = [
   schema={howToSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-[#fbf9f5] text-[#14110f]">
+  <div class="bg-white text-[#121212]">
     <PageIntro
-      eyebrow="Longevity & care"
-      title="Keep the gold, lose the upkeep."
-      lede="316L surgical steel under an 18K gold PVD shell. This is the whole ritual — fifteen minutes, once a month, plus two habits worth keeping."
+      eyebrow="Longevity & Care"
+      title="Keep the finish, lose the upkeep."
+      lede="316L and 304 steel with 18K vacuum gold PVD or mirror silver finish. Fifteen minutes once a month keeps every piece bright."
       crumbs={breadcrumbs}
     >
-      <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+      <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
         <span>15 minutes</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-        <span>4 steps</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-        <span>No specialist tools</span>
+        <span aria-hidden="true">·</span>
+        <span>4 simple steps</span>
+        <span aria-hidden="true">·</span>
+        <span>No harsh chemicals</span>
       </p>
     </PageIntro>
 
     <!-- Full-bleed image -->
-    <div class="media-frame grain relative aspect-[16/10] w-full overflow-hidden bg-[#f1ece3] sm:aspect-[21/9]">
+    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f6f6] sm:aspect-[21/9]">
       <img
         src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80&fm=webp"
         alt="Gold jewellery being cleaned and cared for at home"
@@ -119,19 +119,19 @@ const rules = [
       />
     </div>
 
-    <!-- The ritual -->
-    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="ritual-title">
+    <!-- The cleaning routine -->
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="ritual-title">
       <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p class="eyebrow text-[#8d3f3d]">The ritual</p>
-          <h2 id="ritual-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[2.9rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Home Cleaning</p>
+          <h2 id="ritual-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
             Four steps,<br />once a month.
           </h2>
-          <p class="mt-3 max-w-xs text-[12.5px] leading-relaxed text-[#5f5851]">
-            Safe for 18K gold PVD, solid gold, cubic zirconia and stainless steel. Nothing here needs a jeweller.
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
+            Safe for 18K gold PVD, solid gold, cubic zirconia, and stainless steel. Nothing here needs a jeweller.
           </p>
-          <p class="mt-5 text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">You will need</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] leading-relaxed text-[#4a443f]">
+          <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">You will need</p>
+          <ul class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[#444444]">
             <li>Lukewarm water</li>
             <li>Mild, ammonia-free soap</li>
             <li>An ultra-soft baby toothbrush</li>
@@ -139,99 +139,99 @@ const rules = [
           </ul>
         </div>
 
-        <ol class="grid grid-cols-1 gap-px bg-[#ded5c7] sm:grid-cols-2 lg:col-span-8">
+        <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
           {steps.map((step, i) => (
-            <li class="bg-[#fbf9f5] px-6 py-7 sm:px-7">
-              <span class="font-display text-[1.5rem] leading-none text-[#c5a059]">
+            <li class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7">
+              <span class="font-display text-[24px] leading-none text-[#4a090c]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 class="font-display mt-2 text-[1.3rem] leading-tight">{step.title}</h3>
-              <p class="mt-2 text-[12px] leading-relaxed text-[#5f5851]">{step.body}</p>
+              <h3 class="font-display mt-2 text-[20px] leading-tight text-[#121212]">{step.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{step.body}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <!-- What not to use -->
-    <section class="bg-[#14110f] text-[#f6f1e8]" aria-labelledby="avoid-title">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
+    <!-- What not to use (Deep Burgundy) -->
+    <section class="bg-[#4a090c] text-white" aria-labelledby="avoid-title">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="eyebrow text-[#c5a059]">Do not use</p>
-          <h2 id="avoid-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">Do Not Use</p>
+          <h2 id="avoid-title" class="font-display mt-2 text-[28px] leading-[1.08] text-white sm:text-[38px]">
             Five things<br class="hidden sm:block" /> that dull gold.
           </h2>
         </div>
 
         <div class="lg:col-span-8">
-          <ul class="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2">
+          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
-              'Toothpaste — abrasive micro-granules scratch the finish',
-              'Baking soda paste — mildly alkaline, dulls the sheen',
-              'Silver dip — formulated for silver, not gold PVD',
-              'Vinegar and lemon — acidic, attacks the coating edge',
-              'Chlorine bleach — the fastest way to pit stainless steel'
+              'Toothpaste: abrasive micro-granules scratch the finish',
+              'Baking soda paste: mildly alkaline and dulls the sheen',
+              'Silver dip: formulated for silver, not gold PVD',
+              'Vinegar and lemon: acidic and attacks the coating edge',
+              'Chlorine bleach: the fastest way to pit stainless steel'
             ].map((item, i) => (
-              <li class="flex items-start gap-3 bg-[#14110f] px-5 py-4">
-                <span class="font-display text-[1rem] leading-none text-[#c5a059]">
+              <li class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 px-5 py-4">
+                <span class="font-display text-[16px] leading-none text-white/75">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span class="text-[12px] leading-relaxed text-[#d9d2c7]">{item}</span>
+                <span class="text-[13px] leading-relaxed text-white/90">{item}</span>
               </li>
             ))}
           </ul>
-          <p class="mt-4 max-w-xl text-[11.5px] leading-relaxed text-[#b9b1a7]">
-            Everything above strips either the lacquer layer or the top of the PVD shell. Warm water and mild soap do the same cleaning job without the damage.
+          <p class="mt-4 max-w-xl text-[12.5px] leading-relaxed text-white/75">
+            Everything above strips either the lacquer layer or the top of the PVD shell. Warm water and mild soap clean just as well without damage.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Habits -->
-    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="habits-title">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="habits-title">
       <div class="max-w-2xl">
-        <p class="eyebrow text-[#8d3f3d]">Daily habits</p>
-        <h2 id="habits-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Daily Habits</p>
+        <h2 id="habits-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
           Three rules that do the most work.
         </h2>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-px bg-[#ded5c7] sm:grid-cols-3">
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {rules.map((rule, i) => (
-          <div class="bg-[#fbf9f5] px-6 py-7">
-            <span class="text-[9px] uppercase tracking-[0.24em] text-[#c5a059]">
+          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 class="font-display mt-2 text-[1.35rem] leading-tight">{rule.title}</h3>
-            <p class="mt-2 text-[12px] leading-relaxed text-[#5f5851]">{rule.body}</p>
+            <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">{rule.title}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{rule.body}</p>
           </div>
         ))}
       </div>
     </section>
 
     <!-- Honest disclosure -->
-    <section class="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10" aria-labelledby="fade-title">
-      <div class="border border-[#e0d7c9] bg-[#f4efe7] p-6 sm:p-9">
+    <section class="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6 sm:pb-20 lg:px-10" aria-labelledby="fade-title">
+      <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-9">
         <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <p class="eyebrow text-[#8d3f3d]">The honest answer</p>
-            <h2 id="fade-title" class="font-display mt-2 text-[1.7rem] leading-tight sm:text-[2.1rem]">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">The Honest Answer</p>
+            <h2 id="fade-title" class="font-display mt-2 text-[26px] leading-tight text-[#121212] sm:text-[32px]">
               Does it fade?
             </h2>
           </div>
-          <div class="space-y-3 text-[12.5px] leading-relaxed text-[#4a443f] lg:col-span-8">
+          <div class="space-y-3 text-[13.5px] leading-relaxed text-[#444444] lg:col-span-8">
             <p>
-              316L surgical stainless steel will never rust, turn black or oxidise green. The 18K vacuum PVD coating is atom-bonded and up to ten times more durable than conventional flash plating, resisting showers, sweat and daily wear for years.
+              316L surgical stainless steel will never rust, turn black, or oxidise green. The 18K vacuum PVD coating is atom-bonded and up to ten times more durable than conventional flash plating, resisting showers, sweat, and daily wear for years.
             </p>
             <p>
-              No physical object is immune to heavy chemical scrubbing or abrasive sanding. Standard mindful wear — the ritual above, and the three habits — is what keeps the colour. If a piece ever fails within 180 days of normal wear, write to us and we will replace it.
+              No metal surface is immune to heavy chemical scrubbing or abrasive sanding. Mindful everyday care (the cleaning steps and three habits above) keeps the colour bright. If a piece ever fails within 180 days of normal wear, write to us and we will replace it.
             </p>
             <p>
-              <a href="/materials" class="underline decoration-[#c5a059] underline-offset-4 hover:text-[#8d3f3d]">
+              <a href="/materials" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
                 Read the full metallurgy
               </a>{' '}
               or{' '}
-              <a href="/refund-policy" class="underline decoration-[#c5a059] underline-offset-4 hover:text-[#8d3f3d]">
+              <a href="/refund-policy" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
                 see the 180-day colour warranty
               </a>
               .
@@ -242,23 +242,23 @@ const rules = [
     </section>
 
     <!-- CTA -->
-    <section class="border-t border-[#e5ded3] bg-[#f4efe7]" aria-labelledby="care-cta-title">
-      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:px-10">
+    <section class="border-t border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="care-cta-title">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-10">
         <div class="lg:col-span-7">
-          <p class="eyebrow text-[#8d3f3d]">Wear it daily</p>
-          <h2 id="care-cta-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
-            Waterproof pieces,<br class="hidden sm:block" /> built for the ritual.
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Wear It Daily</p>
+          <h2 id="care-cta-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[40px]">
+            Waterproof pieces,<br class="hidden sm:block" /> built for everyday life.
           </h2>
-          <p class="mt-3 max-w-md text-[13px] leading-relaxed text-[#5f5851]">
-            Every piece ships with a velvet pouch and care certificate. Start with a bestseller, or build a stack of three and save 15%.
+          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
+            Every piece ships with a velvet pouch and care card. Start with a best seller, or add 2+ pieces to save 15%.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href="/shop" class="inline-flex items-center justify-center gap-2 bg-[#14110f] px-7 py-4 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]">
-            Shop waterproof jewellery <span aria-hidden="true">→</span>
+          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+            Shop Waterproof Jewellery
           </a>
-          <a href="/collections/bestsellers" class="inline-flex items-center justify-center gap-2 border border-[#14110f] px-7 py-4 text-[10px] uppercase tracking-[0.16em] text-[#14110f] transition-colors hover:bg-[#fbf9f5]">
-            Bestsellers
+          <a href="/collections/bestsellers" class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+            Best Sellers
           </a>
         </div>
       </div>

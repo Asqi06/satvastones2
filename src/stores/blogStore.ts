@@ -19,6 +19,7 @@ export interface BlogPost {
   publishedAt: string;
   createdAt?: string;
   updatedAt?: string;
+  isBuiltIn?: boolean;
 }
 
 export const BLOG_CATEGORIES = [
@@ -77,11 +78,19 @@ export async function fetchAllAdminBlogs(): Promise<BlogPost[]> {
       credentials: 'include',
       headers: adminHeaders()
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      return STATIC_JOURNAL_GUIDES.map((g) => ({ ...g, isBuiltIn: true }));
+    }
     const data = await res.json();
-    return Array.isArray(data?.blogs) ? data.blogs : [];
+    const live: BlogPost[] = Array.isArray(data?.blogs) ? data.blogs : [];
+    const seen = new Set(live.map((b) => b.slug));
+    const builtInFallbacks: BlogPost[] = STATIC_JOURNAL_GUIDES.filter((g) => !seen.has(g.slug)).map((g) => ({
+      ...g,
+      isBuiltIn: true
+    }));
+    return [...live, ...builtInFallbacks];
   } catch {
-    return [];
+    return STATIC_JOURNAL_GUIDES.map((g) => ({ ...g, isBuiltIn: true }));
   }
 }
 

@@ -4,6 +4,52 @@ import { trackFunnelEvent } from '../lib/funnel-tracker';
 const CART_STORAGE_KEY = 'satvastones_cart_v1';
 const CART_OPEN_EVENT = 'satvastones:open_cart';
 const CART_UPDATE_EVENT = 'satvastones:cart_updated';
+const BUNDLED_VARIANT_RE = /^(?:stack|bundle)-\d+off$/i;
+
+export interface CartDiscountBreakdown {
+  totalQty: number;
+  rawSubtotalPaise: number;
+  autoStackDiscountPaise: number;
+  hasPreBundledItems: boolean;
+}
+
+/**
+ * Computes both total quantity and automatic 15% stack savings on any 2+ pieces.
+ * Items added via Stack Studio / PDP bundles (variantId: stack-15off / bundle-15off)
+ * already carry discounted unit prices and are never double-discounted.
+ */
+export function calculateCartPricing(
+  items: CartItem[],
+  stackDiscountPercent = 15
+): CartDiscountBreakdown {
+  const totalQty = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+  const rawSubtotalPaise = items.reduce(
+    (sum, item) => sum + (Number(item.pricePaise) || 0) * (Number(item.quantity) || 1),
+    0
+  );
+  const eligible = totalQty >= 2 && stackDiscountPercent > 0;
+  let autoStackDiscountPaise = 0;
+  let hasPreBundledItems = false;
+
+  for (const item of items) {
+    const qty = Number(item.quantity) || 1;
+    const price = Number(item.pricePaise) || 0;
+    if (BUNDLED_VARIANT_RE.test(String(item.variantId || ''))) {
+      hasPreBundledItems = true;
+      continue;
+    }
+    if (eligible) {
+      autoStackDiscountPaise += Math.round(price * (stackDiscountPercent / 100)) * qty;
+    }
+  }
+
+  return {
+    totalQty,
+    rawSubtotalPaise,
+    autoStackDiscountPaise,
+    hasPreBundledItems
+  };
+}
 
 export function getCartItems(): CartItem[] {
   if (typeof window === 'undefined') return [];

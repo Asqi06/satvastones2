@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { CartItem, Product } from '../types/ecommerce';
-import { getCartItems, updateQuantity, addToCart } from '../stores/cartStore';
+import { getCartItems, updateQuantity, addToCart, calculateCartPricing } from '../stores/cartStore';
 import { validateCouponCode, syncCouponsFromCloudflare } from '../stores/adminStore';
 import { ensureCatalog } from '../stores/catalogStore';
 
@@ -81,8 +81,11 @@ export default function CartDrawer() {
     };
   }, [isOpen]);
 
-  const subtotalPaise = items.reduce((sum, item) => sum + item.pricePaise * item.quantity, 0);
-  const itemCount = items.reduce((acc, cur) => acc + cur.quantity, 0);
+  const { totalQty: itemCount, rawSubtotalPaise: subtotalPaise, autoStackDiscountPaise } =
+    calculateCartPricing(items, 15);
+  const effectiveDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
+  const netSubtotalPaise = Math.max(0, subtotalPaise - effectiveDiscountPaise);
+  const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
 
   // Recalculate percentage/min-order coupon discounts live whenever cart subtotal changes
   useEffect(() => {
@@ -112,13 +115,13 @@ export default function CartDrawer() {
 
   const freeShippingRemaining = couponFreeShipping
     ? 0
-    : Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - subtotalPaise);
+    : Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - postStackSubtotalPaise);
   const shippingProgress = couponFreeShipping
     ? 100
-    : Math.min(100, Math.round((subtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
+    : Math.min(100, Math.round((postStackSubtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
   const shippingPaise =
-    couponFreeShipping || subtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
-  const grandTotalPaise = Math.max(0, subtotalPaise - couponDiscountPaise + shippingPaise);
+    couponFreeShipping || postStackSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
+  const grandTotalPaise = Math.max(0, netSubtotalPaise + shippingPaise);
 
   const formatINR = (paise: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -167,34 +170,53 @@ export default function CartDrawer() {
     } catch (_) {}
   };
 
-  // Real catalogue pieces only — never a placeholder SKU. Prefer a different
-  // category so the suggestion reads as a genuine pairing.
+  // Real catalogue pieces only — goal-aware ordering to lift basket size & AOV naturally:
+  // 1) If 1 piece in bag: prioritize affordable pairings (₹99–₹199) so customer triggers 15% off easily.
+  // 2) If 2+ pieces & short of ₹499 free shipping: prioritize pieces close to bridging the shipping gap.
+  // 3) Otherwise: show complementary cross-category bestsellers.
   const cartIds = new Set(items.map((i) => i.productId));
   const cartCategories = new Set(
     items.map((i) => catalogProducts.find((p) => p.id === i.productId)?.category).filter(Boolean)
   );
-  const preferredUpsells = catalogProducts.filter(
-    (p) => !cartIds.has(p.id) && !cartCategories.has(p.category) && p.inStock
-  );
-  const fallbackUpsells = catalogProducts.filter((p) => !cartIds.has(p.id) && p.inStock);
-  const availableUpsells = [...preferredUpsells, ...fallbackUpsells]
-    .filter((p, idx, arr) => arr.findIndex((x) => x.id === p.id) === idx)
-    .slice(0, 2);
+  const inStockCandidates = catalogProducts.filter((p) => !cartIds.has(p.id) && p.inStock);
+  const sortedCandidates = [...inStockCandidates].sort((a, b) => {
+    const aDiffCat = !cartCategories.has(a.category) ? 0 : 1;
+    const bDiffCat = !cartCategories.has(b.category) ? 0 : 1;
+    if (itemCount === 1) {
+      if (aDiffCat !== bDiffCat) return aDiffCat - bDiffCat;
+      return a.pricePaise - b.pricePaise;
+    }
+    if (itemCount >= 2 && freeShippingRemaining > 0) {
+      const aBridges = a.pricePaise >= freeShippingRemaining ? 0 : 1;
+      const bBridges = b.pricePaise >= freeShippingRemaining ? 0 : 1;
+      if (aBridges !== bBridges) return aBridges - bBridges;
+      return Math.abs(a.pricePaise - freeShippingRemaining) - Math.abs(b.pricePaise - freeShippingRemaining);
+    }
+    if (aDiffCat !== bDiffCat) return aDiffCat - bDiffCat;
+    return Number(b.isBestseller) - Number(a.isBestseller);
+  });
+  const availableUpsells = sortedCandidates.slice(0, 3);
+  const upsellHeadline =
+    itemCount === 1
+      ? 'Add 1 more piece for 15% off your bag'
+      : freeShippingRemaining > 0
+        ? `Add ${formatINR(freeShippingRemaining)} more to save ₹49 shipping`
+        : 'Pair with your order';
 
   return (
     <>
       {/* Backdrop */}
       <div
         onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 z-50 bg-[#14110f]/55 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity duration-300 ${
           isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden="true"
       />
 
-      {/* Slide-over */}
+      {/* Slide-over (Missoma crisp gallery-white bag drawer) */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-full transform flex-col border-l border-[#e5ded3] bg-[#fbf9f5] text-[#14110f] shadow-2xl transition-[transform,visibility] duration-300 ease-out sm:max-w-[440px] ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-full transform flex-col border-l border-[#e6e6e6] bg-white text-[#121212] shadow-2xl transition-[transform,visibility] duration-300 ease-out sm:max-w-[430px] ${
           isOpen ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
         role="dialog"
@@ -203,18 +225,18 @@ export default function CartDrawer() {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#e5ded3] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#e6e6e6] px-5 py-4">
           <div className="flex items-baseline gap-2.5">
-            <h2 id="cart-title" className="font-display text-[1.6rem] leading-none">
-              Your bag
+            <h2 id="cart-title" className="font-display text-[1.7rem] font-light leading-none">
+              Your Bag
             </h2>
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#6b6b6b]">
               {itemCount} {itemCount === 1 ? 'piece' : 'pieces'}
             </span>
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[#e0d7c9] text-[#6f675f] transition-colors hover:border-[#14110f] hover:text-[#14110f]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#e6e6e6] text-[#121212] transition-colors hover:border-[#121212]"
             aria-label="Close bag"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -223,26 +245,34 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Free-shipping progress — one honest, real threshold */}
-        <div className="border-b border-[#e5ded3] bg-[#f4efe7] px-5 py-3.5">
-          <p className="text-[11px] leading-snug text-[#14110f]">
-            {freeShippingRemaining > 0 ? (
-              <>
-                You're <strong className="font-medium">{formatINR(freeShippingRemaining)}</strong> away from free express delivery.
-              </>
-            ) : (
-              <>Free express delivery unlocked.</>
+        {/* Free-shipping + 15% stack progress */}
+        <div className="border-b border-[#e6e6e6] bg-[#faf7f4] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] leading-snug text-[#121212]">
+            <p>
+              {freeShippingRemaining > 0 ? (
+                <>
+                  Add <strong className="font-semibold">{formatINR(freeShippingRemaining)}</strong> more for free delivery.
+                </>
+              ) : (
+                <strong className="font-semibold text-[#18603e]">Free express delivery active (₹0).</strong>
+              )}
+            </p>
+            {itemCount === 1 && (
+              <span className="text-[10.5px] font-semibold text-[#4a090c]">Add 1 more for 15% off</span>
             )}
-          </p>
-          <div className="mt-2 h-[3px] w-full overflow-hidden bg-[#ded5c7]">
+            {itemCount >= 2 && (
+              <span className="text-[10.5px] font-semibold text-[#18603e]">15% stack discount active</span>
+            )}
+          </div>
+          <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
             <div
-              className="h-full bg-[#14110f] transition-all duration-500"
+              className="h-full rounded-full bg-[#4a090c] transition-all duration-500"
               style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(4, shippingProgress)}%` }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[9px] uppercase tracking-[0.12em] text-[#8a8279]">
+          <div className="mt-1.5 flex justify-between text-[9.5px] uppercase tracking-[0.1em] text-[#6b6b6b]">
             <span>₹0</span>
-            <span>₹499 free shipping</span>
+            <span>₹499 free delivery</span>
           </div>
         </div>
 
@@ -250,24 +280,23 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5 py-2" data-lenis-prevent>
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center px-6 py-16 text-center">
-              <span className="font-display text-[3.5rem] leading-none text-[#ded5c7]" aria-hidden="true">✦</span>
-              <h3 className="font-display mt-4 text-[1.6rem] leading-tight">Your bag is empty.</h3>
-              <p className="mt-2 max-w-[240px] text-[12px] leading-relaxed text-[#6f675f]">
-                Waterproof 18K gold, made for every day. Start with the pieces everyone loves.
+              <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
+              <p className="mt-2 max-w-[260px] text-[12px] leading-relaxed text-[#6f675f]">
+                Waterproof 316L steel rings start at ₹99. Add any 2+ pieces for automatic 15% off.
               </p>
               <a
-                href="/collections/bestsellers"
+                href="/collections/rings"
                 onClick={() => setIsOpen(false)}
-                className="mt-6 inline-flex items-center gap-2 bg-[#14110f] px-6 py-3 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
               >
-                Shop bestsellers <span aria-hidden="true">→</span>
+                Shop ₹99 Rings
               </a>
               <a
-                href="/shop"
+                href="/collections/mystery-jewellery-jar"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 text-[10px] uppercase tracking-[0.14em] text-[#6f675f] underline decoration-[#d8c3a6] underline-offset-4"
+                className="mt-3 text-[12px] font-medium text-[#4a090c] underline underline-offset-4"
               >
-                Browse everything
+                Or try the ₹599 Mystery Jar
               </a>
             </div>
           ) : (
@@ -296,7 +325,7 @@ export default function CartDrawer() {
                           </a>
                           <button
                             onClick={() => updateQuantity(item.productId, 0, item.variantId)}
-                            className="-mr-1 shrink-0 cursor-pointer p-1 text-[#9a938b] transition-colors hover:text-[#8d3f3d]"
+                            className="-mr-1 shrink-0 cursor-pointer p-1 text-[#8c8c8c] transition-colors hover:text-[#4a090c]"
                             aria-label={`Remove ${item.name} from bag`}
                           >
                             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -304,8 +333,8 @@ export default function CartDrawer() {
                             </svg>
                           </button>
                         </div>
-                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8a8279]">
-                          316L steel · 18K gold PVD
+                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#5c554e]">
+                          {/\b304\b/.test(item.name) ? '304 steel' : '316L steel'} · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold PVD'}
                         </p>
                       </div>
 
@@ -334,31 +363,31 @@ export default function CartDrawer() {
 
               {/* Real pairings */}
               {availableUpsells.length > 0 && (
-                <div className="border-t border-[#e5ded3] pt-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Complete the look</p>
-                    <span className="text-[9px] uppercase tracking-[0.12em] text-[#8a8279]">1-click add</span>
+                <div className="border-t border-[#e6e6e6] pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">{upsellHeadline}</p>
+                    <span className="shrink-0 text-[10px] font-medium text-[#666666]">1-click add</span>
                   </div>
 
                   <div className="mt-3 space-y-2">
                     {availableUpsells.map((upsell) => (
-                      <div key={upsell.id} className="flex items-center gap-3 border border-[#e5ded3] bg-white p-2">
+                      <div key={upsell.id} className="flex items-center gap-3 rounded-xl border border-[#e6e6e6] bg-white p-2">
                         <img
                           src={upsell.images[0]?.url}
                           alt={upsell.name}
                           width="48"
                           height="60"
-                          className="h-[60px] w-12 shrink-0 object-cover"
+                          className="h-[60px] w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
                         />
                         <div className="min-w-0 flex-1">
                           <a
                             href={`/products/${upsell.slug}`}
                             onClick={() => setIsOpen(false)}
-                            className="block truncate text-[11px] text-[#14110f] hover:underline"
+                            className="block truncate text-[12px] font-medium text-[#121212] hover:underline"
                           >
                             {upsell.name}
                           </a>
-                          <p className="text-[11px] text-[#6f675f]">{formatINR(upsell.pricePaise)}</p>
+                          <p className="text-[12px] text-[#555555]">{formatINR(upsell.pricePaise)}</p>
                         </div>
                         <button
                           onClick={() => {
@@ -371,7 +400,7 @@ export default function CartDrawer() {
                               quantity: 1
                             });
                           }}
-                          className="shrink-0 cursor-pointer border border-[#14110f] px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] text-[#14110f] transition-colors hover:bg-[#14110f] hover:text-[#f6f1e8]"
+                          className="shrink-0 cursor-pointer rounded-lg border border-[#121212] px-3 py-1.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
                           aria-label={`Add ${upsell.name} to bag`}
                         >
                           Add
@@ -380,14 +409,16 @@ export default function CartDrawer() {
                     ))}
                   </div>
 
-                  <a
-                    href="/stack-builder"
-                    onClick={() => setIsOpen(false)}
-                    className="mt-3 flex items-center justify-between border border-[#e0d7c9] bg-[#f4efe7] px-3 py-2.5 text-[10px] uppercase tracking-[0.12em] text-[#14110f] transition-colors hover:border-[#c5a059]"
-                  >
-                    <span>Stack two pieces — save 15%</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
+                  {itemCount < 2 && (
+                    <a
+                      href="/collections/rings"
+                      onClick={() => setIsOpen(false)}
+                      className="mt-3 flex items-center justify-between rounded-lg border border-[#e6e6e6] bg-[#faf7f4] px-3 py-2.5 text-[11.5px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                    >
+                      <span>Add a ₹99 ring to save 15% on everything</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
                 </div>
               )}
             </>
@@ -396,28 +427,28 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="space-y-3 border-t border-[#e5ded3] bg-[#fbf9f5] px-5 pb-4 pt-4">
+          <div className="space-y-3 border-t border-[#e6e6e6] bg-white px-5 pb-5 pt-4">
             {!couponApplied ? (
               <form onSubmit={handleApplyCoupon} className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Privilege code"
+                  placeholder="Promo code (e.g. SATVA10)"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  aria-label="Privilege code"
-                  className="h-9 flex-1 border border-[#d8d0c4] bg-transparent px-3 text-[11px] uppercase tracking-[0.08em] text-[#14110f] placeholder:text-[#9a938b] placeholder:normal-case focus:border-[#14110f] focus:outline-none"
+                  aria-label="Promo code"
+                  className="h-10 flex-1 border border-[#d8d8d8] bg-white px-3 text-[11px] uppercase tracking-[0.08em] text-[#121212] placeholder:normal-case placeholder:text-[#6b6b6b] focus:border-[#121212] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="h-9 cursor-pointer border border-[#14110f] px-4 text-[9px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:bg-[#14110f] hover:text-[#f6f1e8]"
+                  className="h-10 cursor-pointer border border-[#121212] bg-white px-4 text-[10px] font-medium uppercase tracking-[0.14em] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
                 >
                   Apply
                 </button>
               </form>
             ) : (
-              <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#2f7d5a]">
+              <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
                 <span>
-                  <strong className="font-medium">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
+                  <strong className="font-semibold">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
                   {couponFreeShipping ? ' + Free delivery' : ''})
                 </span>
                 <button onClick={handleRemoveCoupon} className="cursor-pointer underline underline-offset-2">
@@ -425,41 +456,44 @@ export default function CartDrawer() {
                 </button>
               </div>
             )}
-            {couponError && <p className="text-[11px] font-medium text-[#8d3f3d]">{couponError}</p>}
+            {couponError && <p className="text-[11px] font-medium text-[#a32626]">{couponError}</p>}
 
-            <div className="space-y-1.5 text-[11px] text-[#6f675f]">
+            <div className="space-y-1.5 text-[11.5px] text-[#555555]">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-medium text-[#14110f]">{formatINR(subtotalPaise)}</span>
+                <span className="font-medium text-[#121212]">{formatINR(subtotalPaise)}</span>
               </div>
-              {couponDiscountPaise > 0 && (
-                <div className="flex justify-between font-medium text-[#2f7d5a]">
-                  <span>Privilege discount</span>
-                  <span>− {formatINR(couponDiscountPaise)}</span>
+              {effectiveDiscountPaise > 0 && (
+                <div className="flex justify-between font-medium text-[#18603e]">
+                  <span>
+                    {autoStackDiscountPaise >= couponDiscountPaise
+                      ? '2+ pieces stack discount (15% off)'
+                      : `Promo discount (${couponCode})`}
+                  </span>
+                  <span>− {formatINR(effectiveDiscountPaise)}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span className={shippingPaise === 0 ? 'font-medium text-[#2f7d5a]' : ''}>
+                <span className={shippingPaise === 0 ? 'font-medium text-[#18603e]' : ''}>
                   {shippingPaise === 0 ? 'Free express' : formatINR(shippingPaise)}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between border-t border-[#e5ded3] pt-2 text-[#14110f]">
-                <span className="text-[10px] uppercase tracking-[0.14em]">Total</span>
-                <span className="font-display text-[1.5rem] leading-none">{formatINR(grandTotalPaise)}</span>
+              <div className="flex items-baseline justify-between border-t border-[#e6e6e6] pt-2 text-[#121212]">
+                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em]">Total</span>
+                <span className="font-display text-[1.6rem] leading-none">{formatINR(grandTotalPaise)}</span>
               </div>
             </div>
 
             <a
               href="/checkout"
-              className="flex w-full items-center justify-center gap-2 bg-[#14110f] py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
-              Secure checkout
-              <span aria-hidden="true">→</span>
+              Proceed to Secure Checkout
             </a>
 
-            <p className="text-center text-[9px] uppercase tracking-[0.1em] text-[#8a8279]">
-              UPI · Cards · Netbanking · GST invoice
+            <p className="text-center text-[10px] tracking-[0.04em] text-[#555555]">
+              Razorpay UPI &amp; Cards · Cash on Delivery · 7-day exchange · GST Bill
             </p>
           </div>
         )}

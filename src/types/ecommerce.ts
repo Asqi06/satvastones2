@@ -37,6 +37,16 @@ export interface Product {
   images: ProductImage[];
   variants?: ProductVariant[];
   inStock: boolean;
+  brand?: string;
+  productType?: string;
+  color?: string;
+  gender?: 'female' | 'male' | 'unisex';
+  ageGroup?: 'adult' | 'kids' | 'toddler' | 'infant';
+  gtin?: string;
+  mpn?: string;
+  condition?: 'new' | 'refurbished' | 'used';
+  merchantTitle?: string;
+  productHighlights?: string[];
 }
 
 export interface Category {

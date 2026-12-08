@@ -1,302 +1,215 @@
 ---
-// Header.astro - Editorial transparency on the homepage, solid cream elsewhere.
+// Header.astro — Missoma-exact solid white sticky header + mobile rounded pill Search bar
 export interface Props {
   overlay?: boolean;
 }
 
-const { overlay = false } = Astro.props;
-
 const navLinks = [
-  { name: 'Anti-Tarnish', href: '/collections/anti-tarnish-jewellery' },
-  { name: 'Necklaces', href: '/collections/necklaces' },
-  { name: 'Earrings', href: '/collections/earrings' },
-  { name: 'Bracelets', href: '/collections/bracelets' },
+  { name: 'New In', href: '/collections/new-arrivals' },
+  { name: 'Best Sellers', href: '/collections/bestsellers' },
   { name: 'Rings', href: '/collections/rings' },
-  { name: 'Under ₹250', href: '/collections/anti-tarnish-jewellery-under-250' },
-  { name: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
-  { name: 'Shop All', href: '/shop' }
+  { name: 'Earrings', href: '/collections/earrings' },
+  { name: 'Necklaces', href: '/collections/necklaces' },
+  { name: 'Bracelets', href: '/collections/bracelets' },
+  { name: 'Mystery Jar', href: '/collections/mystery-jewellery-jar' },
+  { name: 'Gifts', href: '/collections/gifts-for-girlfriend-under-500' },
+  { name: 'Sets', href: '/stack-builder' }
 ];
 ---
 
-<header
-  id="main-site-header"
-  class:list={[
-    'site-header z-40 w-full border-b',
-    overlay
-      ? 'site-header--overlay fixed inset-x-0 top-0 border-transparent'
-      : 'sticky top-0 border-[#eae4dc] bg-[#fcfbf9]/95 backdrop-blur-md'
-  ]}
-  data-overlay={overlay ? 'true' : 'false'}
->
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
-
-    <!-- Left: Mobile Hamburger & Search -->
-    <div class="flex items-center gap-1 lg:hidden">
+<header id="main-site-header" class="sticky top-0 z-40 w-full border-b border-[#ebebeb] bg-white text-[#121212]">
+  <!-- Row 1: Main Navigation Bar -->
+  <div class="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:h-[62px] lg:px-8">
+    <!-- Left: Mobile Menu + Editorial Serif Wordmark (Missoma-exact left placement on mobile!) -->
+    <div class="flex items-center gap-2">
       <button
         id="mobile-menu-toggle"
-        class="p-2 -ml-2 opacity-90 hover:opacity-100 transition-opacity focus:outline-none cursor-pointer"
+        type="button"
+        class="-ml-1.5 flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:hidden"
         aria-label="Open navigation menu"
       >
-        <svg class="w-6 h-6 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        <svg class="h-[22px] w-[22px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
       </button>
 
-      <button
-        id="mobile-search-btn"
-        class="p-2 opacity-90 hover:opacity-100 transition-opacity focus:outline-none cursor-pointer"
-        aria-label="Search fine jewellery"
+      <a
+        href="/"
+        class="font-display text-[21px] font-medium leading-none tracking-[0.06em] text-[#121212] uppercase sm:text-[24px]"
+        aria-label="Satvastones Jewellery Homepage"
       >
-        <svg class="w-5 h-5 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Logo: dark script on cream, white script over the hero film -->
-    <div class="flex items-center">
-      <a href="/" class="header-logo group relative flex items-center py-2" aria-label="Satvastones Fine Jewellery Homepage">
-        <img
-          id="header-logo-img"
-          src="/satvastones-logo.png"
-          alt="Satvastones Fine Jewellery"
-          width="150"
-          height="46"
-          class="header-logo-dark h-8 sm:h-10 w-auto object-contain transition-all duration-300 group-hover:scale-[1.02]"
-        />
-        <img
-          src="/satvastones-logo-white.png"
-          alt="Satvastones Fine Jewellery logo"
-          aria-hidden="true"
-          width="150"
-          height="46"
-          class="header-logo-light absolute inset-0 m-auto h-8 sm:h-10 w-auto object-contain opacity-0 transition-all duration-300"
-        />
+        SATVASTONES
       </a>
     </div>
 
-    <!-- Center Navigation (Desktop) -->
-    <nav class="hidden lg:flex items-center space-x-7 xl:space-x-9">
+    <!-- Desktop Center Nav -->
+    <nav class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7" aria-label="Primary navigation">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="group/nav relative py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] opacity-75 transition-opacity hover:opacity-100"
+          class="group/nav relative py-2 text-[12px] font-medium tracking-[0.02em] text-[#121212] transition-opacity hover:opacity-70"
         >
           <span>{link.name}</span>
-          <span class="absolute bottom-0 left-0 h-px w-0 bg-current transition-all duration-300 group-hover/nav:w-full"></span>
+          <span class="absolute bottom-1 left-0 h-[1.5px] w-0 bg-[#121212] transition-all duration-300 group-hover/nav:w-full"></span>
         </a>
       ))}
     </nav>
 
-    <!-- Right Utilities -->
-    <div class="flex items-center gap-1 sm:gap-2">
-      <!-- Desktop Search Icon -->
+    <!-- Right Utilities (Account, Wishlist, Bag — plus Search icon on desktop & scrolled mobile) -->
+    <div class="flex items-center gap-0.5 sm:gap-1.5">
       <button
         id="desktop-search-btn"
-        class="hidden lg:flex items-center justify-center p-2.5 opacity-80 hover:opacity-100 rounded-full transition-opacity cursor-pointer"
-        aria-label="Search catalog"
-        title="Search (⌘K)"
+        type="button"
+        class="hidden h-10 w-10 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:flex"
+        aria-label="Search jewellery"
+        title="Search"
       >
-        <svg class="w-5 h-5 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
         </svg>
       </button>
 
-      <!-- Account Icon -->
       <a
         href="/account"
-        class="p-2.5 opacity-80 hover:opacity-100 rounded-full transition-opacity"
-        aria-label="Member Account"
+        class="flex h-10 w-10 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        aria-label="Account"
         title="Account"
       >
-        <svg class="w-5 h-5 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
         </svg>
       </a>
 
-      <!-- Wishlist Icon -->
       <a
         href="/wishlist"
-        class="p-2.5 opacity-80 hover:opacity-100 rounded-full transition-opacity relative"
+        class="relative flex h-10 w-10 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
         aria-label="Saved Wishlist"
         title="Wishlist"
       >
-        <svg class="w-5 h-5 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
         </svg>
         <span
           id="header-wishlist-count"
-          class="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center bg-[#8d3f3d] px-1 text-[8px] font-medium leading-none text-[#f6f1e8] opacity-0 transition-opacity"
+          class="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#4a090c] px-1 text-[9px] font-semibold leading-none text-white opacity-0 transition-opacity"
         >
           0
         </span>
       </a>
 
-      <!-- Shopping Bag Icon -->
       <button
         id="header-cart-toggle"
-        class="p-2.5 opacity-80 hover:opacity-100 rounded-full transition-opacity relative cursor-pointer"
+        type="button"
+        class="relative flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
         aria-label="Open Shopping Bag"
         title="Shopping Bag"
       >
-        <svg class="w-5 h-5 stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
         </svg>
         <span
           id="header-cart-count"
-          class="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center bg-[#14110f] px-1 text-[8px] font-medium leading-none text-[#f6f1e8] opacity-0 transition-opacity"
+          class="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#121212] px-1 text-[9px] font-semibold leading-none text-white opacity-0 transition-opacity"
         >
           0
         </span>
       </button>
     </div>
+  </div>
 
+  <!-- Row 2 (Mobile-Only): Missoma Rounded Pill Search Bar (hides cleanly on scroll) -->
+  <div id="mobile-pill-search-wrap" class="overflow-hidden px-3.5 pb-2.5 transition-all duration-200 lg:hidden">
+    <button
+      id="mobile-search-btn"
+      type="button"
+      class="flex h-10 w-full cursor-pointer items-center justify-between rounded-full border border-[#c4c4c4] bg-white px-4 text-left text-[13px] text-[#3a3a3a] transition-colors hover:border-[#121212]"
+      aria-label="Search rings, earrings, necklaces, mystery jar"
+    >
+      <span>Search...</span>
+      <svg class="h-[18px] w-[18px] stroke-[1.4] text-[#121212]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+      </svg>
+    </button>
   </div>
 </header>
 
-<!-- ========================================== -->
-<!-- MOBILE DRAWER & BACKDROP OVERLAY           -->
-<!-- Rendered at root level for 100% opacity,   -->
-<!-- zero backdrop blur artifacts, high contrast-->
-<!-- ========================================== -->
+<!-- Mobile Slide-Over Drawer -->
 <div
   id="mobile-drawer-overlay"
-  class="fixed inset-0 bg-black/60 z-[99998] transition-opacity duration-300 opacity-0 pointer-events-none"
+  class="pointer-events-none fixed inset-0 z-[99998] bg-black/55 opacity-0 transition-opacity duration-300"
   aria-hidden="true"
 ></div>
 
 <div
   id="mobile-nav-drawer"
-  class="fixed inset-y-0 left-0 w-80 max-w-[85vw] z-[99999] transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl"
+  class="fixed inset-y-0 left-0 z-[99999] flex w-[88vw] max-w-[360px] -translate-x-full flex-col bg-white text-[#121212] shadow-2xl transition-transform duration-300 ease-out"
   style="background-color: #ffffff !important; opacity: 1 !important;"
 >
-  <!-- Drawer Header -->
-  <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-white">
-    <a href="/" class="block" aria-label="Satvastones Fine Jewellery Homepage">
-      <img
-        src="/satvastones-logo.png"
-        alt="Satvastones Fine Jewellery"
-        width="130"
-        height="40"
-        class="h-8 w-auto object-contain"
-      />
-    </a>
+  <div class="flex h-14 items-center justify-between border-b border-[#e8e8e8] px-4">
+    <a href="/" class="font-display text-[22px] tracking-[0.04em] text-[#121212] uppercase">SATVASTONES</a>
     <button
       id="close-mobile-drawer"
-      class="p-2 text-gray-500 hover:text-black transition-colors rounded-full hover:bg-gray-100 cursor-pointer"
+      type="button"
+      class="flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212]"
       aria-label="Close navigation menu"
     >
-      <svg class="w-5 h-5 stroke-[1.75]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+      <svg class="h-5 w-5 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
-  <!-- Drawer Body Navigation Links -->
-  <div class="flex-1 overflow-y-auto p-5 space-y-6 bg-white">
-    
-    <!-- Primary Category Links -->
-    <div class="space-y-1">
-      <p class="mb-2 text-[9px] uppercase tracking-[0.18em] text-[#8a8279]">Collections</p>
-      {navLinks.map((link) => (
+  <div data-lenis-prevent class="flex-1 overflow-y-auto overscroll-contain bg-white px-4 py-4">
+    <div class="divide-y divide-[#efefef]">
+      {[
+        { name: 'Best Sellers', href: '/collections/bestsellers' },
+        { name: 'New In', href: '/collections/new-arrivals' },
+        { name: 'Rings', href: '/collections/rings' },
+        { name: 'Earrings', href: '/collections/earrings' },
+        { name: 'Necklaces', href: '/collections/necklaces' },
+        { name: 'Bracelets', href: '/collections/bracelets' },
+        { name: 'Mystery Jewellery Jar', href: '/collections/mystery-jewellery-jar' },
+        { name: 'Save With Sets (15% Off)', href: '/stack-builder' },
+        { name: 'Korean Edit', href: '/collections/korean-jewellery' },
+        { name: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
+        { name: 'Shop All', href: '/shop' }
+      ].map((item) => (
         <a
-          href={link.href}
-          class="group flex items-center justify-between border-b border-[#eee8df] py-3 text-[13px] text-[#14110f] transition-colors hover:text-[#8d3f3d]"
+          href={item.href}
+          class="flex min-h-[48px] items-center justify-between py-2.5 text-[14px] font-medium text-[#121212]"
         >
-          <span>{link.name}</span>
-          <svg class="h-3.5 w-3.5 text-[#c5a059] transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          <span>{item.name}</span>
+          <svg class="h-4 w-4 text-[#767676]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </a>
       ))}
     </div>
 
-    <!-- Quick Concierge Tools (Ring Sizer & Order Tracking) -->
-    <div class="pt-2 space-y-2">
-      <p class="text-[9px] uppercase tracking-[0.18em] text-[#8a8279]">Atelier services</p>
-
-      <!-- Interactive Ring Sizer Trigger -->
-      <button
-        id="mobile-ring-sizer-trigger"
-        type="button"
-        class="flex w-full cursor-pointer items-center justify-between border border-[#e5ded3] bg-[#f4efe7] p-3.5 text-left text-[12px] text-[#14110f] transition-colors hover:border-[#14110f]"
-      >
-        <span class="flex items-center gap-2.5">
-          <svg class="h-4 w-4 text-[#8d3f3d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m-3-3h6" />
-          </svg>
-          <span>Ring size finder</span>
-        </span>
-        <span class="text-[9px] uppercase tracking-[0.14em] text-[#8d3f3d]">Open →</span>
+    <div class="mt-6 space-y-2.5 border-t border-[#e8e8e8] pt-5 text-[13px] text-[#3a3a3a]">
+      <button id="mobile-ring-sizer-trigger" type="button" class="flex min-h-[40px] w-full cursor-pointer items-center justify-between">
+        <span>Ring Size Guide</span>
+        <span class="text-[#767676]">Open</span>
       </button>
-
-      <!-- Track Vapi Shipment -->
-      <a
-        href="/track-order"
-        class="flex w-full items-center justify-between border border-[#e5ded3] bg-white p-3.5 text-left text-[12px] text-[#14110f] transition-colors hover:border-[#14110f]"
-      >
-        <span class="flex items-center gap-2.5">
-          <svg class="h-4 w-4 text-[#6f675f]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V4.875A1.125 1.125 0 0013.125 3.75H4.5A1.125 1.125 0 003.375 4.875v9.375" />
-          </svg>
-          <span>Track order & GST invoice</span>
-        </span>
-        <span class="text-[9px] uppercase tracking-[0.14em] text-[#6f675f]">Track →</span>
+      <a href="/track-order" class="flex min-h-[40px] items-center justify-between">
+        <span>Track Your Order</span>
+        <span class="text-[#767676]">Track</span>
       </a>
-
-      <!-- Jewellery Care Guide -->
-      <a
-        href="/jewellery-care"
-        class="flex w-full items-center justify-between border border-[#e5ded3] bg-white p-3.5 text-left text-[12px] text-[#14110f] transition-colors hover:border-[#14110f]"
-      >
-        <span class="flex items-center gap-2.5">
-          <svg class="h-4 w-4 text-[#6f675f]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-          </svg>
-          <span>Anti-tarnish care guide</span>
-        </span>
-        <span class="text-[#c5a059]">→</span>
+      <a href="/materials" class="flex min-h-[40px] items-center justify-between">
+        <span>Materials &amp; Care</span>
+        <span class="text-[#767676]">Read</span>
+      </a>
+      <a href="/journal" class="flex min-h-[40px] items-center justify-between">
+        <span>The Journal</span>
+        <span class="text-[#767676]">Explore</span>
       </a>
     </div>
-
-    <!-- Vapi Store Guarantee Card -->
-    <div class="space-y-2 border border-[#e5ded3] bg-[#f4efe7] p-4 text-[11px] leading-relaxed text-[#6f675f]">
-      <p class="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-[#c5a059]">
-        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span>The Satvastones assurance</span>
-      </p>
-      <div class="space-y-1.5">
-        <p class="flex items-center gap-2">
-          <span class="h-1 w-1 shrink-0 bg-[#c5a059]"></span>
-          <span>Dispatched from Vapi in 24–48 hours</span>
-        </p>
-        <p class="flex items-center gap-2">
-          <span class="h-1 w-1 shrink-0 bg-[#c5a059]"></span>
-          <span>Free express delivery over ₹499</span>
-        </p>
-        <p class="flex items-center gap-2">
-          <span class="h-1 w-1 shrink-0 bg-[#c5a059]"></span>
-          <span>18K gold PVD · 316L steel · waterproof</span>
-        </p>
-      </div>
-    </div>
-
   </div>
 
-  <!-- Drawer Footer: High Contrast Actions -->
-  <div class="p-4 border-t border-gray-100 bg-white space-y-2">
-    <a
-      href="/account"
-      class="block w-full text-center py-3 text-xs font-bold uppercase tracking-wider bg-black hover:bg-gray-800 text-white rounded-xl transition-colors"
-    >
+  <div class="border-t border-[#e8e8e8] bg-[#faf7f4] p-4">
+    <a href="/account" class="flex h-11 w-full items-center justify-center rounded-lg bg-[#121212] text-[13px] font-semibold text-white">
       My Account
     </a>
-    <p class="text-[11px] text-center text-gray-500">
-      Need Help? <a href="mailto:support@satvastones.in" class="text-gray-900 font-semibold hover:underline">support@satvastones.in</a>
-    </p>
   </div>
 </div>
 
@@ -304,22 +217,17 @@ const navLinks = [
   import { getCartItems } from '../stores/cartStore';
   import { getWishlistItems } from '../stores/wishlistStore';
 
-  // Homepage: transparent over the hero, solid cream after the first scroll.
-  const header = document.getElementById('main-site-header');
-  const isOverlayHeader = header?.dataset.overlay === 'true';
-  const syncHeader = () => {
-    if (!header) return;
-    const scrolled = window.scrollY > 32;
-    if (isOverlayHeader) {
-      header.classList.toggle('is-solid', scrolled);
-    } else {
-      header.classList.toggle('shadow-xs', window.scrollY > 20);
-    }
+  const pillWrap = document.getElementById('mobile-pill-search-wrap');
+  const syncMobileSearch = () => {
+    if (!pillWrap) return;
+    const hide = window.scrollY > 120;
+    pillWrap.style.maxHeight = hide ? '0px' : '56px';
+    pillWrap.style.paddingBottom = hide ? '0px' : '10px';
+    pillWrap.style.opacity = hide ? '0' : '1';
   };
-  syncHeader();
-  window.addEventListener('scroll', syncHeader, { passive: true });
+  syncMobileSearch();
+  window.addEventListener('scroll', syncMobileSearch, { passive: true });
 
-  // Mobile Drawer Open / Close Logic
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const closeBtn = document.getElementById('close-mobile-drawer');
   const drawer = document.getElementById('mobile-nav-drawer');
@@ -343,55 +251,31 @@ const navLinks = [
   closeBtn?.addEventListener('click', closeDrawer);
   overlay?.addEventListener('click', closeDrawer);
 
-  // Cart Drawer Trigger
-  const cartBtn = document.getElementById('header-cart-toggle');
-  cartBtn?.addEventListener('click', () => {
+  document.getElementById('header-cart-toggle')?.addEventListener('click', () => {
     window.dispatchEvent(new CustomEvent('satvastones:open_cart'));
   });
 
-  // Search Modal Triggers
-  const desktopSearchBtn = document.getElementById('desktop-search-btn');
-  const mobileSearchBtn = document.getElementById('mobile-search-btn');
+  const openSearch = () => window.dispatchEvent(new CustomEvent('satvastones:open_search'));
+  document.getElementById('desktop-search-btn')?.addEventListener('click', openSearch);
+  document.getElementById('mobile-search-btn')?.addEventListener('click', openSearch);
 
-  const openSearch = () => {
-    window.dispatchEvent(new CustomEvent('satvastones:open_search'));
-  };
-
-  desktopSearchBtn?.addEventListener('click', openSearch);
-  mobileSearchBtn?.addEventListener('click', openSearch);
-
-  // Ring Sizer Triggers
-  const mobileRingSizerBtn = document.getElementById('mobile-ring-sizer-trigger');
-  mobileRingSizerBtn?.addEventListener('click', () => {
+  document.getElementById('mobile-ring-sizer-trigger')?.addEventListener('click', () => {
     closeDrawer();
     window.dispatchEvent(new CustomEvent('satvastones:open_ring_sizer'));
   });
 
-  // Live Count Badges for Cart and Wishlist
   const updateCounts = () => {
     const cartCount = document.getElementById('header-cart-count');
     const wishlistCount = document.getElementById('header-wishlist-count');
-
-    const cartItems = getCartItems();
-    const totalQty = cartItems.reduce((acc, cur) => acc + cur.quantity, 0);
-
+    const totalQty = getCartItems().reduce((acc, cur) => acc + cur.quantity, 0);
     if (cartCount) {
       cartCount.textContent = String(totalQty);
-      if (totalQty > 0) {
-        cartCount.classList.remove('opacity-0');
-      } else {
-        cartCount.classList.add('opacity-0');
-      }
+      cartCount.classList.toggle('opacity-0', totalQty === 0);
     }
-
-    const wishlistItems = getWishlistItems();
+    const wLen = getWishlistItems().length;
     if (wishlistCount) {
-      wishlistCount.textContent = String(wishlistItems.length);
-      if (wishlistItems.length > 0) {
-        wishlistCount.classList.remove('opacity-0');
-      } else {
-        wishlistCount.classList.add('opacity-0');
-      }
+      wishlistCount.textContent = String(wLen);
+      wishlistCount.classList.toggle('opacity-0', wLen === 0);
     }
   };
 

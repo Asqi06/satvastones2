@@ -3,12 +3,14 @@
 // WAHA/Webhook/Email transport config, manual agent runs, and nightly owner report previews.
 import { verifyAdminAuth } from '../../src/lib/server-auth';
 import {
+  type AisensyAutomationKey,
   buildAnalyticsSnapshot,
   dispatchEmail,
   dispatchWhatsapp,
   ensureGrowthTables,
   formatRupees,
   loadGrowthConfig,
+  normalizeAisensyCampaigns,
   normalizePhone10,
   runAutonomousGrowthCycle,
   saveGrowthConfig,
@@ -61,11 +63,13 @@ export async function onRequestGet(context: { request: Request; env: any }) {
         success: true,
         config: {
           ...config,
+          aisensyApiKeySet: Boolean(config.aisensyApiKey),
           metaAccessTokenSet: Boolean(config.metaAccessToken),
           wahaApiKeySet: Boolean(config.wahaApiKey),
           webhookSecretSet: Boolean(config.webhookSecret),
           emailApiKeySet: Boolean(config.emailApiKey),
           // Never expose raw secrets unnecessarily — send empty placeholders if env-provided
+          aisensyApiKey: config.aisensyApiKey ? '••••••••' : '',
           metaAccessToken: config.metaAccessToken ? '••••••••' : '',
           wahaApiKey: config.wahaApiKey ? '••••••••' : '',
           webhookSecret: config.webhookSecret ? '••••••••' : '',
@@ -116,11 +120,38 @@ export async function onRequestPut(context: { request: Request; env: any }) {
       return str;
     };
 
+    const nextAisensyApiKey = body.clearAisensyApiKey
+      ? ''
+      : body.aisensyApiKey !== undefined
+        ? keepIfMasked(body.aisensyApiKey, current.aisensyApiKey)
+        : current.aisensyApiKey;
+
+    const nextAisensyCampaigns =
+      body.aisensyCampaigns && typeof body.aisensyCampaigns === 'object'
+        ? normalizeAisensyCampaigns(body.aisensyCampaigns, body.aisensyCampaignName || current.aisensyCampaignName)
+        : normalizeAisensyCampaigns(
+            current.aisensyCampaigns,
+            body.aisensyCampaignName !== undefined
+              ? String(body.aisensyCampaignName).trim() || 'satva_cart_recovery'
+              : current.aisensyCampaignName
+          );
+
     const updated = await saveGrowthConfig(db, {
       enabled: body.enabled !== undefined ? Boolean(body.enabled) : current.enabled,
-      whatsappProvider: ['copilot', 'meta', 'waha', 'webhook'].includes(body.whatsappProvider)
+      whatsappProvider: ['copilot', 'aisensy', 'meta', 'waha', 'webhook'].includes(body.whatsappProvider)
         ? body.whatsappProvider
         : current.whatsappProvider,
+      aisensyApiKey: nextAisensyApiKey,
+      aisensyCampaignName:
+        nextAisensyCampaigns.cartRecovery.campaignName ||
+        (body.aisensyCampaignName !== undefined
+          ? String(body.aisensyCampaignName).trim() || 'satva_cart_recovery'
+          : current.aisensyCampaignName),
+      aisensySource:
+        body.aisensySource !== undefined
+          ? String(body.aisensySource).trim() || 'satvastones-store'
+          : current.aisensySource,
+      aisensyCampaigns: nextAisensyCampaigns,
       metaPhoneNumberId:
         body.metaPhoneNumberId !== undefined ? String(body.metaPhoneNumberId).trim() : current.metaPhoneNumberId,
       metaAccessToken:
@@ -179,6 +210,12 @@ export async function onRequestPut(context: { request: Request; env: any }) {
         message: 'Growth Manager & Informing Agent configuration saved.',
         config: {
           ...updated,
+          aisensyApiKeySet: Boolean(updated.aisensyApiKey),
+          metaAccessTokenSet: Boolean(updated.metaAccessToken),
+          wahaApiKeySet: Boolean(updated.wahaApiKey),
+          webhookSecretSet: Boolean(updated.webhookSecret),
+          emailApiKeySet: Boolean(updated.emailApiKey),
+          aisensyApiKey: updated.aisensyApiKey ? '••••••••' : '',
           metaAccessToken: updated.metaAccessToken ? '••••••••' : '',
           wahaApiKey: updated.wahaApiKey ? '••••••••' : '',
           webhookSecret: updated.webhookSecret ? '••••••••' : '',
@@ -237,12 +274,125 @@ export async function onRequestPost(context: { request: Request; env: any }) {
 
     if (action === 'test_whatsapp') {
       const phone = normalizePhone10(body.phone || '');
-      const res = await dispatchWhatsapp(db, config, {
+      const validKeys: AisensyAutomationKey[] = [
+        'cartRecovery',
+        'welcomeOffer',
+        'browseRecovery',
+        'orderConfirmed',
+        'orderShipped'
+      ];
+      const automationKey: AisensyAutomationKey = validKeys.includes(body.automationKey)
+        ? body.automationKey
+        : 'cartRecovery';
+
+      const incomingKey = String(body.apiKey || '').trim();
+      const aisensyOverride =
+        body.campaignName !== undefined ||
+        body.paramMapping !== undefined ||
+        body.mediaUrl !== undefined ||
+        (incomingKey && incomingKey !== '••••••••')
+          ? {
+              apiKey: incomingKey && incomingKey !== '••••••••' ? incomingKey : undefined,
+              campaignName: body.campaignName !== undefined ? String(body.campaignName).trim() : undefined,
+              paramMapping: body.paramMapping !== undefined ? String(body.paramMapping).trim() : undefined,
+              mediaUrl: body.mediaUrl !== undefined ? String(body.mediaUrl).trim() : undefined
+            }
+          : undefined;
+
+      const sampleCoupon =
+        automationKey === 'welcomeOffer'
+          ? 'WELCOME15FREE'
+          : automationKey === 'browseRecovery'
+            ? 'SATVA10'
+            : config.exitOfferCouponCode || 'STAY10';
+
+      const testConfig =
+        body.whatsappProvider && ['copilot', 'aisensy', 'meta', 'waha', 'webhook'].includes(body.whatsappProvider)
+          ? { ...config, whatsappProvider: body.whatsappProvider }
+          : config;
+
+      const res = await dispatchWhatsapp(db, testConfig, {
         phone10: phone,
-        recipientName: 'Owner Test',
-        message: 'Satvastones Autonomous Growth Manager test ping ✨ Your WAHA / Webhook WhatsApp transport is connected and working!',
-        triggerType: 'admin_test_whatsapp'
+        recipientName: String(body.recipientName || 'Anirudh').trim() || 'Anirudh',
+        message: `Satvastones Autonomous Growth Manager test ping (${automationKey}) ✨ Your WhatsApp transport is connected and working!`,
+        triggerType: `admin_test_${automationKey}`,
+        automationKey,
+        aisensyOverride,
+        strictMode: true,
+        couponCode: sampleCoupon,
+        metadata: {
+          items: [{ name: 'Elysian Croissant Ring' }],
+          productName: 'Elysian Croissant Ring',
+          itemSummary: 'Elysian Croissant Ring × 1',
+          subtotalPaise: 89900,
+          orderNumber: 'SAT-2026-1042',
+          courierPartner: 'BlueDart Air Express',
+          trackingNumber: 'BD78451290IN',
+          link:
+            automationKey === 'orderConfirmed' || automationKey === 'orderShipped'
+              ? 'https://www.satvastones.in/track-order'
+              : automationKey === 'welcomeOffer'
+                ? 'https://www.satvastones.in/collections/bestsellers'
+                : 'https://www.satvastones.in/checkout'
+        }
       });
+      return new Response(JSON.stringify({ success: res.ok, result: res }), {
+        status: res.ok ? 200 : 502,
+        headers: corsHeaders
+      });
+    }
+
+    if (action === 'send_lead_campaign') {
+      const leadId = String(body.leadId || '').trim();
+      const validKeys: AisensyAutomationKey[] = ['welcomeOffer', 'cartRecovery', 'browseRecovery'];
+      const automationKey: AisensyAutomationKey = validKeys.includes(body.automationKey)
+        ? body.automationKey
+        : 'welcomeOffer';
+
+      const lead: any = await db
+        .prepare('SELECT * FROM whatsapp_leads WHERE id = ? LIMIT 1')
+        .bind(leadId)
+        .first();
+      if (!lead) {
+        return new Response(JSON.stringify({ success: false, error: 'WhatsApp lead not found.' }), {
+          status: 404,
+          headers: corsHeaders
+        });
+      }
+      if (Number(lead.promo_consent) !== 1) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: 'Blocked by DPDP Act compliance: this customer has NOT granted promotional WhatsApp consent.'
+          }),
+          { status: 403, headers: corsHeaders }
+        );
+      }
+
+      const name = String(lead.full_name || 'Valued Patron').trim() || 'Valued Patron';
+      const coupon =
+        automationKey === 'welcomeOffer'
+          ? String(lead.coupon_code || 'WELCOME15FREE')
+          : config.exitOfferCouponCode || 'STAY10';
+      const msg =
+        automationKey === 'welcomeOffer'
+          ? `Hi ${name} 💛 Welcome to Satvastones! Use code *${coupon}* for 15% OFF + Free Express Delivery on your first order: https://www.satvastones.in/collections/bestsellers`
+          : `Hi ${name} ✨ Enjoy *10% OFF* waterproof 18K gold PVD jewellery at Satvastones with code *${coupon}*: https://www.satvastones.in/shop`;
+
+      const res = await dispatchWhatsapp(db, config, {
+        phone10: String(lead.whatsapp_number),
+        recipientName: name,
+        message: msg,
+        triggerType: `lead_${automationKey}_manual`,
+        automationKey,
+        strictMode: config.whatsappProvider === 'aisensy',
+        couponCode: coupon,
+        metadata: {
+          itemSummary: 'Satvastones Bestsellers',
+          link: 'https://www.satvastones.in/collections/bestsellers'
+        }
+      });
+
       return new Response(JSON.stringify({ success: res.ok, result: res }), {
         status: res.ok ? 200 : 502,
         headers: corsHeaders
@@ -291,7 +441,8 @@ export async function onRequestPost(context: { request: Request; env: any }) {
           recipientName: name,
           message: waMsg,
           triggerType: 'manual_admin_nudge',
-          couponCode
+          couponCode,
+          metadata: { items, subtotalPaise: cart.subtotal_paise }
         });
       }
       if (cart.email) {

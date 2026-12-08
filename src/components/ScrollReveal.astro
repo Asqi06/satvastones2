@@ -55,13 +55,18 @@
   });
 
   /* ---------------------------------------------------------------
-     Reveal on scroll
+     Reveal on scroll (GPU transform + opacity, plus dynamic refresh)
      --------------------------------------------------------------- */
-  const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split]');
+  const observeReveals = () => {
+    const revealTargets = document.querySelectorAll<HTMLElement>(
+      '[data-reveal]:not(.is-revealed), [data-split]:not(.is-revealed), [data-reveal-media]:not(.is-revealed)'
+    );
 
-  if (reduceMotion || !supportsIO) {
-    revealTargets.forEach((el) => el.classList.add('is-revealed'));
-  } else {
+    if (reduceMotion || !supportsIO) {
+      revealTargets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -71,19 +76,26 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
     );
 
     revealTargets.forEach((el) => revealObserver.observe(el));
+  };
 
-    // Safety net: anything still hidden after 6s becomes visible.
-    window.setTimeout(() => {
-      document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-revealed), [data-split]:not(.is-revealed)').forEach((el) => {
+  observeReveals();
+  window.addEventListener('satvastones:catalog_hydrated', observeReveals);
+
+  // Safety net: anything visible in viewport after 2.5s becomes revealed.
+  window.setTimeout(() => {
+    document
+      .querySelectorAll<HTMLElement>(
+        '[data-reveal]:not(.is-revealed), [data-split]:not(.is-revealed), [data-reveal-media]:not(.is-revealed)'
+      )
+      .forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) el.classList.add('is-revealed');
+        if (rect.top < window.innerHeight + 120) el.classList.add('is-revealed');
       });
-    }, 6000);
-  }
+  }, 2500);
 
   /* ---------------------------------------------------------------
      Subtle image parallax

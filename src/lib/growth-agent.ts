@@ -1,12 +1,74 @@
 // Autonomous Conversion Funnel, Cart Recovery & Owner Informing Agent
 // Runs natively on Cloudflare Workers + D1 + Cron Triggers (every 10 mins)
-// Supports pluggable WAHA HTTP API, Custom Webhooks (Evolution/n8n/Make), Resend/Brevo Email, and Co-Pilot Mode.
+// Supports native AiSensy BSP, Meta Cloud API, WAHA HTTP API, Custom Webhooks, Resend/Brevo Email, and Co-Pilot Mode.
 
 const SITE_URL = 'https://www.satvastones.in';
 
+export interface AisensyCampaignRule {
+  enabled: boolean;
+  campaignName: string;
+  /** Comma-separated variable tokens matching template {{1}}, {{2}}, ... (leave empty for 0-param templates).
+   *  Supported tokens: name, item, total, coupon, orderNumber, trackingNumber, courier, link */
+  paramMapping: string;
+  /** Optional public media URL for image/video/document header templates (or 'product_image' for dynamic item photo) */
+  mediaUrl?: string;
+}
+
+export type AisensyAutomationKey =
+  | 'cartRecovery'
+  | 'welcomeOffer'
+  | 'browseRecovery'
+  | 'orderConfirmed'
+  | 'orderShipped';
+
+export interface AisensyCampaignsConfig {
+  cartRecovery: AisensyCampaignRule;
+  welcomeOffer: AisensyCampaignRule;
+  browseRecovery: AisensyCampaignRule;
+  orderConfirmed: AisensyCampaignRule;
+  orderShipped: AisensyCampaignRule;
+}
+
+export const DEFAULT_AISENSY_CAMPAIGNS: AisensyCampaignsConfig = {
+  cartRecovery: {
+    enabled: true,
+    campaignName: 'satva_cart_recovery',
+    paramMapping: 'name, item, total, coupon',
+    mediaUrl: ''
+  },
+  welcomeOffer: {
+    enabled: false,
+    campaignName: 'satva_welcome_offer',
+    paramMapping: 'name, coupon',
+    mediaUrl: ''
+  },
+  browseRecovery: {
+    enabled: false,
+    campaignName: 'satva_browse_recovery',
+    paramMapping: 'name, item, coupon',
+    mediaUrl: ''
+  },
+  orderConfirmed: {
+    enabled: false,
+    campaignName: 'satva_order_confirmed',
+    paramMapping: 'name, orderNumber, total, item',
+    mediaUrl: ''
+  },
+  orderShipped: {
+    enabled: false,
+    campaignName: 'satva_order_shipped',
+    paramMapping: 'name, orderNumber, courier, trackingNumber',
+    mediaUrl: ''
+  }
+};
+
 export interface GrowthAgentConfig {
   enabled: boolean;
-  whatsappProvider: 'copilot' | 'meta' | 'waha' | 'webhook';
+  whatsappProvider: 'copilot' | 'aisensy' | 'meta' | 'waha' | 'webhook';
+  aisensyApiKey: string;
+  aisensyCampaignName: string;
+  aisensySource: string;
+  aisensyCampaigns: AisensyCampaignsConfig;
   metaPhoneNumberId: string;
   metaAccessToken: string;
   metaTemplateName: string;
@@ -35,6 +97,10 @@ export interface GrowthAgentConfig {
 export const DEFAULT_GROWTH_CONFIG: GrowthAgentConfig = {
   enabled: true,
   whatsappProvider: 'copilot',
+  aisensyApiKey: '',
+  aisensyCampaignName: 'satva_cart_recovery',
+  aisensySource: 'satvastones-store',
+  aisensyCampaigns: DEFAULT_AISENSY_CAMPAIGNS,
   metaPhoneNumberId: '',
   metaAccessToken: '',
   metaTemplateName: 'hello_world',
@@ -59,6 +125,85 @@ export const DEFAULT_GROWTH_CONFIG: GrowthAgentConfig = {
   exitOfferCouponCode: 'STAY10',
   lastDailyReportDateIst: ''
 };
+
+export function normalizeAisensyCampaigns(
+  incoming?: Partial<Record<AisensyAutomationKey, Partial<AisensyCampaignRule>>> | null,
+  legacyCartCampaignName?: string
+): AisensyCampaignsConfig {
+  const keys: AisensyAutomationKey[] = [
+    'cartRecovery',
+    'welcomeOffer',
+    'browseRecovery',
+    'orderConfirmed',
+    'orderShipped'
+  ];
+  const out = {} as AisensyCampaignsConfig;
+  for (const key of keys) {
+    const def = DEFAULT_AISENSY_CAMPAIGNS[key];
+    const src = incoming && typeof incoming === 'object' ? incoming[key] : undefined;
+    const fallbackName = key === 'cartRecovery' && legacyCartCampaignName ? legacyCartCampaignName : def.campaignName;
+    out[key] = {
+      enabled: src?.enabled !== undefined ? Boolean(src.enabled) : def.enabled,
+      campaignName:
+        src?.campaignName !== undefined
+          ? String(src.campaignName).trim().slice(0, 120)
+          : String(fallbackName).trim().slice(0, 120),
+      paramMapping:
+        src?.paramMapping !== undefined
+          ? String(src.paramMapping).trim().slice(0, 260)
+          : def.paramMapping,
+      mediaUrl:
+        src?.mediaUrl !== undefined ? String(src.mediaUrl).trim().slice(0, 400) : def.mediaUrl || ''
+    };
+  }
+  return out;
+}
+
+export function resolveAisensyAutomationKey(triggerType: string): AisensyAutomationKey {
+  const t = String(triggerType || '').toLowerCase();
+  if (t.startsWith('welcome') || t === 'lead_welcome_manual') return 'welcomeOffer';
+  if (t.startsWith('browse')) return 'browseRecovery';
+  if (t.startsWith('order_confirmed')) return 'orderConfirmed';
+  if (t.startsWith('order_shipped') || t.startsWith('order_dispatched')) return 'orderShipped';
+  return 'cartRecovery';
+}
+
+export function resolveAisensyTemplateParams(
+  paramMapping: string,
+  ctx: Record<string, string>
+): string[] {
+  const raw = String(paramMapping || '').trim();
+  if (!raw) return [];
+  const tokens = raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return tokens.map((token) => {
+    const cleanKey = token.replace(/^\{\{|\}\}$/g, '').replace(/^\$/, '').trim().toLowerCase();
+    let val = '';
+    if (cleanKey === 'name' || cleanKey === 'customername' || cleanKey === 'firstname') {
+      val = ctx.name || 'Valued Patron';
+    } else if (cleanKey === 'item' || cleanKey === 'product' || cleanKey === 'productname' || cleanKey === 'items') {
+      val = ctx.item || 'your Satvastones piece';
+    } else if (cleanKey === 'total' || cleanKey === 'amount' || cleanKey === 'carttotal' || cleanKey === 'price') {
+      val = ctx.total || '₹499+';
+    } else if (cleanKey === 'coupon' || cleanKey === 'code' || cleanKey === 'couponcode') {
+      val = ctx.coupon || 'STAY10';
+    } else if (cleanKey === 'ordernumber' || cleanKey === 'orderid' || cleanKey === 'order') {
+      val = ctx.orderNumber || 'SAT-ORDER';
+    } else if (cleanKey === 'trackingnumber' || cleanKey === 'awb' || cleanKey === 'tracking') {
+      val = ctx.trackingNumber || 'Pending AWB';
+    } else if (cleanKey === 'courier' || cleanKey === 'courierpartner') {
+      val = ctx.courier || 'BlueDart Air Express';
+    } else if (cleanKey === 'link' || cleanKey === 'url' || cleanKey === 'checkouturl') {
+      val = ctx.link || `${SITE_URL}/checkout`;
+    } else {
+      val = token;
+    }
+    return String(val || 'Satvastones').trim().slice(0, 200) || 'Satvastones';
+  });
+}
 
 export async function ensureGrowthTables(db: any): Promise<void> {
   await db
@@ -177,10 +322,25 @@ export async function loadGrowthConfig(db: any, env?: Record<string, any>): Prom
     /* site_settings may not have key yet */
   }
 
+  const resolvedCartCampaignName =
+    String(
+      stored.aisensyCampaigns?.cartRecovery?.campaignName ||
+        stored.aisensyCampaignName ||
+        env?.AISENSY_CAMPAIGN_NAME ||
+        'satva_cart_recovery'
+    ).trim() || 'satva_cart_recovery';
+
+  const aisensyCampaigns = normalizeAisensyCampaigns(stored.aisensyCampaigns, resolvedCartCampaignName);
+  const resolvedApiKey = String(stored.aisensyApiKey || env?.AISENSY_API_KEY || '').trim();
+
   return {
     ...DEFAULT_GROWTH_CONFIG,
     ...stored,
     // Environment secrets override empty UI fields safely
+    aisensyApiKey: resolvedApiKey,
+    aisensyCampaignName: aisensyCampaigns.cartRecovery.campaignName || resolvedCartCampaignName,
+    aisensySource: String(stored.aisensySource || env?.AISENSY_SOURCE || 'satvastones-store').trim() || 'satvastones-store',
+    aisensyCampaigns,
     metaPhoneNumberId: String(stored.metaPhoneNumberId || env?.META_PHONE_NUMBER_ID || '').trim(),
     metaAccessToken: String(stored.metaAccessToken || env?.META_WHATSAPP_TOKEN || '').trim(),
     metaTemplateName: String(stored.metaTemplateName || env?.META_TEMPLATE_NAME || 'hello_world').trim() || 'hello_world',
@@ -200,9 +360,29 @@ export async function loadGrowthConfig(db: any, env?: Record<string, any>): Prom
 
 export async function saveGrowthConfig(db: any, partial: Partial<GrowthAgentConfig>): Promise<GrowthAgentConfig> {
   const current = await loadGrowthConfig(db);
+  const nextCampaigns = normalizeAisensyCampaigns(
+    partial.aisensyCampaigns !== undefined
+      ? {
+          cartRecovery: { ...current.aisensyCampaigns.cartRecovery, ...(partial.aisensyCampaigns.cartRecovery || {}) },
+          welcomeOffer: { ...current.aisensyCampaigns.welcomeOffer, ...(partial.aisensyCampaigns.welcomeOffer || {}) },
+          browseRecovery: { ...current.aisensyCampaigns.browseRecovery, ...(partial.aisensyCampaigns.browseRecovery || {}) },
+          orderConfirmed: { ...current.aisensyCampaigns.orderConfirmed, ...(partial.aisensyCampaigns.orderConfirmed || {}) },
+          orderShipped: { ...current.aisensyCampaigns.orderShipped, ...(partial.aisensyCampaigns.orderShipped || {}) }
+        }
+      : current.aisensyCampaigns,
+    partial.aisensyCampaignName ?? current.aisensyCampaignName
+  );
+  if (partial.aisensyCampaignName !== undefined && !partial.aisensyCampaigns?.cartRecovery?.campaignName) {
+    const trimmed = String(partial.aisensyCampaignName).trim();
+    if (trimmed) nextCampaigns.cartRecovery.campaignName = trimmed;
+  }
+
   const next: GrowthAgentConfig = {
     ...current,
     ...partial,
+    aisensyCampaigns: nextCampaigns,
+    aisensyCampaignName: nextCampaigns.cartRecovery.campaignName || current.aisensyCampaignName || 'satva_cart_recovery',
+    aisensySource: String(partial.aisensySource ?? current.aisensySource).trim() || 'satvastones-store',
     wahaBaseUrl: String(partial.wahaBaseUrl ?? current.wahaBaseUrl).trim().replace(/\/+$/, ''),
     wahaSession: String(partial.wahaSession ?? current.wahaSession).trim() || 'default',
     maxDailyWhatsapp: Math.max(1, Math.min(200, Number(partial.maxDailyWhatsapp ?? current.maxDailyWhatsapp) || 30)),
@@ -265,7 +445,7 @@ async function logOutreach(
   return id;
 }
 
-/** Pluggable WhatsApp dispatcher: WAHA HTTP API, Custom Webhook (Evolution/n8n/Make), or Co-Pilot Draft */
+/** Pluggable WhatsApp dispatcher: AiSensy API Campaign v2, Meta Cloud API, WAHA HTTP API, Custom Webhook, or Co-Pilot Draft */
 export async function dispatchWhatsapp(
   db: any,
   config: GrowthAgentConfig,
@@ -276,20 +456,93 @@ export async function dispatchWhatsapp(
     triggerType: string;
     couponCode?: string | null;
     metadata?: Record<string, any>;
+    automationKey?: AisensyAutomationKey;
+    aisensyOverride?: {
+      apiKey?: string;
+      campaignName?: string;
+      paramMapping?: string;
+      mediaUrl?: string;
+    };
+    strictMode?: boolean;
+    skipIfDisabled?: boolean;
   }
-): Promise<{ ok: boolean; status: string; error?: string }> {
+): Promise<{
+  ok: boolean;
+  status: string;
+  error?: string;
+  campaignName?: string;
+  templateParams?: string[];
+}> {
   const cleanPhone = normalizePhone10(params.phone10);
   if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
     return { ok: false, status: 'FAILED', error: 'Invalid Indian mobile number.' };
   }
 
+  const effectiveAisensyKey = String(params.aisensyOverride?.apiKey || config.aisensyApiKey || '').trim();
+  const autoKey = params.automationKey || resolveAisensyAutomationKey(params.triggerType);
+  const campaigns = normalizeAisensyCampaigns(config.aisensyCampaigns, config.aisensyCampaignName);
+  const matchedRule = campaigns[autoKey];
+  const effectiveCampaignName = String(
+    params.aisensyOverride?.campaignName ?? matchedRule?.campaignName ?? config.aisensyCampaignName ?? ''
+  ).trim();
+  const effectiveParamMapping =
+    params.aisensyOverride?.paramMapping !== undefined
+      ? String(params.aisensyOverride.paramMapping).trim()
+      : String(matchedRule?.paramMapping ?? 'name, item, total, coupon').trim();
+  const effectiveMediaUrl =
+    params.aisensyOverride?.mediaUrl !== undefined
+      ? String(params.aisensyOverride.mediaUrl).trim()
+      : String(matchedRule?.mediaUrl || '').trim();
+
+  // Handle AiSensy per-automation enabled guard
+  if (config.whatsappProvider === 'aisensy' && !params.aisensyOverride && !params.strictMode) {
+    if (!matchedRule?.enabled) {
+      if (params.skipIfDisabled) {
+        return { ok: false, status: 'SKIPPED_DISABLED' };
+      }
+      await logOutreach(db, {
+        channel: 'whatsapp',
+        provider: 'copilot',
+        triggerType: params.triggerType,
+        recipientName: params.recipientName,
+        recipientContact: cleanPhone,
+        couponCode: params.couponCode,
+        messageBody: `[AiSensy "${autoKey}" paused -> Draft] ${params.message}`,
+        status: 'COPILOT_DRAFT'
+      });
+      return { ok: true, status: 'COPILOT_DRAFT' };
+    }
+  }
+
+  // Strict validation for explicit test/campaign triggers
+  if (params.strictMode && config.whatsappProvider === 'aisensy') {
+    if (!effectiveAisensyKey) {
+      return {
+        ok: false,
+        status: 'FAILED',
+        error: 'AiSensy API Key is empty. Paste your AiSensy API Key and click Save first.'
+      };
+    }
+    if (!effectiveCampaignName) {
+      return {
+        ok: false,
+        status: 'FAILED',
+        error: `AiSensy API Campaign Name is empty for "${autoKey}". Enter the exact live campaign name from AiSensy.`
+      };
+    }
+  }
+
   // Co-pilot mode or unconfigured endpoint -> queue ready-to-send draft in Admin Desk
   if (
     config.whatsappProvider === 'copilot' ||
+    (config.whatsappProvider === 'aisensy' && (!effectiveAisensyKey || !effectiveCampaignName)) ||
     (config.whatsappProvider === 'meta' && (!config.metaPhoneNumberId || !config.metaAccessToken)) ||
     (config.whatsappProvider === 'waha' && !config.wahaBaseUrl) ||
     (config.whatsappProvider === 'webhook' && !config.webhookUrl)
   ) {
+    if (params.skipIfDisabled) {
+      return { ok: false, status: 'SKIPPED_UNCONFIGURED' };
+    }
     await logOutreach(db, {
       channel: 'whatsapp',
       provider: 'copilot',
@@ -304,9 +557,118 @@ export async function dispatchWhatsapp(
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 9000);
 
   try {
+    if (config.whatsappProvider === 'aisensy') {
+      const leadItem = String(
+        params.metadata?.itemSummary ||
+          params.metadata?.productName ||
+          params.metadata?.items?.[0]?.name ||
+          params.metadata?.productSlug ||
+          'your Satvastones piece'
+      ).slice(0, 80);
+      const cartTotal = params.metadata?.totalFormatted
+        ? String(params.metadata.totalFormatted)
+        : params.metadata?.subtotalPaise
+          ? formatRupees(Number(params.metadata.subtotalPaise))
+          : '₹499+';
+      const coupon = params.couponCode || config.exitOfferCouponCode || 'STAY10';
+      const displayName = String(params.recipientName || 'Valued Patron').trim().slice(0, 50) || 'Valued Patron';
+      const orderNumber = String(params.metadata?.orderNumber || 'SAT-ORDER').slice(0, 40);
+      const trackingNumber = String(params.metadata?.trackingNumber || 'Pending AWB').slice(0, 60);
+      const courier = String(params.metadata?.courierPartner || 'BlueDart Air Express').slice(0, 60);
+      const link = String(
+        params.metadata?.link ||
+          params.metadata?.productUrl ||
+          params.metadata?.trackingUrl ||
+          params.metadata?.checkoutUrl ||
+          `${SITE_URL}/checkout`
+      ).slice(0, 200);
+
+      const templateParams = resolveAisensyTemplateParams(effectiveParamMapping, {
+        name: displayName,
+        item: leadItem,
+        total: cartTotal,
+        coupon,
+        orderNumber,
+        trackingNumber,
+        courier,
+        link
+      });
+
+      const resolvedMediaUrl =
+        effectiveMediaUrl.toLowerCase() === 'product_image'
+          ? String(params.metadata?.imageUrl || params.metadata?.items?.[0]?.image || '').trim()
+          : effectiveMediaUrl;
+      const mediaPayload =
+        resolvedMediaUrl && /^https?:\/\//i.test(resolvedMediaUrl)
+          ? {
+              url: resolvedMediaUrl,
+              filename:
+                resolvedMediaUrl
+                  .split('?')[0]
+                  .split('/')
+                  .filter(Boolean)
+                  .pop() || 'satvastones-jewellery.jpg'
+            }
+          : {};
+
+      const res = await fetch('https://backend.aisensy.com/campaign/t1/api/v2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apiKey: effectiveAisensyKey,
+          campaignName: effectiveCampaignName,
+          destination: `+91${cleanPhone}`,
+          userName: displayName,
+          source: config.aisensySource || 'satvastones-store',
+          media: mediaPayload,
+          templateParams,
+          tags: ['satvastones', autoKey, params.triggerType],
+          attributes: {
+            funnel_stage: autoKey,
+            trigger: params.triggerType,
+            coupon: coupon || '',
+            order_number: params.metadata?.orderNumber || ''
+          },
+          paramsFallbackValue: {
+            FirstName: displayName
+          }
+        }),
+        signal: controller.signal
+      });
+
+      const rawText = await res.text().catch(() => '');
+      let parsed: any = null;
+      try {
+        parsed = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        parsed = null;
+      }
+      const ok = res.ok && parsed?.success !== false;
+      const errText = ok ? null : `AiSensy HTTP ${res.status}: ${String(parsed?.message || rawText).slice(0, 240)}`;
+
+      await logOutreach(db, {
+        channel: 'whatsapp',
+        provider: 'aisensy',
+        triggerType: params.triggerType,
+        recipientName: displayName,
+        recipientContact: cleanPhone,
+        couponCode: params.couponCode,
+        messageBody: `[AiSensy: ${effectiveCampaignName} | Params: ${templateParams.length ? templateParams.join(' · ') : 'none'}] ${params.message}`,
+        status: ok ? 'SENT' : 'FAILED',
+        errorMessage: errText
+      });
+      return {
+        ok,
+        status: ok ? 'SENT' : 'FAILED',
+        error: errText || undefined,
+        campaignName: effectiveCampaignName,
+        templateParams
+      };
+    }
+
     if (config.whatsappProvider === 'meta') {
       const tplName = (config.metaTemplateName || 'hello_world').trim();
       const tplLang = (config.metaTemplateLang || (tplName === 'hello_world' ? 'en_US' : 'en')).trim();
@@ -1327,8 +1689,15 @@ export async function runAutonomousGrowthCycle(
             phone10: bPhone,
             message: msg,
             triggerType: 'browse_intent',
+            automationKey: 'browseRecovery',
             couponCode: 'SATVA10',
-            metadata: { productSlug: b.product_slug, productUrl: prodUrl }
+            metadata: {
+              productSlug: b.product_slug,
+              productName: prodName,
+              subtotalPaise: Number(b.price_paise) || 0,
+              productUrl: prodUrl,
+              link: prodUrl
+            }
           });
           if (waRes.status === 'SENT') waSentToday++;
           summary.browseNudges++;
@@ -1390,7 +1759,12 @@ export async function runAutonomousGrowthCycle(
             recipientName: name,
             message: msg,
             triggerType: 'welcome_unused',
-            couponCode: 'WELCOME15FREE'
+            automationKey: 'welcomeOffer',
+            couponCode: 'WELCOME15FREE',
+            metadata: {
+              itemSummary: 'Satvastones Bestsellers',
+              link: `${SITE_URL}/collections/bestsellers`
+            }
           });
           if (waRes.status === 'SENT') waSentToday++;
           summary.welcomeReminders++;

@@ -4,6 +4,7 @@
 import { verifyAdminAuth } from '../../src/lib/server-auth';
 import { verifyCustomerToken } from '../../src/lib/customer-auth';
 import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
+import { dispatchWhatsapp, ensureGrowthTables, loadGrowthConfig } from '../../src/lib/growth-agent';
 
 export const WELCOME_COUPON_CODE = 'WELCOME15FREE';
 const POLICY_VERSION = '2026.1-DPDP';
@@ -206,8 +207,8 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
 }
 
 // POST /api/whatsapp-leads (Register WhatsApp number + explicit promo consent status & issue welcome coupon)
-export async function onRequestPost(context: { request: Request; env: Env }) {
-  const { request, env } = context;
+export async function onRequestPost(context: { request: Request; env: Env; waitUntil?: (p: Promise<any>) => void }) {
+  const { request, env, waitUntil } = context;
   const db = env.DB;
 
   if (!db) {
@@ -374,6 +375,41 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         .run();
     } catch {
       /* non-fatal audit log write */
+    }
+
+    // Trigger instant AiSensy Welcome Offer campaign when customer explicitly consents & unlocks WELCOME15FREE
+    if (eligibleForCoupon) {
+      const welcomeJob = (async () => {
+        try {
+          await ensureGrowthTables(db);
+          const growthCfg = await loadGrowthConfig(db, env);
+          if (
+            growthCfg.enabled &&
+            growthCfg.whatsappProvider === 'aisensy' &&
+            growthCfg.aisensyApiKey &&
+            growthCfg.aisensyCampaigns?.welcomeOffer?.enabled
+          ) {
+            const displayName = fullName || 'Valued Patron';
+            await dispatchWhatsapp(db, growthCfg, {
+              phone10: whatsappNumber,
+              recipientName: displayName,
+              message: `Hi ${displayName} 💛 Welcome to Satvastones! Your first-order code *${WELCOME_COUPON_CODE}* (15% OFF + Free Express Delivery) is unlocked: https://www.satvastones.in/collections/bestsellers`,
+              triggerType: 'welcome_signup',
+              automationKey: 'welcomeOffer',
+              couponCode: WELCOME_COUPON_CODE,
+              skipIfDisabled: true,
+              metadata: {
+                itemSummary: 'Satvastones Bestsellers',
+                link: 'https://www.satvastones.in/collections/bestsellers'
+              }
+            });
+          }
+        } catch {
+          /* non-fatal — never block welcome signup response */
+        }
+      })();
+      if (waitUntil) waitUntil(welcomeJob);
+      else await welcomeJob;
     }
 
     return new Response(

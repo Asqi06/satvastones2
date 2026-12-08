@@ -5,20 +5,20 @@ import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 
 const title = 'Shop All Waterproof 18K Gold Plated Jewellery | Satvastones';
-const description = 'Browse the full Satvastones catalogue of waterproof 18K gold PVD jewellery from ₹99 — earrings, rings, bracelets & necklaces. Free delivery over ₹499 & COD.';
+const description = 'Browse the full Satvastones catalogue of waterproof 18K gold PVD jewellery from ₹99: earrings, rings, bracelets and necklaces. Free delivery over ₹499 and COD.';
 
 const shopFaqs = [
   {
     q: 'What makes Satvastones anti-tarnish jewellery waterproof and sweat-proof?',
-    a: 'Every Satvastones piece uses medical-grade 316L surgical stainless steel bonded with real 18K gold via high-vacuum Physical Vapor Deposition (PVD) — making it 10x harder than ordinary flash electroplating and completely safe for daily showers, gym sweat, and humid Indian weather.'
+    a: 'Every piece uses 316L or 304 stainless steel bonded with 18K gold via vacuum PVD (or waterproof silver steel), making it far tougher than ordinary flash plating and safe for showers, gym sweat, and humid Indian weather.'
   },
   {
-    q: 'What is the price range of Satvastones jewellery, and is Cash on Delivery available?',
-    a: 'Our live anti-tarnish jewellery catalogue starts at ₹99, with curated everyday pieces under ₹500. You also save 15% automatically on any 2+ items in Stack Studio, enjoy free express shipping across India above ₹499, and can pay via UPI, Cards, NetBanking, or Cash on Delivery.'
+    q: 'What is the price range, and is Cash on Delivery available?',
+    a: 'Our live collection starts at ₹99, with everyday pieces under ₹500. You save 15% automatically on any 2+ items, get free express delivery above ₹499, and can pay via UPI, cards, netbanking, or Cash on Delivery.'
   },
   {
-    q: 'Is Satvastones jewellery safe for sensitive ears and skin allergies?',
-    a: 'Yes. Because we use nickel-safe, lead-free 316L surgical stainless steel with zero brass or copper base alloys, our Korean crystal earrings, rings, bracelets, and necklaces never turn skin green or trigger irritation.'
+    q: 'Is Satvastones jewellery safe for sensitive ears and skin?',
+    a: 'Yes. Because we use nickel-free, lead-free stainless steel with zero brass or copper base alloys, our rings, earrings, bracelets, and necklaces will not turn skin green or irritate sensitive ears.'
   }
 ];
 
@@ -65,105 +65,91 @@ const totalPieces = PRODUCTS.length;
 ---
 
 <BaseLayout title={title} description={description} schema={[collectionPageSchema, itemListSchema, shopFaqSchema]} breadcrumbs={breadcrumbs}>
-  <div class="bg-[#fbf9f5] text-[#14110f]">
-    <!-- Editorial header -->
-    <header class="mx-auto max-w-[1440px] px-5 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-8">
-        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">
-          <li><a href="/" class="transition-colors hover:text-[#14110f]">Home</a></li>
-          <li aria-hidden="true" class="text-[#c5a059]">/</li>
-          <li aria-current="page" class="text-[#14110f]">Shop</li>
+  <div class="bg-white text-[#121212]">
+    <!-- Missoma-style compact mobile-first PLP header -->
+    <header class="mx-auto max-w-[1440px] px-4 pb-5 pt-4 sm:px-6 sm:pb-8 sm:pt-6 lg:px-10">
+      <nav aria-label="Breadcrumb" class="mb-4">
+        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
+          <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-[#121212]">Shop All</li>
         </ol>
       </nav>
 
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
-          <p class="eyebrow text-[#8d3f3d]">The permanent collection</p>
-          <h1 class="font-display mt-3 text-[2.75rem] leading-[0.95] tracking-[-0.035em] sm:text-[4.25rem] lg:text-[5.25rem]">
-            Everyday gold,<br class="hidden sm:block" /> built to last.
-          </h1>
-        </div>
-        <div class="lg:col-span-4 lg:pb-2">
-          <p data-speakable class="max-w-sm text-[13px] leading-relaxed text-[#5f5851]">
-            100% waterproof 18K gold PVD over 316L surgical steel — starting at ₹99. Shower-safe, sweat-safe, hypoallergenic, and dispatched from Vapi in 24–48 hours.
-          </p>
-          <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-            <span>{totalPieces} pieces</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>Free delivery over ₹499</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>24–48h dispatch</span>
-          </p>
-        </div>
+      <div class="max-w-2xl">
+        <h1 class="text-[22px] font-bold uppercase tracking-[0.03em] text-[#121212] sm:text-[28px]">
+          SHOP ALL
+        </h1>
+        <p data-speakable class="mt-2 text-[13.5px] leading-relaxed text-[#2a2a2a]">
+          Our full waterproof collection starting at ₹99. Save 15% automatically when you pick any 2+ pieces.
+        </p>
       </div>
     </header>
 
-    <!-- Category rail -->
-    <div class="border-y border-[#e5ded3]">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div class="scrollbar-none flex items-center gap-7 overflow-x-auto py-4 text-[10px] uppercase tracking-[0.16em]">
-          <a href="/shop" aria-current="page" class="whitespace-nowrap border-b border-[#14110f] pb-0.5 text-[#14110f]">
-            All pieces
+    <!-- Horizontal swipeable sub-category navigation (SEO internal link rail) -->
+    <div class="border-y border-[#e6e6e6] bg-white">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="scrollbar-none flex items-center gap-5 overflow-x-auto py-3 text-[11px] font-medium uppercase tracking-[0.12em]">
+          <a href="/shop" aria-current="page" class="whitespace-nowrap border-b-2 border-[#121212] pb-1 text-[#121212]">
+            All Pieces
           </a>
-          <a
-            href="/collections/anti-tarnish-jewellery"
-            class="whitespace-nowrap pb-0.5 text-[#8d3f3d] transition-colors hover:text-[#14110f]"
-          >
-            Anti-Tarnish Jewellery
-          </a>
-          {CATEGORIES.map((cat) => (
-            <a
-              href={`/collections/${cat.slug}`}
-              class="whitespace-nowrap pb-0.5 text-[#7d756c] transition-colors hover:text-[#14110f]"
-            >
-              {cat.name}
-            </a>
-          ))}
+          <a href="/collections/rings" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Rings ₹99</a>
+          <a href="/collections/earrings" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Earrings</a>
+          <a href="/collections/necklaces" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Necklaces</a>
+          <a href="/collections/bracelets" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Bracelets</a>
+          <a href="/collections/korean-jewellery" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Korean Edit</a>
+          <a href="/collections/gifts-for-girlfriend-under-500" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Gifts &lt; ₹500</a>
+          <a href="/collections/mystery-jewellery-jar" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Mystery Jar ₹599</a>
+          <a href="/collections/anti-tarnish-jewellery" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Anti-Tarnish</a>
         </div>
       </div>
     </div>
 
-    <!-- Stacking incentive -->
-    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 lg:px-10">
+    <!-- Sticky Mobile Filter & Sort Toolbar -->
+    <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
+        <div class="scrollbar-none flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filter by finish or price">
+          <button type="button" data-plp-filter="all" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#121212] bg-[#121212] px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-white">All</button>
+          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹150</button>
+          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
+          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gold</button>
+          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Silver</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#6b6b6b]">
+            <span id="shop-all-count">{totalPieces}</span> pieces
+          </p>
+          <label class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
+            <span class="sr-only">Sort products</span>
+            <select
+              id="shop-sort"
+              class="min-h-[34px] cursor-pointer border border-[#d8d8d8] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#121212] focus:border-[#121212] focus:outline-none"
+            >
+              <option value="curated">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1440px] px-4 pb-14 pt-6 sm:px-6 lg:px-10">
+      <!-- Slim high-AOV auto-15% strip -->
       <a
         href="/stack-builder"
-        class="group flex flex-col justify-between gap-3 border border-[#e0d7c9] bg-[#f4efe7] px-5 py-4 transition-colors hover:border-[#c5a059] sm:flex-row sm:items-center"
+        class="mb-6 flex flex-wrap items-center justify-between gap-2 border border-[#e6e6e6] bg-[#f6f6f5] px-4 py-3 text-[12px] text-[#121212] transition-colors hover:border-[#121212]"
       >
-        <div class="flex items-baseline gap-3">
-          <span class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">The stacking edit</span>
-          <span class="text-[13px] text-[#14110f]">Wear two pieces, save 15% — automatically.</span>
-        </div>
-        <span class="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#14110f]">
-          Build your stack
-          <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-        </span>
+        <span><strong class="font-semibold">Save 15% automatically</strong> when you add any 2+ pieces to your bag. Free express shipping over ₹499.</span>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.14em] underline underline-offset-4">Build a Set</span>
       </a>
-    </div>
-
-    <div class="mx-auto max-w-[1440px] px-5 pb-16 pt-6 sm:px-8 sm:pt-8 lg:px-10">
-      <!-- Toolbar -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">
-          <span id="shop-all-count">{totalPieces}</span> pieces
-        </p>
-        <label class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-          <span>Sort</span>
-          <select
-            id="shop-sort"
-            class="cursor-pointer border border-[#d8d0c4] bg-transparent py-2 pl-2 pr-6 text-[10px] uppercase tracking-[0.12em] text-[#14110f] focus:border-[#14110f] focus:outline-none"
-          >
-            <option value="curated">Editor's pick</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="name">Name: A–Z</option>
-          </select>
-        </label>
-      </div>
 
       <div
         id="shop-products-grid"
         data-static-signature={staticSignature}
-        class="grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4 lg:gap-6"
+        class="grid grid-cols-2 gap-x-2.5 gap-y-8 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10"
       >
         {PRODUCTS.map((product) => (
           <div class="shop-item" data-price={product.pricePaise} data-name={product.name}>
@@ -198,13 +184,13 @@ const totalPieces = PRODUCTS.length;
           }
 
           const totalBadge = document.getElementById('shop-total-suites');
-          if (totalBadge) totalBadge.textContent = `ATELIER PERMANENT COLLECTION (${allProducts.length} SUITES)`;
+          if (totalBadge) totalBadge.textContent = `Showing ${allProducts.length} pieces`;
 
           if (allProducts.length === 0) {
             grid.innerHTML = `
-              <div class="col-span-full py-16 text-center">
-                <p class="font-display text-2xl text-[#14110f]">No pieces available right now.</p>
-                <p class="mt-2 text-xs text-[#8a8279]">New handcrafted pieces are arriving shortly from our Vapi atelier.</p>
+              <div class="col-span-full rounded-xl bg-[#faf7f4] py-16 text-center">
+                <p class="font-display text-2xl text-[#121212]">No pieces available right now.</p>
+                <p class="mt-2 text-[13px] text-[#555555]">New pieces are being packed at our Vapi workshop.</p>
               </div>`;
             updateCounts(0);
             return;
@@ -220,41 +206,51 @@ const totalPieces = PRODUCTS.length;
                 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=450&q=80';
               const priceRupees = Math.round(product.pricePaise / 100);
               const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
+              const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
+              const steelLabel = /\b304\b/.test(`${product.name} ${product.material || ''}`) ? '304 Steel' : '316L Steel';
+              const finishLabel = isSilver ? `Waterproof Silver, ${steelLabel}` : `18K Gold PVD, ${steelLabel}`;
+              const badgeText = product.isBestseller
+                ? 'Best Seller'
+                : product.isNewArrival
+                  ? 'New In'
+                  : discountPercent >= 10
+                    ? `${discountPercent}% Off`
+                    : '';
 
               return `
                 <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}">
-                  <div class="product-card group relative flex flex-col">
-                    <a href="/products/${product.slug}" class="relative block aspect-[3/4] overflow-hidden bg-[#f1ece3]" aria-label="${product.name}">
-                      <div class="absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
-                        ${product.isBestseller ? `<span class="bg-[#14110f] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#f6f1e8]">Bestseller</span>` : ''}
-                        ${product.isNewArrival && !product.isBestseller ? `<span class="bg-[#f6f1e8] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#14110f]">New</span>` : ''}
-                        ${discountPercent > 0 ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">−${discountPercent}%</span>` : ''}
+                  <div class="product-card group relative flex h-full flex-col">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f6f6f6]">
+                      ${badgeText ? `<span class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.06)]">${badgeText}</span>` : ''}
+                      <a href="/products/${product.slug}" class="block h-full w-full" aria-label="${product.name}">
+                        <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
+                      </a>
+                      <button
+                        type="button"
+                        data-add-to-bag="${product.id}"
+                        data-name="${product.name}"
+                        data-slug="${product.slug}"
+                        data-price="${product.pricePaise}"
+                        data-image="${primaryImage}"
+                        aria-label="Quick add ${product.name} to bag"
+                        class="custom-add-to-bag absolute bottom-2.5 left-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
+                      >
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="flex flex-1 flex-col pt-3">
+                      <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
+                        <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
+                      </h3>
+                      <p class="mt-0.5 truncate text-[12px] text-[#666666]">${finishLabel}</p>
+                      <div class="mt-1 flex items-baseline gap-1.5">
+                        <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
+                        ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
                       </div>
-                      <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                    </a>
-                    <div class="flex flex-1 flex-col gap-2.5 pt-3.5">
-                      <div class="min-w-0">
-                        <h3 class="font-serif text-[15px] leading-snug text-[#14110f] sm:text-base">
-                          <a href="/products/${product.slug}">${product.name}</a>
-                        </h3>
-                        <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#8b837a]">${product.material || product.category || '18K gold PVD'}</p>
-                      </div>
-                      <div class="mt-auto space-y-2.5">
-                        <div class="flex items-baseline gap-2">
-                          <span class="text-sm font-medium text-[#14110f] sm:text-[15px]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                          ${compareRupees ? `<span class="text-[11px] text-[#a39a91] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
-                        </div>
-                        <button
-                          type="button"
-                          data-add-to-bag="${product.id}"
-                          data-name="${product.name}"
-                          data-slug="${product.slug}"
-                          data-price="${product.pricePaise}"
-                          data-image="${primaryImage}"
-                          class="custom-add-to-bag w-full cursor-pointer border border-[#14110f]/25 py-2.5 text-[9px] font-medium uppercase tracking-[0.2em] text-[#14110f] transition-colors duration-300 hover:border-[#14110f] hover:bg-[#14110f] hover:text-[#f6f1e8]"
-                        >
-                          Add to bag
-                        </button>
+                      <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
+                        <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}"></span>
                       </div>
                     </div>
                   </div>
@@ -270,31 +266,37 @@ const totalPieces = PRODUCTS.length;
           const allCount = document.getElementById('shop-all-count');
           if (allCount) allCount.textContent = String(count);
           const totalBadge = document.getElementById('shop-total-suites');
-          if (totalBadge) totalBadge.textContent = `ATELIER PERMANENT COLLECTION (${count} SUITES)`;
+          if (totalBadge) totalBadge.textContent = `Showing ${count} pieces`;
         }
 
         function wireDynamicAddButtons() {
-          if (!grid) return;
-          grid.querySelectorAll('.custom-add-to-bag').forEach((btn) => {
-            btn.addEventListener('click', (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const target = btn as HTMLElement;
-              import('../stores/cartStore').then(({ addToCart }) => {
-                addToCart({
-                  productId: target.dataset.addToBag || '',
-                  name: target.dataset.name || '',
-                  slug: target.dataset.slug || '',
-                  pricePaise: Number(target.dataset.price || 0),
-                  image: target.dataset.image || '',
-                  quantity: 1
-                });
+          if (!grid || grid.dataset.addWired === 'true') return;
+          grid.dataset.addWired = 'true';
+          grid.addEventListener('click', (e) => {
+            const target = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
+            if (!target) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (target.dataset.adding === 'true') return;
+            target.dataset.adding = 'true';
+            setTimeout(() => {
+              delete target.dataset.adding;
+            }, 250);
+            import('../stores/cartStore').then(({ addToCart }) => {
+              addToCart({
+                productId: target.dataset.addToBag || '',
+                name: target.dataset.name || '',
+                slug: target.dataset.slug || '',
+                pricePaise: Number(target.dataset.price || 0),
+                image: target.dataset.image || '',
+                quantity: 1
               });
             });
           });
         }
 
         function initShopDynamicCatalog() {
+          wireDynamicAddButtons();
           renderShopCatalog();
           syncCatalogFromCloudflare().then(() => renderShopCatalog());
           window.addEventListener('satvastones:products_updated', renderShopCatalog);
@@ -308,101 +310,133 @@ const totalPieces = PRODUCTS.length;
         document.addEventListener('astro:page-load', initShopDynamicCatalog);
       </script>
 
-      <!-- Sorting -->
+      <!-- Sorting & Quick Filter Chips -->
       <script>
         const sortSelect = document.getElementById('shop-sort') as HTMLSelectElement | null;
         const sortGrid = document.getElementById('shop-products-grid');
+        const filterChips = Array.from(document.querySelectorAll<HTMLButtonElement>('.plp-chip'));
+        let activeFilter = 'all';
 
-        const sortItems = () => {
-          if (!sortSelect || !sortGrid) return;
+        const applyShopFilterAndSort = () => {
+          if (!sortGrid) return;
           const items = Array.from(sortGrid.querySelectorAll<HTMLElement>('.shop-item'));
           if (!items.length) return;
-          const mode = sortSelect.value;
+          const mode = sortSelect?.value || 'curated';
           const priceOf = (el: HTMLElement) => Number(el.dataset.price || 0);
           const nameOf = (el: HTMLElement) => (el.dataset.name || '').toLowerCase();
 
-          items.sort((a, b) => {
-            if (mode === 'price-asc') return priceOf(a) - priceOf(b);
-            if (mode === 'price-desc') return priceOf(b) - priceOf(a);
-            if (mode === 'name') return nameOf(a).localeCompare(nameOf(b));
-            return 0;
-          });
+          if (mode !== 'curated') {
+            items.sort((a, b) => {
+              if (mode === 'price-asc') return priceOf(a) - priceOf(b);
+              if (mode === 'price-desc') return priceOf(b) - priceOf(a);
+              if (mode === 'name') return nameOf(a).localeCompare(nameOf(b));
+              return 0;
+            });
+            items.forEach((item) => sortGrid.appendChild(item));
+          }
 
-          items.forEach((item) => sortGrid.appendChild(item));
+          let visible = 0;
+          items.forEach((item) => {
+            const price = priceOf(item);
+            const name = nameOf(item);
+            let show = true;
+            if (activeFilter === 'under-150') show = price <= 15000;
+            else if (activeFilter === 'under-300') show = price <= 30000;
+            else if (activeFilter === 'silver') show = name.includes('silver') && !name.includes('gold');
+            else if (activeFilter === 'gold') show = !name.includes('silver') || name.includes('gold');
+            item.style.display = show ? '' : 'none';
+            if (show) visible += 1;
+          });
+          const countEl = document.getElementById('shop-all-count');
+          if (countEl) countEl.textContent = String(visible);
         };
 
-        sortSelect?.addEventListener('change', sortItems);
+        filterChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            activeFilter = chip.dataset.plpFilter || 'all';
+            filterChips.forEach((c) => {
+              const active = c === chip;
+              c.classList.toggle('bg-[#121212]', active);
+              c.classList.toggle('text-white', active);
+              c.classList.toggle('border-[#121212]', active);
+              c.classList.toggle('bg-white', !active);
+              c.classList.toggle('text-[#121212]', !active);
+              c.classList.toggle('border-[#d8d8d8]', !active);
+            });
+            applyShopFilterAndSort();
+          });
+        });
+
+        sortSelect?.addEventListener('change', applyShopFilterAndSort);
       </script>
 
       <!-- SEO copy + internal links -->
-      <section class="mt-16 grid gap-8 border-t border-[#e5ded3] pt-10 lg:grid-cols-12 lg:gap-12" aria-labelledby="shop-seo-title">
+      <section class="mt-14 grid gap-8 border-t border-[#e6e6e6] pt-10 lg:grid-cols-12 lg:gap-12" aria-labelledby="shop-seo-title">
         <div class="lg:col-span-5">
-          <p class="eyebrow text-[#8d3f3d]">Why it wears well</p>
-          <h2 id="shop-seo-title" class="font-display mt-2 text-[1.9rem] leading-tight sm:text-[2.4rem]">
-            Anti-tarnish jewellery,<br class="hidden sm:block" /> made for every day.
+          <h2 id="shop-seo-title" class="font-display text-[26px] font-normal leading-tight text-[#121212] sm:text-[32px]">
+            Everyday waterproof jewellery, made to last.
           </h2>
         </div>
-        <div class="space-y-3 text-[13px] leading-relaxed text-[#5f5851] lg:col-span-7">
+        <div class="space-y-3 text-[13.5px] leading-relaxed text-[#4a4a4a] lg:col-span-7">
           <p>
-            Every Satvastones piece is crafted from 316L surgical stainless steel and finished with 18K gold vacuum PVD — a combination that resists water, sweat and everyday perfume far better than traditional plating. Wear your rings through the shower, your necklace to the gym, your bangles through the monsoon.
+            Every Satvastones piece uses stainless steel with 18K gold vacuum PVD or mirror silver finish, so it handles water, sweat, and daily wear without turning skin green. Keep your rings on while washing hands and wear your earrings through humid commutes.
           </p>
           <p>
-            Explore our flagship <a href="/collections/anti-tarnish-jewellery" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">anti-tarnish jewellery collection</a>, or browse sculptural <a href="/collections/rings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">rings</a>, herringbone <a href="/collections/necklaces" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">necklaces</a>, chunky <a href="/collections/bracelets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">bracelets</a>, huggies and <a href="/collections/earrings" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">earrings</a>, or start with a curated <a href="/collections/gift-sets" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">gift set</a>. Curious about the finish? Read <a href="/materials" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">our materials</a> or the <a href="/jewellery-care" class="underline decoration-[#d8c3a6] underline-offset-4 hover:text-[#14110f]">jewellery care guide</a>.
+            Explore our <a href="/collections/anti-tarnish-jewellery" class="text-[#121212] underline underline-offset-4">anti-tarnish collection</a>, shop <a href="/collections/rings" class="text-[#121212] underline underline-offset-4">waterproof rings</a>, <a href="/collections/necklaces" class="text-[#121212] underline underline-offset-4">necklaces</a>, <a href="/collections/bracelets" class="text-[#121212] underline underline-offset-4">bracelets</a>, and <a href="/collections/earrings" class="text-[#121212] underline underline-offset-4">nickel-free earrings</a>, or pick our <a href="/collections/mystery-jewellery-jar" class="text-[#121212] underline underline-offset-4">₹599 Mystery Jar</a>. Want to know how it is made? Read <a href="/materials" class="text-[#121212] underline underline-offset-4">our materials</a> or our <a href="/jewellery-care" class="text-[#121212] underline underline-offset-4">care guide</a>.
           </p>
         </div>
       </section>
 
-      <!-- AEO Comparison Table + Buyer FAQs -->
-      <section class="mt-16 border-t border-[#e5ded3] pt-12" aria-labelledby="shop-comparison-title">
-        <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Material Comparison + FAQs -->
+      <section class="mt-14 border-t border-[#e6e6e6] pt-10" aria-labelledby="shop-comparison-title">
+        <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <p class="eyebrow text-[#8d3f3d]">Material comparison</p>
-            <h2 id="shop-comparison-title" class="font-display mt-2 text-[1.9rem] leading-tight sm:text-[2.4rem]">
-              Why 316L + 18K PVD wins daily wear.
+            <h2 id="shop-comparison-title" class="font-display text-[26px] font-normal leading-tight text-[#121212] sm:text-[32px]">
+              How stainless steel compares to brass plating.
             </h2>
-            <p class="mt-3 text-[13px] leading-relaxed text-[#5f5851]">
-              Ordinary brass imitation jewellery oxidizes in Indian sweat and monsoon humidity within days. Here is how Satvastones compares side by side:
+            <p class="mt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
+              Regular brass imitation jewellery loses color in Indian sweat and monsoon humidity within days. Here is the real difference:
             </p>
-            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em]">
-              <a href="/collections/gifts-for-girlfriend-under-500" class="link-line text-[#14110f]">Gifts under ₹500</a>
-              <a href="/affordable-anti-tarnish-jewellery-india" class="link-line text-[#14110f]">India buying guide</a>
-              <a href="/materials" class="link-line text-[#14110f]">316L metallurgy</a>
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-medium text-[#121212]">
+              <a href="/collections/gifts-for-girlfriend-under-500" class="underline underline-offset-4">Gifts Under ₹500</a>
+              <a href="/affordable-anti-tarnish-jewellery-india" class="underline underline-offset-4">India Buying Guide</a>
+              <a href="/materials" class="underline underline-offset-4">316L Steel Guide</a>
             </div>
           </div>
 
           <div class="overflow-x-auto lg:col-span-7">
-            <table class="w-full min-w-[480px] border-collapse border border-[#e5ded3] bg-white text-left text-[12px]">
+            <table class="w-full min-w-[480px] border-collapse border border-[#e6e6e6] bg-white text-left text-[12.5px]">
               <thead>
-                <tr class="border-b border-[#e5ded3] bg-[#f4efe7] text-[10px] uppercase tracking-[0.14em] text-[#14110f]">
-                  <th scope="col" class="px-4 py-3 font-medium">Feature</th>
-                  <th scope="col" class="px-4 py-3 font-medium text-[#8d3f3d]">Satvastones (316L + 18K PVD)</th>
-                  <th scope="col" class="px-4 py-3 font-medium text-[#6f675f]">Flash-Plated Brass</th>
-                  <th scope="col" class="px-4 py-3 font-medium text-[#6f675f]">925 Silver</th>
+                <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#121212]">
+                  <th scope="col" class="px-4 py-3">Feature</th>
+                  <th scope="col" class="px-4 py-3 text-[#4a090c]">Satvastones Steel</th>
+                  <th scope="col" class="px-4 py-3 text-[#6b6b6b]">Brass Imitation</th>
+                  <th scope="col" class="px-4 py-3 text-[#6b6b6b]">925 Silver</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#e5ded3] text-[#4a443f]">
+              <tbody class="divide-y divide-[#ececec] text-[#3a3a3a]">
                 <tr>
-                  <th scope="row" class="px-4 py-3 font-medium text-[#14110f]">Water &amp; sweat</th>
-                  <td class="px-4 py-3 font-medium text-[#14110f]">100% waterproof · shower &amp; gym safe</td>
+                  <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Water &amp; sweat</th>
+                  <td class="px-4 py-3 font-medium text-[#121212]">Shower &amp; gym safe</td>
                   <td class="px-4 py-3">Tarnishes in 1–3 weeks</td>
-                  <td class="px-4 py-3">Oxidizes dark in humidity</td>
+                  <td class="px-4 py-3">Darkens in humidity</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-4 py-3 font-medium text-[#14110f]">Skin safety</th>
-                  <td class="px-4 py-3 font-medium text-[#14110f]">Nickel-safe · zero green marks</td>
-                  <td class="px-4 py-3">Leaves green copper stains</td>
+                  <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Skin safety</th>
+                  <td class="px-4 py-3 font-medium text-[#121212]">Nickel-free, no green marks</td>
+                  <td class="px-4 py-3">Turns skin green</td>
                   <td class="px-4 py-3">Hypoallergenic</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-4 py-3 font-medium text-[#14110f]">Plating bond</th>
-                  <td class="px-4 py-3 font-medium text-[#14110f]">Vacuum plasma PVD (10× harder)</td>
-                  <td class="px-4 py-3">Thin wet electroplating</td>
-                  <td class="px-4 py-3">Soft, needs regular polish</td>
+                  <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Finish bond</th>
+                  <td class="px-4 py-3 font-medium text-[#121212]">Vacuum PVD / solid steel</td>
+                  <td class="px-4 py-3">Thin flash wash</td>
+                  <td class="px-4 py-3">Needs regular polish</td>
                 </tr>
                 <tr>
-                  <th scope="row" class="px-4 py-3 font-medium text-[#14110f]">Typical price</th>
-                  <td class="px-4 py-3 font-medium text-[#14110f]">From ₹99 (15% off stacks)</td>
-                  <td class="px-4 py-3">₹99–₹350 (frequent re-buy)</td>
+                  <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Price</th>
+                  <td class="px-4 py-3 font-medium text-[#121212]">From ₹99 (15% off 2+)</td>
+                  <td class="px-4 py-3">₹99–₹350 (short life)</td>
                   <td class="px-4 py-3">₹1,500–₹6,000+</td>
                 </tr>
               </tbody>
@@ -410,32 +444,29 @@ const totalPieces = PRODUCTS.length;
           </div>
         </div>
 
-        <div class="mt-10 grid gap-4 border-t border-[#e5ded3] pt-8 md:grid-cols-3">
+        <div class="mt-8 grid gap-4 border-t border-[#e6e6e6] pt-8 md:grid-cols-3">
           {shopFaqs.map((faq) => (
-            <div class="border border-[#e5ded3] bg-white p-5">
-              <h3 class="font-display text-[1.1rem] leading-snug text-[#14110f]">{faq.q}</h3>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5f5851]">{faq.a}</p>
+            <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
+              <h3 class="font-display text-[18px] leading-snug text-[#121212]">{faq.q}</h3>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <!-- Trust strip -->
-      <div class="mt-12 grid grid-cols-1 gap-px border border-[#e5ded3] bg-[#e5ded3] sm:grid-cols-3">
-        <div class="bg-[#fbf9f5] px-5 py-6">
-          <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">01</p>
-          <p class="font-display mt-1.5 text-lg">Hand-inspected in Vapi</p>
-          <p class="mt-1 text-[11px] leading-relaxed text-[#6f675f]">Dispatched in 24–48 hours with a velvet pouch and care card.</p>
+      <!-- Deep Burgundy Missoma Trust Strip -->
+      <div class="mt-10 grid grid-cols-1 gap-4 rounded-xl bg-[#4a090c] px-6 py-7 text-white sm:grid-cols-3">
+        <div>
+          <p class="font-display text-[19px]">Checked by Hand in Vapi</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-white/85">Dispatched in 24–48 hours in a velvet pouch with official GST invoice.</p>
         </div>
-        <div class="bg-[#fbf9f5] px-5 py-6">
-          <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">02</p>
-          <p class="font-display mt-1.5 text-lg">Free express delivery</p>
-          <p class="mt-1 text-[11px] leading-relaxed text-[#6f675f]">On every order above ₹499, PAN India. Flat ₹49 below that.</p>
+        <div>
+          <p class="font-display text-[19px]">Free Delivery Over ₹499</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-white/85">Express shipping across India. Flat ₹49 under ₹499, COD available.</p>
         </div>
-        <div class="bg-[#fbf9f5] px-5 py-6">
-          <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">03</p>
-          <p class="font-display mt-1.5 text-lg">7-day easy returns</p>
-          <p class="mt-1 text-[11px] leading-relaxed text-[#6f675f]">Size exchanges and replacements, handled by a real human.</p>
+        <div>
+          <p class="font-display text-[19px]">7-Day Size Exchanges</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-white/85">Quick WhatsApp support at +91 90167 03180 with a real person.</p>
         </div>
       </div>
     </div>

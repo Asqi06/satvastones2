@@ -14,19 +14,19 @@ interface ProductReviewsProps {
 }
 
 const INPUT_CLASS =
-  'block w-full border border-[#d8d0c4] bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#14110f] outline-none transition-colors placeholder:text-[#9a938b] focus:border-[#14110f]';
+  'block w-full rounded-lg border border-[#d8d8d8] bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-[#121212] outline-none transition-colors placeholder:text-[#8c8c8c] focus:border-[#121212]';
 
 const LABEL_CLASS =
-  'mb-1.5 block text-[9px] font-medium uppercase tracking-[0.16em] text-[#6f675f]';
+  'mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]';
 
 function Stars({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'md' }) {
   const dim = size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5';
   return (
-    <div className="flex items-center gap-[3px] text-[#c5a059]" aria-hidden="true">
+    <div className="flex items-center gap-[3px] text-[#121212]" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          className={`${dim} ${i < rating ? 'fill-current' : 'fill-[#ded5c7]'}`}
+          className={`${dim} ${i < rating ? 'fill-current' : 'fill-[#e2e2e2]'}`}
           viewBox="0 0 20 20"
         >
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -110,39 +110,38 @@ export default function ProductReviews({
 
   const reviewCount = Math.max(totalReviewCount, reviews.length);
   const score = averageRating > 0 ? averageRating : 0;
-  const scoreLabel = reviewCount > 0 ? score.toFixed(1) : '—';
+  const scoreLabel = reviewCount > 0 ? score.toFixed(1) : 'New';
 
   return (
     <section
-      className="mt-16 border-t border-[#e5ded3] pt-12 sm:mt-24 sm:pt-16"
+      className="mt-14 border-t border-[#e6e6e6] pt-12 sm:mt-16 sm:pt-14"
       aria-labelledby="product-reviews-title"
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Summary rail */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p className="eyebrow text-[#8d3f3d]">Patron reviews</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Customer Reviews</p>
           <h2
             id="product-reviews-title"
-            className="font-display mt-2 text-[2rem] leading-[1.02] sm:text-[2.6rem]"
+            className="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[36px]"
           >
             Worn daily.
             <br />
             Reviewed honestly.
           </h2>
-          <p className="mt-3 max-w-xs text-[12.5px] leading-relaxed text-[#5f5851]">
-            Real feedback on showers, sweat, sizing and finish — from patrons who wear the piece
-            through an Indian summer.
+          <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
+            Real feedback on showers, sweat, sizing, and finish from customers wearing our pieces every day.
           </p>
 
-          <div className="mt-7 border-y border-[#e5ded3] py-5">
+          <div className="mt-6 border-y border-[#e6e6e6] py-5">
             <div className="flex items-end gap-4">
-              <span className="font-display text-[3.2rem] leading-[0.8] text-[#14110f]">
+              <span className="font-display text-[44px] leading-[0.85] text-[#121212]">
                 {scoreLabel}
               </span>
               <div className="pb-0.5">
                 <Stars rating={Math.round(score)} size="md" />
-                <p className="mt-1.5 text-[9px] uppercase tracking-[0.16em] text-[#8a8279]">
-                  {reviewCount > 0 ? `${reviewCount} patron reviews` : 'Awaiting first review'}
+                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">
+                  {reviewCount > 0 ? `${reviewCount} customer reviews` : 'Awaiting first review'}
                 </p>
               </div>
             </div>
@@ -151,17 +150,13 @@ export default function ProductReviews({
           <button
             type="button"
             onClick={() => setIsWriting((prev) => !prev)}
-            className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] px-6 py-3.5 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d] sm:w-auto"
+            className="mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] sm:w-auto"
           >
-            {isWriting ? 'Close the form' : 'Write a review'}
-            <span aria-hidden="true">{isWriting ? '×' : '→'}</span>
+            {isWriting ? 'Close Form' : 'Write a Review'}
           </button>
 
-          <p className="mt-3 flex items-start gap-2 text-[10px] leading-relaxed text-[#8a8279]">
-            <span className="mt-0.5 text-[#c5a059]" aria-hidden="true">
-              ✦
-            </span>
-            <span>Reviews publish immediately. Only confirmed purchases carry a verified badge.</span>
+          <p className="mt-3 text-[11px] leading-relaxed text-[#666666]">
+            Reviews publish immediately. Only confirmed purchases carry a verified badge.
           </p>
         </div>
 
@@ -169,11 +164,11 @@ export default function ProductReviews({
         <div className="lg:col-span-8">
           {/* Write a review */}
           {isWriting && (
-            <div className="mb-10 border border-[#e0d7c9] bg-[#f4efe7]">
+            <div className="mb-10 rounded-xl border border-[#e6e6e6] bg-[#faf7f4]">
               {isSubmitted ? (
                 <div className="px-6 py-14 text-center sm:px-10">
                   <span
-                    className="mx-auto flex h-11 w-11 items-center justify-center border border-[#cfe3d6] bg-[#f0f7f2] text-[#2f7d5a]"
+                    className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]"
                     aria-hidden="true"
                   >
                     <svg
@@ -186,25 +181,24 @@ export default function ProductReviews({
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                   </span>
-                  <h3 className="font-display mt-4 text-[1.8rem] leading-tight">
-                    Thank you — it's live.
+                  <h3 className="font-display mt-4 text-[26px] leading-tight text-[#121212]">
+                    Thank you, your review is live.
                   </h3>
-                  <p className="mx-auto mt-2 max-w-sm text-[12px] leading-relaxed text-[#5f5851]">
-                    Your review for {productName} is published and visible to every shopper on
-                    this page.
+                  <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
+                    Your review for {productName} is published and visible to every shopper on this page.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="p-5 sm:p-8">
-                  <div className="border-b border-[#e0d7c9] pb-4">
-                    <p className="text-[9px] uppercase tracking-[0.18em] text-[#c5a059]">
-                      Your experience
+                  <div className="border-b border-[#e2ddd6] pb-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+                      Your Experience
                     </p>
-                    <h3 className="font-display mt-1.5 text-[1.6rem] leading-tight">
+                    <h3 className="font-display mt-1 text-[24px] leading-tight text-[#121212]">
                       Review {productName}
                     </h3>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-[#6f675f]">
-                      Say how it holds up to water, sweat, sizing and daily wear.
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#555555]">
+                      Share how it holds up to water, sweat, sizing, and daily wear.
                     </p>
                   </div>
 
@@ -301,18 +295,18 @@ export default function ProductReviews({
                     />
                   </div>
 
-                  <div className="mt-5 flex flex-col gap-3 border-t border-[#e0d7c9] pt-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="flex items-center gap-1.5 text-[10px] leading-relaxed text-[#8a8279]">
-                      <span className="text-[#2f7d5a]" aria-hidden="true">
+                  <div className="mt-5 flex flex-col gap-3 border-t border-[#e2ddd6] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="flex items-center gap-1.5 text-[11px] leading-relaxed text-[#555555]">
+                      <span className="text-[#18603e]" aria-hidden="true">
                         ✓
                       </span>
                       Published immediately · verified badge only after order match
                     </p>
                     <button
                       type="submit"
-                      className="cursor-pointer bg-[#14110f] px-6 py-3 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+                      className="h-11 cursor-pointer rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                     >
-                      Publish review <span aria-hidden="true">→</span>
+                      Publish Review
                     </button>
                   </div>
                 </form>
@@ -321,15 +315,15 @@ export default function ProductReviews({
           )}
 
           {/* Filters */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#e5ded3] pb-3">
-            <span className="text-[9px] uppercase tracking-[0.18em] text-[#8a8279]">Filter</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#e6e6e6] pb-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Filter</span>
             <button
               type="button"
               onClick={() => setFilterRating(null)}
-              className={`cursor-pointer border-b pb-0.5 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`cursor-pointer border-b-2 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                 filterRating === null
-                  ? 'border-[#14110f] text-[#14110f]'
-                  : 'border-transparent text-[#8a8279] hover:text-[#14110f]'
+                  ? 'border-[#121212] text-[#121212]'
+                  : 'border-transparent text-[#666666] hover:text-[#121212]'
               }`}
             >
               All ({reviews.length})
@@ -337,36 +331,36 @@ export default function ProductReviews({
             <button
               type="button"
               onClick={() => setFilterRating(5)}
-              className={`flex cursor-pointer items-center gap-1.5 border-b pb-0.5 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`flex cursor-pointer items-center gap-1.5 border-b-2 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                 filterRating === 5
-                  ? 'border-[#14110f] text-[#14110f]'
-                  : 'border-transparent text-[#8a8279] hover:text-[#14110f]'
+                  ? 'border-[#121212] text-[#121212]'
+                  : 'border-transparent text-[#666666] hover:text-[#121212]'
               }`}
             >
-              5 stars <span className="text-[#c5a059]">★</span>
+              5 stars <span className="text-[#4a090c]">★</span>
             </button>
           </div>
 
           {/* Review list */}
           {displayedReviews.length === 0 ? (
-            <div className="mt-8 border border-[#e5ded3] bg-[#f4efe7] px-6 py-12 text-center">
-              <p className="font-display text-[1.4rem] leading-tight">No reviews in this filter.</p>
+            <div className="mt-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-12 text-center">
+              <p className="font-display text-[22px] leading-tight text-[#121212]">No reviews yet.</p>
               <button
                 type="button"
                 onClick={() => setIsWriting(true)}
-                className="link-line mt-3 cursor-pointer text-[10px] uppercase tracking-[0.14em] text-[#14110f]"
+                className="mt-3 cursor-pointer text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]"
               >
                 Be the first to review this piece
               </button>
             </div>
           ) : (
-            <div className="mt-2 divide-y divide-[#e5ded3] border-b border-[#e5ded3]">
+            <div className="mt-2 divide-y divide-[#e6e6e6] border-b border-[#e6e6e6]">
               {displayedReviews.map((rev) => (
                 <article key={rev.id} className="py-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#e5ded3] bg-[#f4efe7] font-display text-[13px] leading-none text-[#8d3f3d]"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#faf7f4] font-display text-[14px] leading-none text-[#4a090c]"
                         aria-hidden="true"
                       >
                         {rev.authorName
@@ -378,16 +372,16 @@ export default function ProductReviews({
                       </span>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-[12.5px] font-medium text-[#14110f]">
+                          <h3 className="text-[13.5px] font-semibold text-[#121212]">
                             {rev.authorName}
                           </h3>
                           {rev.verifiedBuyer && (
-                            <span className="inline-flex items-center gap-1 border border-[#cfe3d6] bg-[#f0f7f2] px-1.5 py-0.5 text-[8px] uppercase tracking-[0.12em] text-[#2f7d5a]">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#18603e]">
                               ✓ Verified buyer
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#8a8279]">
+                        <p className="mt-0.5 text-[11px] text-[#666666]">
                           {rev.city} · {rev.date}
                         </p>
                       </div>
@@ -397,10 +391,10 @@ export default function ProductReviews({
                   </div>
 
                   <div className="mt-3.5">
-                    <h4 className="text-[12.5px] font-medium leading-snug text-[#14110f]">
+                    <h4 className="text-[13.5px] font-semibold leading-snug text-[#121212]">
                       {rev.title}
                     </h4>
-                    <p className="mt-1.5 text-[12px] leading-relaxed text-[#4a443f]">
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#444444]">
                       {rev.content}
                     </p>
                   </div>

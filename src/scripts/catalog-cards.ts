@@ -42,6 +42,15 @@ function optimizedImage(url: string, width = 360): string {
   return clean;
 }
 
+function formatCardMaterial(product: Product): { label: string; swatch: string } {
+  const haystack = `${product.name || ''} ${product.finish || ''} ${product.material || ''}`.toLowerCase();
+  const steelGrade = /\b304\b/.test(haystack) ? '304 Steel' : '316L Steel';
+  if (haystack.includes('silver') && !haystack.includes('gold')) {
+    return { label: `Waterproof Silver, ${steelGrade}`, swatch: '#cfd3d8' };
+  }
+  return { label: `18K Gold PVD, ${steelGrade}`, swatch: '#e2cc8c' };
+}
+
 export function renderProductCard(product: Product): string {
   const rawPrimary = product.images?.[0]?.url || '';
   const rawSecondary = product.images?.[1]?.url || rawPrimary;
@@ -49,23 +58,52 @@ export function renderProductCard(product: Product): string {
   const secondary = optimizedImage(rawSecondary, 360);
   const compare = product.compareAtPricePaise || 0;
   const discount = compare > product.pricePaise ? Math.round(((compare - product.pricePaise) / compare) * 100) : 0;
+  const mat = formatCardMaterial(product);
 
-  const badges = [
-    product.isBestseller
-      ? '<span class="bg-[#14110f] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#f6f1e8]">Bestseller</span>'
-      : '',
+  const badgeLabel =
     discount > 0
-      ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">−${discount}%</span>`
-      : '',
-    product.isNewArrival && !product.isBestseller
-      ? '<span class="bg-[#f6f1e8] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#14110f]">New</span>'
-      : ''
-  ].join('');
+      ? `Save ${discount}%`
+      : product.isBestseller
+        ? 'Best Seller'
+        : product.isNewArrival
+          ? 'New In'
+          : product.pricePaise <= 9900
+            ? '₹99 Pick'
+            : '';
+
+  const starsHtml =
+    Number(product.reviewCount) > 0 && Number(product.rating) > 0
+      ? `<div class="flex items-center gap-0.5 text-[#121212]">${Array.from({ length: 5 })
+          .map(
+            (_, i) =>
+              `<svg class="h-3 w-3 ${i < Math.round(Number(product.rating)) ? 'fill-[#121212]' : 'fill-[#d4d4d4]'}" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`
+          )
+          .join('')}</div>`
+      : '';
 
   return `
 <div class="product-card group relative flex flex-col" data-product-card>
-  <a href="/products/${esc(product.slug)}" class="relative block aspect-[3/4] overflow-hidden bg-[#f1ece3]" aria-label="${esc(product.name)}">
-    <div class="absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">${badges}</div>
+  <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+    <a href="/products/${esc(product.slug)}" class="block h-full w-full" aria-label="${esc(product.name)}">
+      ${badgeLabel ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-[#121212] shadow-2xs">${esc(badgeLabel)}</span>` : ''}
+      <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
+      <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    </a>
+    <button
+      type="button"
+      data-product-id="${esc(product.id)}"
+      data-product-name="${esc(product.name)}"
+      data-product-slug="${esc(product.slug)}"
+      data-product-price="${esc(product.pricePaise)}"
+      data-product-image="${esc(primary)}"
+      aria-label="Add ${esc(product.name)} to bag"
+      title="Quick add to bag"
+      class="quick-add-btn absolute bottom-2 left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-[#121212] hover:text-white active:scale-95"
+    >
+      <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+      </svg>
+    </button>
     <button
       type="button"
       data-wishlist-id="${esc(product.id)}"
@@ -73,53 +111,31 @@ export function renderProductCard(product: Product): string {
       data-wishlist-slug="${esc(product.slug)}"
       data-wishlist-price="${esc(product.pricePaise)}"
       data-wishlist-image="${esc(primary)}"
-      class="card-wishlist-btn absolute bottom-3 right-3 z-10 flex h-8 w-8 items-center justify-center border border-[#14110f]/15 bg-white/85 text-[#14110f] backdrop-blur-sm transition-all hover:border-[#14110f] hover:bg-white hover:text-[#8d3f3d] cursor-pointer"
+      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
       title="Save to wishlist"
       aria-label="Save ${esc(product.name)} to wishlist"
       aria-pressed="false"
     >
-      <svg class="h-4 w-4 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
       </svg>
     </button>
-    <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="533" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
-    <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="533" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-  </a>
+  </div>
 
-  <div class="flex flex-1 flex-col gap-2.5 pt-3.5">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <h3 class="font-serif text-[15px] leading-snug text-[#14110f] transition-colors hover:text-[#8d3f3d] sm:text-base">
-          <a href="/products/${esc(product.slug)}">${esc(product.name)}</a>
-        </h3>
-        <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">${esc(product.material)}</p>
-      </div>
-      ${
-        Number(product.reviewCount) > 0 && Number(product.rating) > 0
-          ? `<div class="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] text-[#5c554e]">
-        <svg class="h-2.5 w-2.5 fill-[#c5a059]" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-        <span>${esc(product.rating)}</span>
-        <span class="text-[#5c554e]">(${esc(product.reviewCount)})</span>
-      </div>`
-          : ''
-      }
+  <div class="flex flex-1 flex-col gap-1 pt-2.5">
+    ${starsHtml}
+    <h3 class="truncate text-[13px] font-semibold leading-snug text-[#121212]">
+      <a href="/products/${esc(product.slug)}" class="hover:underline hover:underline-offset-2">${esc(product.name)}</a>
+    </h3>
+    <p class="truncate text-[12px] leading-snug text-[#4a4a4a]">${esc(mat.label)}</p>
+    <div class="mt-0.5 flex items-baseline gap-2">
+      <span class="text-[13px] font-medium text-[#121212]">${formatPrice(product.pricePaise)}</span>
+      ${compare > product.pricePaise ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">${formatPrice(compare)}</span>` : ''}
     </div>
-
-    <div class="mt-auto space-y-2.5">
-      <div class="flex items-baseline gap-2">
-        <span class="text-sm font-medium text-[#14110f] sm:text-[15px]">${formatPrice(product.pricePaise)}</span>
-        ${compare > product.pricePaise ? `<span class="text-[11px] font-normal text-[#5c554e] line-through">${formatPrice(compare)}</span>` : ''}
-      </div>
-      <button
-        type="button"
-        data-product-id="${esc(product.id)}"
-        data-product-name="${esc(product.name)}"
-        data-product-slug="${esc(product.slug)}"
-        data-product-price="${esc(product.pricePaise)}"
-        data-product-image="${esc(primary)}"
-        aria-label="Add ${esc(product.name)} to bag"
-        class="quick-add-btn w-full border border-[#14110f]/25 py-2.5 text-[9px] font-medium uppercase tracking-[0.2em] text-[#14110f] transition-colors duration-300 hover:border-[#14110f] hover:bg-[#14110f] hover:text-[#f6f1e8] cursor-pointer active:scale-[0.99]"
-      >Add to bag</button>
+    <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
+      <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
+        <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
+      </span>
     </div>
   </div>
 </div>`;
@@ -182,6 +198,10 @@ export function bindProductCards(root: ParentNode = document): void {
           image: addBtn.dataset.productImage || '',
           quantity: 1
         });
+        addBtn.classList.add('bg-[#121212]', 'text-white');
+        setTimeout(() => {
+          addBtn.classList.remove('bg-[#121212]', 'text-white');
+        }, 900);
       });
     }
   });
@@ -193,7 +213,8 @@ function filterProducts(products: Product[], filter: GridFilter): Product[] {
   if (filter === 'all') return products;
   if (filter === 'bestsellers') {
     const best = products.filter((p) => p.isBestseller);
-    return best.length ? best : products;
+    const rest = products.filter((p) => !p.isBestseller);
+    return [...best, ...rest];
   }
   if (filter === 'new') {
     const fresh = products.filter((p) => p.isNewArrival);

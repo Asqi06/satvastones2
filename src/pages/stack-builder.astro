@@ -16,7 +16,7 @@ const breadcrumbs = [
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Stack Studio — build a 15% off jewellery set',
+  name: 'Stack Studio: Build a 15% Off Jewellery Set',
   description:
     'Build a three-piece anti-tarnish jewellery stack and save 15%. Waterproof 18K gold PVD over 316L surgical steel, dispatched from Vapi, Gujarat.',
   url: 'https://www.satvastones.in/stack-builder',
@@ -31,66 +31,61 @@ const steps = [
 ---
 
 <BaseLayout
-  title="Stack Studio — Build a 15% Off Jewellery Set | Satvastones"
+  title="Stack Studio: Build a 15% Off Jewellery Set | Satvastones"
   description="Build your own anti-tarnish jewellery stack: pick a necklace, ring & earrings to save 15% instantly. Waterproof 18K gold PVD, free delivery > ₹499."
   schema={pageSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-[#fbf9f5] text-[#14110f]">
+  <div class="bg-white text-[#121212]">
     <!-- Header -->
-    <header class="mx-auto max-w-[1440px] px-5 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-8">
-        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">
-          <li><a href="/" class="transition-colors hover:text-[#14110f]">Home</a></li>
-          <li aria-hidden="true" class="text-[#c5a059]">/</li>
-          <li aria-current="page" class="text-[#14110f]">Stack Studio</li>
-        </ol>
-      </nav>
+    <header class="border-b border-[#e6e6e6] bg-white">
+      <div class="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-7 lg:px-10">
+        <nav aria-label="Breadcrumb" class="mb-5">
+          <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
+            <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-[#121212]">Stack Studio</li>
+          </ol>
+        </nav>
 
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
-          <p class="eyebrow text-[#8d3f3d]">The stacking edit</p>
-          <h1 class="font-display mt-3 text-[2.75rem] leading-[0.95] tracking-[-0.035em] sm:text-[4.25rem] lg:text-[5.25rem]">
-            Build your stack.
-          </h1>
-        </div>
-        <div class="lg:col-span-4 lg:pb-2">
-          <p class="max-w-sm text-[13px] leading-relaxed text-[#5f5851]">
-            Three pieces, one considered look. Pick a necklace, a ring and a pair of earrings — we take 15% off the set automatically.
-          </p>
-          <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-            <span>15% off the set</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>Free delivery over ₹499</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>24–48h dispatch</span>
-          </p>
+        <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8">
+            <p class="eyebrow text-[#6b6b6b]">Save With Sets</p>
+            <h1 class="font-display mt-2 text-[2.35rem] font-light leading-[1.04] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4.25rem]">
+              Build Your Stack. Save 15%.
+            </h1>
+          </div>
+          <div class="lg:col-span-4 lg:pb-1">
+            <p class="max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
+              Pick a necklace, a ring, and a pair of earrings. 15% off applies automatically with free express shipping over ₹499.
+            </p>
+          </div>
         </div>
       </div>
     </header>
 
-    <div class="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-10">
+    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <!-- Steps -->
         <div class="space-y-4 lg:col-span-7">
           {steps.map((step, stepIndex) => (
             <section
-              class="border border-[#e5ded3] bg-white p-5 sm:p-6"
+              class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-6"
               aria-labelledby={`stack-step-${step.key}`}
             >
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5ded3] pb-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
                 <h2 id={`stack-step-${step.key}`} class="flex items-baseline gap-3">
-                  <span class="font-display text-[1.35rem] leading-none text-[#c5a059]">
+                  <span class="font-display text-[22px] leading-none text-[#4a090c]">
                     {String(stepIndex + 1).padStart(2, '0')}
                   </span>
-                  <span class="font-display text-[1.25rem] leading-none">{step.title}</span>
+                  <span class="font-display text-[20px] leading-none text-[#121212]">{step.title}</span>
                 </h2>
-                <span class="text-[9px] uppercase tracking-[0.14em] text-[#8a8279]">{step.note}</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">{step.note}</span>
               </div>
 
               <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3" data-stack-group={step.key}>
                 {step.items.map((item, idx) => (
-                  <label class="stack-option-card group relative flex cursor-pointer flex-col border border-[#ded5c7] bg-[#fbf9f5] p-2 transition-colors hover:border-[#b9ae9f] has-[:checked]:border-[#14110f] has-[:checked]:bg-[#f4efe7]">
+                  <label class="stack-option-card group relative flex cursor-pointer flex-col rounded-xl border border-[#e6e6e6] bg-white p-2 transition-colors hover:border-[#121212] has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]">
                     <input
                       type="radio"
                       name={`stack-${step.key}`}
@@ -101,7 +96,7 @@ const steps = [
                       data-image={item.images[0]?.url}
                       data-slug={item.slug}
                       class="sr-only stack-radio"
-                      aria-label={`${item.name} — ${formatPrice(item.pricePaise)}`}
+                      aria-label={`${item.name}, ${formatPrice(item.pricePaise)}`}
                     />
                     <img
                       src={item.images[0]?.url}
@@ -110,13 +105,13 @@ const steps = [
                       height="300"
                       loading={stepIndex === 0 ? 'eager' : 'lazy'}
                       decoding="async"
-                      class="aspect-square w-full bg-[#f1ece3] object-cover transition-opacity group-hover:opacity-90"
+                      class="aspect-square w-full rounded-lg bg-[#f6f6f6] object-cover transition-opacity group-hover:opacity-90"
                     />
                     <div class="mt-2 min-w-0">
-                      <p class="line-clamp-1 text-[11px] leading-snug text-[#14110f]">{item.name}</p>
-                      <p class="mt-0.5 text-[11px] font-medium text-[#8d3f3d]">{formatPrice(item.pricePaise)}</p>
+                      <p class="line-clamp-1 text-[12px] font-medium leading-snug text-[#121212]">{item.name}</p>
+                      <p class="mt-0.5 text-[12px] font-semibold text-[#4a090c]">{formatPrice(item.pricePaise)}</p>
                     </div>
-                    <span class="selected-check absolute right-2 top-2 hidden h-5 w-5 items-center justify-center bg-[#14110f] text-[#f6f1e8]">
+                    <span class="selected-check absolute right-3 top-3 hidden h-5 w-5 items-center justify-center rounded-full bg-[#121212] text-white">
                       <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
@@ -129,22 +124,21 @@ const steps = [
 
           <!-- Extra AOV: bracelets -->
           {bracelets.length > 0 && (
-            <section class="border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-labelledby="stack-bracelet-title">
+            <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-labelledby="stack-bracelet-title">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <p class="eyebrow text-[#8d3f3d]">One more layer</p>
-                  <h2 id="stack-bracelet-title" class="font-display mt-1.5 text-[1.4rem] leading-none">
-                    Finish with a bracelet.
+                  <h2 id="stack-bracelet-title" class="font-display text-[22px] leading-tight text-[#121212]">
+                    Finish with a bracelet
                   </h2>
                 </div>
-                <a href="/collections/bracelets" class="link-line text-[10px] uppercase tracking-[0.14em] text-[#14110f]">
+                <a href="/collections/bracelets" class="text-[12px] font-medium text-[#121212] underline underline-offset-4">
                   All bracelets
                 </a>
               </div>
-              <p class="mt-2 max-w-md text-[12px] leading-relaxed text-[#5f5851]">
-                Stack a second piece on the same wrist — or pair a kada with the set. Every extra piece still counts toward the 15%.
+              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#4a4a4a]">
+                Add a bracelet to your set. Any 2 or more pieces in your bag save 15% automatically.
               </p>
-              <div data-stack-bracelets-grid data-catalog-grid="bangles" data-catalog-limit="4" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div data-stack-bracelets-grid data-catalog-grid="bracelets" data-catalog-limit="4" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {bracelets.map((item) => (
                   <ProductCard product={item} />
                 ))}
@@ -154,69 +148,59 @@ const steps = [
         </div>
 
         <!-- Summary -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
-          <div class="border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6">
-            <div class="flex items-baseline justify-between gap-3 border-b border-[#ded5c7] pb-3.5">
+        <div class="lg:col-span-5 lg:sticky lg:top-20">
+          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-3 border-b border-[#e2ddd6] pb-3.5">
               <div>
-                <p class="eyebrow text-[#8d3f3d]">Atelier set privilege</p>
-                <h2 class="font-display mt-1.5 text-[1.6rem] leading-none">Your three-piece stack</h2>
+                <h2 class="font-display text-[24px] leading-none text-[#121212]">Your 3-Piece Set</h2>
               </div>
-              <span class="bg-[#14110f] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[#f6f1e8]">
+              <span class="rounded-full bg-[#4a090c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
                 Save 15%
               </span>
             </div>
 
-            <div id="stack-summary-list" class="divide-y divide-[#ded5c7] text-[11px]"></div>
+            <div id="stack-summary-list" class="divide-y divide-[#e2ddd6] text-[12px]"></div>
 
-            <div class="space-y-2 border-t border-[#ded5c7] pt-4 text-[11px] text-[#6f675f]">
+            <div class="space-y-2 border-t border-[#e2ddd6] pt-4 text-[12px] text-[#4a4a4a]">
               <div class="flex justify-between">
                 <span>Individual value</span>
-                <span id="stack-raw-sum" class="text-[#9a938b] line-through">₹0</span>
+                <span id="stack-raw-sum" class="text-[#8c8c8c] line-through">₹0</span>
               </div>
-              <div class="flex justify-between font-medium text-[#2f7d5a]">
-                <span id="stack-savings-label">Stack savings (15% off)</span>
+              <div class="flex justify-between font-medium text-[#18603e]">
+                <span id="stack-savings-label">Set savings (15% off)</span>
                 <span id="stack-savings">− ₹0</span>
               </div>
-              <div class="flex items-baseline justify-between border-t border-[#ded5c7] pt-3 text-[#14110f]">
-                <span class="text-[10px] uppercase tracking-[0.16em]">Set price</span>
-                <span id="stack-final-price" class="font-display text-[1.85rem] leading-none">₹0</span>
+              <div class="flex items-baseline justify-between border-t border-[#e2ddd6] pt-3 text-[#121212]">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em]">Set price</span>
+                <span id="stack-final-price" class="font-display text-[28px] leading-none">₹0</span>
               </div>
             </div>
 
             <button
               id="add-stack-to-bag-btn"
               type="button"
-              class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 bg-[#14110f] py-4 text-[10px] font-medium uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+              class="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
-              <span id="add-stack-btn-text">Add stack to bag — 15% off</span>
+              <span id="add-stack-btn-text">Add Set to Bag (15% Off)</span>
             </button>
 
-            <p class="mt-2.5 text-center text-[9px] uppercase tracking-[0.1em] text-[#8a8279]">
-              Free express shipping · velvet pouch · 7-day returns
+            <p class="mt-2.5 text-center text-[11px] text-[#555555]">
+              Free delivery over ₹499 · Velvet pouch · 7-day exchanges
             </p>
 
-            <ul class="mt-5 space-y-2.5 border-t border-[#ded5c7] pt-4 text-[11px] leading-relaxed text-[#5f5851]">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 text-[#c5a059]" aria-hidden="true">✦</span>
-                <span><strong class="font-medium text-[#14110f]">Waterproof by design.</strong> 18K gold PVD over 316L surgical steel — shower, gym and monsoon safe.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 text-[#c5a059]" aria-hidden="true">✦</span>
-                <span><strong class="font-medium text-[#14110f]">Gift-ready.</strong> Velvet box, anti-tarnish pouch and care certificate included free.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 text-[#c5a059]" aria-hidden="true">✦</span>
-                <span><strong class="font-medium text-[#14110f]">Direct from the atelier.</strong> Hand-inspected in Vapi and dispatched within 24–48 hours.</span>
-              </li>
+            <ul class="mt-5 space-y-2.5 border-t border-[#e2ddd6] pt-4 text-[12px] leading-relaxed text-[#4a4a4a]">
+              <li><strong class="font-semibold text-[#121212]">Waterproof steel.</strong> Shower, gym, and monsoon safe without turning skin green.</li>
+              <li><strong class="font-semibold text-[#121212]">Gift-ready packing.</strong> Arrives in a protective velvet pouch with care card.</li>
+              <li><strong class="font-semibold text-[#121212]">24–48h Vapi dispatch.</strong> Checked by hand with an official GST invoice.</li>
             </ul>
           </div>
 
           <a
             href="/materials"
-            class="mt-3 flex items-center justify-between border border-[#e5ded3] bg-[#fbf9f5] px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-[#14110f] transition-colors hover:border-[#c5a059]"
+            class="mt-3 flex items-center justify-between rounded-xl border border-[#e6e6e6] bg-white px-4 py-3 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
           >
-            <span>What is 18K gold PVD?</span>
-            <span aria-hidden="true">→</span>
+            <span>How waterproof 18K PVD works</span>
+            <span class="underline underline-offset-4">Read Guide</span>
           </a>
         </div>
       </div>
@@ -290,7 +274,7 @@ const steps = [
 
   function stackOptionMarkup(item: any, checked: boolean, eager: boolean, groupName: string) {
     return `
-      <label class="stack-option-card group relative flex cursor-pointer flex-col border border-[#ded5c7] bg-[#fbf9f5] p-2 transition-colors hover:border-[#b9ae9f] has-[:checked]:border-[#14110f] has-[:checked]:bg-[#f4efe7]">
+      <label class="stack-option-card group relative flex cursor-pointer flex-col rounded-xl border border-[#e6e6e6] bg-white p-2 transition-colors hover:border-[#121212] has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]">
         <input
           type="radio"
           name="${escHtml(groupName)}"
@@ -301,7 +285,7 @@ const steps = [
           data-image="${escHtml(item.images?.[0]?.url || '')}"
           data-slug="${escHtml(item.slug)}"
           class="sr-only stack-radio"
-          aria-label="${escHtml(item.name)} — ${formatINR(Number(item.pricePaise) || 0)}"
+          aria-label="${escHtml(item.name)}, ${formatINR(Number(item.pricePaise) || 0)}"
         />
         <img
           src="${escHtml(item.images?.[0]?.url || '')}"
@@ -309,13 +293,13 @@ const steps = [
           width="300" height="300"
           loading="${eager ? 'eager' : 'lazy'}"
           decoding="async"
-          class="aspect-square w-full bg-[#f1ece3] object-cover transition-opacity group-hover:opacity-90"
+          class="aspect-square w-full rounded-lg bg-[#f6f6f6] object-cover transition-opacity group-hover:opacity-90"
         />
         <div class="mt-2 min-w-0">
-          <p class="line-clamp-1 text-[11px] leading-snug text-[#14110f]">${escHtml(item.name)}</p>
-          <p class="mt-0.5 text-[11px] font-medium text-[#8d3f3d]">${formatINR(Number(item.pricePaise) || 0)}</p>
+          <p class="line-clamp-1 text-[12px] font-medium leading-snug text-[#121212]">${escHtml(item.name)}</p>
+          <p class="mt-0.5 text-[12px] font-semibold text-[#4a090c]">${formatINR(Number(item.pricePaise) || 0)}</p>
         </div>
-        <span class="selected-check absolute right-2 top-2 hidden h-5 w-5 items-center justify-center bg-[#14110f] text-[#f6f1e8]">
+        <span class="selected-check absolute right-3 top-3 hidden h-5 w-5 items-center justify-center rounded-full bg-[#121212] text-white">
           <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
@@ -385,12 +369,12 @@ const steps = [
         .map(
           (item) => `
         <div class="flex items-center gap-3 py-2.5">
-          <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" class="h-14 w-12 shrink-0 border border-[#ded5c7] bg-[#fbf9f5] object-cover" />
+          <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" class="h-14 w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover" />
           <div class="min-w-0 flex-1">
-            <p class="truncate text-[12px] leading-snug text-[#14110f]">${escHtml(item.name)}</p>
-            <p class="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-[#8a8279]">18K gold PVD</p>
+            <p class="truncate text-[12.5px] font-medium leading-snug text-[#121212]">${escHtml(item.name)}</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#666666]">18K gold PVD</p>
           </div>
-          <span class="shrink-0 text-[12px] text-[#14110f]">${formatINR(item.pricePaise)}</span>
+          <span class="shrink-0 text-[12.5px] font-medium text-[#121212]">${formatINR(item.pricePaise)}</span>
         </div>
       `
         )
@@ -419,7 +403,7 @@ const steps = [
   // Add the stack with the same discount the page promises.
   const addBtn = document.getElementById('add-stack-to-bag-btn') as HTMLButtonElement | null;
   const addBtnText = document.getElementById('add-stack-btn-text');
-  const defaultBtnLabel = `Add stack to bag — ${discountPercent}% off`;
+  const defaultBtnLabel = `Add Set to Bag (${discountPercent}% Off)`;
 
   addBtn?.addEventListener('click', () => {
     const items = getSelectedStack();

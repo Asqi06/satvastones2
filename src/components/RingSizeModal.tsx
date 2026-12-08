@@ -60,7 +60,8 @@ export default function RingSizeModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#14110f]/75 p-3 backdrop-blur-sm sm:p-6"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-[#14110f]/75 p-3 backdrop-blur-sm sm:p-6"
       onClick={() => setIsOpen(false)}
     >
       <div

@@ -1,44 +1,44 @@
 ---
-// Newsletter.astro — editorial signup band.
+// Newsletter.astro — Missoma-style minimal monochrome signup band.
 ---
 
-<section class="border-t border-[#e3dcd1] bg-[#f4efe7]">
-  <div class="mx-auto grid max-w-[1440px] items-end gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16 lg:px-10">
-    <div data-reveal>
-      <p class="eyebrow text-[#8b837a]">The Satvastones Circle</p>
-      <h2 class="mt-4 max-w-md font-display text-[2.6rem] leading-[0.98] text-[#14110f] sm:text-6xl">
-        ₹200 toward your first piece.
+<section class="border-t border-[#e6e6e6] bg-white">
+  <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-10">
+    <div class="lg:col-span-6">
+      <h2 class="font-display text-[2.1rem] font-light leading-tight text-[#121212] sm:text-[2.75rem]">
+        Get 10% Off Your Next Order.
       </h2>
+      <p class="mt-2 max-w-md text-[13px] leading-relaxed text-[#555555]">
+        Restock alerts for ₹99 rings, Korean drops, and Mystery Jars from our Vapi workshop. No spam, unsubscribe anytime.
+      </p>
     </div>
 
-    <div class="max-w-md lg:justify-self-end" data-reveal style="--reveal-delay: 100ms">
-      <p class="text-sm leading-relaxed text-[#5a524a]">
-        Early access to capsule drops, atelier stories and quiet offers. One thoughtful email at a time — never spam.
-      </p>
-
-      <form id="newsletter-form" class="mt-7">
-        <label for="newsletter-email" class="sr-only">Email address</label>
-        <div class="flex items-center border-b border-[#14110f]/30 transition-colors focus-within:border-[#14110f]">
+    <div class="lg:col-span-6 lg:justify-self-end lg:w-full lg:max-w-md">
+      <form id="newsletter-form">
+        <label for="newsletter-email" class="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+          Email Address
+        </label>
+        <div class="flex items-stretch border border-[#121212]">
           <input
             id="newsletter-email"
             type="email"
             name="email"
             autocomplete="email"
-            placeholder="Your email address"
+            placeholder="you@example.com"
             required
-            class="w-full bg-transparent py-3 text-sm text-[#14110f] placeholder:text-[#9c9389] focus:outline-none"
+            class="min-h-[44px] w-full bg-white px-3.5 text-[13px] text-[#121212] placeholder:text-[#767676] focus:outline-none"
           />
           <button
             type="submit"
-            class="shrink-0 cursor-pointer py-3 pl-5 text-[10px] uppercase tracking-[0.2em] text-[#14110f] transition-opacity hover:opacity-60"
+            class="btn-missoma shrink-0 cursor-pointer bg-[#121212] px-6 text-white hover:bg-[#2e2e2e]"
           >
             Join
           </button>
         </div>
-        <p class="mt-3 text-[10px] uppercase tracking-[0.14em] text-[#9c9389]">
-          Use code FIRSTBUY · Unsubscribe anytime
+        <p class="mt-2.5 text-[11px] text-[#555555]">
+          Use code <strong class="font-semibold text-[#121212]">SATVA10</strong> (10% off, no minimum) or stack any 2+ pieces for automatic 15% off.
         </p>
-        <p id="newsletter-status" class="mt-3 text-xs text-[#1b6d48]" role="status" aria-live="polite"></p>
+        <p id="newsletter-status" class="mt-2 text-xs font-medium text-[#18603e]" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -51,17 +51,14 @@
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = (form.querySelector('input[type="email"]') as HTMLInputElement | null)?.value.trim();
-
     if (!email) return;
 
     try {
       localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
-    } catch {
-      // Storage can be unavailable in private browsing — the welcome message still matters.
-    }
+    } catch {}
 
     if (status) {
-      status.textContent = 'You are in. Use FIRSTBUY for ₹200 off your first order.';
+      status.textContent = 'You are subscribed. Use SATVA10 at checkout for 10% off, or pick 2+ pieces for auto 15% off.';
     }
     form.reset();
   });

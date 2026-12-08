@@ -56,7 +56,8 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[999999] overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 print:p-0 print:bg-white"
+      data-lenis-prevent
+      className="fixed inset-0 z-[999999] overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 print:p-0 print:bg-white"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsOpen(false);
       }}
@@ -127,7 +128,7 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
               <p className="font-bold text-gray-900">Invoice No: {invoiceNumber}</p>
               <p className="text-gray-600">Date of Issue: {invoiceDate}</p>
               <p className="text-gray-600">Order Ref: <strong>{activeOrder.orderNumber}</strong></p>
-              <p className="text-gray-600">Fulfillment: <strong>Chala Store Atelier, Vapi (396191)</strong></p>
+              <p className="text-gray-600">Fulfillment: <strong>Chala Workshop, Vapi (396191)</strong></p>
             </div>
           </div>
 
@@ -146,7 +147,7 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
               <h3 className="font-bold text-gray-900 uppercase tracking-wider text-[10px]">Logistics &amp; Dispatch Details:</h3>
               <p className="text-gray-600">Courier Partner: <strong>{activeOrder.courierPartner || 'BlueDart Air Express'}</strong></p>
               <p className="text-gray-600">Airway Bill (AWB): <strong>{activeOrder.trackingNumber || 'BLR-892147321'}</strong></p>
-              <p className="text-gray-600">Dispatch Location: <strong>Chala Store Atelier, Vapi, Gujarat (396191)</strong></p>
+              <p className="text-gray-600">Dispatch Location: <strong>Chala Workshop, Vapi, Gujarat (396191)</strong></p>
               <p className="text-gray-600">Payment Mode: <strong>{activeOrder.paymentMethod}</strong></p>
               <p className="text-gray-600">Status: <span className="font-bold text-emerald-700">{activeOrder.paymentStatus}</span></p>
             </div>

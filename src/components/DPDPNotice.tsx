@@ -21,12 +21,12 @@ export default function DPDPNotice({
   };
 
   return (
-    <div className="border border-[#ded5c7] bg-[#fbf9f5] p-4 text-[10.5px] leading-relaxed text-[#5f5851]">
+    <div className="rounded-lg border border-[#e6e6e6] bg-white p-4 text-[11px] leading-relaxed text-[#555555]">
       {/* Language switcher */}
-      <div className="flex items-center justify-between gap-3 border-b border-[#e5ded3] pb-2.5">
-        <span className="flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.14em] text-[#14110f]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#ececec] pb-2.5">
+        <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#121212]">
           <svg
-            className="h-3.5 w-3.5 text-[#c5a059]"
+            className="h-3.5 w-3.5 text-[#4a090c]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -42,12 +42,12 @@ export default function DPDPNotice({
           DPDP Act 2023 · collection notice
         </span>
 
-        <div className="flex shrink-0 border border-[#d8d0c4] bg-white p-0.5 text-[9px] uppercase tracking-[0.08em]">
+        <div className="flex shrink-0 rounded-md border border-[#e6e6e6] bg-[#faf7f4] p-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em]">
           <button
             type="button"
             onClick={() => setLang('en')}
-            className={`cursor-pointer px-2 py-0.5 transition-colors ${
-              lang === 'en' ? 'bg-[#14110f] text-[#f6f1e8]' : 'text-[#6f675f] hover:text-[#14110f]'
+            className={`cursor-pointer rounded px-2 py-0.5 transition-colors ${
+              lang === 'en' ? 'bg-[#121212] text-white' : 'text-[#555555] hover:text-[#121212]'
             }`}
           >
             EN

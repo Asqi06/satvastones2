@@ -10,7 +10,7 @@ const breadcrumbs = [
 const giftIdeas = [
   {
     title: 'Nickel-Free & Hypoallergenic Earrings',
-    copy: 'Featherlight studs, crystal drops, and daily hoops safe for sensitive ears — waterproof and sweat-proof.',
+    copy: 'Featherlight studs, crystal drops, and daily hoops safe for sensitive ears, waterproof and sweat-proof.',
     href: '/collections/earrings',
     cta: 'Shop earrings'
   },
@@ -49,7 +49,7 @@ const giftFaqs = [
   },
   {
     q: 'How fast will my gift reach, and is Cash on Delivery available?',
-    a: 'Every gift order is hand-inspected and dispatched from our Vapi, Gujarat atelier within 24–48 hours. Metro deliveries take 2–3 business days and pan-India orders take 3–5 business days. Both UPI/Razorpay and Cash on Delivery are available.'
+    a: 'Every gift order is inspected by hand and dispatched from our Vapi, Gujarat workshop within 24–48 hours. Metro deliveries take 2–3 business days and pan-India orders take 3–5 business days. Both UPI/Razorpay and Cash on Delivery are available.'
   }
 ];
 
@@ -82,67 +82,67 @@ const itemListSchema = {
   schema={[itemListSchema, faqSchema]}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-[#fbf9f5] text-[#14110f]">
+  <div class="bg-white text-[#121212]">
     <PageIntro
       eyebrow="Gifting Under ₹500 · Waterproof & Non-Tarnish"
       title="Best jewellery gifts for girlfriend under ₹500."
-      lede="Thoughtful birthday, anniversary, and everyday jewellery gifts she will never have to take off. 18K gold PVD on nickel-free 316L surgical steel — live from our catalogue."
+      lede="Thoughtful birthday, anniversary, and everyday jewellery gifts she can wear daily. 18K gold PVD on nickel-free 316L surgical steel, live from our catalogue."
       crumbs={breadcrumbs}
     >
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666]">
         <span>Waterproof &amp; Anti-Tarnish</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span aria-hidden="true">·</span>
         <span>Nickel-Free for Sensitive Skin</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span aria-hidden="true">·</span>
         <span>24–48h Vapi Dispatch · COD Available</span>
       </div>
     </PageIntro>
 
-    <!-- Live Under ₹500 Products Grid (Populated from Live D1 Catalogue — Zero Mock Data) -->
-    <section class="border-y border-[#e5ded3] bg-[#f8f4ed] py-14 sm:py-20">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <!-- Live Under ₹500 Products Grid -->
+    <section class="border-y border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="eyebrow text-[#8d3f3d]">Live under ₹500 picks</p>
-            <h2 class="font-display mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Live Under ₹500 Picks</p>
+            <h2 class="font-display mt-1.5 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
               Gift-ready pieces under ₹500.
             </h2>
           </div>
-          <a href="/shop" class="link-line text-[10px] uppercase tracking-[0.18em] text-[#14110f]">
-            Shop all jewellery
+          <a href="/shop" class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
+            Shop All Jewellery
           </a>
         </div>
 
         <div
           id="under-500-grid"
           data-live-products="under-500"
-          class="mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6"
+          class="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6"
         >
-          <p class="col-span-full py-10 text-center text-xs uppercase tracking-[0.16em] text-[#8a8279]">
+          <p class="col-span-full py-10 text-center text-xs uppercase tracking-[0.14em] text-[#666666]">
             Loading live catalogue…
           </p>
         </div>
 
-        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border border-[#e0d7c9] bg-[#f4efe7] px-5 py-4">
-          <p class="text-[13px] text-[#14110f]">
-            Want to build a custom birthday gift combo? Combine 2+ pieces in <strong>Stack Studio</strong> and save automatically + free shipping above ₹499.
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e6e6e6] bg-white px-5 py-4">
+          <p class="text-[13px] text-[#121212]">
+            Want to build a custom birthday gift combo? Combine 2+ pieces in <strong>Stack Studio</strong> for automatic 15% savings + free shipping above ₹499.
           </p>
           <a
             href="/stack-builder"
-            class="inline-flex items-center gap-2 bg-[#14110f] px-5 py-3 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]"
+            class="inline-flex h-10 items-center rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
           >
-            Build a gift stack <span aria-hidden="true">→</span>
+            Build a Gift Stack
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Curated Gift Categories -->
-    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <!-- Gift Categories -->
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
       <div class="max-w-2xl">
-        <p class="eyebrow text-[#8d3f3d]">Browse by category</p>
-        <h2 class="font-display mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
-          What she’ll actually wear every day.
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Browse by Category</p>
+        <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+          What she will actually wear every day.
         </h2>
       </div>
 
@@ -150,12 +150,12 @@ const itemListSchema = {
         {giftIdeas.map((idea) => (
           <a
             href={idea.href}
-            class="group border border-[#e5ded3] bg-white p-6 transition-colors hover:border-[#c5a059]"
+            class="group rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 transition-colors hover:border-[#121212]"
           >
-            <h3 class="font-serif text-xl text-[#14110f]">{idea.title}</h3>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-[#5f5851]">{idea.copy}</p>
-            <span class="mt-4 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#8d3f3d] group-hover:text-[#14110f]">
-              {idea.cta} <span aria-hidden="true">→</span>
+            <h3 class="font-display text-[22px] text-[#121212]">{idea.title}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{idea.copy}</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold text-[#4a090c] underline underline-offset-4 group-hover:text-[#121212]">
+              {idea.cta}
             </span>
           </a>
         ))}
@@ -163,28 +163,28 @@ const itemListSchema = {
     </section>
 
     <!-- Gift FAQs -->
-    <section class="border-t border-[#e5ded3] bg-[#fbf9f5] py-16 sm:py-20">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
+    <section class="border-t border-[#e6e6e6] bg-white py-14 sm:py-20">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="eyebrow text-[#8d3f3d]">Gifting FAQ</p>
-          <h2 class="font-display mt-3 text-[2rem] leading-tight sm:text-[2.5rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Gifting FAQ</p>
+          <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
             Gift questions, answered.
           </h2>
-          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em]">
-            <a href="/collections/gift-sets" class="link-line text-[#14110f]">Curated gift sets</a>
-            <a href="/affordable-anti-tarnish-jewellery-india" class="link-line text-[#14110f]">Affordable India guide</a>
-            <a href="/anti-tarnish-jewellery-vapi" class="link-line text-[#14110f]">Vapi Gujarat atelier</a>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-medium">
+            <a href="/collections/gift-sets" class="text-[#121212] underline underline-offset-4">Gift sets</a>
+            <a href="/affordable-anti-tarnish-jewellery-india" class="text-[#121212] underline underline-offset-4">Affordable India guide</a>
+            <a href="/anti-tarnish-jewellery-vapi" class="text-[#121212] underline underline-offset-4">Vapi Gujarat workshop</a>
           </div>
         </div>
 
-        <div class="border-t border-[#e5ded3] lg:col-span-8">
+        <div class="border-t border-[#e6e6e6] lg:col-span-8">
           {giftFaqs.map((faq, idx) => (
-            <details class="group border-b border-[#e5ded3] py-5 [&_summary::-webkit-details-marker]:hidden" open={idx < 2}>
+            <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden" open={idx < 2}>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <h3 class="font-serif text-lg leading-snug text-[#14110f] sm:text-xl">{faq.q}</h3>
-                <span class="text-lg text-[#8a8279] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                <h3 class="font-display text-[19px] leading-snug text-[#121212]">{faq.q}</h3>
+                <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p class="pt-3 text-[13px] leading-relaxed text-[#5f5851]">{faq.a}</p>
+              <p class="pt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
             </details>
           ))}
         </div>
@@ -208,7 +208,7 @@ const itemListSchema = {
           .sort((a: any, b: any) => Number(a.pricePaise) - Number(b.pricePaise));
         const list = under500.length ? under500 : products.slice(0, 8);
         if (!list.length) {
-          grid.innerHTML = `<p class="col-span-full py-10 text-center text-sm text-[#5f5851]">New gift pieces are being added — <a href="/shop" class="underline">browse all available jewellery</a>.</p>`;
+          grid.innerHTML = `<p class="col-span-full py-10 text-center text-sm text-[#4a4a4a]">New gift pieces are being added. <a href="/shop" class="underline">Browse all available jewellery</a>.</p>`;
           return;
         }
         grid.innerHTML = list
@@ -216,19 +216,21 @@ const itemListSchema = {
             const primaryImage = product.image || product.images?.[0]?.url || '';
             const priceRupees = Math.round(Number(product.pricePaise) / 100);
             const compareRupees = product.compareAtPricePaise ? Math.round(Number(product.compareAtPricePaise) / 100) : null;
+            const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
             return `
               <div class="product-card group relative flex flex-col">
-                <a href="/products/${product.slug}" class="relative block aspect-[3/4] overflow-hidden bg-[#f1ece3]" aria-label="${product.name}">
-                  ${priceRupees <= 500 ? `<span class="absolute left-3 top-3 z-10 bg-[#14110f] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#f6f1e8]">Under ₹500</span>` : ''}
-                  <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <a href="/products/${product.slug}" class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]" aria-label="${product.name}">
+                  ${priceRupees <= 500 ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212]">Under ₹500</span>` : ''}
+                  <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
                 </a>
-                <div class="flex flex-1 flex-col gap-2 pt-3.5">
-                  <h3 class="font-serif text-[15px] leading-snug text-[#14110f] sm:text-base">
-                    <a href="/products/${product.slug}">${product.name}</a>
+                <div class="flex flex-1 flex-col pt-3">
+                  <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
+                    <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
                   </h3>
-                  <div class="mt-auto flex items-baseline gap-2">
-                    <span class="text-sm font-medium text-[#14110f]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                    ${compareRupees ? `<span class="text-[11px] text-[#a39a91] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
+                  <p class="mt-0.5 truncate text-[12px] text-[#666666]">${isSilver ? 'Waterproof Silver, 316L Steel' : '18K Gold PVD, 316L Steel'}</p>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
+                    ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
                   </div>
                 </div>
               </div>

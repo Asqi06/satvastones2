@@ -80,6 +80,17 @@ export interface AdminProduct {
   isDemo?: boolean;
   rating?: number;
   reviewCount?: number;
+  // Google Merchant Center & Shopping Optimization fields
+  brand?: string;
+  productType?: string;
+  color?: string;
+  gender?: 'female' | 'male' | 'unisex';
+  ageGroup?: 'adult' | 'kids' | 'toddler' | 'infant';
+  gtin?: string;
+  mpn?: string;
+  condition?: 'new' | 'refurbished' | 'used';
+  merchantTitle?: string;
+  productHighlights?: string[];
 }
 
 export interface AdminCoupon {
@@ -189,9 +200,81 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'mystery-jewellery-jar',
     slug: 'mystery-jewellery-jar',
     name: 'Mystery Jewellery Jar',
-    tagline: 'Surprise Anti-Tarnish Capsule (Value ₹4,999+)',
-    description: 'The viral SatvaStones Mystery Jewellery Jar experience. Unbox 3 handcrafted waterproof pieces dispatched from our Vapi store location.',
+    tagline: 'Surprise Anti-Tarnish Capsule (₹599 · Free Delivery)',
+    description: 'The viral Satvastones Mystery Jewellery Jar experience. Unbox 3 to 4 handcrafted waterproof pieces packed in a reusable glass jar dispatched from Vapi.',
     image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'gifts-for-girlfriend-under-500',
+    slug: 'gifts-for-girlfriend-under-500',
+    name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
+    tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
+    description: 'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free delivery over ₹499 & COD.',
+    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'rings-under-100',
+    slug: 'rings-under-100',
+    name: 'Rings Under ₹100',
+    tagline: 'All Rings ₹99 · Waterproof 316L Steel · Adjustable Fit',
+    description: 'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe 316L surgical stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'korean-jewellery',
+    slug: 'korean-jewellery',
+    name: 'Korean Aesthetic Anti-Tarnish Jewellery',
+    tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99 · Waterproof',
+    description: 'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), dainty floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic 316L steel + 18K gold PVD with COD & 15% stack savings.',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'anti-tarnish-jewellery',
+    slug: 'anti-tarnish-jewellery',
+    name: 'Anti-Tarnish Jewellery',
+    tagline: '18K Gold PVD · 316L Surgical Steel · Starting at ₹99',
+    description: 'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on 316L surgical steel — free delivery over ₹499, COD & 7-day easy returns.',
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'anti-tarnish-jewellery-under-250',
+    slug: 'anti-tarnish-jewellery-under-250',
+    name: 'Anti-Tarnish Jewellery Under ₹250',
+    tagline: 'Starting at ₹99 · Waterproof & Nickel-Free Budget Edit',
+    description: 'Explore affordable anti-tarnish jewellery under ₹250 in India — waterproof rings (₹99), earrings (₹149), cuffs, and daily wear stainless steel pieces with COD and 24–48h dispatch.',
+    image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'daily-wear-anti-tarnish-jewellery',
+    slug: 'daily-wear-anti-tarnish-jewellery',
+    name: 'Daily Wear Anti-Tarnish Jewellery',
+    tagline: 'Shower, Sweat & Office Safe · 316L Surgical Steel',
+    description: 'Waterproof anti-tarnish jewellery for daily use in India — built to survive hot showers, gym sweat, handwashing, and monsoon humidity without turning skin green or losing its 18K gold shine.',
+    image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'anti-tarnish-minimal-rings',
+    slug: 'anti-tarnish-minimal-rings',
+    name: 'Anti-Tarnish Minimal Rings',
+    tagline: 'Starting at ₹99 · 18K Gold PVD & Silver · Waterproof & Nickel-Free',
+    description: 'Minimalist anti-tarnish rings from ₹99 crafted in 316L surgical stainless steel with 18K gold vacuum PVD or silver finish. Shower-safe, sweat-proof daily rings for women that never turn fingers green.',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'bestsellers',
+    slug: 'bestsellers',
+    name: 'Bestsellers',
+    tagline: 'Most Loved Pieces',
+    description: 'Our most coveted anti-tarnish jewellery, adored across thousands of Indian homes for daily wear.',
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'new-arrivals',
+    slug: 'new-arrivals',
+    name: 'New Arrivals',
+    tagline: 'Fresh Drops from Atelier',
+    description: 'Discover the newest additions to our permanent anti-tarnish collection, hand-inspected in Vapi.',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
   }
 ];
 
@@ -883,6 +966,31 @@ export function validateCouponCode(
 // ==========================================
 // 4. SITE SETTINGS & PRICING CONFIG
 // ==========================================
+function mergeCategoriesWithDefaults(savedCategories: unknown, savedImages?: Record<string, string>): CategoryDetail[] {
+  const savedList = Array.isArray(savedCategories) ? (savedCategories as CategoryDetail[]) : [];
+  const bySlug = new Map<string, CategoryDetail>();
+  for (const cat of savedList) {
+    if (cat?.slug) bySlug.set(String(cat.slug), cat);
+  }
+
+  const merged: CategoryDetail[] = [];
+  const seen = new Set<string>();
+
+  for (const cat of savedList) {
+    if (!cat?.slug || seen.has(cat.slug)) continue;
+    seen.add(cat.slug);
+    const imgOverride = savedImages?.[cat.slug];
+    merged.push(imgOverride && !cat.image ? { ...cat, image: imgOverride } : cat);
+  }
+  for (const def of DEFAULT_CATEGORIES_DATA) {
+    if (seen.has(def.slug)) continue;
+    seen.add(def.slug);
+    const imgOverride = savedImages?.[def.slug];
+    merged.push(imgOverride ? { ...def, image: imgOverride } : { ...def });
+  }
+  return merged;
+}
+
 export function getSiteSettings(): SiteSettings {
   if (typeof window === 'undefined') return DEFAULT_SETTINGS;
   const stored = localStorage.getItem(SETTINGS_KEY);
@@ -918,7 +1026,12 @@ export function getSiteSettings(): SiteSettings {
       });
     }
 
-    const merged = { ...DEFAULT_SETTINGS, ...parsed };
+    const mergedCategories = mergeCategoriesWithDefaults(parsed.categories, parsed.categoryImages);
+    if (!parsed.categories || mergedCategories.length !== parsed.categories.length) {
+      changed = true;
+    }
+
+    const merged = { ...DEFAULT_SETTINGS, ...parsed, categories: mergedCategories };
     if (changed) {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
     }
@@ -929,21 +1042,31 @@ export function getSiteSettings(): SiteSettings {
 }
 
 export function saveSiteSettings(settings: SiteSettings): void {
-  if (typeof window === 'undefined') return;
+  void saveSiteSettingsAsync(settings);
+}
+
+export async function saveSiteSettingsAsync(settings: SiteSettings): Promise<boolean> {
+  if (typeof window === 'undefined') return true;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   window.dispatchEvent(new CustomEvent('satvastones:settings_updated', { detail: settings }));
 
   // Sync to Cloudflare D1
   const token = getAdminToken();
-  fetch('/api/settings', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`
-    },
-    credentials: 'include',
-    body: JSON.stringify(settings)
-  }).catch((err) => console.warn('Settings D1 sync error:', err));
+  try {
+    const res = await fetch('/api/settings', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      credentials: 'include',
+      body: JSON.stringify(settings)
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('Settings D1 sync error:', err);
+    return false;
+  }
 }
 
 export async function syncSiteSettingsFromCloudflare(): Promise<SiteSettings> {
@@ -951,7 +1074,11 @@ export async function syncSiteSettingsFromCloudflare(): Promise<SiteSettings> {
     const res = await fetch('/api/settings');
     const data = await res.json();
     if (data?.success && data.settings) {
-      const merged = { ...getSiteSettings(), ...data.settings };
+      const mergedCategories = mergeCategoriesWithDefaults(
+        data.settings.categories,
+        data.settings.categoryImages
+      );
+      const merged = { ...getSiteSettings(), ...data.settings, categories: mergedCategories };
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
       window.dispatchEvent(new CustomEvent('satvastones:settings_updated', { detail: merged }));
       return merged;
@@ -961,16 +1088,31 @@ export async function syncSiteSettingsFromCloudflare(): Promise<SiteSettings> {
 }
 
 export function updateAdminCategory(slug: string, details: Partial<CategoryDetail>): void {
+  void updateAdminCategoryAsync(slug, details);
+}
+
+export async function updateAdminCategoryAsync(slug: string, details: Partial<CategoryDetail>): Promise<boolean> {
   const settings = getSiteSettings();
-  const currentCats = settings.categories && settings.categories.length > 0 ? settings.categories : DEFAULT_CATEGORIES_DATA;
-  const updatedCategories = currentCats.map((cat) =>
-    cat.slug === slug ? { ...cat, ...details } : cat
-  );
+  const currentCats = mergeCategoriesWithDefaults(settings.categories, settings.categoryImages);
+  const exists = currentCats.some((c) => c.slug === slug);
+  const updatedCategories = exists
+    ? currentCats.map((cat) => (cat.slug === slug ? { ...cat, ...details } : cat))
+    : [
+        ...currentCats,
+        {
+          id: slug,
+          slug,
+          name: details.name || slug,
+          tagline: details.tagline || '',
+          description: details.description || '',
+          image: details.image || ''
+        }
+      ];
   const updatedImages = { ...settings.categoryImages };
-  if (details.image) {
+  if (details.image !== undefined) {
     updatedImages[slug] = details.image;
   }
-  saveSiteSettings({
+  return saveSiteSettingsAsync({
     ...settings,
     categories: updatedCategories,
     categoryImages: updatedImages

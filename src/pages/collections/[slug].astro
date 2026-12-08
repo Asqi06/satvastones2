@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { PRODUCTS } from '../../data/products';
 import { CATEGORIES } from '../../data/categories';
+import { PROMO_IMAGES } from '../../data/promoImages';
 import type { Category, Product } from '../../types/ecommerce';
 
 export function getStaticPaths() {
@@ -37,7 +38,7 @@ export function getStaticPaths() {
         id: 'new-arrivals',
         name: 'New Arrivals',
         slug: 'new-arrivals',
-        tagline: 'Fresh Drops from Atelier',
+        tagline: 'New Waterproof Arrivals',
         description: 'Discover the newest additions to our permanent anti-tarnish collection, hand-inspected in Vapi.',
         image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
         itemCount: PRODUCTS.filter((p) => p.isNewArrival).length
@@ -102,9 +103,9 @@ export function getStaticPaths() {
           id: 'rings-under-100',
           name: 'Rings Under ₹100',
           slug: 'rings-under-100',
-          tagline: 'Starting ₹49–₹99 · Budget Aesthetic & Anti-Tarnish Rings',
+          tagline: 'All Rings ₹99 · Waterproof 316L Steel · Adjustable Fit',
           description:
-            'Explore budget aesthetic rings under ₹100 alongside long-lasting waterproof 18K gold plated anti-tarnish rings for women in India. Free shipping above ₹499 & COD available.',
+            'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe 316L surgical stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
           image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
           itemCount: 0
         },
@@ -118,9 +119,9 @@ export function getStaticPaths() {
           id: 'gifts-for-girlfriend-under-500',
           name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
           slug: 'gifts-for-girlfriend-under-500',
-          tagline: 'Birthday & Anniversary Picks · Starting at ₹149 · Anti-Tarnish & Waterproof',
+          tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
           description:
-            'Looking for the best gift for your girlfriend under ₹500 or a thoughtful birthday gift under ₹500? Explore our waterproof, 18K gold-plated anti-tarnish jewellery and everyday jewelry gifts for your girlfriend starting at ₹149—nickel-free earrings, bracelets, minimal rings & pendants with COD and fast India delivery.',
+            'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free delivery over ₹499 & COD.',
           image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
           itemCount: 0
         },
@@ -173,43 +174,43 @@ const { category, products } = Astro.props;
 
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 const seoTitles: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Buy Anti-Tarnish Jewellery Online from ₹99 | Satvastones',
-  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 Online India | Satvastones',
-  'daily-wear-anti-tarnish-jewellery': 'Daily Use Waterproof Jewellery for Office & College | Satvastones',
-  'rings-under-100': 'Anti-Tarnish Rings Under ₹100 (₹99) India | Satvastones',
+  'anti-tarnish-jewellery': 'Anti-Tarnish Waterproof Jewellery From ₹99 | Satvastones',
+  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 From ₹99 | Satvastones',
+  'daily-wear-anti-tarnish-jewellery': 'Daily Wear Waterproof Jewellery From ₹99 | Satvastones',
+  'rings-under-100': 'Waterproof Rings at ₹99 (Under ₹100) India | Satvastones',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Anti-Tarnish Minimal Rings From ₹99 India | Satvastones',
   'korean-jewellery': 'Korean Aesthetic Anti-Tarnish Jewellery ₹99 | Satvastones',
-  'mystery-jewellery-jar': 'Mystery Jewellery Jar India (₹599) | Satvastones',
-  'bracelets': '18K Gold Plated Anti-Tarnish Bracelets ₹179 | Satvastones',
-  'jewellery-set': 'Anti-Tarnish & 18K Gold Plated Jewellery Sets | Satvastones',
-  'necklaces': '18K Gold Plated Anti-Tarnish Necklaces ₹199 | Satvastones',
-  'rings': 'Anti-Tarnish Rings From ₹99 Online India | Satvastones',
-  'earrings': 'Nickel-Free Anti-Tarnish Earrings From ₹149 | Satvastones',
-  'bangles': '18K Gold Plated Anti-Tarnish Kada Bangles | Satvastones',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar ₹599 (Free Shipping) | Satvastones',
+  'bracelets': 'Waterproof Anti-Tarnish Bracelets From ₹179 | Satvastones',
+  'jewellery-set': 'Anti-Tarnish Jewellery Sets Online India | Satvastones',
+  'necklaces': 'Waterproof Anti-Tarnish Necklaces From ₹199 | Satvastones',
+  'rings': 'Waterproof Anti-Tarnish Rings From ₹99 India | Satvastones',
+  'earrings': 'Nickel-Free Earrings for Sensitive Ears ₹149 | Satvastones',
+  'bangles': 'Waterproof Anti-Tarnish Bangles & Cuffs | Satvastones',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets India | Satvastones',
-  'bestsellers': 'Bestselling Anti-Tarnish Jewellery India | Satvastones',
-  'new-arrivals': 'New Anti-Tarnish & Waterproof Jewellery Drops | Satvastones'
+  'bestsellers': 'Bestselling Anti-Tarnish Jewellery From ₹99 | Satvastones',
+  'new-arrivals': 'New Anti-Tarnish Jewellery Drops From ₹99 | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish jewellery online in India from ₹99. 18K gold plated 316L steel necklaces, rings, earrings & bracelets. Free delivery over ₹499 & COD.',
-  'anti-tarnish-jewellery-under-250': 'Shop affordable anti-tarnish jewellery under ₹250 in India from ₹99. Waterproof, nickel-free 18K gold plated earrings, cuffs & daily wear with COD.',
-  'daily-wear-anti-tarnish-jewellery': 'Shop shower-safe, sweat-proof daily wear waterproof jewellery for office and college in India. 18K gold PVD on 316L steel with free delivery over ₹499.',
-  'rings-under-100': 'Shop waterproof anti-tarnish adjustable & minimal rings at ₹99 in India. Skin-safe 316L stainless steel that never turns fingers green. 15% off 2+ & COD.',
-  'gifts-for-girlfriend-under-500': 'Shop birthday & everyday jewellery gifts for girlfriend or best friend under ₹500 from ₹99. Waterproof 18K gold PVD rings, earrings & bracelets. COD.',
-  'anti-tarnish-minimal-rings': 'Shop simple low-price 18K gold-plated & silver band adjustable rings in waterproof 316L steel from ₹99. Stackable anti-tarnish daily rings with COD.',
-  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), dainty floral enamel drops & pavé swan earrings in India. Nickel-free 316L steel with COD & 15% stack off.',
-  'mystery-jewellery-jar': 'Unbox the ₹599 Satvastones Mystery Jewellery Jar in India. Curated waterproof anti-tarnish rings & earrings in a keepsake ribbon glass jar. Free delivery & COD.',
-  'bracelets': 'Shop 18K gold plated anti-tarnish bracelets & waterproof cuffs for women in India from ₹179. Sweat-proof 316L steel that never fades. COD available.',
-  'jewellery-set': 'Shop affordable 18K gold plated & pearl anti-tarnish jewellery sets for women in India. Waterproof necklace & earring sets for saree, wedding & daily wear.',
-  'necklaces': 'Shop 18K gold plated waterproof anti-tarnish necklaces & chains for women in India — herringbone, clover & pearl pendants. Free delivery over ₹499.',
-  'rings': 'Shop anti-tarnish rings for women in India from ₹99 — adjustable rings, silver band rings, stackable ring sets & 18K gold plated daily rings. COD.',
-  'earrings': 'Shop nickel-free hypoallergenic anti-tarnish earrings in India from ₹149 — 18K gold-plated Bali hoops, crystal drops & waterproof daily studs. COD.',
-  'bangles': 'Shop 18K gold plated anti-tarnish kada bangles & waterproof cuffs in India. Sweat-proof 316L steel bangles built for humid weather. COD available.',
-  'gift-sets': 'Shop curated 18K gold plated anti-tarnish jewellery gift sets for birthdays, anniversaries & festive gifting in India. Fast Gujarat & India dispatch.',
-  'bestsellers': 'Shop India’s most loved waterproof anti-tarnish 18K gold plated jewellery from ₹149. Non-tarnish rings, bracelets, earrings & gifts under ₹500.',
-  'new-arrivals': 'Explore new waterproof anti-tarnish 18K gold plated jewellery drops in India from ₹149. Dispatched in 24–48h from Gujarat across 19,000+ pin codes.'
+  'anti-tarnish-jewellery': 'Shop waterproof rings (₹99), nickel-free earrings (₹149) & bracelets on 316L steel. Never fades or turns skin green. 15% off any 2+, free shipping > ₹499 & COD.',
+  'anti-tarnish-jewellery-under-250': 'Affordable waterproof jewellery under ₹250: ₹99 rings, ₹149 earrings, ₹179 cuffs & ₹199 pendants on 316L steel. Save 15% on any 2+, COD across India.',
+  'daily-wear-anti-tarnish-jewellery': 'Wear-every-day waterproof jewellery from ₹99 built for showers, sweat & humid Indian weather. 316L steel never turns skin green. 15% off 2+ & COD.',
+  'rings-under-100': 'Buy waterproof 316L steel rings at ₹99 (under ₹100). Adjustable floral, heart & olive leaf bands that never turn fingers green. 15% off 2+ & COD.',
+  'gifts-for-girlfriend-under-500': 'Waterproof jewellery gifts under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 heart necklaces & ₹299 bracelets. Free shipping > ₹499 & COD.',
+  'anti-tarnish-minimal-rings': 'Simple waterproof 316L steel minimal rings at ₹99. Shower-safe adjustable bands & textured rings that never stain skin. 15% off any 2+ & COD.',
+  'korean-jewellery': 'Korean aesthetic waterproof rings (₹99), dainty floral enamel drops & pavé swan earrings (₹149–₹325) in nickel-free 316L steel. 15% off 2+ & COD.',
+  'mystery-jewellery-jar': 'What’s inside the ₹599 Mystery Jewellery Jar? 3–4 waterproof anti-tarnish pieces worth over ₹599 in a ribbon glass keepsake jar. Free delivery & COD.',
+  'bracelets': 'Sweat-proof, waterproof 316L steel bracelets & daisy cuffs from ₹179. Won’t tarnish or turn wrists green in humid weather. 15% off any 2+ & COD.',
+  'jewellery-set': 'Coordinated anti-tarnish jewellery sets crafted on waterproof 316L surgical steel. Skin-safe everyday and festive pieces with COD across India.',
+  'necklaces': 'Dainty waterproof necklaces & heart enamel pendants from ₹199. Shower-safe, sweat-proof 316L steel that never dulls. 15% off 2+ & COD.',
+  'rings': 'Anti-tarnish adjustable & floral band rings at ₹99. Waterproof 316L surgical steel that never turns fingers green. 15% off any 2+ & COD.',
+  'earrings': 'Nickel-free earrings for sensitive ears from ₹149. Itch-free, waterproof 316L steel floral drops, heart studs & gold hoops. 15% off 2+ & COD.',
+  'bangles': 'Waterproof 316L steel cuffs & daily bangles built for humid Indian weather. Nickel-free, sweat-proof finish with COD & 24–48h Gujarat dispatch.',
+  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets including the ₹599 Mystery Jewellery Jar. Free pan-India delivery above ₹499 & COD.',
+  'bestsellers': 'Shop customer favorites starting at ₹99: waterproof rings, nickel-free earrings & the ₹599 Mystery Jar. 15% off any 2+ & COD.',
+  'new-arrivals': 'Latest waterproof 316L steel drops from ₹99: Korean floral rings, heart studs & charm bracelets. Dispatched in 24–48h from Vapi, Gujarat.'
 };
 
 const pageTitle = seoTitles[category.slug] || `Buy ${category.name} Online India | Satvastones`;
@@ -250,37 +251,37 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'anti-tarnish-jewellery': [
     'Shop India’s most durable everyday waterproof anti-tarnish jewellery starting from ₹99 — curated across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Stack Studio bundle savings on 2+ pieces, free pan-India express delivery over ₹499, Cash on Delivery, and 7-day easy exchanges.',
     'Every Satvastones piece is built on medical-grade 316L surgical stainless steel and finished with real 18K gold vacuum PVD (Physical Vapor Deposition). Unlike cheap brass or copper fashion alloys that darken and leave green skin marks within days, 316L steel + 18K PVD stays bright through Indian showers, gym sweat, and monsoon humidity.',
-    'Every order is hand-inspected at our Chala, Vapi atelier in Gujarat, dispatched within 24–48 hours across 19,000+ Indian pin codes, and delivered with a keepsake pouch, care card, and official GST invoice.'
+    'Every order is checked by hand at our Chala, Vapi workshop in Gujarat, dispatched within 24–48 hours across 19,000+ Indian pin codes, and delivered with a keepsake pouch, care card, and official GST invoice.'
   ],
   'anti-tarnish-jewellery-under-250': [
-    'Looking for genuine anti-tarnish jewellery under ₹250 in India without settling for fragile ₹50 brass alloys that irritate your skin? Satvastones curates waterproof, nickel-free 18K gold plated essentials starting at ₹149—built on 316L surgical stainless steel for real everyday wear.',
-    'From featherlight Korean crystal studs and floral drop earrings to sculpted daisy solitaire cuffs, every budget piece in this collection stays bright through summer commutes, sweat, and monsoon humidity.',
-    'Combine any 2+ pieces under ₹250 in Stack Studio to unlock an automatic 15% discount, or cross ₹499 for free pan-India express delivery with UPI and Cash on Delivery.'
+    'All our budget anti-tarnish rings (₹99), nickel-free earrings (₹149–₹199), dainty heart pendants (₹199), and daisy cuff bracelets (₹179) live here under ₹250.',
+    'Every piece is made on 316L surgical stainless steel so it handles handwashing, sweat, and monsoon humidity without rusting or staining your skin.',
+    'Pick any 2 or more pieces and your bag automatically drops the price by 15%. Orders over ₹499 get free shipping, and Cash on Delivery works across 19,000+ pin codes.'
   ],
   'daily-wear-anti-tarnish-jewellery': [
-    'Daily wear jewellery in India faces hot showers, gym workouts, handwashing soap, sunscreen, and humid commutes. Traditional plated jewellery loses its finish in weeks under everyday friction.',
-    'Satvastones anti-tarnish jewellery for daily use pairs biocompatible 316L surgical stainless steel with molecularly bonded 18K vacuum gold PVD—giving you lightweight, skin-safe rings, bracelets, necklaces, and earrings you never have to take off.',
-    'Dispatched within 24–48 hours from Gujarat across India (1–2 days in Ahmedabad, Surat, Vadodara, Rajkot & Vapi; 2–4 days pan-India) with Cash on Delivery and 7-day easy exchanges.'
+    'Daily jewellery in India goes through hot showers, soap, sanitizer, sunscreen, and humid commutes. Brass and thin alloy plating darken within weeks under those conditions.',
+    'These pieces start from ₹99 on 316L surgical stainless steel, which resists water, sweat, and skin sensitivity so you can keep them on all day.',
+    'Orders pack and leave Chala, Vapi in Gujarat within 24 to 48 hours (1 to 2 days across Gujarat, 2 to 4 days across India), with Cash on Delivery and 7-day size exchanges.'
   ],
   'rings-under-100': [
-    'Searching for aesthetic rings under ₹100 or ₹50 in India usually leads to street-market brass or zinc alloy bands that look shiny on day one and turn your finger green within a week of handwashing, sanitizer, or monsoon humidity. If you buy five ₹80 fashion rings in a year, you still spend ₹400 while dealing with skin irritation and peeling color.',
-    'At Satvastones, we design affordable everyday jewellery for women that bridges budget pricing with real longevity. Our waterproof, anti-tarnish collection uses medical-grade 316L surgical stainless steel bonded with 18K gold vacuum PVD—so whether you pick a budget ring, an everyday daisy cuff, or a minimal band, it stays sweat-proof, shower-safe, and nickel-free.',
-    'Every order is hand-inspected at our Vapi, Gujarat atelier and dispatched within 24–48 hours across 19,000+ Indian pin codes with Cash on Delivery and free express shipping above ₹499. Combine 2+ pieces in Stack Studio to unlock an automatic 15% discount and bring your per-piece cost even lower.'
+    'Yes, you can get a real waterproof, anti-tarnish ring for ₹99 without buying street brass that turns your finger green in a week. Every ring on this page costs ₹99 and uses skin-safe 316L stainless steel.',
+    'We stock adjustable open-band heart and olive leaf rings alongside floral and butterfly designs, so most fingers fit comfortably right out of the pouch.',
+    'Add 2 rings or more and you get an automatic 15% discount in your bag (that brings each ₹99 ring down to ₹84). Orders above ₹499 ship free across India, and Cash on Delivery is available.'
   ],
   'gifts-for-girlfriend-under-500': [
-    'Searching for the best gift for your girlfriend under ₹500, a birthday gift for your best friend, or unique gift ideas for friends in India? Everyday waterproof 18K gold-plated and silver-finish pieces starting at ₹99 beat generic novelty gifts that get forgotten in a drawer.',
-    'Satvastones curates anti-tarnish jewellery gifts for girlfriends and best friends on a budget—including Nickel-Free & Hypoallergenic Korean crystal earrings, adjustable silver band rings, daisy solitaire cuff bracelets, and dainty pendants priced at ₹499 or less. Every piece resists sweat, water, and daily wear without turning skin green.',
-    'Want to turn two budget picks into a keepsake gift box? Pair any 2+ pieces under ₹500 in our Stack Studio for an automatic 15% bundle discount and free pan-India express shipping above ₹499, with both UPI and Cash on Delivery available from our Vapi, Gujarat atelier.'
+    'If you want a birthday or everyday gift for your girlfriend or best friend under ₹500 that she can actually wear every day, start with waterproof 316L steel jewellery from ₹99 to ₹325.',
+    'Popular picks under ₹500 include ₹99 Korean adjustable heart and floral rings, ₹149 nickel-free crystal drop earrings, ₹199 enamel heart pendants, and ₹299 heart charm bracelets. None of them turn skin green.',
+    'Every piece comes in an anti-tarnish pouch with care notes, and adding any 2 items saves 15% automatically in your bag. Want a full ready-to-gift glass jar box instead? Check our ₹599 Mystery Jewellery Jar.'
   ],
   rings: [
-    'Shop anti-tarnish rings for women in India starting from ₹99 — from simple 18K gold-plated rings and textured silver band rings to adjustable open rings, statement cocktail rings, and stackable ring sets crafted for 24/7 everyday wear.',
-    'Unlike ₹50–₹99 street brass rings that react with handwashing soap, sanitizer, and summer sweat to turn your finger green in days, our rings pair a corrosion-proof 316L surgical stainless steel core with vacuum 18K gold PVD or high-luster silver finishing—10× more durable than flash electroplating.',
-    'Build your own 3- or 4-piece ring stack with 15% automatic Stack Studio savings, check your fit with our on-screen Ring Sizer, and enjoy 7-day easy size exchanges, Cash on Delivery, free delivery over ₹499, and 24–48 hour dispatch across 19,000+ Indian pin codes.'
+    'Shop waterproof anti-tarnish rings starting at ₹99: adjustable open-band heart and olive branch rings, silver floral bands, and boho triple-band statement rings.',
+    'Street-market ₹50 to ₹99 rings use cheap brass or zinc alloys that react with soap, sanitizer, and sweat and turn fingers green. Our ₹99 rings use solid 316L stainless steel, so they stay shower-safe and skin-safe.',
+    'Pick any 2+ pieces in your bag to save 15% automatically (bringing ₹99 rings down to ₹84 each), check your size with our Ring Sizer, and choose UPI or Cash on Delivery.'
   ],
   earrings: [
-    'If regular fashion studs make your earlobes itch, burn, or turn red within an hour, nickel leaching is the culprit. Every pair in our collection is engineered as Nickel-Free & Hypoallergenic (Safe for Sensitive Ears), starting at just ₹149.',
-    'Alongside our featherlight Korean crystal drop studs and floral enamel dangles, shoppers comparing sona bali price in India choose our 18K Gold-Plated Bali Hoop Earrings and daily huggie hoops as the smart, skin-safe alternative to ₹10,000+ solid gold sona balis—giving you classic everyday gold hoop elegance for office, college, and festive wear.',
-    '100% waterproof, sweat-proof, and lightweight (under 6g) so they never pull on sensitive piercings. Dispatched in 24–48 hours from Vapi, Gujarat with Cash on Delivery and free shipping above ₹499.'
+    'If regular fashion earrings make your earlobes itch, burn, or swell within an hour, nickel in cheap alloy posts is usually why. All earrings here are nickel-free and safe for sensitive ears, starting at ₹149.',
+    'Pick from featherlight floral enamel drops, gold-toned pavé swan studs, cropped heart studs, or everyday gold-plated styles built to stay under 6g so they never pull on piercings.',
+    'Every pair handles sweat, daily wear, and humid weather cleanly. Add any 2 items in your bag for an automatic 15% discount, with 24–48 hour dispatch from Gujarat and COD available.'
   ],
   'anti-tarnish-minimal-rings': [
     'Minimalist gold rings take more daily abuse than any other piece of jewellery—constant handwashing, soap, alcohol sanitizers, desk friction, and Indian summer sweat quickly strip conventional flash-plated brass rings down to dull copper.',
@@ -306,9 +307,9 @@ const collectionBuyingGuides: Record<string, string[]> = {
     'Unlike heavy artificial jewellery sets that oxidize after a single wedding or festival season, Satvastones anti-tarnish jewellery sets stay tarnish-free across years of wear—with free pan-India delivery over ₹499, official GST invoicing, and Cash on Delivery.'
   ],
   'mystery-jewellery-jar': [
-    'The Satvastones Mystery Jewellery Jar brings the thrill of luxury unboxing to everyday waterproof jewellery in India. Instead of cheap novelty trinkets that tarnish after one outing, every surprise piece inside our keepsake jar is crafted from genuine 316L surgical stainless steel with 18K gold vacuum PVD coating.',
-    'Designed for birthdays, bridesmaid hampers, college gifting, and self-care treats, each mystery box experience delivers curated everyday staples—a mix of waterproof necklaces, minimal rings, hypoallergenic earrings, or stackable bracelets—that pair effortlessly with both western outfits and Indian festive sarees.',
-    'Every jar is hand-packed, inspected for finish quality, and sealed at our Chala, Vapi atelier in Gujarat before being dispatched within 24–48 hours via express air couriers. Orders above ₹499 qualify for free pan-India delivery, Cash on Delivery, and official GST tax invoicing.'
+    'The ₹599 Satvastones Mystery Jewellery Jar arrives inside a reusable hexagon glass jar tied with a red satin ribbon and a "For You" gift tag, packed with wearable waterproof jewellery worth more than ₹599.',
+    'Instead of plastic novelty fillers, each jar mixes everyday 316L stainless steel & 18K gold-plated staples (primarily adjustable rings, dainty earrings, bracelets, or charm accents so sizing is easy to gift).',
+    'Packed by hand at our Chala, Vapi workshop and shipped in 24–48 hours. Because ₹599 crosses our ₹499 free shipping bar, it ships free across India with UPI or Cash on Delivery. Looking for a smaller gift under ₹200–₹450? Mix two or three ₹99 rings or ₹149 earrings to save 15% automatically in your bag.'
   ]
 };
 
@@ -378,7 +379,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Is Cash on Delivery and fast pan-India shipping available for gifts?',
-      a: 'Yes! Orders are dispatched from our Vapi, Gujarat atelier within 24–48 hours, arrive in 2–4 business days across India, and support both UPI/Razorpay and Cash on Delivery (free shipping above ₹499).'
+      a: 'Yes! Orders are dispatched from our Vapi, Gujarat workshop within 24–48 hours, arrive in 2–4 business days across India, and support both UPI/Razorpay and Cash on Delivery (free shipping above ₹499).'
     }
   ],
   'anti-tarnish-minimal-rings': [
@@ -420,11 +421,15 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'mystery-jewellery-jar': [
     {
       q: 'What is inside the ₹599 Satvastones Mystery Jewellery Jar?',
-      a: 'Each ₹599 Satvastones Mystery Jewellery Jar arrives in a reusable hexagonal glass jar tied with a red satin ribbon and "For You" gift tag — packed with curated waterproof, anti-tarnish everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or charm accents) with total retail value higher than ₹599.'
+      a: 'Each ₹599 jar arrives in a ribbon-tied hexagon glass keepsake jar with a curated mix of wearable waterproof everyday jewellery (such as adjustable rings, dainty earrings, or charms) worth more than ₹599 individually.'
+    },
+    {
+      q: 'Can I get a mystery jewellery jar under ₹100 or ₹500 in India?',
+      a: 'Because a glass keepsake jar packed with waterproof 316L stainless steel pieces costs more than ₹100 to make and pack safely, our full Mystery Jewellery Jar is priced at ₹599 (with Free Express Delivery included). If your budget is ₹150 to ₹450, you can pick any 2+ ₹99 rings or ₹149 earrings and get 15% off automatically in your bag.'
     },
     {
       q: 'Does the Mystery Jewellery Jar include free shipping and COD in India?',
-      a: 'Yes. Because the Mystery Jewellery Jar is priced at ₹599 (above our ₹499 threshold), it automatically unlocks Free Express Pan-India delivery (24–48h dispatch from Vapi, Gujarat) with both UPI and Cash on Delivery available.'
+      a: 'Yes. At ₹599 it automatically unlocks Free Express Pan-India delivery (24–48h dispatch from Vapi, Gujarat), and both UPI and Cash on Delivery work.'
     }
   ],
   bracelets: [
@@ -449,11 +454,11 @@ const categoryFaqs = [
   },
   {
     q: `How do I style these ${category.name.toLowerCase()} with sarees or everyday outfits?`,
-    a: `Our minimalist and sculptural designs blend seamlessly with traditional Indian sarees (Banarasi, silk, organza, linen) as well as western office and casual wear. Layer them for a high-impact festive look or wear single pieces for everyday effortless elegance.`
+    a: `Our minimalist designs pair naturally with traditional Indian sarees (Banarasi, silk, organza, linen) as well as western office and casual wear. Layer them for festive events or wear a single piece daily.`
   },
   {
     q: `How fast is dispatch and delivery across India?`,
-    a: `Every piece is hand-inspected, cleaned, and dispatched from our Vapi atelier in Gujarat within 24 to 48 hours. Express air delivery takes 2–3 business days for major Indian metro cities and 3–5 days for tier-2/3 pin codes. Shipping is free on orders above ₹499.`
+    a: `Every piece is checked by hand, cleaned, and dispatched from our Vapi workshop in Gujarat within 24 to 48 hours. Express air delivery takes 2–3 business days for major Indian metro cities and 3–5 days for tier-2/3 pin codes. Shipping is free on orders above ₹499.`
   }
 ];
 
@@ -532,149 +537,220 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
   schema={[collectionPageSchema, itemListSchema, categoryFaqSchema]}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-[#fbf9f5] text-[#14110f]">
-    <!-- Editorial collection header -->
-    <header class="mx-auto max-w-[1440px] px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-7">
-        <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[10px] uppercase tracking-[0.16em] text-[#8a8279] scrollbar-none">
+  <div class="bg-white text-[#121212]">
+    <!-- Missoma-style compact mobile-first collection header -->
+    <header class="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
+      <nav aria-label="Breadcrumb" class="mb-4">
+        <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b] scrollbar-none">
           {breadcrumbs.map((crumb, idx) => (
             <>
-              {idx > 0 && <li aria-hidden="true" class="text-[#c5a059]">/</li>}
+              {idx > 0 && <li aria-hidden="true">/</li>}
               {idx === breadcrumbs.length - 1 ? (
-                <li aria-current="page" class="text-[#14110f]">{crumb.name}</li>
+                <li aria-current="page" class="text-[#121212]">{crumb.name}</li>
               ) : (
-                <li><a href={crumb.url} class="transition-colors hover:text-[#14110f]">{crumb.name}</a></li>
+                <li><a href={crumb.url} class="transition-colors hover:text-[#121212]">{crumb.name}</a></li>
               )}
             </>
           ))}
         </ol>
       </nav>
 
-      <div class="grid items-center gap-8 pb-9 lg:grid-cols-12 lg:gap-12 lg:pb-12">
-        <div class="lg:col-span-7">
-          <p id="collection-tagline" class="eyebrow text-[#8d3f3d]">✦ {category.tagline}</p>
-          <h1 id="collection-title" class="font-display mt-3 text-[2.65rem] leading-[0.96] tracking-[-0.035em] sm:text-[4rem] lg:text-[4.65rem]">
-            {displayH1}
-          </h1>
-          <p id="collection-desc" data-speakable class="mt-5 max-w-xl text-[13.5px] leading-relaxed text-[#5f5851]">
-            {category.description}
-          </p>
-          {highlightPills.length > 0 && (
-            <div data-collection-pills class="mt-4 flex flex-wrap gap-2">
-              {highlightPills.map((pill) => (
-                <span class="border border-[#d8c3a6] bg-[#f4efe7] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#14110f]">
-                  {pill}
-                </span>
-              ))}
-            </div>
-          )}
-          <p class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-            <span data-collection-starting-price>Starting at ₹99</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>Free delivery over ₹499</span>
-            <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-            <span>24–48h dispatch · COD</span>
-          </p>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="media-frame aspect-[16/10] overflow-hidden bg-[#f1ece3] sm:aspect-[16/9] lg:aspect-[4/3]">
-            <img
-              id="collection-hero-image"
-              data-collection-hero-image={category.slug}
-              src={heroImage}
-              alt={`${category.name} — anti-tarnish waterproof 18K gold jewellery by Satvastones`}
-              width="900"
-              height="675"
-              loading="eager"
-              fetchpriority="high"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        </div>
+      <div class="pb-4">
+        <h1 id="collection-title" class="text-[22px] font-bold uppercase tracking-[0.03em] text-[#121212] sm:text-[28px]">
+          {displayH1}
+        </h1>
+        <p id="collection-desc" data-speakable class="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-[#2a2a2a]">
+          {category.description}
+        </p>
+        <p class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#4a090c]">
+          <span data-collection-starting-price>Starting at ₹99</span>
+          <span aria-hidden="true">·</span>
+          <span>Auto 15% Off 2+ Pieces</span>
+          <span aria-hidden="true">·</span>
+          <span>Free Delivery ₹499+</span>
+        </p>
       </div>
+
+      <!-- Static Promotional Sub-Category Strip (files in public/images/promo/) -->
+      <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[24%] grid-flow-col gap-2.5 overflow-x-auto pb-5 sm:auto-cols-[15%] lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-6">
+        {[
+          { slug: 'rings', name: 'Rings ₹99', image: PROMO_IMAGES.homeRings },
+          { slug: 'earrings', name: 'Earrings', image: PROMO_IMAGES.homeEarrings },
+          { slug: 'necklaces', name: 'Necklaces', image: PROMO_IMAGES.homeNecklaces },
+          { slug: 'bracelets', name: 'Bracelets', image: PROMO_IMAGES.homeBracelets },
+          { slug: 'korean-jewellery', name: 'Korean Edit', image: PROMO_IMAGES.homeKoreanEdit },
+          { slug: 'mystery-jewellery-jar', name: 'Mystery Jar', image: PROMO_IMAGES.homeMysteryJar }
+        ].map((sub) => (
+          <a href={`/collections/${sub.slug}`} class="group snap-start flex flex-col items-center text-center">
+            <div class={`aspect-square w-full overflow-hidden rounded-xl bg-[#f6f6f6] ${category.slug === sub.slug ? 'ring-2 ring-[#121212]' : ''}`}>
+              <img
+                src={sub.image}
+                alt={sub.name}
+                width="180"
+                height="180"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <span class={`mt-1.5 text-[11px] leading-tight ${category.slug === sub.slug ? 'font-semibold text-[#121212]' : 'text-[#3a3a3a]'}`}>
+              {sub.name}
+            </span>
+          </a>
+        ))}
+      </div>
+      <img id="collection-hero-image" data-collection-hero-image={category.slug} src={heroImage} alt={category.name} width="1" height="1" class="sr-only" />
     </header>
 
-    <!-- Category rail -->
-    <div class="border-y border-[#e5ded3]">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div class="scrollbar-none flex items-center gap-7 overflow-x-auto py-4 text-[10px] uppercase tracking-[0.16em]">
-          <a href="/shop" class="whitespace-nowrap pb-0.5 text-[#7d756c] transition-colors hover:text-[#14110f]">
-            All pieces
+    <!-- Category rail (Internal SEO links) -->
+    <div class="border-y border-[#e6e6e6] bg-white">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="scrollbar-none flex items-center gap-5 overflow-x-auto py-3 text-[11px] font-medium uppercase tracking-[0.12em]">
+          <a href="/shop" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">All Pieces</a>
+          <a
+            href="/collections/rings"
+            aria-current={category.slug === 'rings' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'rings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Rings ₹99
           </a>
           <a
-            href="/collections/anti-tarnish-jewellery"
-            aria-current={category.slug === 'anti-tarnish-jewellery' ? 'page' : undefined}
-            class={`whitespace-nowrap pb-0.5 transition-colors hover:text-[#14110f] ${
-              category.slug === 'anti-tarnish-jewellery'
-                ? 'border-b border-[#14110f] text-[#14110f]'
-                : 'text-[#8d3f3d]'
-            }`}
+            href="/collections/earrings"
+            aria-current={category.slug === 'earrings' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'earrings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
-            Anti-Tarnish Jewellery
+            Earrings
+          </a>
+          <a
+            href="/collections/necklaces"
+            aria-current={category.slug === 'necklaces' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'necklaces' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Necklaces
+          </a>
+          <a
+            href="/collections/bracelets"
+            aria-current={category.slug === 'bracelets' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'bracelets' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Bracelets
           </a>
           <a
             href="/collections/korean-jewellery"
             aria-current={category.slug === 'korean-jewellery' ? 'page' : undefined}
-            class={`whitespace-nowrap pb-0.5 transition-colors hover:text-[#14110f] ${
-              category.slug === 'korean-jewellery'
-                ? 'border-b border-[#14110f] text-[#14110f]'
-                : 'text-[#5c554e]'
-            }`}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'korean-jewellery' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
-            Korean Aesthetic
+            Korean Edit
           </a>
-          {CATEGORIES.map((cat) => (
-            <a
-              href={`/collections/${cat.slug}`}
-              aria-current={cat.slug === category.slug ? 'page' : undefined}
-              class={`whitespace-nowrap pb-0.5 transition-colors hover:text-[#14110f] ${
-                cat.slug === category.slug
-                  ? 'border-b border-[#14110f] text-[#14110f]'
-                  : 'text-[#7d756c]'
-              }`}
-            >
-              {cat.name}
-            </a>
-          ))}
+          <a
+            href="/collections/gifts-for-girlfriend-under-500"
+            aria-current={category.slug === 'gifts-for-girlfriend-under-500' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'gifts-for-girlfriend-under-500' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Gifts &lt; ₹500
+          </a>
+          <a
+            href="/collections/mystery-jewellery-jar"
+            aria-current={category.slug === 'mystery-jewellery-jar' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'mystery-jewellery-jar' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Mystery Jar ₹599
+          </a>
+          <a
+            href="/collections/anti-tarnish-jewellery"
+            aria-current={category.slug === 'anti-tarnish-jewellery' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'anti-tarnish-jewellery' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Anti-Tarnish
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="mx-auto max-w-[1440px] px-5 pb-16 pt-8 sm:px-8 lg:px-10">
+    <!-- Sticky Mobile Filter & Sort Toolbar -->
+    <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:px-10">
+        <p id="collection-count-badge" class="text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#555555]">
+          {products.length > 0 ? `Showing ${products.length} pieces` : 'Live collection'}
+        </p>
+        <label class="flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
+          <span>Sort</span>
+          <select
+            id="collection-sort"
+            class="min-h-[34px] cursor-pointer border border-[#d8d8d8] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#121212] focus:border-[#121212] focus:outline-none"
+          >
+            <option value="curated">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
+      <!-- Live Product Grid FIRST (Zero delay on mobile!) -->
+      <div
+        id="collection-products-grid"
+        data-live-products="collection"
+        data-static-signature={staticSignature}
+        class="grid grid-cols-2 gap-x-2.5 gap-y-8 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10"
+      >
+        {products.map((product) => (
+          <div class="shop-item" data-price={product.pricePaise} data-name={product.name}>
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+
+      <!-- High-AOV Stacking Nudge below grid -->
+      <a
+        href="/stack-builder"
+        class="group mt-10 flex flex-col justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-5 py-4 transition-colors hover:border-[#121212] sm:flex-row sm:items-center"
+      >
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <span class="rounded-full bg-[#4a090c] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">Save 15%</span>
+          <span class="text-[13px] text-[#121212]">Pair any 2+ pieces from this collection and save 15% automatically in your bag.</span>
+        </div>
+        <span class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
+          Build Your Stack
+        </span>
+      </a>
+
+      <!-- Rich SEO & Material Transparency Guide (preserved for rankings & AEO below live grid) -->
+      <div class="mt-10 space-y-6">
       {isRingCluster && (
-        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Gold ring price transparency guide">
+        <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Gold ring price transparency guide">
           <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7">
-              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Smart real-gold alternative · Price transparency</p>
-              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
-                Waterproof anti-tarnish rings starting at ₹99 — without ₹25,000+ bullion prices.
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Real-gold look for daily wear · Honest prices</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
+                Waterproof anti-tarnish rings for ₹99, without green fingers.
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
-                Looking for a <strong>simple anti-tarnish ring for women at a low price</strong>? Our <strong>316L Stainless Steel</strong>, <strong>Waterproof &amp; Anti-Tarnish</strong> rings start at <strong data-collection-low-inline>₹99</strong>—crafted for daily handwashing, showers, and Indian humidity with zero green finger marks. Add any 2+ pieces for <strong>15% off automatically</strong>.
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
+                Want a <strong>simple daily ring for women at a low price</strong>? All our waterproof 316L steel rings start at <strong data-collection-low-inline>₹99</strong>. You can wash your hands, shower, or travel without green marks, and adding any 2+ pieces gives you <strong>15% off automatically in your bag</strong>.
               </p>
             </div>
             <div class="overflow-x-auto lg:col-span-5">
-              <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
+              <table class="w-full border-collapse border border-[#e6e6e6] bg-white text-left text-[11.5px]">
                 <thead>
-                  <tr class="border-b border-[#ded5c7] bg-[#fbf9f5] text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">
+                  <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[10px] uppercase tracking-[0.1em] text-[#555555]">
                     <th scope="col" class="px-3 py-2">Ring Type</th>
                     <th scope="col" class="px-3 py-2">Typical Price</th>
                     <th scope="col" class="px-3 py-2">Daily Wear</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#ded5c7]">
-                  <tr class="font-medium text-[#14110f]">
-                    <td class="px-3 py-2 text-[#8d3f3d]">Satvastones 316L Steel</td>
+                <tbody class="divide-y divide-[#ececec]">
+                  <tr class="font-medium text-[#121212]">
+                    <td class="px-3 py-2 text-[#4a090c]">Satvastones 316L Steel</td>
                     <td class="px-3 py-2">₹99 – ₹499</td>
                     <td class="px-3 py-2">Waterproof · Anti-tarnish</td>
                   </tr>
-                  <tr class="text-[#5c554e]">
+                  <tr class="text-[#555555]">
                     <td class="px-3 py-2">Branded Demi-Fine</td>
                     <td class="px-3 py-2">₹999 – ₹2,499</td>
                     <td class="px-3 py-2">3×–10× higher markup</td>
                   </tr>
-                  <tr class="text-[#5c554e]">
+                  <tr class="text-[#555555]">
                     <td class="px-3 py-2">Local Brass Ring</td>
                     <td class="px-3 py-2">₹50 – ₹99</td>
                     <td class="px-3 py-2">Turns finger green</td>
@@ -687,24 +763,24 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       )}
 
       {isKoreanCluster && (
-        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Korean aesthetic anti-tarnish jewellery guide">
+        <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Korean aesthetic anti-tarnish jewellery guide">
           <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7">
-              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Seoul-inspired everyday edit · Starting at ₹99</p>
-              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Seoul-inspired everyday edit · Starting at ₹99</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
                 Korean Aesthetic Anti-Tarnish Rings &amp; Earrings Built for Indian Humidity.
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
                 Love dainty open hearts, floral enamel drops, olive branch wraps, and pavé crystal silhouettes without cheap alloy fading? Our <strong>Korean aesthetic waterproof jewellery</strong> starts at <strong data-collection-low-inline>₹99</strong> on skin-safe 316L steel.
               </p>
             </div>
             <div class="overflow-x-auto lg:col-span-5">
-              <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
-                <tbody class="divide-y divide-[#ded5c7]">
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Rings</th><td class="px-3 py-2 text-[#5c554e]">₹99 · Adjustable open &amp; floral bands</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Earrings</th><td class="px-3 py-2 text-[#5c554e]">₹149–₹325 · Nickel-free studs &amp; drops</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Base Metal</th><td class="px-3 py-2 text-[#5c554e]">316L Surgical Steel · Waterproof</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Bundle Offer</th><td class="px-3 py-2 text-[#8d3f3d] font-medium">15% off 2+ pieces · Free shipping &gt; ₹499</td></tr>
+              <table class="w-full border-collapse border border-[#e6e6e6] bg-white text-left text-[11.5px]">
+                <tbody class="divide-y divide-[#ececec]">
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Rings</th><td class="px-3 py-2 text-[#555555]">₹99 · Adjustable open &amp; floral bands</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Earrings</th><td class="px-3 py-2 text-[#555555]">₹149–₹325 · Nickel-free studs &amp; drops</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Base Metal</th><td class="px-3 py-2 text-[#555555]">316L Surgical Steel · Waterproof</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Bundle Offer</th><td class="px-3 py-2 font-medium text-[#4a090c]">15% off 2+ pieces · Free shipping &gt; ₹499</td></tr>
                 </tbody>
               </table>
             </div>
@@ -713,24 +789,24 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       )}
 
       {isMysteryJar && (
-        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Mystery Jewellery Jar value breakdown">
+        <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Mystery Jewellery Jar value breakdown">
           <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7">
-              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Gift-ready keepsake · Free express shipping included</p>
-              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Gift-ready keepsake · Free express shipping included</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
                 What’s Inside the ₹599 Satvastones Mystery Jewellery Jar?
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5c554e]">
-                Every ribbon-tied hexagonal glass jar is hand-packed in Vapi with curated <strong>waterproof, anti-tarnish everyday jewellery</strong> (adjustable rings, dainty earrings, or charms) worth more than ₹599 — ready to gift with <strong>Free Pan-India Express Delivery &amp; COD</strong>.
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
+                Every ribbon-tied hexagonal glass jar is hand-packed in Vapi with matching <strong>waterproof, anti-tarnish everyday jewellery</strong> (adjustable rings, dainty earrings, or charms) worth more than ₹599, ready to gift with <strong>Free Pan-India Express Delivery &amp; COD</strong>.
               </p>
             </div>
             <div class="overflow-x-auto lg:col-span-5">
-              <table class="w-full border-collapse border border-[#ded5c7] bg-white text-left text-[11px]">
-                <tbody class="divide-y divide-[#ded5c7]">
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Price</th><td class="px-3 py-2 font-medium text-[#8d3f3d]">₹599 (Free Express Shipping Included)</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Packaging</th><td class="px-3 py-2 text-[#5c554e]">Reusable glass jar + red satin ribbon</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Sizing</th><td class="px-3 py-2 text-[#5c554e]">Adjustable &amp; universally wearable styles</td></tr>
-                  <tr><th scope="row" class="bg-[#fbf9f5] px-3 py-2 font-medium text-[#14110f]">Dispatch</th><td class="px-3 py-2 text-[#5c554e]">24–48h from Gujarat · UPI &amp; COD</td></tr>
+              <table class="w-full border-collapse border border-[#e6e6e6] bg-white text-left text-[11.5px]">
+                <tbody class="divide-y divide-[#ececec]">
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Price</th><td class="px-3 py-2 font-medium text-[#4a090c]">₹599 (Free Express Shipping Included)</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Packaging</th><td class="px-3 py-2 text-[#555555]">Reusable glass jar + red satin ribbon</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Sizing</th><td class="px-3 py-2 text-[#555555]">Adjustable &amp; universally wearable styles</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Dispatch</th><td class="px-3 py-2 text-[#555555]">24–48h from Gujarat · UPI &amp; COD</td></tr>
                 </tbody>
               </table>
             </div>
@@ -739,18 +815,18 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       )}
 
       {isBraceletCluster && (
-        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="18K gold plated anti-tarnish bracelet guide">
+        <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="18K gold plated anti-tarnish bracelet guide">
           <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
-              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Sweat-proof wristwear · 316L Steel + 18K Gold PVD</p>
-              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Sweat-proof wristwear · 316L Steel + 18K Gold PVD</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
                 18K Gold Plated Bracelets &amp; Cuffs That Never Turn Your Wrist Green.
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5f5851]">
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
                 Built for daily Indian wear, office desks, workouts, and coastal humidity. Every <strong>anti-tarnish gold plated bracelet</strong> and kada cuff is nickel-free, waterproof, and dispatched in 24–48 hours from Gujarat across India starting at <strong data-collection-low-inline>₹179</strong>.
               </p>
             </div>
-            <ul class="space-y-1.5 border-t border-[#ded5c7] pt-3 text-[11px] text-[#14110f] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
               <li>✓ <strong>18K Gold Vacuum PVD</strong> (10× thicker than flash plating)</li>
               <li>✓ <strong>Waterproof &amp; Sweat-Proof</strong> for daily showers &amp; gym</li>
               <li>✓ <strong>15% Off on 2+ Stacks</strong> · Free delivery &gt; ₹499 &amp; COD</li>
@@ -760,18 +836,18 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       )}
 
       {isEarringCluster && (
-        <aside class="mb-8 border border-[#e0d7c9] bg-[#f4efe7] p-5 sm:p-6" aria-label="Sensitive ears and Sona Bali hoop guide">
+        <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Sensitive ears and Sona Bali hoop guide">
           <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
-              <p class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">Sensitive-ear certified · Daily hoop &amp; stud edit</p>
-              <h2 class="font-display mt-1.5 text-xl text-[#14110f] sm:text-2xl">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Sensitive-ear certified · Daily hoop &amp; stud edit</p>
+              <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
                 Nickel-Free &amp; Hypoallergenic (Safe for Sensitive Ears) + Gold-Plated Bali Hoop Earrings.
               </h2>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5f5851]">
-                Every pair—from featherlight Korean crystal studs to classic <strong>Gold-Plated Bali Hoop Earrings</strong> (the smart everyday alternative to ₹10,000+ traditional <em>sona bali price</em>)—is 100% nickel-free, waterproof, and comfortable for all-day wear starting at <strong data-collection-low-inline>₹149</strong>.
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
+                Every pair, from featherlight Korean crystal studs to classic <strong>Gold-Plated Bali Hoop Earrings</strong> (the smart everyday alternative to ₹10,000+ traditional <em>sona bali price</em>), is 100% nickel-free, waterproof, and comfortable for all-day wear starting at <strong data-collection-low-inline>₹149</strong>.
               </p>
             </div>
-            <ul class="space-y-1.5 border-t border-[#ded5c7] pt-3 text-[11px] text-[#14110f] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
               <li>✓ <strong>Nickel-Free &amp; Hypoallergenic</strong> (Zero ear redness)</li>
               <li>✓ <strong>18K Gold-Plated Bali Hoops</strong> &amp; Crystal Drops</li>
               <li>✓ <strong>Featherlight (&lt;6g)</strong> · Waterproof &amp; Sweat-Proof</li>
@@ -780,90 +856,37 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         </aside>
       )}
 
-      <!-- Above-the-fold Bundle & Free Delivery Conversion Bar -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border border-[#ded5c7] bg-[#14110f] px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#f6f1e8]">
-        <span>✦ Add any 2+ pieces for <strong class="text-[#c5a059]">15% Off</strong> automatically · Free Express Shipping over ₹499 &amp; COD</span>
-        <a href="/stack-builder" class="underline decoration-[#c5a059] underline-offset-4 hover:text-[#c5a059]">
-          Open Stack Studio →
-        </a>
       </div>
-
-      <!-- Toolbar -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p id="collection-count-badge" class="text-[10px] uppercase tracking-[0.16em] text-[#8a8279]">
-          {products.length > 0 ? `Showing ${products.length} pieces` : 'Live collection'}
-        </p>
-        <label class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
-          <span>Sort</span>
-          <select
-            id="collection-sort"
-            class="cursor-pointer border border-[#d8d0c4] bg-transparent py-2 pl-2 pr-6 text-[10px] uppercase tracking-[0.12em] text-[#14110f] focus:border-[#14110f] focus:outline-none"
-          >
-            <option value="curated">Editor's pick</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="name">Name: A–Z</option>
-          </select>
-        </label>
-      </div>
-
-      <div
-        id="collection-products-grid"
-        data-live-products="collection"
-        data-static-signature={staticSignature}
-        class="grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4 lg:gap-6"
-      >
-        {products.map((product) => (
-          <div class="shop-item" data-price={product.pricePaise} data-name={product.name}>
-            <ProductCard product={product} />
-          </div>
-        ))}
-      </div>
-
-      <!-- Stacking nudge -->
-      <a
-        href="/stack-builder"
-        class="group mt-12 flex flex-col justify-between gap-3 border border-[#e0d7c9] bg-[#f4efe7] px-5 py-4 transition-colors hover:border-[#c5a059] sm:flex-row sm:items-center"
-      >
-        <div class="flex flex-wrap items-baseline gap-3">
-          <span class="text-[9px] uppercase tracking-[0.2em] text-[#8d3f3d]">The stacking edit</span>
-          <span class="text-[13px] text-[#14110f]">Pair this collection with another — save 15% on two or more.</span>
-        </div>
-        <span class="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#14110f]">
-          Build your stack
-          <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-        </span>
-      </a>
 
       <!-- Buying guide + FAQ -->
-      <section class="mt-16 grid gap-10 border-t border-[#e5ded3] pt-10 lg:grid-cols-12 lg:gap-14" aria-labelledby="collection-guide-title">
+      <section class="mt-14 grid gap-10 border-t border-[#e6e6e6] pt-10 lg:grid-cols-12 lg:gap-14" aria-labelledby="collection-guide-title">
         <div class="lg:col-span-5">
-          <p class="eyebrow text-[#8d3f3d]">The buying guide</p>
-          <h2 id="collection-guide-title" class="font-display mt-2 text-[1.9rem] leading-tight sm:text-[2.4rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Buying Guide</p>
+          <h2 id="collection-guide-title" class="font-display mt-2 text-[1.9rem] leading-tight text-[#121212] sm:text-[2.4rem]">
             {category.name},<br class="hidden sm:block" /> explained.
           </h2>
-          <div class="mt-4 space-y-3 text-[13px] leading-relaxed text-[#5f5851]">
+          <div class="mt-4 space-y-3 text-[13px] leading-relaxed text-[#4a4a4a]">
             {(collectionBuyingGuides[category.slug] || [
-              `Every piece in our ${category.name.toLowerCase()} collection is engineered from solid 316L surgical stainless steel with authentic 18K gold vacuum PVD coating. 100% waterproof, sweat-resistant, shower-safe, and guaranteed never to leave green skin marks. All orders are hand-inspected and dispatched from our Vapi store in Gujarat within 24–48 hours.`
+              `Every piece in our ${category.name.toLowerCase()} collection is made from solid 316L surgical stainless steel with 18K gold vacuum PVD coating. Waterproof, sweat-resistant, shower-safe, and guaranteed never to leave green marks. All orders are checked by hand and dispatched from our Vapi workshop in Gujarat within 24–48 hours.`
             ]).map((para) => (
               <p>{para}</p>
             ))}
           </div>
 
-          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.14em]">
-            <a href="/materials" class="link-line text-[#14110f]">316L surgical steel</a>
-            <a href="/jewellery-care" class="link-line text-[#14110f]">Care guide</a>
-            <a href="/faqs" class="link-line text-[#14110f]">Styling FAQ</a>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.1em]">
+            <a href="/materials" class="text-[#121212] underline underline-offset-4">316L surgical steel</a>
+            <a href="/jewellery-care" class="text-[#121212] underline underline-offset-4">Care guide</a>
+            <a href="/faqs" class="text-[#121212] underline underline-offset-4">Styling FAQ</a>
           </div>
 
-          <div class="mt-8 border-t border-[#e5ded3] pt-5">
-            <p class="text-[9px] uppercase tracking-[0.2em] text-[#8a8279]">Continue browsing</p>
+          <div class="mt-8 border-t border-[#e6e6e6] pt-5">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Continue browsing</p>
             <ul class="mt-3 space-y-2">
               {siblingCollections.map((cat) => (
                 <li>
-                  <a href={`/collections/${cat.slug}`} class="group flex items-center justify-between gap-3 text-[12px] text-[#14110f]">
+                  <a href={`/collections/${cat.slug}`} class="group flex items-center justify-between gap-3 text-[13px] text-[#121212] hover:text-[#4a090c]">
                     <span>{cat.name}</span>
-                    <span class="text-[#8a8279] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                    <span class="text-[#666666] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
@@ -871,14 +894,14 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           </div>
         </div>
 
-        <div class="border-t border-[#e5ded3] lg:col-span-7">
+        <div class="border-t border-[#e6e6e6] lg:col-span-7">
           {categoryFaqs.map((faq) => (
-            <details class="group border-b border-[#e5ded3] py-5 [&_summary::-webkit-details-marker]:hidden">
+            <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <h3 class="font-display text-[1.1rem] leading-snug text-[#14110f]">{faq.q}</h3>
-                <span class="text-lg text-[#8a8279] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                <h3 class="font-display text-[1.1rem] leading-snug text-[#121212]">{faq.q}</h3>
+                <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p class="pt-3 text-[13px] leading-relaxed text-[#5f5851]">{faq.a}</p>
+              <p class="pt-3 text-[13px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
             </details>
           ))}
         </div>
@@ -943,10 +966,10 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
 
       if (matched.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full py-16 text-center">
-            <p class="font-display text-2xl text-[#14110f]">No pieces in this collection right now.</p>
-            <p class="mt-2 text-xs text-[#8a8279]">Explore the full permanent collection in the atelier shop.</p>
-            <a href="/shop" class="mt-5 inline-block bg-[#14110f] px-6 py-3 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8]">Explore shop</a>
+          <div class="col-span-full rounded-xl bg-[#faf7f4] py-16 text-center">
+            <p class="font-display text-2xl text-[#121212]">No pieces in this collection right now.</p>
+            <p class="mt-2 text-[13px] text-[#555555]">Explore the full waterproof collection in our main shop.</p>
+            <a href="/shop" class="mt-5 inline-flex h-11 items-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white">Shop All Pieces</a>
           </div>`;
         return;
       }
@@ -961,62 +984,80 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=450&q=80';
           const priceRupees = Math.round(product.pricePaise / 100);
           const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
+          const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
+          const steelLabel = /\b304\b/.test(`${product.name} ${product.material || ''}`) ? '304 Steel' : '316L Steel';
+          const finishLabel = isSilver ? `Waterproof Silver, ${steelLabel}` : `18K Gold PVD, ${steelLabel}`;
+          const badgeText = product.isBestseller
+            ? 'Best Seller'
+            : product.isNewArrival
+              ? 'New In'
+              : discountPercent >= 10
+                ? `${discountPercent}% Off`
+                : '';
 
           return `
             <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}">
-              <div class="product-card group relative flex flex-col">
-                <a href="/products/${product.slug}" class="relative block aspect-[3/4] overflow-hidden bg-[#f1ece3]" aria-label="${product.name}">
-                  <div class="absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
-                    ${product.isBestseller ? `<span class="bg-[#14110f] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#f6f1e8]">Bestseller</span>` : ''}
-                    ${product.isNewArrival && !product.isBestseller ? `<span class="bg-[#f6f1e8] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.18em] text-[#14110f]">New</span>` : ''}
-                    ${discountPercent > 0 ? `<span class="bg-[#c5a059] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#14110f]">−${discountPercent}%</span>` : ''}
+              <div class="product-card group relative flex h-full flex-col">
+                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f6f6f6]">
+                  ${badgeText ? `<span class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.06)]">${badgeText}</span>` : ''}
+                  <a href="/products/${product.slug}" class="block h-full w-full" aria-label="${product.name}">
+                    <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
+                  </a>
+                  <button
+                    type="button"
+                    data-add-to-bag="${product.id}"
+                    data-name="${product.name}"
+                    data-slug="${product.slug}"
+                    data-price="${product.pricePaise}"
+                    data-image="${primaryImage}"
+                    aria-label="Quick add ${product.name} to bag"
+                    class="custom-add-to-bag absolute bottom-2.5 left-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
+                  >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col pt-3">
+                  <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
+                    <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
+                  </h3>
+                  <p class="mt-0.5 truncate text-[12px] text-[#666666]">${finishLabel}</p>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
+                    ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
                   </div>
-                  <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                </a>
-                <div class="flex flex-1 flex-col gap-2.5 pt-3.5">
-                  <div class="min-w-0">
-                    <h3 class="font-serif text-[15px] leading-snug text-[#14110f] sm:text-base">
-                      <a href="/products/${product.slug}">${product.name}</a>
-                    </h3>
-                    <p class="mt-1 line-clamp-1 text-[9px] uppercase tracking-[0.14em] text-[#5c554e]">${product.material || product.category || '18K gold PVD'}</p>
-                  </div>
-                  <div class="mt-auto space-y-2.5">
-                    <div class="flex items-baseline gap-2">
-                      <span class="text-sm font-medium text-[#14110f] sm:text-[15px]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                      ${compareRupees ? `<span class="text-[11px] text-[#5c554e] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
-                    </div>
-                    <button
-                      type="button"
-                      data-add-to-bag="${product.id}"
-                      data-name="${product.name}"
-                      data-slug="${product.slug}"
-                      data-price="${product.pricePaise}"
-                      data-image="${primaryImage}"
-                      class="custom-add-to-bag w-full cursor-pointer border border-[#14110f]/25 py-2.5 text-[9px] font-medium uppercase tracking-[0.2em] text-[#14110f] transition-colors duration-300 hover:border-[#14110f] hover:bg-[#14110f] hover:text-[#f6f1e8]"
-                    >
-                      Add to bag
-                    </button>
+                  <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
+                    <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}"></span>
                   </div>
                 </div>
               </div>
             </div>`;
         })
         .join('');
+    }
 
-      grid.querySelectorAll('.custom-add-to-bag').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const target = btn as HTMLElement;
-          import('../../stores/cartStore').then(({ addToCart }) => {
-            addToCart({
-              productId: target.dataset.addToBag || '',
-              name: target.dataset.name || '',
-              slug: target.dataset.slug || '',
-              pricePaise: Number(target.dataset.price || 0),
-              image: target.dataset.image || '',
-              quantity: 1
-            });
+    // Delegated Add-to-Bag works once per grid for both SSR-hydrated cards and dynamic client renders
+    if (grid && grid.dataset.bagBound !== 'true') {
+      grid.dataset.bagBound = 'true';
+      grid.addEventListener('click', (e) => {
+        const target = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
+        if (!target) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (target.dataset.adding === 'true') return;
+        target.dataset.adding = 'true';
+        setTimeout(() => {
+          delete target.dataset.adding;
+        }, 250);
+        import('../../stores/cartStore').then(({ addToCart }) => {
+          addToCart({
+            productId: target.dataset.addToBag || '',
+            name: target.dataset.name || '',
+            slug: target.dataset.slug || '',
+            pricePaise: Number(target.dataset.price || 0),
+            image: target.dataset.image || '',
+            quantity: 1
           });
         });
       });
@@ -1034,7 +1075,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           const descEl = document.getElementById('collection-desc');
           const heroImgEl = document.getElementById('collection-hero-image') as HTMLImageElement | null;
 
-          if (taglineEl && customCat?.tagline) taglineEl.textContent = `✦ ${customCat.tagline}`;
+          if (taglineEl && customCat?.tagline) taglineEl.textContent = customCat.tagline;
           if (descEl && customCat?.description) descEl.textContent = customCat.description;
           const liveImg = (customCat?.image || categoryImagesMap?.[slug] || '').trim();
           if (heroImgEl && liveImg && heroImgEl.src !== liveImg) {

@@ -34,28 +34,28 @@ const chapters = [
     number: '01',
     kicker: 'Substrate foundation',
     title: '316L surgical stainless steel',
-    body: '316L is the worldwide gold standard for surgical implants and luxury watchmaking. Formulated with 2–3% molybdenum, it resists the chlorides found in tap water, sweat and sea salt. Unlike copper or brass, it will never react with your natural body oils to leave green rings on your skin.'
+    body: '316L is the worldwide gold standard for surgical implants and luxury watchmaking. Formulated with 2–3% molybdenum, it resists the chlorides found in tap water, sweat, and sea salt. Unlike copper or brass, it will never react with your natural body oils to leave green rings on your skin.'
   },
   {
     number: '02',
     kicker: 'Molecular bonding',
     title: '18-karat gold vacuum PVD',
-    body: 'Conventional flash electroplating submerges cheap metals in chemical baths, leaving a micro-thin layer that wears away in weeks. Our PVD coating happens inside a high-vacuum chamber, where authentic 18K gold and titanium nitride are vaporised into a plasma cloud and deposited atom by atom onto the steel — a dense bond up to ten times more durable than plating.'
+    body: 'Conventional flash electroplating submerges cheap metals in chemical baths, leaving a micro-thin layer that wears away in weeks. Our PVD coating happens inside a high-vacuum chamber, where real 18K gold and titanium nitride are vaporised into a plasma cloud and deposited atom by atom onto the steel, forming a dense bond up to ten times more durable than standard plating.'
   }
 ];
 
 const metals = [
   {
     title: 'Reactivity & oxidation',
-    body: 'Most base metals — iron, copper, zinc, brass — react spontaneously with oxygen and humidity. Iron rusts, copper and brass bloom green against sweat. Only noble metals and self-passivating alloys like 316L steel and titanium form a chromium-oxide barrier that halts oxidation.'
+    body: 'Most base metals (iron, copper, zinc, and brass) react spontaneously with oxygen and humidity. Iron rusts, while copper and brass bloom green against sweat. Only noble metals and self-passivating alloys like 316L steel and titanium form a chromium-oxide barrier that halts oxidation.'
   },
   {
     title: 'Biocompatibility',
-    body: 'Over 15% of women worldwide experience contact dermatitis from nickel, cadmium and lead in cheap fashion jewellery. Medical-grade 316L binds nickel inside its crystalline lattice so it cannot leach onto skin.'
+    body: 'Over 15% of women worldwide experience contact dermatitis from nickel, cadmium, and lead in cheap fashion jewellery. Medical-grade 316L binds nickel inside its crystalline lattice so it cannot leach onto skin.'
   },
   {
     title: 'Tensile strength',
-    body: 'Pure gold and silver are too malleable: they scratch, bend and deform under daily activity. 316L surgical steel offers the balance of hardness, scratch resistance and structural integrity that everyday pieces need.'
+    body: 'Pure gold and silver are too malleable: they scratch, bend, and deform under daily activity. 316L surgical steel offers the balance of hardness, scratch resistance, and structural integrity that everyday pieces need.'
   }
 ];
 
@@ -80,9 +80,9 @@ const tests = [
 
 const comparison = [
   { attribute: 'Water & sweat', us: 'Showers and gym safe', plated: 'Tarnishes in days', silver: 'Tarnishes in air' },
-  { attribute: 'Green skin marks', us: 'None — nickel-free', plated: 'High risk', silver: 'Reacts to sulphur' },
+  { attribute: 'Green skin marks', us: 'None, nickel-free', plated: 'High risk', silver: 'Reacts to sulphur' },
   { attribute: 'Durability', us: '10× thicker vacuum bond', plated: 'Flakes and peels', silver: 'Soft, scratches' },
-  { attribute: 'Cost of ownership', us: 'Everyday luxury', plated: 'Throwaway', silver: 'High maintenance' }
+  { attribute: 'Cost of ownership', us: 'Everyday value', plated: 'Throwaway', silver: 'High maintenance' }
 ];
 ---
 
@@ -92,69 +92,69 @@ const comparison = [
   schema={articleSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-[#fbf9f5] text-[#14110f]">
+  <div class="bg-white text-[#121212]">
     <PageIntro
-      eyebrow="Craft & science"
-      title="Why it doesn't tarnish."
-      lede="Zero cheap alloy bases, zero skin discolouration, zero compromise. The metallurgy behind jewellery that survives showers, gym sessions and Indian summers."
+      eyebrow="Craft & Metallurgy"
+      title="Why it does not tarnish."
+      lede="Zero cheap alloy bases, zero green marks, zero guesswork. The metallurgy behind jewellery that survives showers, workouts, and humid Indian weather."
       crumbs={breadcrumbs}
     >
-      <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">
+      <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
         <span>By Anirudh A Verma</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
+        <span aria-hidden="true">·</span>
         <span>6 min read</span>
-        <span aria-hidden="true" class="text-[#c5a059]">✦</span>
-        <span>Updated January 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated 2026</span>
       </p>
     </PageIntro>
 
     <!-- Spec bar -->
-    <div class="border-y border-[#e5ded3] bg-[#f4efe7]">
-      <dl class="mx-auto grid max-w-[1440px] grid-cols-2 gap-px bg-[#ded5c7] sm:grid-cols-4">
+    <div class="border-y border-[#e6e6e6] bg-[#faf7f4]">
+      <dl class="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[#e6e6e6] sm:grid-cols-4 sm:divide-y-0">
         {[
           { term: 'Substrate', value: '316L surgical steel' },
           { term: 'Finish', value: '18K gold PVD' },
           { term: 'Nickel release', value: 'Below detection' },
           { term: 'Warranty', value: '180-day colour' }
         ].map((spec) => (
-          <div class="bg-[#f4efe7] px-5 py-4">
-            <dt class="text-[9px] uppercase tracking-[0.18em] text-[#8a8279]">{spec.term}</dt>
-            <dd class="mt-1 text-[12px] font-medium text-[#14110f]">{spec.value}</dd>
+          <div class="px-5 py-4">
+            <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">{spec.term}</dt>
+            <dd class="mt-1 text-[13px] font-semibold text-[#121212]">{spec.value}</dd>
           </div>
         ))}
       </dl>
     </div>
 
     <!-- Chapters -->
-    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="materials-core-title">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="materials-core-title">
       <h2 id="materials-core-title" class="sr-only">The two materials we build with</h2>
 
       <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p class="eyebrow text-[#8d3f3d]">The build</p>
-          <p class="font-display mt-2 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
-            Two materials.<br />Nothing filler.
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">The Build</p>
+          <p class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[36px]">
+            Two materials.<br />No filler.
           </p>
-          <p class="mt-3 max-w-xs text-[12.5px] leading-relaxed text-[#5f5851]">
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
             Every piece is a steel core under a vapour-deposited gold shell. No brass, no zinc alloy, no flash plating.
           </p>
 
-          <a href="/shop" class="link-line mt-6 inline-flex text-[10px] uppercase tracking-[0.16em] text-[#14110f]">
+          <a href="/shop" class="mt-5 inline-flex text-[12px] font-semibold text-[#121212] underline underline-offset-4">
             Shop the collection
           </a>
         </div>
 
-        <div class="space-y-px bg-[#ded5c7] lg:col-span-8">
+        <div class="space-y-4 lg:col-span-8">
           {chapters.map((chapter) => (
-            <article class="bg-[#fbf9f5] px-6 py-7 sm:px-8 sm:py-9">
+            <article class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7 sm:px-8 sm:py-8">
               <div class="flex items-baseline gap-4">
-                <span class="font-display text-[1.5rem] leading-none text-[#c5a059]">{chapter.number}</span>
+                <span class="font-display text-[24px] leading-none text-[#4a090c]">{chapter.number}</span>
                 <div>
-                  <p class="text-[9px] uppercase tracking-[0.18em] text-[#8a8279]">{chapter.kicker}</p>
-                  <h3 class="font-display mt-1.5 text-[1.5rem] leading-tight sm:text-[1.9rem]">{chapter.title}</h3>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">{chapter.kicker}</p>
+                  <h3 class="font-display mt-1 text-[22px] leading-tight text-[#121212] sm:text-[26px]">{chapter.title}</h3>
                 </div>
               </div>
-              <p class="mt-4 max-w-2xl text-[13px] leading-relaxed text-[#4a443f]">{chapter.body}</p>
+              <p class="mt-4 max-w-2xl text-[13.5px] leading-relaxed text-[#444444]">{chapter.body}</p>
             </article>
           ))}
         </div>
@@ -162,60 +162,60 @@ const comparison = [
     </section>
 
     <!-- Why so few metals -->
-    <section class="border-y border-[#e5ded3] bg-[#f4efe7]" aria-labelledby="metals-title">
-      <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <section class="border-y border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="metals-title">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div class="max-w-2xl">
-          <p class="eyebrow text-[#8d3f3d]">Metallurgical principles</p>
-          <h2 id="metals-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Metallurgical Principles</p>
+          <h2 id="metals-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
             Why only a handful of metals work.
           </h2>
-          <p class="mt-3 text-[13px] leading-relaxed text-[#5f5851]">
-            Of the 90-odd naturally occurring metals, only a few can hold up to skin, sweat and daily wear. Three chemical principles decide the rest.
+          <p class="mt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
+            Of the 90-odd naturally occurring metals, only a few can hold up to skin, sweat, and daily wear. Three chemical principles decide the rest.
           </p>
         </div>
 
-        <div class="mt-9 grid grid-cols-1 gap-px bg-[#ded5c7] sm:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {metals.map((metal, i) => (
-            <div class="bg-[#f4efe7] px-6 py-7">
-              <span class="text-[9px] uppercase tracking-[0.24em] text-[#c5a059]">
+            <div class="rounded-xl border border-[#e6e6e6] bg-white px-6 py-7">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 class="font-display mt-2 text-[1.35rem] leading-tight">{metal.title}</h3>
-              <p class="mt-2 text-[12px] leading-relaxed text-[#5f5851]">{metal.body}</p>
+              <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">{metal.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{metal.body}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Verification tests -->
-    <section class="bg-[#14110f] text-[#f6f1e8]" aria-labelledby="tests-title">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
+    <!-- Verification tests (Missoma Deep Burgundy) -->
+    <section class="bg-[#4a090c] text-white" aria-labelledby="tests-title">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="eyebrow text-[#c5a059]">Consumer verification</p>
-          <h2 id="tests-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">Consumer Verification</p>
+          <h2 id="tests-title" class="font-display mt-2 text-[28px] leading-[1.08] text-white sm:text-[38px]">
             Four tests you can run.
           </h2>
-          <p class="mt-4 max-w-xs text-[12px] leading-relaxed text-[#b9b1a7]">
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-white/80">
             Generic sellers label cheap copper and zinc as “tarnish-free”. These checks take an afternoon and settle it.
           </p>
 
           <a
             href="/jewellery-care"
-            class="link-line mt-6 inline-flex text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8]"
+            class="mt-6 inline-flex text-[12px] font-semibold text-white underline underline-offset-4"
           >
-            Read the care ritual
+            Read the care guide
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:col-span-8">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
           {tests.map((test, i) => (
-            <div class="bg-[#14110f] px-5 py-6">
-              <span class="text-[9px] uppercase tracking-[0.24em] text-[#c5a059]">
+            <div class="rounded-xl border border-white/15 bg-white/5 px-5 py-6">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
                 Test {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 class="font-display mt-2 text-[1.25rem] leading-tight text-[#f6f1e8]">{test.title}</h3>
-              <p class="mt-2 text-[11.5px] leading-relaxed text-[#b9b1a7]">{test.body}</p>
+              <h3 class="font-display mt-2 text-[20px] leading-tight text-white">{test.title}</h3>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-white/80">{test.body}</p>
             </div>
           ))}
         </div>
@@ -223,65 +223,65 @@ const comparison = [
     </section>
 
     <!-- Comparison -->
-    <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="compare-title">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="compare-title">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="eyebrow text-[#8d3f3d]">Quality comparison</p>
-          <h2 id="compare-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Quality Comparison</p>
+          <h2 id="compare-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
             How the finish compares.
           </h2>
         </div>
-        <p class="max-w-xs text-[12px] leading-relaxed text-[#8a8279]">
+        <p class="max-w-xs text-[13px] leading-relaxed text-[#555555]">
           Same wear pattern, three different material choices. Measured against how each actually behaves day to day.
         </p>
       </div>
 
-      <div class="mt-8 overflow-x-auto border border-[#e5ded3]">
+      <div class="mt-8 overflow-x-auto rounded-xl border border-[#e6e6e6]">
         <table class="w-full min-w-[640px] border-collapse text-left">
           <thead>
-            <tr class="border-b border-[#e5ded3] bg-[#f4efe7]">
-              <th scope="col" class="px-4 py-3.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#8a8279]">Attribute</th>
-              <th scope="col" class="px-4 py-3.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#14110f]">Satvastones · 18K PVD</th>
-              <th scope="col" class="px-4 py-3.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#8a8279]">Gold-plated alloy</th>
-              <th scope="col" class="px-4 py-3.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#8a8279]">925 sterling silver</th>
+            <tr class="border-b border-[#e6e6e6] bg-[#faf7f4]">
+              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Attribute</th>
+              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Satvastones · 18K PVD</th>
+              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Gold-plated alloy</th>
+              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">925 sterling silver</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#e5ded3] bg-white">
+          <tbody class="divide-y divide-[#ececec] bg-white">
             {comparison.map((row) => (
               <tr>
-                <th scope="row" class="px-4 py-3.5 text-[12px] font-medium text-[#14110f]">{row.attribute}</th>
-                <td class="px-4 py-3.5 text-[12px] font-medium text-[#2f7d5a]">{row.us}</td>
-                <td class="px-4 py-3.5 text-[12px] text-[#8a8279]">{row.plated}</td>
-                <td class="px-4 py-3.5 text-[12px] text-[#8a8279]">{row.silver}</td>
+                <th scope="row" class="px-4 py-3.5 text-[13px] font-semibold text-[#121212]">{row.attribute}</th>
+                <td class="px-4 py-3.5 text-[13px] font-semibold text-[#18603e]">{row.us}</td>
+                <td class="px-4 py-3.5 text-[13px] text-[#666666]">{row.plated}</td>
+                <td class="px-4 py-3.5 text-[13px] text-[#666666]">{row.silver}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <p class="mt-4 max-w-2xl text-[11px] leading-relaxed text-[#8a8279]">
-        No finish is immortal. Heavy chemical scrubbing, abrasive pastes and industrial chlorine can dull any coating — which is why our care guide exists. For normal wear, the PVD shell holds its colour.
+      <p class="mt-4 max-w-2xl text-[12px] leading-relaxed text-[#555555]">
+        No finish is immortal. Heavy chemical scrubbing, abrasive pastes, and industrial chlorine can dull any coating, which is why our care guide exists. For normal daily wear, the PVD shell holds its colour.
       </p>
     </section>
 
     <!-- CTA -->
-    <section class="border-t border-[#e5ded3] bg-[#f4efe7]" aria-labelledby="materials-cta-title">
-      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:px-10">
+    <section class="border-t border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="materials-cta-title">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-10">
         <div class="lg:col-span-7">
-          <p class="eyebrow text-[#8d3f3d]">Now you know</p>
-          <h2 id="materials-cta-title" class="font-display mt-2 text-[2.1rem] leading-[1.02] sm:text-[3rem]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Ready for Daily Wear</p>
+          <h2 id="materials-cta-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[40px]">
             Wear it in the shower.<br class="hidden sm:block" /> We mean it.
           </h2>
-          <p class="mt-3 max-w-md text-[13px] leading-relaxed text-[#5f5851]">
-            Start with a bestseller, or build a three-piece stack and save 15% automatically.
+          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
+            Start with a best seller, or add any 2+ pieces and save 15% automatically in your bag.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href="/shop" class="inline-flex items-center justify-center gap-2 bg-[#14110f] px-7 py-4 text-[10px] uppercase tracking-[0.16em] text-[#f6f1e8] transition-colors hover:bg-[#8d3f3d]">
-            Shop all pieces <span aria-hidden="true">→</span>
+          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+            Shop All Pieces
           </a>
-          <a href="/stack-builder" class="inline-flex items-center justify-center gap-2 border border-[#14110f] px-7 py-4 text-[10px] uppercase tracking-[0.16em] text-[#14110f] transition-colors hover:bg-[#fbf9f5]">
-            Build a stack
+          <a href="/stack-builder" class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+            Build a Stack
           </a>
         </div>
       </div>

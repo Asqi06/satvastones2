@@ -92,11 +92,11 @@ const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080
       Skip to main content
     </a>
 
-    <!-- Announcement Bar (kept on interior pages; the homepage hero owns the first screen) -->
-    {!isHome && <AnnouncementBar />}
+    <!-- Missoma Double Top Bar (shown on all public storefront routes including homepage) -->
+    {!isSensitiveRoute && <AnnouncementBar />}
 
-    <!-- Navigation Header (transparent overlay on the homepage, solid elsewhere) -->
-    <Header overlay={isHome} />
+    <!-- Solid White Sticky Header (Missoma-exact) -->
+    <Header />
 
     <!-- Main Content Slot (with mobile dock clearance) -->
     <main id="main-content" class="flex-1" tabindex="-1">
@@ -121,8 +121,8 @@ const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080
     <CookieConsentManager client:idle />
     {!isSensitiveRoute && <WelcomeOfferPopup client:idle />}
 
-    <!-- Motion layer -->
-    <SmoothScroll />
+    <!-- Motion layer (excluded on /admin & /checkout so forms, tables, and modals use 100% native scrolling) -->
+    {!isSensitiveRoute && <SmoothScroll />}
     <ScrollReveal />
     <script>
       import '../scripts/catalog-cards';

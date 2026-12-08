@@ -1,103 +1,65 @@
 ---
-// AnnouncementBar.astro - High-Jewellery Atelier Marquee Ticker with Dynamic Admin Sync
-const defaultMarqueeItems = [
-  'ATELIER PRIVILEGE EVENT — UPTO 60% OFF CURATED SUITES',
-  'COMPLIMENTARY EXPRESS AIR DELIVERY ON ORDERS ABOVE ₹499',
-  'HAND-INSPECTED & DISPATCHED FROM OUR VAPI ATELIER IN 24–48 HOURS',
-  '100% WATERPROOF & SWEAT-RESISTANT · 18K VACUUM GOLD PVD',
-  'USE CODE FIRSTBUY FOR ₹200 OFF ABOVE ₹2,499',
-  'CERTIFIED 316L SURGICAL GRADE STEEL · NICKEL-FREE & HYPOALLERGENIC'
-];
+// AnnouncementBar.astro — Exact Missoma double top utility stack:
+// Row 1: Crisp white free-delivery strip (dismissible)
+// Row 2: Deep burgundy (#4a090c) bold promo bar
 ---
 
-<div class="bg-[#171513] text-[#faf6f0] py-2 overflow-hidden border-b border-[#2a2624] text-[11px] font-medium tracking-[0.14em] uppercase select-none relative z-50">
-  <div id="announcement-marquee-track" class="animate-marquee whitespace-nowrap flex items-center gap-10">
-    <div id="announcement-items-loop-1" class="flex items-center gap-10">
-      {defaultMarqueeItems.map((item) => (
-        <span class="inline-flex items-center gap-3.5">
-          <span class="text-[#c5a059] text-[9px] select-none">✦</span>
-          <span class="text-white/90 font-medium">{item}</span>
-        </span>
-      ))}
-    </div>
-    <div id="announcement-items-loop-2" class="flex items-center gap-10">
-      {defaultMarqueeItems.map((item) => (
-        <span class="inline-flex items-center gap-3.5">
-          <span class="text-[#c5a059] text-[9px] select-none">✦</span>
-          <span class="text-white/90 font-medium">{item}</span>
-        </span>
-      ))}
-    </div>
+<div class="relative z-50 w-full" role="region" aria-label="Store announcements">
+  <!-- Row 1: White Free Delivery Bar -->
+  <div id="top-shipping-strip" class="flex h-8 items-center justify-center border-b border-[#ececec] bg-white px-9 text-center text-[#121212]">
+    <p class="truncate text-[10.5px] font-bold uppercase tracking-[0.06em]">
+      FREE EXPRESS DELIVERY ON ORDERS OVER ₹499
+    </p>
+    <button
+      id="dismiss-shipping-strip"
+      type="button"
+      aria-label="Dismiss shipping announcement"
+      class="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center text-[#121212]/70 transition-opacity hover:opacity-100"
+    >
+      <svg class="h-3.5 w-3.5 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Row 2: Deep Burgundy Promo Bar (#4a090c — Missoma signature) -->
+  <div class="flex h-8 items-center justify-center bg-[#4a090c] px-4 text-center text-white">
+    <p id="announcement-active-msg" class="truncate text-[10.5px] font-bold uppercase tracking-[0.06em] transition-opacity duration-300">
+      SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES
+    </p>
   </div>
 </div>
 
 <script>
-  function updateTickerFromSettings(announcementText: string) {
-    if (!announcementText || typeof announcementText !== 'string') return;
-    const trimmed = announcementText.trim();
-    if (!trimmed) return;
-
-    // Split text by common separators (· or • or | or --) or keep as single headline
-    let items = trimmed
-      .split(/[\·\•\|\—\–]+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    if (items.length === 0) items = [trimmed];
-
-    const generateHtml = (list: string[]) =>
-      list
-        .map(
-          (item) => `
-          <span class="inline-flex items-center gap-3.5">
-            <span class="text-[#c5a059] text-[9px] select-none">✦</span>
-            <span class="text-white/90 font-medium">${item}</span>
-          </span>
-        `
-        )
-        .join('');
-
-    const loop1 = document.getElementById('announcement-items-loop-1');
-    const loop2 = document.getElementById('announcement-items-loop-2');
-
-    if (loop1) loop1.innerHTML = generateHtml(items);
-    if (loop2) loop2.innerHTML = generateHtml(items);
-  }
-
-  function initAnnouncementTicker() {
-    // 1. Check local storage settings first for instantaneous render
+  const shippingStrip = document.getElementById('top-shipping-strip');
+  const dismissBtn = document.getElementById('dismiss-shipping-strip');
+  try {
+    if (sessionStorage.getItem('satva_hide_top_strip') === '1' && shippingStrip) {
+      shippingStrip.style.display = 'none';
+    }
+  } catch {}
+  dismissBtn?.addEventListener('click', () => {
+    if (shippingStrip) shippingStrip.style.display = 'none';
     try {
-      const stored = localStorage.getItem('satvastones_site_settings');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed.announcementText) {
-          updateTickerFromSettings(parsed.announcementText);
-        }
-      }
-    } catch (_) {}
+      sessionStorage.setItem('satva_hide_top_strip', '1');
+    } catch {}
+  });
 
-    // 2. Fetch live settings from Cloudflare D1
-    fetch('/api/settings')
-      .then((r) => r.json())
-      .then((data) => {
-        if (data?.success && data?.settings?.announcementText) {
-          updateTickerFromSettings(data.settings.announcementText);
-        }
-      })
-      .catch(() => {});
-
-    // 3. Listen for immediate admin updates in real-time
-    window.addEventListener('satvastones:settings_updated', ((e: CustomEvent) => {
-      if (e?.detail?.announcementText) {
-        updateTickerFromSettings(e.detail.announcementText);
-      }
-    }) as EventListener);
+  const promos = [
+    'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES',
+    'THE ₹599 MYSTERY JEWELLERY JAR · FREE DELIVERY',
+    'WATERPROOF RINGS FROM ₹99 · CASH ON DELIVERY'
+  ];
+  let idx = 0;
+  const msgEl = document.getElementById('announcement-active-msg');
+  if (msgEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setInterval(() => {
+      idx = (idx + 1) % promos.length;
+      msgEl.style.opacity = '0';
+      window.setTimeout(() => {
+        msgEl.textContent = promos[idx];
+        msgEl.style.opacity = '1';
+      }, 180);
+    }, 5200);
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAnnouncementTicker);
-  } else {
-    initAnnouncementTicker();
-  }
-  document.addEventListener('astro:page-load', initAnnouncementTicker);
 </script>
