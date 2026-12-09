@@ -37,7 +37,7 @@ const canonicalUrl =
 const {
   title = 'Satvastones: Waterproof Anti-Tarnish 18K Gold Jewellery India',
   description = 'Shop waterproof anti-tarnish 18K gold plated jewellery for women in India from ₹99. 316L steel rings, necklaces, bracelets & earrings. Free delivery over ₹499.',
-  ogImage = 'https://www.satvastones.in/satvastones-logo-clean.png',
+  ogImage = 'https://www.satvastones.in/images/promo/home-most-gifted.jpg',
   type = 'website',
   schema,
   breadcrumbs,
@@ -46,6 +46,7 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://www.satvastones.in';
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 
 // Enhanced Google, AEO & GEO Organization / JewelryStore Entity Graph
 const organizationSchema = {
@@ -251,7 +252,7 @@ const websiteSchema = {
   }
 };
 
-// WebPage Schema with SpeakableSpecification for AEO (Google AI Overviews, Featured Snippets & Voice Search)
+// WebPage Schema with PrimaryImageOfPage & SpeakableSpecification for Google SERP thumbnails & AEO
 const webPageSchema = !noindex ? {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -262,6 +263,17 @@ const webPageSchema = !noindex ? {
   'inLanguage': 'en-IN',
   'isPartOf': { '@id': `${siteUrl}/#website` },
   'about': { '@id': `${siteUrl}/#store` },
+  'primaryImageOfPage': {
+    '@type': 'ImageObject',
+    '@id': `${canonicalUrl}#primaryimage`,
+    'url': resolvedOgImage,
+    'contentUrl': resolvedOgImage,
+    'width': 900,
+    'height': 900,
+    'caption': title
+  },
+  'thumbnailUrl': resolvedOgImage,
+  'image': resolvedOgImage,
   'speakable': {
     '@type': 'SpeakableSpecification',
     'cssSelector': ['h1', '[data-speakable]']
@@ -311,12 +323,14 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta name="geo.position" content="20.3721;72.9106" />
 <meta name="ICBM" content="20.3721, 72.9106" />
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph / Facebook / Google SERP Thumbnail -->
+<meta name="thumbnail" content={resolvedOgImage} />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={ogImage} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:secure_url" content={resolvedOgImage} />
 <meta property="og:image:alt" content={title} />
 <meta property="og:site_name" content="Satvastones" />
 <meta property="og:locale" content="en_IN" />
@@ -326,7 +340,7 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta property="twitter:url" content={canonicalUrl} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImage} />
+<meta property="twitter:image" content={resolvedOgImage} />
 <meta property="twitter:image:alt" content={title} />
 
 <!-- Zero-Render-Blocking Google Fonts (Playfair Display editorial serif + DM Sans clean grotesque) -->

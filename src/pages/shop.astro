@@ -64,7 +64,7 @@ const staticSignature = PRODUCTS.map((p) => `${p.id}:${p.pricePaise}`).join('|')
 const totalPieces = PRODUCTS.length;
 ---
 
-<BaseLayout title={title} description={description} schema={[collectionPageSchema, itemListSchema, shopFaqSchema]} breadcrumbs={breadcrumbs}>
+<BaseLayout title={title} description={description} ogImage="/images/promo/home-most-gifted.jpg" schema={[collectionPageSchema, itemListSchema, shopFaqSchema]} breadcrumbs={breadcrumbs}>
   <div class="bg-white text-[#121212]">
     <!-- Missoma-style compact mobile-first PLP header -->
     <header class="mx-auto max-w-[1440px] px-4 pb-5 pt-4 sm:px-6 sm:pb-8 sm:pt-6 lg:px-10">

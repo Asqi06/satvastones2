@@ -167,20 +167,27 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
   const color = inferGmcColor(source);
   const isSilver = color.toLowerCase().startsWith('silver');
   const designLower = design.toLowerCase();
+  const hasSteel = /\b(304|316l|stainless\s*steel)\b/i.test(designLower);
+  const hasGoldPlated = /\b(18k|gold\s*plated|pvd)\b/i.test(designLower);
+  const hasAntiTarnish = /\b(anti[- ]?tarnish|waterproof)\b/i.test(designLower);
 
   const materialToken = isSilver
-    ? /\b316l|stainless steel\b/i.test(designLower)
-      ? ''
-      : '316L Stainless Steel'
-    : /\b18k\b/i.test(designLower)
-      ? /\b316l|stainless steel\b/i.test(designLower)
-        ? ''
-        : '316L Stainless Steel'
-      : '18K Gold Plated 316L Stainless Steel';
+    ? hasSteel
+      ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
+      : 'Waterproof 316L Stainless Steel'
+    : hasSteel
+      ? hasGoldPlated
+        ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
+        : hasAntiTarnish ? '18K Gold Plated' : 'Waterproof Anti-Tarnish'
+      : hasGoldPlated
+        ? '316L Stainless Steel'
+        : '18K Gold Plated Waterproof Steel';
 
   const catLower = String(source.category || '').toLowerCase();
   const sizeOrPatternToken =
-    catLower === 'rings' && /\badjustable|open\b/i.test(`${design} ${source.headline || ''} ${source.description || ''}`) && !designLower.includes('adjustable')
+    catLower === 'rings' &&
+    /\badjustable|open\b/i.test(`${design} ${source.headline || ''} ${source.description || ''}`) &&
+    !/\badjustable|free\s*size\b/i.test(designLower)
       ? 'Adjustable Free Size'
       : '';
 
@@ -198,13 +205,14 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
     sizeOrPatternToken
   ].filter(Boolean);
 
-  let combined = parts.join(' ').replace(/\s+/g, ' ').trim();
-  if (combined.length > 150) {
-    const sliced = combined.slice(0, 150);
-    const cut = sliced.lastIndexOf(' ');
-    combined = (cut > 90 ? sliced.slice(0, cut) : sliced).replace(/[,-\s]+$/, '').trim();
+  // Clean word-boundary cap (<= 115 chars) so Google Shopping never truncates mid-word
+  let joined = parts.join(' ').replace(/\s{2,}/g, ' ').trim();
+  if (joined.length > 115) {
+    const cut = joined.slice(0, 115);
+    const lastSpace = cut.lastIndexOf(' ');
+    joined = (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).replace(/[,\s-]+$/, '').trim();
   }
-  return combined;
+  return joined;
 }
 
 export function validateMerchantTitle(title: string): {

@@ -115,7 +115,11 @@ export function inferProductGender(p: FeedProduct): GmcGender {
 
 export function buildMerchantFeedTitle(p: FeedProduct): string {
   const customTitle = sanitizeMerchantText(p.merchantTitle || '');
-  if (customTitle.length >= 20) {
+  const hasStaleDuplication =
+    (/\b304\b/i.test(customTitle) && /\b316l\b/i.test(customTitle)) ||
+    /\bstainless steel\b.*\bstainless steel\b/i.test(customTitle) ||
+    /\badjustable free$/i.test(customTitle);
+  if (customTitle.length >= 20 && !hasStaleDuplication) {
     return customTitle.slice(0, 150).trim();
   }
   return buildOptimizedMerchantTitle(p);
@@ -246,9 +250,39 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   const latestProductMod = productDates.length ? productDates[productDates.length - 1] : null;
   const latestBlogMod = blogDates.length ? blogDates[blogDates.length - 1] : null;
 
-  const staticPages: Array<{ path: string; changefreq: string; priority: string; lastmod?: string | null }> = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod },
-    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod },
+  const collectionImageMap: Record<string, { url: string; title: string }> = {
+    'anti-tarnish-jewellery': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India' },
+    'rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Gold & Silver Rings for Women From ₹99' },
+    'rings-under-100': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Waterproof Rings Under ₹100 (₹99 Steel)' },
+    'adjustable-rings-for-women': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Adjustable Gold & Silver Rings for Women' },
+    'signet-and-statement-rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Gold Signet, Snake & Stackable Rings' },
+    'silver-rings-for-girls': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Waterproof Silver Rings for Girls' },
+    'anti-tarnish-minimal-rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Minimal Everyday Rings From ₹99' },
+    'earrings': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Nickel-Free Daily Wear Earrings India' },
+    'earrings-under-200': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Earrings for Women Under ₹200' },
+    'bracelets': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Gold Bracelets & Daisy Cuffs India' },
+    'bracelets-for-women-under-300': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Gold Bracelets & Cuffs Under ₹300' },
+    'bangles': { url: `${SITE_URL}/images/promo/home-stack-studio.jpg`, title: 'Satvastones Gold Plated Bangles & Hinged Cuffs' },
+    'necklaces': { url: `${SITE_URL}/images/promo/home-necklaces.jpg`, title: 'Satvastones Dainty Gold Necklaces & Pendants' },
+    'korean-jewellery': { url: `${SITE_URL}/images/promo/home-korean-edit.jpg`, title: 'Satvastones Korean Rings & Aesthetic Earrings India' },
+    'mystery-jewellery-jar': { url: `${SITE_URL}/images/promo/home-mystery-jar.jpg`, title: 'Satvastones Mystery Jewellery Jar & Gift Box ₹599 India' },
+    'gifts-for-girlfriend-under-500': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Jewellery Gifts for Girlfriend & Best Friend Under ₹500' },
+    'floral-and-heart-jewellery': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Heart, Floral & Butterfly Jewellery' },
+    'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Waterproof Jewellery Under ₹250' },
+    'daily-wear-anti-tarnish-jewellery': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Daily Wear Waterproof Jewellery India' },
+    'bestsellers': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Bestselling Rings, Earrings & Mystery Jar' },
+    'new-arrivals': { url: `${SITE_URL}/images/promo/hero-poster.jpg`, title: 'Satvastones New Jewellery Drops From ₹99' }
+  };
+
+  const staticPages: Array<{
+    path: string;
+    changefreq: string;
+    priority: string;
+    lastmod?: string | null;
+    image?: { url: string; title: string };
+  }> = [
+    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/promo/hero-poster.jpg`, title: 'Satvastones Waterproof Rings ₹99, Earrings & Mystery Jar' } },
+    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Shop Satvastones Gold & Silver Everyday Jewellery' } },
     { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
     { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
     { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
@@ -308,7 +342,8 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
         path: `/collections/${col.slug}`,
         changefreq: 'daily',
         priority: col.priority,
-        lastmod: colDates.length ? colDates[colDates.length - 1] : latestProductMod
+        lastmod: colDates.length ? colDates[colDates.length - 1] : latestProductMod,
+        image: collectionImageMap[col.slug]
       });
     }
   }
@@ -317,12 +352,19 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
 
   for (const page of staticPages) {
     const lastmodTag = page.lastmod ? `    <lastmod>${page.lastmod}</lastmod>\n` : '';
+    const imgTag = page.image
+      ? `    <image:image>\n` +
+        `      <image:loc>${escapeXml(page.image.url)}</image:loc>\n` +
+        `      <image:title>${escapeXml(page.image.title)}</image:title>\n` +
+        `    </image:image>\n`
+      : '';
     entries.push(
       `  <url>\n` +
         `    <loc>${SITE_URL}${page.path}</loc>\n` +
         lastmodTag +
         `    <changefreq>${page.changefreq}</changefreq>\n` +
         `    <priority>${page.priority}</priority>\n` +
+        imgTag +
         `  </url>`
     );
   }

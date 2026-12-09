@@ -81,7 +81,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v15';
+const EDGE_CACHE_VERSION = 'v17';
 
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
   const u = new URL(requestUrl);
@@ -2207,7 +2207,7 @@ export default {
                   }
                 );
               }
-            } else if (colSlug && categoryImageMap[colSlug]) {
+            } else if (colSlug && categoryImageMap[colSlug] && !html.includes('/images/promo/')) {
               const rawHeroUrl = categoryImageMap[colSlug];
               const safeHeroImg = escapeHtml(optimizeSsrImage(rawHeroUrl, 900));
               html = html.replace(
