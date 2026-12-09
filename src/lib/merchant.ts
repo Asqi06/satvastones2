@@ -157,6 +157,7 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
     .replace(/\bJewellery\b/g, 'Jewelry')
     .replace(/\bjewellery\b/g, 'jewelry')
     .replace(new RegExp(`^${brand}\\s+`, 'i'), '')
+    .replace(/^(?:women['’]?s|women|men['’]?s|men|unisex|girls['’]?|girls)\s+/i, '')
     .replace(/\s*\([^)]*(steel|nickel-free|anti-tarnish|316l)[^)]*\)/gi, '')
     .replace(/\bfor\s+(women|men|girls|couples)\b/gi, '')
     .replace(/[—–|]+/g, ' ')

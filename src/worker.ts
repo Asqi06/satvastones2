@@ -81,7 +81,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v17';
+const EDGE_CACHE_VERSION = 'v18';
 
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
   const u = new URL(requestUrl);
