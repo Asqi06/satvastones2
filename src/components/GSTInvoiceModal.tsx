@@ -33,7 +33,14 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
   if (!isOpen || !activeOrder) return null;
 
   const invoiceNumber = `INV-${activeOrder.orderNumber.replace('SAT-', '')}`;
-  const invoiceDate = new Date(activeOrder.createdAt || Date.now()).toLocaleDateString('en-IN', {
+  const rawCreatedAt = String(activeOrder.createdAt || '');
+  const normalizedCreatedAt = rawCreatedAt
+    ? rawCreatedAt.includes('T')
+      ? rawCreatedAt
+      : `${rawCreatedAt.replace(' ', 'T')}Z`
+    : '';
+  const invoiceDate = new Date(normalizedCreatedAt || Date.now()).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     day: '2-digit',
     month: 'short',
     year: 'numeric'
@@ -45,13 +52,17 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
   const cgstAmount = isInterstate ? 0 : Math.round(gstAmount / 2);
   const sgstAmount = isInterstate ? 0 : gstAmount - cgstAmount;
   const igstAmount = isInterstate ? gstAmount : 0;
+  const giftPackagingPaise = activeOrder.giftPackagingPaise || (activeOrder.giftPackaging ? 2500 : 0);
 
   const formatINR = (paise: number) => {
+    const roundedPaise = Math.round(Number(paise) || 0);
+    const hasPaise = roundedPaise % 100 !== 0;
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
-      maximumFractionDigits: 0
-    }).format(Math.round(paise / 100));
+      minimumFractionDigits: hasPaise ? 2 : 0,
+      maximumFractionDigits: hasPaise ? 2 : 0
+    }).format(roundedPaise / 100);
   };
 
   return (
@@ -173,7 +184,7 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
                     <td className="p-2.5 text-gray-500">{idx + 1}</td>
                     <td className="p-2.5 font-medium text-gray-900">
                       {item.name}
-                      <span className="block text-[10px] text-gray-500 font-normal">316L Stainless Steel • 18K Gold PVD</span>
+                      <span className="block text-[10px] text-gray-500 font-normal">Nickel-Free Stainless Steel</span>
                     </td>
                     <td className="p-2.5 text-gray-600">7117</td>
                     <td className="p-2.5 text-center font-bold">{item.quantity}</td>
@@ -233,6 +244,12 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
                   {activeOrder.shippingPaise === 0 ? 'FREE' : formatINR(activeOrder.shippingPaise)}
                 </span>
               </div>
+              {giftPackagingPaise > 0 && (
+                <div className="flex justify-between">
+                  <span>Gift Packaging:</span>
+                  <span>{formatINR(giftPackagingPaise)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-base font-extrabold text-gray-900 pt-2 border-t-2 border-gray-900">
                 <span>Total Amount:</span>
                 <span className="text-[#8d3f3d]">{formatINR(activeOrder.totalPaise)}</span>

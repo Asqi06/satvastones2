@@ -32,6 +32,86 @@ function cleanText(value: unknown, maxLength: number): string {
     .slice(0, maxLength);
 }
 
+const MAX_REVIEW_PHOTO_CHARS = 160000;
+
+function cleanPhotoUrl(value: unknown): string {
+  const raw = String(value ?? '').trim();
+  if (!raw || raw.length > MAX_REVIEW_PHOTO_CHARS) return '';
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(raw)) {
+    return raw;
+  }
+  if (/^https:\/\/[^\s<>"']+$/i.test(raw) && raw.length <= 500) {
+    return raw;
+  }
+  return '';
+}
+
+async function ensureReviewPhotosTable(db: any): Promise<void> {
+  if (!db) return;
+  try {
+    await db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS review_photos (
+          review_id TEXT PRIMARY KEY,
+          photo_url TEXT NOT NULL,
+          created_at INTEGER NOT NULL
+        )`
+      )
+      .run();
+  } catch {
+    /* ignore if schema creation is restricted */
+  }
+}
+
+async function syncProductReviewSummary(db: any, productId: string): Promise<string | null> {
+  if (!db || !productId) return null;
+  try {
+    const agg: any = await db
+      .prepare(
+        `SELECT COUNT(*) AS cnt, AVG(rating) AS avg_rating
+         FROM reviews
+         WHERE product_id = ? AND status = 'APPROVED'`
+      )
+      .bind(productId)
+      .first();
+    const count = Number(agg?.cnt || 0);
+    const avg = count > 0 ? Math.round(Number(agg?.avg_rating || 0) * 10) / 10 : 0;
+
+    const metaRow: any = await db
+      .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
+      .bind(productId)
+      .first();
+    let meta: Record<string, any> = {};
+    if (metaRow?.meta_json) {
+      try {
+        const parsed = JSON.parse(metaRow.meta_json);
+        if (parsed && typeof parsed === 'object') meta = parsed;
+      } catch {
+        meta = {};
+      }
+    }
+    meta.rating = avg;
+    meta.reviewCount = count;
+
+    await db
+      .prepare(
+        `INSERT INTO product_meta (product_id, meta_json, updated_at)
+         VALUES (?, ?, datetime('now'))
+         ON CONFLICT(product_id) DO UPDATE SET meta_json = excluded.meta_json, updated_at = datetime('now')`
+      )
+      .bind(productId, JSON.stringify(meta))
+      .run();
+
+    const prodRow: any = await db
+      .prepare('SELECT slug FROM products WHERE id = ? LIMIT 1')
+      .bind(productId)
+      .first();
+    return prodRow?.slug ? String(prodRow.slug) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: corsHeaders });
 }
@@ -48,18 +128,23 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
+    await ensureReviewPhotosTable(db);
     let result;
     if (productId) {
       result = await db.prepare(`
-        SELECT * FROM reviews 
-        WHERE (product_id = ? OR product_id = '') AND status = 'APPROVED'
-        ORDER BY created_at DESC
+        SELECT r.*, rp.photo_url AS photo_url
+        FROM reviews r
+        LEFT JOIN review_photos rp ON r.id = rp.review_id
+        WHERE (r.product_id = ? OR r.product_id = '') AND r.status = 'APPROVED'
+        ORDER BY r.created_at DESC
       `).bind(productId).all();
     } else {
       result = await db.prepare(`
-        SELECT * FROM reviews 
-        WHERE status = 'APPROVED'
-        ORDER BY created_at DESC
+        SELECT r.*, rp.photo_url AS photo_url
+        FROM reviews r
+        LEFT JOIN review_photos rp ON r.id = rp.review_id
+        WHERE r.status = 'APPROVED'
+        ORDER BY r.created_at DESC
       `).all();
     }
 
@@ -73,6 +158,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       rating: Number(r.rating),
       title: r.title,
       content: r.content,
+      photoUrl: r.photo_url ? String(r.photo_url) : undefined,
       verifiedBuyer: Boolean(r.verified_buyer),
       createdAt: Number(r.created_at),
       date: new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(Number(r.created_at)))
@@ -101,7 +187,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   }
 
   try {
-    const body = await readJsonBody<Record<string, any>>(request, 64 * 1024);
+    const body = await readJsonBody<Record<string, any>>(request, 256 * 1024);
     const isAdmin = await verifyAdminAuth(request, env);
 
     // Anonymous submissions are unverified reviews. Only an authenticated admin
@@ -149,6 +235,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const verifiedBuyer = isAdmin && body.verifiedBuyer === true ? 1 : 0;
     const createdAt = Date.now();
     const status = 'APPROVED';
+    const photoUrl = cleanPhotoUrl(body.photoUrl);
 
     await db.prepare(`
       INSERT INTO reviews (
@@ -166,10 +253,27 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       rating, title, content, verifiedBuyer, createdAt, status
     ).run();
 
-    return new Response(JSON.stringify({ success: true, message: 'Review successfully recorded.', id }), {
-      status: 200,
-      headers: corsHeaders
-    });
+    if (photoUrl) {
+      await ensureReviewPhotosTable(db);
+      await db
+        .prepare(
+          `INSERT INTO review_photos (review_id, photo_url, created_at)
+           VALUES (?, ?, ?)
+           ON CONFLICT(review_id) DO UPDATE SET photo_url = excluded.photo_url`
+        )
+        .bind(id, photoUrl, createdAt)
+        .run();
+    }
+
+    const productSlug = await syncProductReviewSummary(db, productId);
+
+    return new Response(
+      JSON.stringify({ success: true, message: 'Review successfully recorded.', id, productSlug }),
+      {
+        status: 200,
+        headers: corsHeaders
+      }
+    );
   } catch (err: any) {
     const tooLarge = String(err?.message || '').includes('Payload too large');
     return new Response(JSON.stringify({ success: false, error: tooLarge ? 'Review is too long.' : 'Review could not be saved.' }), {
@@ -209,8 +313,17 @@ export async function onRequestDelete(context: { request: Request; env: Env }) {
       });
     }
 
+    const existing: any = await db.prepare('SELECT product_id FROM reviews WHERE id = ? LIMIT 1').bind(id).first();
     await db.prepare('DELETE FROM reviews WHERE id = ?').bind(id).run();
-    return new Response(JSON.stringify({ success: true, message: 'Review deleted.' }), {
+    try {
+      await db.prepare('DELETE FROM review_photos WHERE review_id = ?').bind(id).run();
+    } catch {
+      /* optional table */
+    }
+    const productSlug = existing?.product_id
+      ? await syncProductReviewSummary(db, String(existing.product_id))
+      : null;
+    return new Response(JSON.stringify({ success: true, message: 'Review deleted.', productSlug }), {
       status: 200,
       headers: corsHeaders
     });

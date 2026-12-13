@@ -1,0 +1,738 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Creator Partner Portal | Track Earnings & Code | Satvastones"
+  description="Log in with your creator coupon code and PIN to view follower orders, transparent 20% net profit earnings, and payout history at Satvastones."
+>
+  <PageIntro
+    eyebrow="Creator Partner Program"
+    title="Creator Tracking Portal"
+    lede="Share your coupon code for 10% OFF on 2+ pieces and track your 20% profit share transparently."
+    crumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Creator Portal', url: '/creator' }
+    ]}
+  />
+
+  <section class="bg-white pb-16 pt-8 md:pb-24 md:pt-12">
+    <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
+      <!-- Loading Check State -->
+      <div id="creator-loading-state" class="mx-auto max-w-[460px] rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-8 text-center">
+        <p class="text-[13px] font-medium text-[#555555]">Checking your creator session...</p>
+      </div>
+
+      <!-- Sign-In View -->
+      <div id="creator-login-view" class="mx-auto hidden max-w-[460px]">
+        <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-8">
+          <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#666666]">Partner Sign In</p>
+          <h2 class="mt-2 font-display text-[1.75rem] leading-tight text-[#121212]">Open your earnings ledger</h2>
+          <p class="mt-2 text-[13px] leading-relaxed text-[#555555]">
+            Enter the unique creator coupon code and PIN shared with you by Satvastones.
+          </p>
+
+          <form id="creator-login-form" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="creator-code-input" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#121212]">
+                Creator Coupon Code
+              </label>
+              <input
+                id="creator-code-input"
+                name="code"
+                type="text"
+                required
+                autocomplete="username"
+                autocapitalize="characters"
+                placeholder="e.g. PRIYA10"
+                class="h-11 w-full rounded-lg border border-[#d6d0c7] bg-white px-3.5 font-mono text-[14px] uppercase tracking-[0.06em] text-[#121212] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-[#767676] focus:border-[#121212] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <div class="mb-1.5 flex items-center justify-between">
+                <label for="creator-pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#121212]">
+                  Access PIN
+                </label>
+                <button
+                  id="creator-pin-toggle"
+                  type="button"
+                  aria-pressed="false"
+                  class="min-h-[32px] px-2 text-[11px] font-medium text-[#555555] underline underline-offset-2 hover:text-[#121212]"
+                >
+                  Show PIN
+                </button>
+              </div>
+              <input
+                id="creator-pin-input"
+                name="pin"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Enter your PIN"
+                class="h-11 w-full rounded-lg border border-[#d6d0c7] bg-white px-3.5 text-[14px] tracking-[0.08em] text-[#121212] placeholder:tracking-normal placeholder:text-[#767676] focus:border-[#121212] focus:outline-none"
+              />
+            </div>
+
+            <div
+              id="creator-login-error"
+              role="alert"
+              class="hidden rounded-lg border border-[#e7c4c4] bg-[#fdf2f2] px-3.5 py-2.5 text-[12.5px] font-medium text-[#8b1a1a]"
+            ></div>
+
+            <button
+              id="creator-login-btn"
+              type="submit"
+              class="flex h-12 w-full items-center justify-center rounded-lg bg-[#121212] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2b2b2b] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              View Earnings Dashboard
+            </button>
+          </form>
+
+          <div class="mt-6 border-t border-[#e5dfd6] pt-4 text-[12.5px] leading-relaxed text-[#555555]">
+            Need your creator code or forgot your PIN?
+            <a
+              href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20would%20like%20help%20with%20my%20Creator%20Partner%20code%20or%20PIN."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ml-1 font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]"
+            >
+              Message Satvastones on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated Creator Dashboard View -->
+      <div id="creator-dashboard-view" class="hidden space-y-6">
+        <!-- Profile Header Card -->
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6 md:flex-row md:items-center">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#18603e]">
+                Active Partner
+              </span>
+              <span id="dash-offer-pill" class="rounded-full border border-[#ded8cf] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#3a3a3a]">
+                10% OFF on 2+ pcs · 20% profit share
+              </span>
+            </div>
+            <h2 id="dash-creator-name" class="mt-2 font-display text-[1.75rem] leading-tight text-[#121212] sm:text-[2rem]">
+              Creator Partner
+            </h2>
+            <p id="dash-creator-meta" class="mt-1 text-[13px] text-[#555555]"></p>
+          </div>
+
+          <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+            <button
+              id="dash-refresh-btn"
+              type="button"
+              class="inline-flex h-11 items-center justify-center rounded-lg border border-[#d6d0c7] bg-white px-4 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+            >
+              Refresh Data
+            </button>
+            <button
+              id="dash-logout-btn"
+              type="button"
+              class="inline-flex h-11 items-center justify-center rounded-lg border border-[#d6d0c7] bg-white px-4 text-[12px] font-medium text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Share Kit -->
+        <div class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-6">
+          <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div class="min-w-0 max-w-[540px]">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Your Share Kit</p>
+              <h3 class="mt-1 font-display text-[1.35rem] text-[#121212]">Share with friends, family & followers</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-[#555555]">
+                Opening your link automatically saves your code for followers. Their 10% discount activates when they have at least <span id="share-min-pieces">2</span> pieces in their bag.
+              </p>
+            </div>
+
+            <div class="grid w-full min-w-0 gap-3 sm:grid-cols-3 lg:w-auto lg:min-w-[560px]">
+              <div class="min-w-0 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3">
+                <p class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#666666]">Coupon Code</p>
+                <div class="mt-1 flex min-w-0 items-center justify-between gap-2">
+                  <span id="share-code-display" class="min-w-0 flex-1 truncate font-mono text-[15px] font-semibold text-[#121212]">CODE</span>
+                  <button
+                    id="copy-code-btn"
+                    type="button"
+                    class="min-h-[36px] shrink-0 rounded border border-[#121212] bg-white px-2.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="min-w-0 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 sm:col-span-2">
+                <p class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#666666]">Auto-Apply Shopping Link</p>
+                <div class="mt-1.5 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <span id="share-link-display" class="block min-w-0 flex-1 truncate font-mono text-[12px] text-[#3a3a3a]">
+                    https://www.satvastones.in/?creator=CODE
+                  </span>
+                  <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+                    <button
+                      id="copy-link-btn"
+                      type="button"
+                      class="min-h-[36px] rounded bg-[#121212] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+                    >
+                      Copy Link
+                    </button>
+                    <button
+                      id="copy-caption-btn"
+                      type="button"
+                      class="min-h-[36px] rounded border border-[#d6d0c7] bg-white px-2.5 text-[11px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                    >
+                      Copy Caption
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-[#cfe3d6] bg-[#f0f7f2] p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#18603e]">Confirmed Earnings</p>
+            <p id="kpi-confirmed" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
+            <p id="kpi-confirmed-sub" class="mt-2 text-[12px] text-[#3a5a49]">Paid online or delivered orders</p>
+          </div>
+
+          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Pending Delivery / COD</p>
+            <p id="kpi-pending" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
+            <p class="mt-2 text-[12px] text-[#555555]">Confirms once COD order is delivered</p>
+          </div>
+
+          <div class="rounded-xl border border-[#e6e6e6] bg-white p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Payout Summary</p>
+            <p id="kpi-balance-due" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
+            <p id="kpi-paid-sub" class="mt-2 text-[12px] text-[#555555]">Balance due · ₹0 paid out</p>
+          </div>
+
+          <div class="rounded-xl border border-[#e6e6e6] bg-white p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Attributed Sales</p>
+            <p id="kpi-sales" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
+            <p id="kpi-orders-sub" class="mt-2 text-[12px] text-[#555555]">0 orders · 0 pieces</p>
+          </div>
+        </div>
+
+        <!-- Transparent Profit Calculation Explanation -->
+        <div
+          id="profit-transparency-banner"
+          role="note"
+          class="rounded-xl border border-[#e6dfd5] bg-[#faf7f4] px-5 py-4 text-[13px] leading-relaxed text-[#3a3a3a]"
+        >
+          <span class="font-semibold text-[#121212]">How your share is calculated:</span>
+          <span id="profit-formula-text" class="ml-1">
+            You earn 20% of order profit (Net Jewellery Subtotal after follower discount minus product cost, excluding shipping). Orders without recorded wholesale cost use our 50% estimated margin and are clearly labelled "Approx.".
+          </span>
+        </div>
+
+        <!-- Ledger Error Banner -->
+        <div
+          id="dash-error-banner"
+          role="alert"
+          class="hidden items-center justify-between gap-3 rounded-xl border border-[#e7c4c4] bg-[#fdf2f2] px-4 py-3 text-[13px] text-[#8b1a1a]"
+        >
+          <span id="dash-error-text">Unable to refresh ledger.</span>
+          <button
+            id="dash-retry-btn"
+            type="button"
+            class="min-h-[36px] shrink-0 rounded border border-[#8b1a1a] px-3 text-[11px] font-semibold uppercase tracking-[0.08em]"
+          >
+            Retry
+          </button>
+        </div>
+
+        <!-- Order Breakdown Section -->
+        <div class="rounded-xl border border-[#e6e6e6] bg-white">
+          <div class="flex flex-col gap-3 border-b border-[#e6e6e6] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-display text-[1.4rem] text-[#121212]">Order Earnings Ledger</h3>
+              <p class="mt-0.5 text-[12.5px] text-[#555555]">
+                Customer personal details stay private. Every qualifying order appears here live.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter creator orders">
+              <button type="button" data-filter="ALL" aria-pressed="true" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#121212] bg-[#121212] px-3 text-[11.5px] font-semibold text-white">
+                All
+              </button>
+              <button type="button" data-filter="CONFIRMED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+                Confirmed
+              </button>
+              <button type="button" data-filter="PENDING" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+                Pending COD
+              </button>
+              <button type="button" data-filter="PAID_OUT" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+                Paid Out
+              </button>
+              <button type="button" data-filter="CANCELLED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+                Cancelled
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="ledger-empty-state" class="hidden px-6 py-12 text-center">
+            <p class="font-display text-[1.35rem] text-[#121212]">No attributed orders yet</p>
+            <p id="ledger-empty-copy" class="mx-auto mt-2 max-w-[420px] text-[13px] leading-relaxed text-[#555555]">
+              Share your link or coupon code above. Once someone orders 2 or more pieces using your code, the order and your 20% profit share appear here automatically.
+            </p>
+          </div>
+
+          <!-- Populated Ledger Area -->
+          <div id="ledger-populated-wrap">
+            <!-- Mobile Card List (< md) -->
+            <div id="ledger-mobile-list" class="divide-y divide-[#eeeeee] md:hidden"></div>
+
+            <!-- Desktop Table (>= md) -->
+            <div id="ledger-desktop-wrap" class="hidden overflow-x-auto md:block">
+              <table class="w-full border-collapse text-left text-[13px]">
+                <thead>
+                  <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[11px] font-semibold uppercase tracking-[0.08em] text-[#555555]">
+                    <th class="px-5 py-3.5">Order Ref</th>
+                    <th class="px-4 py-3.5">Date & City</th>
+                    <th class="px-4 py-3.5 text-right">Pieces</th>
+                    <th class="px-4 py-3.5 text-right">Net Sale</th>
+                    <th class="px-4 py-3.5 text-right">Order Profit</th>
+                    <th class="px-4 py-3.5 text-right">Your Share</th>
+                    <th class="px-5 py-3.5 text-right">Status & Payout</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-table-body" class="divide-y divide-[#eeeeee] text-[#121212]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const TOKEN_KEY = 'satvastones_creator_token';
+
+  const loadingState = document.getElementById('creator-loading-state');
+  const loginView = document.getElementById('creator-login-view');
+  const dashboardView = document.getElementById('creator-dashboard-view');
+
+  const loginForm = document.getElementById('creator-login-form') as HTMLFormElement | null;
+  const codeInput = document.getElementById('creator-code-input') as HTMLInputElement | null;
+  const pinInput = document.getElementById('creator-pin-input') as HTMLInputElement | null;
+  const pinToggle = document.getElementById('creator-pin-toggle');
+  const loginError = document.getElementById('creator-login-error');
+  const loginBtn = document.getElementById('creator-login-btn') as HTMLButtonElement | null;
+
+  const dashErrorBanner = document.getElementById('dash-error-banner');
+  const dashErrorText = document.getElementById('dash-error-text');
+  const dashRetryBtn = document.getElementById('dash-retry-btn');
+
+  let activeFilter = 'ALL';
+  let currentData: any = null;
+
+  function formatINR(paise: number): string {
+    const rupees = Math.round(Number(paise || 0) / 100);
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(rupees);
+  }
+
+  function formatIstDate(iso: string): string {
+    if (!iso) return '-';
+    try {
+      const normalized = iso.includes('T') ? iso : `${iso.replace(' ', 'T')}Z`;
+      return new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }).format(new Date(normalized));
+    } catch {
+      return iso.slice(0, 10);
+    }
+  }
+
+  function escapeText(value: unknown): string {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function setSavedToken(token: string | null) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function getSavedToken(): string {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function showView(mode: 'loading' | 'login' | 'dashboard') {
+    loadingState?.classList.toggle('hidden', mode !== 'loading');
+    loginView?.classList.toggle('hidden', mode !== 'login');
+    dashboardView?.classList.toggle('hidden', mode !== 'dashboard');
+  }
+
+  function renderStatusBadge(order: any): { html: string; label: string } {
+    if (order.earningState === 'CANCELLED') {
+      return {
+        label: 'Cancelled',
+        html: '<span class="inline-block rounded-full border border-[#e7c4c4] bg-[#fdf2f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#8b1a1a]">Cancelled</span>'
+      };
+    }
+    if (String(order.payoutStatus || '').toUpperCase() === 'PAID') {
+      const refHtml = order.payoutReference
+        ? `<span class="mt-1 block font-mono text-[10.5px] text-[#555555]">Ref: ${escapeText(order.payoutReference)}</span>`
+        : '';
+      return {
+        label: 'Paid Out',
+        html: `<span class="inline-block rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#18603e]">Paid Out</span>${refHtml}`
+      };
+    }
+    if (order.earningState === 'CONFIRMED') {
+      return {
+        label: 'Confirmed · Due',
+        html: '<span class="inline-block rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#18603e]">Confirmed · Due</span>'
+      };
+    }
+    return {
+      label: 'Pending COD Delivery',
+      html: '<span class="inline-block rounded-full border border-[#e2d4b8] bg-[#fdf8ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#6e4c14]">Pending COD</span>'
+    };
+  }
+
+  function renderLedger() {
+    if (!currentData) return;
+    const allOrders = Array.isArray(currentData.orders) ? currentData.orders : [];
+    const filtered = allOrders.filter((row: any) => {
+      if (activeFilter === 'CONFIRMED') return row.earningState === 'CONFIRMED';
+      if (activeFilter === 'PENDING') return row.earningState === 'PENDING';
+      if (activeFilter === 'PAID_OUT') return row.earningState === 'CONFIRMED' && String(row.payoutStatus || '').toUpperCase() === 'PAID';
+      if (activeFilter === 'CANCELLED') return row.earningState === 'CANCELLED';
+      return true;
+    });
+
+    const emptyEl = document.getElementById('ledger-empty-state');
+    const populatedWrap = document.getElementById('ledger-populated-wrap');
+    const mobileList = document.getElementById('ledger-mobile-list');
+    const tableBody = document.getElementById('ledger-table-body');
+
+    if (filtered.length === 0) {
+      emptyEl?.classList.remove('hidden');
+      populatedWrap?.classList.add('hidden');
+      if (mobileList) mobileList.innerHTML = '';
+      if (tableBody) tableBody.innerHTML = '';
+      return;
+    }
+
+    emptyEl?.classList.add('hidden');
+    populatedWrap?.classList.remove('hidden');
+
+    if (tableBody) {
+      tableBody.innerHTML = filtered
+        .map((o: any) => {
+          const badge = renderStatusBadge(o);
+          const approxTag = o.isEstimated
+            ? '<span class="ml-1.5 inline-block rounded border border-[#ded8cf] bg-[#faf7f4] px-1.5 py-0.5 text-[10px] font-medium text-[#555555]">Approx.</span>'
+            : '<span class="ml-1.5 inline-block rounded border border-[#cfe3d6] bg-[#f0f7f2] px-1.5 py-0.5 text-[10px] font-medium text-[#18603e]">Exact</span>';
+          return `
+            <tr class="hover:bg-[#faf7f4]/60">
+              <td class="px-5 py-4 font-mono text-[12.5px] font-semibold text-[#121212]">${escapeText(o.maskedOrderNumber)}</td>
+              <td class="px-4 py-4">
+                <div class="text-[12.5px] font-medium text-[#121212]">${escapeText(formatIstDate(o.orderCreatedAt))}</div>
+                <div class="text-[11.5px] text-[#555555]">${escapeText(o.city || 'India')}</div>
+              </td>
+              <td class="px-4 py-4 text-right text-[12.5px]">${Number(o.itemCount || 0)} pcs</td>
+              <td class="px-4 py-4 text-right font-medium">${formatINR(o.netOrderPaise)}</td>
+              <td class="px-4 py-4 text-right text-[#3a3a3a]">
+                ${formatINR(o.estimatedProfitPaise)}${approxTag}
+              </td>
+              <td class="px-4 py-4 text-right text-[14px] font-semibold text-[#18603e]">
+                ${formatINR(o.commissionPaise)}
+                <span class="block text-[10.5px] font-normal text-[#555555]">${Number(o.commissionPercent || 20)}%${o.isEstimated ? ' approx.' : ''}</span>
+              </td>
+              <td class="px-5 py-4 text-right">${badge.html}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    if (mobileList) {
+      mobileList.innerHTML = filtered
+        .map((o: any) => {
+          const badge = renderStatusBadge(o);
+          const approxLabel = o.isEstimated ? 'Approx.' : 'Exact';
+          return `
+            <div class="p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-mono text-[13px] font-semibold text-[#121212]">${escapeText(o.maskedOrderNumber)}</p>
+                  <p class="mt-0.5 text-[12px] text-[#555555]">${escapeText(formatIstDate(o.orderCreatedAt))} · ${escapeText(o.city || 'India')} · ${Number(o.itemCount || 0)} pcs</p>
+                </div>
+                <div class="text-right">${badge.html}</div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 rounded-lg bg-[#faf7f4] p-3 text-[12px]">
+                <div>
+                  <span class="block text-[10.5px] uppercase tracking-[0.06em] text-[#666666]">Net Sale</span>
+                  <span class="mt-0.5 block font-semibold text-[#121212]">${formatINR(o.netOrderPaise)}</span>
+                </div>
+                <div>
+                  <span class="block text-[10.5px] uppercase tracking-[0.06em] text-[#666666]">Profit (${approxLabel})</span>
+                  <span class="mt-0.5 block font-medium text-[#3a3a3a]">${formatINR(o.estimatedProfitPaise)}</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10.5px] uppercase tracking-[0.06em] text-[#18603e]">Your ${Number(o.commissionPercent || 20)}%</span>
+                  <span class="mt-0.5 block font-semibold text-[#18603e]">${formatINR(o.commissionPaise)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  function renderDashboard(data: any) {
+    currentData = data;
+    const creator = data.creator || {};
+    const stats = data.stats || {};
+    const defaultMargin = Number(data.defaultMarginPercent ?? 50);
+    const shareUrl = `${window.location.origin}/?creator=${encodeURIComponent(creator.couponCode || '')}`;
+
+    const setEl = (id: string, text: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    setEl('dash-creator-name', creator.name || 'Creator Partner');
+    setEl(
+      'dash-offer-pill',
+      `${creator.discountPercent || 10}% OFF on ${creator.minPieces || 2}+ pcs · ${creator.commissionPercent || 20}% profit share`
+    );
+    const metaParts = [];
+    if (creator.handle) metaParts.push(creator.handle);
+    if (creator.upiId) metaParts.push(`UPI: ${creator.upiId}`);
+    metaParts.push(`Code: ${creator.couponCode}`);
+    setEl('dash-creator-meta', metaParts.join(' · '));
+
+    setEl('share-min-pieces', String(creator.minPieces || 2));
+    setEl('share-code-display', creator.couponCode || '');
+    setEl('share-link-display', shareUrl);
+
+    setEl('kpi-confirmed', formatINR(stats.confirmedEarningsPaise || 0));
+    setEl('kpi-pending', formatINR(stats.pendingEarningsPaise || 0));
+    setEl('kpi-balance-due', formatINR(stats.balanceDuePaise || 0));
+    setEl('kpi-paid-sub', `Balance due · ${formatINR(stats.paidOutPaise || 0)} paid out`);
+    setEl('kpi-sales', formatINR(stats.totalFollowerSalesPaise || 0));
+    setEl(
+      'kpi-orders-sub',
+      `${stats.totalOrders || 0} ${(stats.totalOrders || 0) === 1 ? 'order' : 'orders'} · ${stats.totalPieces || 0} pcs · Saved followers ${formatINR(stats.totalFollowerSavingsPaise || 0)}`
+    );
+
+    const hasEst = Boolean(stats.hasEstimatedProfits);
+    setEl(
+      'profit-formula-text',
+      `You earn ${creator.commissionPercent || 20}% of order profit (Net Order Subtotal after your ${creator.discountPercent || 10}% follower discount minus product cost, shipping excluded). ${
+        hasEst
+          ? `Some items do not yet have a recorded wholesale cost and currently estimate a ${defaultMargin}% margin (marked "Approx.").`
+          : 'All current orders use exact product cost records.'
+      }`
+    );
+
+    renderLedger();
+    showView('dashboard');
+  }
+
+  async function loadCreatorPortal(): Promise<boolean> {
+    dashErrorBanner?.classList.add('hidden');
+    dashErrorBanner?.classList.remove('flex');
+    const token = getSavedToken();
+    const headers: Record<string, string> = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    try {
+      const res = await fetch('/api/creators?me=1&probe=1', {
+        headers,
+        credentials: 'include'
+      });
+      if (res.status === 401) {
+        setSavedToken(null);
+        showView('login');
+        return false;
+      }
+      const data = await res.json();
+      if (data?.authenticated === false) {
+        setSavedToken(null);
+        showView('login');
+        return false;
+      }
+      if (!res.ok || !data?.creator) {
+        if (currentData) {
+          if (dashErrorText) dashErrorText.textContent = data?.error || 'Could not load creator ledger.';
+          dashErrorBanner?.classList.remove('hidden');
+          dashErrorBanner?.classList.add('flex');
+          return false;
+        }
+        showView('login');
+        return false;
+      }
+      renderDashboard(data);
+      return true;
+    } catch {
+      if (currentData) {
+        if (dashErrorText) dashErrorText.textContent = 'Network issue while refreshing ledger. Please try again.';
+        dashErrorBanner?.classList.remove('hidden');
+        dashErrorBanner?.classList.add('flex');
+      } else {
+        showView('login');
+      }
+      return false;
+    }
+  }
+
+  // Prefill code from URL query (?code=...)
+  try {
+    const prefillCode = new URLSearchParams(window.location.search).get('code');
+    if (prefillCode && codeInput) {
+      codeInput.value = prefillCode.trim().toUpperCase();
+    }
+  } catch {}
+
+  pinToggle?.addEventListener('click', () => {
+    if (!pinInput) return;
+    const isHidden = pinInput.type === 'password';
+    pinInput.type = isHidden ? 'text' : 'password';
+    pinToggle.textContent = isHidden ? 'Hide PIN' : 'Show PIN';
+    pinToggle.setAttribute('aria-pressed', String(isHidden));
+  });
+
+  loginForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!codeInput || !pinInput || !loginBtn) return;
+    loginError?.classList.add('hidden');
+
+    const code = codeInput.value.trim().toUpperCase();
+    const pin = pinInput.value.trim();
+    if (!code || !pin) {
+      if (loginError) {
+        loginError.textContent = 'Please enter both your creator coupon code and PIN.';
+        loginError.classList.remove('hidden');
+      }
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Signing in...';
+
+    try {
+      const res = await fetch('/api/creators', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ action: 'login', code, pin })
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        if (loginError) {
+          loginError.textContent = data?.error || 'Invalid coupon code or PIN.';
+          loginError.classList.remove('hidden');
+        }
+        return;
+      }
+      if (data.token) setSavedToken(data.token);
+      pinInput.value = '';
+      await loadCreatorPortal();
+    } catch {
+      if (loginError) {
+        loginError.textContent = 'Connection error. Please try again.';
+        loginError.classList.remove('hidden');
+      }
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'View Earnings Dashboard';
+    }
+  });
+
+  document.getElementById('dash-refresh-btn')?.addEventListener('click', () => loadCreatorPortal());
+  dashRetryBtn?.addEventListener('click', () => loadCreatorPortal());
+
+  document.getElementById('dash-logout-btn')?.addEventListener('click', async () => {
+    setSavedToken(null);
+    currentData = null;
+    try {
+      await fetch('/api/creators', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ action: 'logout' })
+      });
+    } catch {}
+    showView('login');
+  });
+
+  function bindCopy(btnId: string, getText: () => string, copiedLabel: string) {
+    const btn = document.getElementById(btnId) as HTMLButtonElement | null;
+    if (!btn) return;
+    const defaultLabel = btn.textContent || 'Copy';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(getText());
+        btn.textContent = copiedLabel;
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      } catch {}
+    });
+  }
+
+  bindCopy('copy-code-btn', () => currentData?.creator?.couponCode || '', 'Copied');
+  bindCopy(
+    'copy-link-btn',
+    () => `${window.location.origin}/?creator=${encodeURIComponent(currentData?.creator?.couponCode || '')}`,
+    'Link Copied'
+  );
+  bindCopy(
+    'copy-caption-btn',
+    () => {
+      const c = currentData?.creator || {};
+      const link = `${window.location.origin}/?creator=${encodeURIComponent(c.couponCode || '')}`;
+      return `Shop Satvastones anti-tarnish stainless steel jewellery at ${c.discountPercent || 10}% OFF on any ${c.minPieces || 2}+ pieces! Use my code ${c.couponCode || ''} or shop via: ${link}`;
+    },
+    'Caption Copied'
+  );
+
+  document.querySelectorAll('.ledger-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = (btn as HTMLElement).dataset.filter || 'ALL';
+      document.querySelectorAll('.ledger-filter-btn').forEach((b) => {
+        const isActive = (b as HTMLElement).dataset.filter === activeFilter;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.className = isActive
+          ? 'ledger-filter-btn min-h-[38px] rounded-lg border border-[#121212] bg-[#121212] px-3 text-[11.5px] font-semibold text-white'
+          : 'ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]';
+      });
+      renderLedger();
+    });
+  });
+
+  void loadCreatorPortal();
+</script>

@@ -1,0 +1,234 @@
+---
+import type { ProductImage } from '../types/ecommerce';
+
+interface Props {
+  productName: string;
+  images: ProductImage[];
+}
+
+const { productName, images } = Astro.props;
+---
+
+<div
+  id="pdp-zoom-lightbox"
+  class="fixed inset-0 z-[70] hidden flex-col bg-[#121212] text-white"
+  role="dialog"
+  aria-modal="true"
+  aria-label={`${productName} detail gallery`}
+>
+  <!-- Top control bar -->
+  <div class="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-3 sm:px-6">
+    <div class="min-w-0">
+      <p class="truncate text-[13px] font-medium text-white">{productName}</p>
+      <p class="text-[11px] text-white/75">
+        <span id="pdp-lb-counter">01 / {String(images.length).padStart(2, '0')}</span>
+        <span class="mx-1.5" aria-hidden="true">·</span>
+        <span>Tap or click image to zoom 2x</span>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="pdp-lb-zoom-toggle"
+        type="button"
+        aria-pressed="false"
+        class="min-h-[44px] cursor-pointer rounded-lg border border-white/30 bg-white/10 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-white/20"
+      >
+        Zoom 2x
+      </button>
+      <button
+        id="pdp-lb-close"
+        type="button"
+        aria-label="Close detail gallery"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-white/30 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#121212]"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main canvas -->
+  <div class="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-4 sm:px-14">
+    {images.length > 1 && (
+      <button
+        id="pdp-lb-prev"
+        type="button"
+        aria-label="Previous image"
+        class="absolute left-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#121212]/90 text-white transition-colors hover:bg-white hover:text-[#121212] sm:left-5"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+    )}
+
+    <div
+      id="pdp-lb-stage"
+      class="relative flex h-full max-h-[72vh] w-full max-w-[720px] items-center justify-center overflow-hidden rounded-xl bg-[#1c1c1c]"
+    >
+      <img
+        id="pdp-lb-img"
+        src={images[0]?.url}
+        alt={images[0]?.alt || productName}
+        width="1000"
+        height="1250"
+        class="max-h-full max-w-full cursor-zoom-in select-none object-contain transition-transform duration-200"
+      />
+    </div>
+
+    {images.length > 1 && (
+      <button
+        id="pdp-lb-next"
+        type="button"
+        aria-label="Next image"
+        class="absolute right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#121212]/90 text-white transition-colors hover:bg-white hover:text-[#121212] sm:right-5"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    )}
+  </div>
+
+  <!-- Thumbnail rail -->
+  {images.length > 1 && (
+    <div class="border-t border-white/15 px-4 py-3">
+      <div class="mx-auto flex max-w-[720px] items-center justify-center gap-2 overflow-x-auto">
+        {images.map((img, idx) => (
+          <button
+            type="button"
+            data-lb-thumb-idx={idx}
+            data-lb-src={img.url}
+            data-lb-alt={img.alt || productName}
+            aria-label={`View photo ${idx + 1} of ${images.length}`}
+            class="lb-thumb h-14 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent opacity-65 transition-opacity hover:opacity-100"
+          >
+            <img src={img.url} alt="" width="80" height="100" class="h-full w-full object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  const lightbox = document.getElementById('pdp-zoom-lightbox');
+  const lbImg = document.getElementById('pdp-lb-img') as HTMLImageElement | null;
+  const lbCounter = document.getElementById('pdp-lb-counter');
+  const lbClose = document.getElementById('pdp-lb-close');
+  const lbPrev = document.getElementById('pdp-lb-prev');
+  const lbNext = document.getElementById('pdp-lb-next');
+  const lbZoomToggle = document.getElementById('pdp-lb-zoom-toggle');
+  const lbStage = document.getElementById('pdp-lb-stage');
+  const lbThumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lb-thumb-idx]'));
+  const mainPdpImg = document.getElementById('pdp-main-image') as HTMLImageElement | null;
+  const openZoomBtn = document.getElementById('pdp-open-zoom-btn');
+
+  let activeIdx = 0;
+  let isZoomed = false;
+  let lastTrigger: HTMLElement | null = null;
+
+  const getSlides = (): Array<{ src: string; alt: string }> => {
+    if (lbThumbs.length > 0) {
+      return lbThumbs.map((el) => ({
+        src: el.dataset.lbSrc || '',
+        alt: el.dataset.lbAlt || ''
+      }));
+    }
+    return mainPdpImg ? [{ src: mainPdpImg.src, alt: mainPdpImg.alt }] : [];
+  };
+
+  const setZoomState = (zoomed: boolean, originX = 50, originY = 50) => {
+    isZoomed = zoomed;
+    if (!lbImg) return;
+    lbImg.style.transformOrigin = `${originX}% ${originY}%`;
+    lbImg.style.transform = zoomed ? 'scale(2)' : 'scale(1)';
+    lbImg.classList.toggle('cursor-zoom-out', zoomed);
+    lbImg.classList.toggle('cursor-zoom-in', !zoomed);
+    if (lbZoomToggle) {
+      lbZoomToggle.setAttribute('aria-pressed', String(zoomed));
+      lbZoomToggle.textContent = zoomed ? 'Reset Zoom' : 'Zoom 2x';
+    }
+  };
+
+  const showSlide = (idx: number) => {
+    const slides = getSlides();
+    if (slides.length === 0 || !lbImg) return;
+    activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+    const current = slides[activeIdx];
+    lbImg.src = current.src;
+    lbImg.alt = current.alt;
+    setZoomState(false);
+    if (lbCounter) {
+      lbCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    }
+    lbThumbs.forEach((btn, i) => {
+      const isActive = i === activeIdx;
+      btn.style.borderColor = isActive ? '#ffffff' : 'transparent';
+      btn.style.opacity = isActive ? '1' : '0.6';
+    });
+  };
+
+  const openLightbox = (startIndex?: number, triggerEl?: HTMLElement | null) => {
+    if (!lightbox) return;
+    lastTrigger = triggerEl || (document.activeElement as HTMLElement | null);
+    const slides = getSlides();
+    let resolvedIdx = typeof startIndex === 'number' ? startIndex : 0;
+    if (typeof startIndex !== 'number' && mainPdpImg) {
+      const match = slides.findIndex((s) => s.src === mainPdpImg.src);
+      if (match >= 0) resolvedIdx = match;
+    }
+    showSlide(resolvedIdx);
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lbClose?.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+    setZoomState(false);
+    lastTrigger?.focus?.();
+  };
+
+  openZoomBtn?.addEventListener('click', () => openLightbox(undefined, openZoomBtn));
+  mainPdpImg?.addEventListener('click', () => openLightbox(undefined, mainPdpImg));
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => showSlide(activeIdx - 1));
+  lbNext?.addEventListener('click', () => showSlide(activeIdx + 1));
+  lbThumbs.forEach((btn, idx) => btn.addEventListener('click', () => showSlide(idx)));
+
+  lbZoomToggle?.addEventListener('click', () => setZoomState(!isZoomed));
+
+  lbImg?.addEventListener('click', (e) => {
+    if (!lbStage) return;
+    if (isZoomed) {
+      setZoomState(false);
+      return;
+    }
+    const rect = lbImg.getBoundingClientRect();
+    const ox = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+    const oy = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+    setZoomState(true, ox, oy);
+  });
+
+  lbStage?.addEventListener('mousemove', (e) => {
+    if (!isZoomed || !lbImg) return;
+    const rect = lbStage.getBoundingClientRect();
+    const ox = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+    const oy = Math.max(5, Math.min(95, ((e.clientY - rect.top) / rect.height) * 100));
+    lbImg.style.transformOrigin = `${ox}% ${oy}%`;
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') showSlide(activeIdx - 1);
+    else if (e.key === 'ArrowRight') showSlide(activeIdx + 1);
+  });
+</script>

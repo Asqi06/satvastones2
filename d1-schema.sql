@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS orders (
     subtotal_paise INTEGER NOT NULL,
     shipping_paise INTEGER NOT NULL DEFAULT 0,
     discount_paise INTEGER NOT NULL DEFAULT 0,
+    coupon_code TEXT,
     total_paise INTEGER NOT NULL,
     payment_method TEXT NOT NULL DEFAULT 'RAZORPAY',
     payment_status TEXT NOT NULL DEFAULT 'PAID',
@@ -65,7 +66,7 @@ CREATE TABLE IF NOT EXISTS products (
     compare_at_price_paise INTEGER,
     image_url TEXT NOT NULL,
     gallery_json TEXT,
-    material TEXT NOT NULL DEFAULT '316L Surgical Stainless Steel with 18K Gold Vacuum PVD',
+    material TEXT NOT NULL DEFAULT 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
     finish TEXT NOT NULL DEFAULT 'Mirror Polished',
     tarnish_resistant INTEGER DEFAULT 1,
     waterproof_rating TEXT DEFAULT 'Water & Sweat Resistant',
@@ -91,6 +92,69 @@ CREATE TABLE IF NOT EXISTS coupons (
     usage_limit INTEGER,
     created_at TEXT NOT NULL DEFAULT (datetime('now', 'utc'))
 );
+
+-- 4B. EXTENDED COUPON RULES & CREATOR ATTRIBUTION META
+CREATE TABLE IF NOT EXISTS coupon_meta (
+    coupon_id TEXT PRIMARY KEY,
+    min_pieces INTEGER NOT NULL DEFAULT 1,
+    is_creator_coupon INTEGER NOT NULL DEFAULT 0,
+    creator_id TEXT,
+    override_stack_discount INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now', 'utc'))
+);
+
+-- 4C. CREATORS & AFFILIATE PARTNERS
+CREATE TABLE IF NOT EXISTS creators (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    handle TEXT,
+    phone TEXT,
+    email TEXT,
+    upi_id TEXT,
+    coupon_code TEXT UNIQUE NOT NULL,
+    commission_percent REAL NOT NULL DEFAULT 20.0,
+    discount_percent INTEGER NOT NULL DEFAULT 10,
+    min_pieces INTEGER NOT NULL DEFAULT 2,
+    access_pin_hash TEXT NOT NULL,
+    access_pin_salt TEXT NOT NULL,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    notes TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'utc')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now', 'utc'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_creators_code ON creators(coupon_code);
+
+-- 4D. CREATOR ORDER COMMISSIONS & TRANSPARENT PROFIT LEDGER
+CREATE TABLE IF NOT EXISTS creator_commissions (
+    id TEXT PRIMARY KEY,
+    creator_id TEXT NOT NULL,
+    creator_code TEXT NOT NULL,
+    order_id TEXT NOT NULL,
+    order_number TEXT UNIQUE NOT NULL,
+    order_created_at TEXT NOT NULL,
+    customer_city TEXT,
+    item_count INTEGER NOT NULL,
+    gross_subtotal_paise INTEGER NOT NULL,
+    discount_paise INTEGER NOT NULL,
+    net_order_paise INTEGER NOT NULL,
+    estimated_cost_paise INTEGER NOT NULL DEFAULT 0,
+    estimated_profit_paise INTEGER NOT NULL DEFAULT 0,
+    commission_percent REAL NOT NULL DEFAULT 20.0,
+    commission_paise INTEGER NOT NULL DEFAULT 0,
+    is_estimated INTEGER NOT NULL DEFAULT 1,
+    margin_percent_used REAL NOT NULL DEFAULT 50.0,
+    order_payment_status TEXT NOT NULL DEFAULT 'PENDING',
+    order_fulfillment_status TEXT NOT NULL DEFAULT 'VERIFIED',
+    payout_status TEXT NOT NULL DEFAULT 'PENDING',
+    payout_reference TEXT,
+    paid_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'utc')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now', 'utc'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_creator_commissions_creator ON creator_commissions(creator_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_creator_commissions_order ON creator_commissions(order_number);
 
 -- 5. SITE CONFIGURATION & SETTINGS
 CREATE TABLE IF NOT EXISTS site_settings (
@@ -294,10 +358,11 @@ INSERT OR IGNORE INTO site_settings (key, value_json) VALUES
   "shippingChargePaise": 4900,
   "freeShippingThresholdPaise": 49900,
   "stackDiscountPercent": 15,
-  "announcementText": "LIMITED EDITION BIRTHDAY ATELIER — UPTO 60% PRIVILEGE SAVINGS · COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI ATELIER IN 24–48 HOURS · 18K VACUUM GOLD PVD · 100% WATERPROOF & SWEAT-PROOF",
+  "announcementText": "SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES IN STACK STUDIO · COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI IN 24–48 HOURS · NICKEL-FREE STAINLESS STEEL",
   "heroHeadline": "Jewellery that feels like you.",
-  "heroTagline": "Waterproof, sweat-proof anti-tarnish fine jewellery engineered with 316L surgical stainless steel & 18K vacuum gold PVD. Hand-inspected and dispatched from our Vapi store location.",
+  "heroTagline": "Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from our Vapi store location.",
   "cloudinaryCloudName": "",
   "cloudinaryUploadPreset": "",
+  "creatorDefaultMarginPercent": 50,
   "stackStudioEnabledProducts": ["prod-1", "prod-2", "prod-3", "prod-4", "prod-5", "prod-6", "prod-7"]
 }');

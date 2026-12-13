@@ -1,6 +1,7 @@
 // Cloudflare Pages Function: /api/coupons
 // Manages coupon codes in Cloudflare D1
 import { verifyAdminAuth } from '../../src/lib/server-auth';
+import { ensureCreatorTables } from '../../src/lib/creator-ledger';
 
 interface Env {
   DB: any;
@@ -78,9 +79,20 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
+    await ensureCreatorTables(db);
     if (codeParam) {
-      const row = await db.prepare('SELECT * FROM coupons WHERE code = ? AND is_active = 1 LIMIT 1')
-        .bind(codeParam.toUpperCase()).first();
+      const row = await db.prepare(`
+        SELECT
+          c.*,
+          COALESCE(m.min_pieces, 1) AS min_pieces,
+          COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+          m.creator_id AS meta_creator_id,
+          COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+        FROM coupons c
+        LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+        WHERE UPPER(c.code) = ? AND c.is_active = 1
+        LIMIT 1
+      `).bind(codeParam.toUpperCase()).first();
 
       if (!row) {
         // Fallback check against default coupons
@@ -94,6 +106,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         discountPercent: row.discount_percent || undefined,
         flatDiscountPaise: row.flat_discount_paise || undefined,
         minOrderPaise: Number(row.min_order_paise || 0),
+        minPieces: Math.max(1, Number(row.min_pieces || 1)),
+        isCreatorCoupon: Boolean(row.is_creator_coupon),
+        creatorId: row.meta_creator_id || undefined,
+        overrideStackDiscount: Boolean(row.override_stack_discount),
         freeShipping: String(row.code || '').toUpperCase() === 'WELCOME15FREE',
         firstOrderOnly: String(row.code || '').toUpperCase() === 'WELCOME15FREE',
         isActive: Boolean(row.is_active),
@@ -104,8 +120,29 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
 
     const isAdmin = await verifyAdminAuth(request, env);
     const result = isAdmin
-      ? await db.prepare('SELECT * FROM coupons ORDER BY created_at DESC').all()
-      : await db.prepare('SELECT * FROM coupons WHERE is_active = 1 ORDER BY created_at DESC').all();
+      ? await db.prepare(`
+          SELECT
+            c.*,
+            COALESCE(m.min_pieces, 1) AS min_pieces,
+            COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+            m.creator_id AS meta_creator_id,
+            COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+          FROM coupons c
+          LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+          ORDER BY c.created_at DESC
+        `).all()
+      : await db.prepare(`
+          SELECT
+            c.*,
+            COALESCE(m.min_pieces, 1) AS min_pieces,
+            COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+            m.creator_id AS meta_creator_id,
+            COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+          FROM coupons c
+          LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+          WHERE c.is_active = 1
+          ORDER BY c.created_at DESC
+        `).all();
     const rows = result.results || [];
 
     // A fresh deployment with no coupon rows still advertises the launch offers.
@@ -122,6 +159,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       discountPercent: r.discount_percent || undefined,
       flatDiscountPaise: r.flat_discount_paise || undefined,
       minOrderPaise: Number(r.min_order_paise || 0),
+      minPieces: Math.max(1, Number(r.min_pieces || 1)),
+      isCreatorCoupon: Boolean(r.is_creator_coupon),
+      creatorId: r.meta_creator_id || undefined,
+      overrideStackDiscount: Boolean(r.override_stack_discount),
       freeShipping: String(r.code || '').toUpperCase() === 'WELCOME15FREE',
       firstOrderOnly: String(r.code || '').toUpperCase() === 'WELCOME15FREE',
       isActive: Boolean(r.is_active),
@@ -162,6 +203,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   }
 
   try {
+    await ensureCreatorTables(db);
     const c = await request.json();
     if (!c.code) {
       return new Response(JSON.stringify({ success: false, error: 'Coupon code is required.' }), {
@@ -175,6 +217,10 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const discountPercent = c.discountPercent ? Number(c.discountPercent) : null;
     const flatDiscountPaise = c.flatDiscountPaise ? Number(c.flatDiscountPaise) : null;
     const minOrderPaise = Number(c.minOrderPaise || 0);
+    const minPieces = Math.max(1, Math.round(Number(c.minPieces || 1)));
+    const isCreatorCoupon = c.isCreatorCoupon ? 1 : 0;
+    const creatorId = c.creatorId ? String(c.creatorId) : null;
+    const overrideStackDiscount = c.overrideStackDiscount ? 1 : 0;
     const isActive = c.isActive === false ? 0 : 1;
     const description = c.description || (discountPercent ? `${discountPercent}% OFF` : `₹${(flatDiscountPaise || 0) / 100} OFF`);
 
@@ -190,7 +236,18 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         description = excluded.description
     `).bind(id, code, discountPercent, flatDiscountPaise, minOrderPaise, isActive, description).run();
 
-    return new Response(JSON.stringify({ success: true, message: 'Coupon saved successfully.', id, code }), {
+    await db.prepare(`
+      INSERT INTO coupon_meta (coupon_id, min_pieces, is_creator_coupon, creator_id, override_stack_discount, updated_at)
+      VALUES (?, ?, ?, ?, ?, datetime('now', 'utc'))
+      ON CONFLICT(coupon_id) DO UPDATE SET
+        min_pieces = excluded.min_pieces,
+        is_creator_coupon = excluded.is_creator_coupon,
+        creator_id = excluded.creator_id,
+        override_stack_discount = excluded.override_stack_discount,
+        updated_at = datetime('now', 'utc')
+    `).bind(id, minPieces, isCreatorCoupon, creatorId, overrideStackDiscount).run();
+
+    return new Response(JSON.stringify({ success: true, message: 'Coupon saved successfully.', id, code, minPieces }), {
       status: 200,
       headers: corsHeaders
     });
@@ -230,7 +287,9 @@ export async function onRequestDelete(context: { request: Request; env: Env }) {
       });
     }
 
+    await ensureCreatorTables(db);
     await db.prepare('DELETE FROM coupons WHERE id = ?').bind(id).run();
+    await db.prepare('DELETE FROM coupon_meta WHERE coupon_id = ?').bind(id).run();
     return new Response(JSON.stringify({ success: true, message: 'Coupon deleted.' }), {
       status: 200,
       headers: corsHeaders

@@ -1,16 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import RecentlyViewedStrip from '../components/RecentlyViewedStrip.astro';
 import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 
-const title = 'Shop Gold & Silver Rings, Earrings & Bracelets | Satvastones';
-const description = 'Browse everyday gold & silver rings from ₹99, pearl & floral earrings, cuffs, bangles & the ₹599 Mystery Jewellery Jar. Waterproof steel, 15% off 2+ & COD.';
+const title = 'Shop Anti-Tarnish Jewellery Online India ₹99+ | Satvastones';
+const description = 'Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, bracelets, necklaces & ₹599 Mystery Jar. Save 15% on 2+, free delivery ₹499+ & COD.';
 
 const shopFaqs = [
   {
     q: 'What makes Satvastones anti-tarnish jewellery waterproof and sweat-proof?',
-    a: 'Every piece uses 316L or 304 stainless steel bonded with 18K gold via vacuum PVD (or waterproof silver steel), making it far tougher than ordinary flash plating and safe for showers, gym sweat, and humid Indian weather.'
+    a: 'Every piece is made from nickel-free stainless steel with a waterproof 18K gold plated or silver-tone finish, making it tough against rain, daily handwashing, and humid Indian weather. Avoid spraying perfume or harsh chemicals directly onto plated finishes to preserve their shine.'
   },
   {
     q: 'What is the price range, and is Cash on Delivery available?',
@@ -45,16 +46,6 @@ const collectionPageSchema = {
   mainEntity: { '@id': 'https://www.satvastones.in/shop#catalog' }
 };
 
-const shopFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: shopFaqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a }
-  }))
-};
-
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Shop', url: '/shop' }
@@ -64,7 +55,7 @@ const staticSignature = PRODUCTS.map((p) => `${p.id}:${p.pricePaise}`).join('|')
 const totalPieces = PRODUCTS.length;
 ---
 
-<BaseLayout title={title} description={description} ogImage="/images/promo/home-most-gifted.jpg" schema={[collectionPageSchema, itemListSchema, shopFaqSchema]} breadcrumbs={breadcrumbs}>
+<BaseLayout title={title} description={description} ogImage="/images/og/og-home.jpg" schema={[collectionPageSchema, itemListSchema]} breadcrumbs={breadcrumbs}>
   <div class="bg-white text-[#121212]">
     <!-- Missoma-style compact mobile-first PLP header -->
     <header class="mx-auto max-w-[1440px] px-4 pb-5 pt-4 sm:px-6 sm:pb-8 sm:pt-6 lg:px-10">
@@ -108,22 +99,27 @@ const totalPieces = PRODUCTS.length;
     <!-- Sticky Mobile Filter & Sort Toolbar -->
     <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
       <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
-        <div class="scrollbar-none flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filter by finish or price">
-          <button type="button" data-plp-filter="all" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#121212] bg-[#121212] px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-white">All</button>
-          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹150</button>
-          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
-          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gold</button>
-          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[34px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Silver</button>
+        <div class="scrollbar-none flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filter by finish, vibe, or price">
+          <button type="button" data-plp-filter="all" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#121212] bg-[#121212] px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-white">All</button>
+          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹150</button>
+          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
+          <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Daily &amp; Office</button>
+          <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gifts &lt; ₹500</button>
+          <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Korean Edit</button>
+          <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Mystery Jars</button>
+          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gold</button>
+          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Silver</button>
         </div>
 
         <div class="flex items-center gap-3">
           <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#6b6b6b]">
             <span id="shop-all-count">{totalPieces}</span> pieces
           </p>
-          <label class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
+          <label for="shop-sort" class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
             <span class="sr-only">Sort products</span>
             <select
               id="shop-sort"
+              aria-label="Sort products"
               class="min-h-[34px] cursor-pointer border border-[#d8d8d8] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#121212] focus:border-[#121212] focus:outline-none"
             >
               <option value="curated">Featured</option>
@@ -207,8 +203,15 @@ const totalPieces = PRODUCTS.length;
               const priceRupees = Math.round(product.pricePaise / 100);
               const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
               const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
-              const steelLabel = /\b304\b/.test(`${product.name} ${product.material || ''}`) ? '304 Steel' : '316L Steel';
-              const finishLabel = isSilver ? `Waterproof Silver, ${steelLabel}` : `18K Gold PVD, ${steelLabel}`;
+              const isOxidized = /\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish || ''}`);
+              const goldLabel = /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`) ? '18K Gold PVD' : '18K Gold Plated';
+              const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(`${product.name} ${product.dimensions || ''}`);
+              const fitCue = isAdjustable
+                ? 'Adjustable Fit · Zero Green Skin'
+                : product.dimensions
+                  ? String(product.dimensions).split(';')[0].trim()
+                  : 'Zero Green Skin · Nickel-Free';
+              const finishLabel = isOxidized ? `Oxidized Silver · ${fitCue}` : isSilver ? `Waterproof Silver · ${fitCue}` : `${goldLabel} · ${fitCue}`;
               const badgeText = product.isBestseller
                 ? 'Best Seller'
                 : product.isNewArrival
@@ -218,7 +221,7 @@ const totalPieces = PRODUCTS.length;
                     : '';
 
               return `
-                <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}">
+                <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}" data-category="${product.category || ''}" data-collection="${product.collection || ''}">
                   <div class="product-card group relative flex h-full flex-col">
                     <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f6f6f6]">
                       ${badgeText ? `<span class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.06)]">${badgeText}</span>` : ''}
@@ -249,9 +252,29 @@ const totalPieces = PRODUCTS.length;
                         <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
                         ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
                       </div>
-                      <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
-                        <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}"></span>
+                      <div class="mt-1 flex items-center justify-between gap-2">
+                        <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}" aria-hidden="true"></span>
+                        <button
+                          type="button"
+                          data-quick-view-slug="${product.slug}"
+                          data-quick-view-id="${product.id}"
+                          aria-label="Quick view ${product.name}"
+                          class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+                        >
+                          Quick view
+                        </button>
                       </div>
+                      <button
+                        type="button"
+                        data-add-to-bag="${product.id}"
+                        data-name="${product.name}"
+                        data-slug="${product.slug}"
+                        data-price="${product.pricePaise}"
+                        data-image="${primaryImage}"
+                        class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+                      >
+                        + Add to Bag
+                      </button>
                     </div>
                   </div>
                 </div>`;
@@ -339,9 +362,15 @@ const totalPieces = PRODUCTS.length;
           items.forEach((item) => {
             const price = priceOf(item);
             const name = nameOf(item);
+            const cat = (item.dataset.category || '').toLowerCase();
+            const col = (item.dataset.collection || '').toLowerCase();
             let show = true;
             if (activeFilter === 'under-150') show = price <= 15000;
             else if (activeFilter === 'under-300') show = price <= 30000;
+            else if (activeFilter === 'daily-office') show = price <= 35000 && !cat.includes('mystery') && !name.includes('heavy');
+            else if (activeFilter === 'gifting') show = (price <= 50000 && price >= 14900) || cat.includes('gift') || cat.includes('set');
+            else if (activeFilter === 'korean') show = name.includes('korean') || col.includes('korean');
+            else if (activeFilter === 'mystery') show = cat.includes('mystery') || name.includes('mystery');
             else if (activeFilter === 'silver') show = name.includes('silver') && !name.includes('gold');
             else if (activeFilter === 'gold') show = !name.includes('silver') || name.includes('gold');
             item.style.display = show ? '' : 'none';
@@ -379,7 +408,7 @@ const totalPieces = PRODUCTS.length;
         </div>
         <div class="space-y-3 text-[13.5px] leading-relaxed text-[#4a4a4a] lg:col-span-7">
           <p>
-            Every Satvastones piece uses stainless steel with 18K gold vacuum PVD or mirror silver finish, so it handles water, sweat, and daily wear without turning skin green. Keep your rings on while washing hands and wear your earrings through humid commutes.
+            Every Satvastones piece uses nickel-free stainless steel with an 18K gold plated or silver finish, so it handles water splashes, sweat, and daily wear without turning skin green. Keep your rings on while washing hands, and spray perfume or sanitizer before wearing to protect the plating.
           </p>
           <p>
             Explore our <a href="/collections/anti-tarnish-jewellery" class="text-[#121212] underline underline-offset-4">anti-tarnish collection</a>, shop <a href="/collections/rings" class="text-[#121212] underline underline-offset-4">waterproof rings</a>, <a href="/collections/necklaces" class="text-[#121212] underline underline-offset-4">necklaces</a>, <a href="/collections/bracelets" class="text-[#121212] underline underline-offset-4">bracelets</a>, and <a href="/collections/earrings" class="text-[#121212] underline underline-offset-4">nickel-free earrings</a>, or pick our <a href="/collections/mystery-jewellery-jar" class="text-[#121212] underline underline-offset-4">₹599 Mystery Jar</a>. Want to know how it is made? Read <a href="/materials" class="text-[#121212] underline underline-offset-4">our materials</a> or our <a href="/jewellery-care" class="text-[#121212] underline underline-offset-4">care guide</a>.
@@ -400,7 +429,7 @@ const totalPieces = PRODUCTS.length;
             <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-medium text-[#121212]">
               <a href="/collections/gifts-for-girlfriend-under-500" class="underline underline-offset-4">Gifts Under ₹500</a>
               <a href="/affordable-anti-tarnish-jewellery-india" class="underline underline-offset-4">India Buying Guide</a>
-              <a href="/materials" class="underline underline-offset-4">316L Steel Guide</a>
+              <a href="/materials" class="underline underline-offset-4">Stainless Steel Guide</a>
             </div>
           </div>
 
@@ -417,7 +446,7 @@ const totalPieces = PRODUCTS.length;
               <tbody class="divide-y divide-[#ececec] text-[#3a3a3a]">
                 <tr>
                   <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Water &amp; sweat</th>
-                  <td class="px-4 py-3 font-medium text-[#121212]">Shower &amp; gym safe</td>
+                  <td class="px-4 py-3 font-medium text-[#121212]">Water &amp; sweat safe (keep perfume off)</td>
                   <td class="px-4 py-3">Tarnishes in 1–3 weeks</td>
                   <td class="px-4 py-3">Darkens in humidity</td>
                 </tr>
@@ -429,7 +458,7 @@ const totalPieces = PRODUCTS.length;
                 </tr>
                 <tr>
                   <th scope="row" class="px-4 py-3 font-medium text-[#121212]">Finish bond</th>
-                  <td class="px-4 py-3 font-medium text-[#121212]">Vacuum PVD / solid steel</td>
+                  <td class="px-4 py-3 font-medium text-[#121212]">Anti-tarnish plated steel</td>
                   <td class="px-4 py-3">Thin flash wash</td>
                   <td class="px-4 py-3">Needs regular polish</td>
                 </tr>
@@ -458,7 +487,7 @@ const totalPieces = PRODUCTS.length;
       <div class="mt-10 grid grid-cols-1 gap-4 rounded-xl bg-[#4a090c] px-6 py-7 text-white sm:grid-cols-3">
         <div>
           <p class="font-display text-[19px]">Checked by Hand in Vapi</p>
-          <p class="mt-1 text-[12px] leading-relaxed text-white/85">Dispatched in 24–48 hours in a velvet pouch with official GST invoice.</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-white/85">Dispatched in 24–48 hours in a sheer drawstring pouch with official GST invoice.</p>
         </div>
         <div>
           <p class="font-display text-[19px]">Free Delivery Over ₹499</p>
@@ -470,5 +499,7 @@ const totalPieces = PRODUCTS.length;
         </div>
       </div>
     </div>
+
+    <RecentlyViewedStrip />
   </div>
 </BaseLayout>

@@ -62,8 +62,8 @@ create table if not exists public.products (
   headline text,
   image text not null,
   in_stock boolean default true,
-  material text default '316L Surgical Stainless Steel',
-  finish text default '18K Vacuum Gold PVD',
+  material text default 'Stainless Steel',
+  finish text default '18K Gold Plated (Anti-Tarnish)',
   created_at timestamptz default now()
 );
 

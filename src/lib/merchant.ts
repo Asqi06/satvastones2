@@ -175,13 +175,13 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
   const materialToken = isSilver
     ? hasSteel
       ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
-      : 'Waterproof 316L Stainless Steel'
+      : 'Waterproof Stainless Steel'
     : hasSteel
       ? hasGoldPlated
         ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
         : hasAntiTarnish ? '18K Gold Plated' : 'Waterproof Anti-Tarnish'
       : hasGoldPlated
-        ? '316L Stainless Steel'
+        ? 'Stainless Steel'
         : '18K Gold Plated Waterproof Steel';
 
   const catLower = String(source.category || '').toLowerCase();
@@ -272,16 +272,16 @@ export function suggestProductHighlights(source: MerchantAttributeSource, titleT
     candidates.push(
       'Includes assorted rings, earrings, necklaces, or bracelets packed in fabric gift pouches',
       'Reusable hexagonal glass storage jar topped with a metal lid and red satin ribbon',
-      'Crafted in sweat-safe 316L stainless steel suited for sensitive skin',
+      'Crafted in sweat-safe stainless steel suited for sensitive skin',
       'Compact 80g countertop jar keeps daily jewellery organized and travel-ready',
-      'Ready-to-gift keepsake jar format with brass-toned clasp details'
+      'Ready-to-gift keepsake jar with decorative red ribbon wrap'
     );
   } else {
     candidates.push(
       isSilver
-        ? 'High-luster rhodium-polished surface crafted for sweat and shower resistance'
-        : 'Vacuum PVD coating resists humidity, perfume mist, and everyday handwashing',
-      'Nickel-free surgical alloy prevents green skin discoloration and ear irritation'
+        ? 'Waterproof silver-toned stainless steel finish built for sweat and daily wear'
+        : 'Waterproof plating resists rain, sweat, and handwashing (apply perfume before wearing)',
+      'Nickel-free stainless steel prevents green skin marks and ear irritation'
     );
 
     if (cat === 'rings') {
@@ -289,14 +289,14 @@ export function suggestProductHighlights(source: MerchantAttributeSource, titleT
         /\badjustable|open|wrap\b/.test(hay)
           ? 'Open-back band gently flexes to fit most finger sizes comfortably'
           : 'Smooth rounded inner edges provide pinch-free all-day finger comfort',
-        dim ? `Balanced band proportions: ${dim}` : 'Slim stacking profile pairs effortlessly across index, middle, or ring fingers'
+        dim ? `Balanced band proportions: ${dim}` : 'Slim stacking profile pairs cleanly across index, middle, or ring fingers'
       );
     } else if (cat === 'earrings') {
       candidates.push(
         /\bhoop|huggie\b/.test(hay)
           ? 'Click-lock hinge closure secures firmly without snagging hair or dupattas'
           : 'Featherweight balanced post sits flush on the lobe without downward pull',
-        dim ? `Measured drop profile: ${dim}` : 'Versatile sculptural silhouette transitions from workday wear to evening outfits'
+        dim ? `Measured drop profile: ${dim}` : 'Balanced silhouette transitions from workday wear to evening outfits'
       );
     } else if (cat === 'necklaces') {
       candidates.push(

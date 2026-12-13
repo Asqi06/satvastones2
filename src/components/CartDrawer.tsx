@@ -1,10 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import type { CartItem, Product } from '../types/ecommerce';
-import { getCartItems, updateQuantity, addToCart, calculateCartPricing } from '../stores/cartStore';
-import { validateCouponCode, syncCouponsFromCloudflare } from '../stores/adminStore';
+import {
+  getCartItems,
+  updateQuantity,
+  addToCart,
+  calculateCartPricing,
+  resolveCartItemDisplayPricePaise
+} from '../stores/cartStore';
+import { validateCouponCode, syncCouponsFromCloudflare, getSiteSettings } from '../stores/adminStore';
 import { ensureCatalog } from '../stores/catalogStore';
+import { estimateDeliveryForPincode } from '../utils/deliveryEta';
 
 const FREE_SHIPPING_THRESHOLD_PAISE = 49900; // ₹499
+const GIFT_PACKAGING_FEE_PAISE = 2500; // ₹25 optional gift wrapping
+const PREPAID_PERK_MIN_PAISE = 19900; // ₹199+ unlocks ₹25 UPI prepaid reward
+const GIFT_PREF_KEY = 'satvastones_gift_packaging';
 
 export default function CartDrawer() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,13 +22,42 @@ export default function CartDrawer() {
   const [couponCode, setCouponCode] = useState('');
   const [couponDiscountPaise, setCouponDiscountPaise] = useState(0);
   const [couponFreeShipping, setCouponFreeShipping] = useState(false);
+  const [couponOverrideStack, setCouponOverrideStack] = useState(false);
   const [couponApplied, setCouponApplied] = useState(false);
   const [couponError, setCouponError] = useState('');
+  const [couponPendingNote, setCouponPendingNote] = useState('');
+  const [stackPercent, setStackPercent] = useState(15);
+  const [couponsVersion, setCouponsVersion] = useState(0);
   const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
+  const [giftWrapEnabled, setGiftWrapEnabled] = useState(false);
+  const [pinInput, setPinInput] = useState('');
+  const [pinEstimate, setPinEstimate] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
+    const syncPricingSettings = () => {
+      try {
+        const s = getSiteSettings();
+        const pct = Number(s?.stackDiscountPercent);
+        setStackPercent(Number.isFinite(pct) ? Math.max(0, Math.min(50, pct)) : 15);
+      } catch (_) {}
+    };
+    syncPricingSettings();
     setItems(getCartItems());
-    syncCouponsFromCloudflare();
+    try {
+      setGiftWrapEnabled(localStorage.getItem(GIFT_PREF_KEY) === '1');
+      const savedPin = localStorage.getItem('satvastones_last_pincode') || '';
+      if (savedPin.length === 6) {
+        setPinInput(savedPin);
+        const est = estimateDeliveryForPincode(savedPin);
+        if (est.valid) {
+          setPinEstimate({
+            ok: true,
+            text: `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel})`
+          });
+        }
+      }
+    } catch (_) {}
+    syncCouponsFromCloudflare().then(() => setCouponsVersion((v) => v + 1)).catch(() => {});
 
     let cancelled = false;
     const loadCatalog = () => {
@@ -31,6 +70,7 @@ export default function CartDrawer() {
     loadCatalog();
 
     window.addEventListener('satvastones:products_updated', loadCatalog);
+    window.addEventListener('satvastones:settings_updated', syncPricingSettings);
 
     const restoreSavedCoupon = () => {
       try {
@@ -38,10 +78,12 @@ export default function CartDrawer() {
         if (savedCoupon) {
           const parsed = JSON.parse(savedCoupon);
           if (parsed.code) {
-            setCouponCode(parsed.code);
+            setCouponCode(String(parsed.code).toUpperCase());
             setCouponDiscountPaise(Number(parsed.discountPaise) || 0);
             setCouponFreeShipping(Boolean(parsed.freeShipping || String(parsed.code).toUpperCase() === 'WELCOME15FREE'));
+            setCouponOverrideStack(Boolean(parsed.overrideStackDiscount));
             setCouponApplied(true);
+            setCouponsVersion((v) => v + 1);
           }
         }
       } catch (_) {}
@@ -55,18 +97,22 @@ export default function CartDrawer() {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
+    const handleCouponsUpdated = () => setCouponsVersion((v) => v + 1);
 
     window.addEventListener('satvastones:open_cart', handleOpen);
     window.addEventListener('satvastones:cart_updated' as any, handleUpdate);
     window.addEventListener('satvastones:coupon_applied', restoreSavedCoupon);
+    window.addEventListener('satvastones:coupons_updated', handleCouponsUpdated);
     window.addEventListener('keydown', handleKey);
 
     return () => {
       cancelled = true;
       window.removeEventListener('satvastones:products_updated', loadCatalog);
+      window.removeEventListener('satvastones:settings_updated', syncPricingSettings);
       window.removeEventListener('satvastones:open_cart', handleOpen);
       window.removeEventListener('satvastones:cart_updated' as any, handleUpdate);
       window.removeEventListener('satvastones:coupon_applied', restoreSavedCoupon);
+      window.removeEventListener('satvastones:coupons_updated', handleCouponsUpdated);
       window.removeEventListener('keydown', handleKey);
     };
   }, []);
@@ -81,67 +127,31 @@ export default function CartDrawer() {
     };
   }, [isOpen]);
 
-  const { totalQty: itemCount, rawSubtotalPaise: subtotalPaise, autoStackDiscountPaise } =
-    calculateCartPricing(items, 15);
-  const effectiveDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
+  const disableAutoStack = couponApplied && couponOverrideStack && couponDiscountPaise > 0;
+  const { totalQty: itemCount, rawSubtotalPaise: subtotalPaise, baseSubtotalPaise, autoStackDiscountPaise } =
+    calculateCartPricing(items, stackPercent, disableAutoStack);
+  const nonOverrideSubtotalPaise = calculateCartPricing(items, stackPercent, false).rawSubtotalPaise;
+  const effectiveDiscountPaise = disableAutoStack
+    ? couponDiscountPaise
+    : Math.max(autoStackDiscountPaise, couponDiscountPaise);
   const netSubtotalPaise = Math.max(0, subtotalPaise - effectiveDiscountPaise);
-  const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
+  const postStackSubtotalPaise = disableAutoStack
+    ? netSubtotalPaise
+    : Math.max(0, subtotalPaise - autoStackDiscountPaise);
 
-  // Recalculate percentage/min-order coupon discounts live whenever cart subtotal changes
+  // Recalculate min-piece, percentage, and stack-override coupon discounts whenever bag or synced coupons change
   useEffect(() => {
     if (!couponApplied || !couponCode) return;
     const code = couponCode.trim().toUpperCase();
-    const res = validateCouponCode(code, subtotalPaise);
+    const probe = validateCouponCode(code, baseSubtotalPaise, itemCount);
+    const targetSubtotal = probe.overrideStackDiscount ? baseSubtotalPaise : nonOverrideSubtotalPaise;
+    const res = validateCouponCode(code, targetSubtotal, itemCount);
+
     if (res.valid) {
       setCouponDiscountPaise(res.discountPaise);
       setCouponFreeShipping(Boolean(res.freeShipping));
-      try {
-        localStorage.setItem(
-          'satvastones_applied_coupon',
-          JSON.stringify({
-            code,
-            discountPaise: res.discountPaise,
-            discountPercent: res.coupon?.discountPercent,
-            freeShipping: Boolean(res.freeShipping),
-            description: res.message
-          })
-        );
-      } catch (_) {}
-    } else if (subtotalPaise > 0) {
-      setCouponDiscountPaise(0);
-      setCouponFreeShipping(false);
-    }
-  }, [couponApplied, couponCode, subtotalPaise]);
-
-  const freeShippingRemaining = couponFreeShipping
-    ? 0
-    : Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - postStackSubtotalPaise);
-  const shippingProgress = couponFreeShipping
-    ? 100
-    : Math.min(100, Math.round((postStackSubtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
-  const shippingPaise =
-    couponFreeShipping || postStackSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
-  const grandTotalPaise = Math.max(0, netSubtotalPaise + shippingPaise);
-
-  const formatINR = (paise: number) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0
-    }).format(Math.round(paise / 100));
-  };
-
-  const handleApplyCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    setCouponError('');
-    const code = couponCode.trim().toUpperCase();
-    if (!code) return;
-
-    const res = validateCouponCode(code, subtotalPaise);
-    if (res.valid) {
-      setCouponDiscountPaise(res.discountPaise);
-      setCouponFreeShipping(Boolean(res.freeShipping));
-      setCouponApplied(true);
+      setCouponOverrideStack(Boolean(res.overrideStackDiscount));
+      setCouponPendingNote('');
       setCouponError('');
       try {
         localStorage.setItem(
@@ -151,7 +161,140 @@ export default function CartDrawer() {
             discountPaise: res.discountPaise,
             discountPercent: res.coupon?.discountPercent,
             freeShipping: Boolean(res.freeShipping),
+            overrideStackDiscount: Boolean(res.overrideStackDiscount),
+            minPieces: Number(res.coupon?.minPieces || 1),
             description: res.message
+          })
+        );
+      } catch (_) {}
+    } else {
+      setCouponDiscountPaise(0);
+      setCouponFreeShipping(false);
+      setCouponOverrideStack(false);
+      setCouponPendingNote(res.needsMorePieces || res.coupon ? res.message : '');
+      if (res.coupon) {
+        try {
+          localStorage.setItem(
+            'satvastones_applied_coupon',
+            JSON.stringify({
+              code,
+              discountPaise: 0,
+              discountPercent: res.coupon?.discountPercent,
+              freeShipping: false,
+              overrideStackDiscount: Boolean(res.coupon?.overrideStackDiscount || res.coupon?.isCreatorCoupon),
+              minPieces: Number(res.coupon?.minPieces || 1),
+              description: res.coupon?.description || ''
+            })
+          );
+        } catch (_) {}
+      }
+    }
+  }, [couponApplied, couponCode, baseSubtotalPaise, nonOverrideSubtotalPaise, itemCount, couponsVersion]);
+
+  const freeShippingRemaining = couponFreeShipping
+    ? 0
+    : Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - postStackSubtotalPaise);
+  const shippingProgress = couponFreeShipping
+    ? 100
+    : Math.min(100, Math.round((postStackSubtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
+  const shippingPaise =
+    couponFreeShipping || postStackSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
+  const giftWrapPaise = items.length > 0 && giftWrapEnabled ? GIFT_PACKAGING_FEE_PAISE : 0;
+  const grandTotalPaise = Math.max(0, netSubtotalPaise + shippingPaise + giftWrapPaise);
+  const prepaidEligible = netSubtotalPaise >= PREPAID_PERK_MIN_PAISE;
+  const stackUnlocked = itemCount >= 2;
+  const freeShipUnlocked = shippingPaise === 0 && subtotalPaise > 0;
+
+  const toggleGiftWrap = (checked: boolean) => {
+    setGiftWrapEnabled(checked);
+    try {
+      localStorage.setItem(GIFT_PREF_KEY, checked ? '1' : '0');
+      window.dispatchEvent(new CustomEvent('satvastones:gift_pref_updated', { detail: { enabled: checked } }));
+    } catch (_) {}
+  };
+
+  const handleCheckCartPin = (e: React.FormEvent) => {
+    e.preventDefault();
+    const est = estimateDeliveryForPincode(pinInput);
+    if (!est.valid) {
+      setPinEstimate({ ok: false, text: 'Enter a valid 6-digit Indian PIN code.' });
+      return;
+    }
+    try {
+      localStorage.setItem('satvastones_last_pincode', est.pincode);
+    } catch (_) {}
+    setPinEstimate({
+      ok: true,
+      text: `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel})`
+    });
+  };
+
+  const formatINR = (paise: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(Math.round(paise / 100));
+  };
+
+  const handleApplyCoupon = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCouponError('');
+    setCouponPendingNote('');
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
+
+    let probe = validateCouponCode(code, baseSubtotalPaise, itemCount);
+    if (!probe.valid && !probe.coupon) {
+      await syncCouponsFromCloudflare();
+      setCouponsVersion((v) => v + 1);
+      probe = validateCouponCode(code, baseSubtotalPaise, itemCount);
+    }
+
+    const targetSubtotal = probe.overrideStackDiscount ? baseSubtotalPaise : nonOverrideSubtotalPaise;
+    const res = validateCouponCode(code, targetSubtotal, itemCount);
+
+    if (res.valid) {
+      setCouponCode(code);
+      setCouponDiscountPaise(res.discountPaise);
+      setCouponFreeShipping(Boolean(res.freeShipping));
+      setCouponOverrideStack(Boolean(res.overrideStackDiscount));
+      setCouponApplied(true);
+      setCouponError('');
+      setCouponPendingNote('');
+      try {
+        localStorage.setItem(
+          'satvastones_applied_coupon',
+          JSON.stringify({
+            code,
+            discountPaise: res.discountPaise,
+            discountPercent: res.coupon?.discountPercent,
+            freeShipping: Boolean(res.freeShipping),
+            overrideStackDiscount: Boolean(res.overrideStackDiscount),
+            minPieces: Number(res.coupon?.minPieces || 1),
+            description: res.message
+          })
+        );
+      } catch (_) {}
+    } else if (res.needsMorePieces && res.coupon) {
+      setCouponCode(code);
+      setCouponDiscountPaise(0);
+      setCouponFreeShipping(false);
+      setCouponOverrideStack(false);
+      setCouponApplied(true);
+      setCouponPendingNote(res.message);
+      setCouponError('');
+      try {
+        localStorage.setItem(
+          'satvastones_applied_coupon',
+          JSON.stringify({
+            code,
+            discountPaise: 0,
+            discountPercent: res.coupon?.discountPercent,
+            freeShipping: false,
+            overrideStackDiscount: Boolean(res.coupon?.overrideStackDiscount || res.coupon?.isCreatorCoupon),
+            minPieces: Number(res.coupon?.minPieces || 1),
+            description: res.coupon?.description || ''
           })
         );
       } catch (_) {}
@@ -164,6 +307,9 @@ export default function CartDrawer() {
     setCouponApplied(false);
     setCouponDiscountPaise(0);
     setCouponFreeShipping(false);
+    setCouponOverrideStack(false);
+    setCouponPendingNote('');
+    setCouponError('');
     setCouponCode('');
     try {
       localStorage.removeItem('satvastones_applied_coupon');
@@ -196,12 +342,15 @@ export default function CartDrawer() {
     return Number(b.isBestseller) - Number(a.isBestseller);
   });
   const availableUpsells = sortedCandidates.slice(0, 3);
+  const hasUnder149Upsell = availableUpsells.some((p) => p.pricePaise <= 14900);
   const upsellHeadline =
-    itemCount === 1
-      ? 'Add 1 more piece for 15% off your bag'
-      : freeShippingRemaining > 0
-        ? `Add ${formatINR(freeShippingRemaining)} more to save ₹49 shipping`
-        : 'Pair with your order';
+    itemCount === 1 && hasUnder149Upsell
+      ? 'Complete Your Bag Under ₹149 (Unlock 15% Off)'
+      : itemCount === 1
+        ? 'Add 1 more piece for 15% off your bag'
+        : freeShippingRemaining > 0
+          ? `Add ${formatINR(freeShippingRemaining)} more to save ₹49 shipping`
+          : 'Pair with your order';
 
   return (
     <>
@@ -245,59 +394,107 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Free-shipping + 15% stack progress */}
+        {/* Dual-Milestone Progress Bar: Step 1 (2+ items = 15% OFF) + Step 2 (₹499+ = Free Express Delivery) */}
         <div className="border-b border-[#e6e6e6] bg-[#faf7f4] px-5 py-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] leading-snug text-[#121212]">
-            <p>
-              {freeShippingRemaining > 0 ? (
-                <>
-                  Add <strong className="font-semibold">{formatINR(freeShippingRemaining)}</strong> more for free delivery.
-                </>
-              ) : (
-                <strong className="font-semibold text-[#18603e]">Free express delivery active (₹0).</strong>
-              )}
-            </p>
-            {itemCount === 1 && (
-              <span className="text-[10.5px] font-semibold text-[#4a090c]">Add 1 more for 15% off</span>
-            )}
-            {itemCount >= 2 && (
-              <span className="text-[10.5px] font-semibold text-[#18603e]">15% stack discount active</span>
-            )}
+          <div className="grid grid-cols-2 gap-2 text-[11px] leading-snug">
+            <div className={`rounded-lg border px-2.5 py-2 ${stackUnlocked ? 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]' : 'border-[#e2ddd6] bg-white text-[#121212]'}`}>
+              <p className="font-semibold">
+                {stackUnlocked ? '✓ 15% Stack Unlocked' : `Step 1: Add ${Math.max(1, 2 - itemCount)} more`}
+              </p>
+              <p className="mt-0.5 text-[10.5px] opacity-90">2+ pieces = 15% OFF</p>
+            </div>
+            <div className={`rounded-lg border px-2.5 py-2 ${freeShipUnlocked ? 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]' : 'border-[#e2ddd6] bg-white text-[#121212]'}`}>
+              <p className="font-semibold">
+                {freeShipUnlocked ? '✓ Free Express Active' : `Step 2: Add ${formatINR(freeShippingRemaining)}`}
+              </p>
+              <p className="mt-0.5 text-[10.5px] opacity-90">₹499+ = Free Delivery</p>
+            </div>
           </div>
-          <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
+          <div className="mt-2.5 h-[4px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
             <div
               className="h-full rounded-full bg-[#4a090c] transition-all duration-500"
-              style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(4, shippingProgress)}%` }}
+              style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(8, shippingProgress)}%` }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[9.5px] uppercase tracking-[0.1em] text-[#6b6b6b]">
-            <span>₹0</span>
-            <span>₹499 free delivery</span>
+          <div className="mt-1.5 flex justify-between text-[10px] font-medium text-[#555555]">
+            <span>{Math.min(itemCount, 2)}/2 pieces (15% off)</span>
+            <span>{freeShipUnlocked ? '₹499+ Unlocked' : `${formatINR(postStackSubtotalPaise)} / ₹499`}</span>
           </div>
         </div>
 
         {/* Items */}
         <div className="flex-1 overflow-y-auto px-5 py-2" data-lenis-prevent>
           {items.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center px-6 py-16 text-center">
-              <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
-              <p className="mt-2 max-w-[260px] text-[12px] leading-relaxed text-[#6f675f]">
-                Waterproof 316L steel rings start at ₹99. Add any 2+ pieces for automatic 15% off.
-              </p>
-              <a
-                href="/collections/rings"
-                onClick={() => setIsOpen(false)}
-                className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
-              >
-                Shop ₹99 Rings
-              </a>
-              <a
-                href="/collections/mystery-jewellery-jar"
-                onClick={() => setIsOpen(false)}
-                className="mt-3 text-[12px] font-medium text-[#4a090c] underline underline-offset-4"
-              >
-                Or try the ₹599 Mystery Jar
-              </a>
+            <div className="flex h-full flex-col justify-between py-6">
+              <div className="flex flex-col items-center justify-center px-4 py-6 text-center">
+                <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
+                <p className="mt-2 max-w-[260px] text-[12px] leading-relaxed text-[#555555]">
+                  Waterproof stainless steel rings start at ₹99. Pick any 2+ pieces for automatic 15% off.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                  <a
+                    href="/collections/rings"
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#000000] px-5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                  >
+                    Shop ₹99 Rings
+                  </a>
+                  <a
+                    href="/collections/mystery-jewellery-jar"
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#121212] px-4 text-[12.5px] font-semibold text-[#121212] hover:bg-[#faf7f4]"
+                  >
+                    Mystery Jar ₹599
+                  </a>
+                </div>
+              </div>
+
+              {availableUpsells.length > 0 && (
+                <div className="border-t border-[#e6e6e6] pt-4">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
+                    Quick Start Under ₹149
+                  </p>
+                  <div className="mt-2.5 space-y-2">
+                    {availableUpsells.map((upsell) => (
+                      <div key={`empty-${upsell.id}`} className="flex items-center gap-3 rounded-xl border border-[#e6e6e6] bg-white p-2">
+                        <img
+                          src={upsell.images[0]?.url}
+                          alt={upsell.name}
+                          width="48"
+                          height="60"
+                          className="h-[60px] w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <a
+                            href={`/products/${upsell.slug}`}
+                            onClick={() => setIsOpen(false)}
+                            className="block truncate text-[12px] font-medium text-[#121212] hover:underline"
+                          >
+                            {upsell.name}
+                          </a>
+                          <p className="text-[12px] font-semibold text-[#121212]">{formatINR(upsell.pricePaise)}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addToCart({
+                              productId: upsell.id,
+                              name: upsell.name,
+                              slug: upsell.slug,
+                              pricePaise: upsell.pricePaise,
+                              image: upsell.images[0]?.url || '',
+                              quantity: 1
+                            });
+                          }}
+                          className="min-h-[44px] shrink-0 cursor-pointer rounded-lg border border-[#121212] px-3.5 text-[11.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -334,7 +531,7 @@ export default function CartDrawer() {
                           </button>
                         </div>
                         <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#5c554e]">
-                          {/\b304\b/.test(item.name) ? '304 steel' : '316L steel'} · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold PVD'}
+                          {(/\bsteel\b/i.test(item.name) ? 'stainless steel' : 'stainless steel')} · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold plated'}
                         </p>
                       </div>
 
@@ -353,7 +550,9 @@ export default function CartDrawer() {
                           >+</button>
                         </div>
                         <span className="text-[12px] font-medium text-[#14110f]">
-                          {formatINR(item.pricePaise * item.quantity)}
+                          {formatINR(
+                            resolveCartItemDisplayPricePaise(item, stackPercent, disableAutoStack) * item.quantity
+                          )}
                         </span>
                       </div>
                     </div>
@@ -413,7 +612,7 @@ export default function CartDrawer() {
                     <a
                       href="/collections/rings"
                       onClick={() => setIsOpen(false)}
-                      className="mt-3 flex items-center justify-between rounded-lg border border-[#e6e6e6] bg-[#faf7f4] px-3 py-2.5 text-[11.5px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                      className="mt-3 flex min-h-[44px] items-center justify-between rounded-lg border border-[#e6e6e6] bg-[#faf7f4] px-3 py-2 text-[11.5px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
                     >
                       <span>Add a ₹99 ring to save 15% on everything</span>
                       <span aria-hidden="true">→</span>
@@ -421,6 +620,55 @@ export default function CartDrawer() {
                   )}
                 </div>
               )}
+
+              {/* Optional Gift Packaging (+₹25) & Free Pouch Guarantee */}
+              <div className="mt-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-3">
+                <label className="flex cursor-pointer items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={giftWrapEnabled}
+                    onChange={(e) => toggleGiftWrap(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
+                  />
+                  <span className="min-w-0 flex-1 text-[11.5px] leading-snug text-[#121212]">
+                    <span className="flex items-center justify-between gap-2 font-semibold">
+                      <span>Add Gift Presentation Wrapping</span>
+                      <span className="text-[#4a090c]">+₹25</span>
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-[#555555]">
+                      Every parcel already includes a free sheer drawstring pouch &amp; care card.
+                    </span>
+                  </span>
+                </label>
+              </div>
+
+              {/* Compact PIN Code Delivery Date Check */}
+              <div className="mt-3 rounded-xl border border-[#e6e6e6] bg-white p-3">
+                <form onSubmit={handleCheckCartPin} className="flex items-center gap-2">
+                  <label htmlFor="cart-pin-input" className="sr-only">Check delivery date by PIN code</label>
+                  <input
+                    id="cart-pin-input"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={pinInput}
+                    onChange={(e) => setPinInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="PIN code for delivery date"
+                    className="min-h-[40px] flex-1 rounded-lg border border-[#d8d8d8] px-3 text-[12px] text-[#121212] placeholder:text-[#6b6b6b] focus:border-[#121212] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="min-h-[40px] shrink-0 cursor-pointer rounded-lg border border-[#121212] px-3 text-[11px] font-semibold text-[#121212] hover:bg-[#121212] hover:text-white"
+                  >
+                    Check
+                  </button>
+                </form>
+                {pinEstimate && (
+                  <p className={`mt-1.5 text-[11px] font-medium ${pinEstimate.ok ? 'text-[#18603e]' : 'text-[#4a090c]'}`} role="status">
+                    {pinEstimate.text}
+                  </p>
+                )}
+              </div>
             </>
           )}
         </div>
@@ -445,13 +693,22 @@ export default function CartDrawer() {
                   Apply
                 </button>
               </form>
-            ) : (
+            ) : couponDiscountPaise > 0 || couponFreeShipping ? (
               <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
                 <span>
                   <strong className="font-semibold">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
                   {couponFreeShipping ? ' + Free delivery' : ''})
                 </span>
                 <button onClick={handleRemoveCoupon} className="cursor-pointer underline underline-offset-2">
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2 border border-[#e3d4c2] bg-[#faf7f4] px-3 py-2 text-[11px] text-[#5c3d28]">
+                <span>
+                  <strong className="font-semibold">{couponCode}</strong> saved. {couponPendingNote || 'Add 2+ pieces to unlock savings.'}
+                </span>
+                <button onClick={handleRemoveCoupon} className="shrink-0 cursor-pointer underline underline-offset-2">
                   Remove
                 </button>
               </div>
@@ -466,9 +723,11 @@ export default function CartDrawer() {
               {effectiveDiscountPaise > 0 && (
                 <div className="flex justify-between font-medium text-[#18603e]">
                   <span>
-                    {autoStackDiscountPaise >= couponDiscountPaise
-                      ? '2+ pieces stack discount (15% off)'
-                      : `Promo discount (${couponCode})`}
+                    {disableAutoStack
+                      ? `Creator privilege (${couponCode})`
+                      : autoStackDiscountPaise >= couponDiscountPaise
+                        ? `2+ pieces stack discount (${stackPercent}% off)`
+                        : `Promo discount (${couponCode})`}
                   </span>
                   <span>− {formatINR(effectiveDiscountPaise)}</span>
                 </div>
@@ -479,21 +738,29 @@ export default function CartDrawer() {
                   {shippingPaise === 0 ? 'Free express' : formatINR(shippingPaise)}
                 </span>
               </div>
+              {giftWrapPaise > 0 && (
+                <div className="flex justify-between">
+                  <span>Gift presentation wrap</span>
+                  <span className="font-medium text-[#121212]">+₹25</span>
+                </div>
+              )}
               <div className="flex items-baseline justify-between border-t border-[#e6e6e6] pt-2 text-[#121212]">
-                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em]">Total</span>
+                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em]">
+                  Total {prepaidEligible ? '(or −₹25 on UPI)' : ''}
+                </span>
                 <span className="font-display text-[1.6rem] leading-none">{formatINR(grandTotalPaise)}</span>
               </div>
             </div>
 
             <a
               href="/checkout"
-              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              className="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
               Proceed to Secure Checkout
             </a>
 
-            <p className="text-center text-[10px] tracking-[0.04em] text-[#555555]">
-              Razorpay UPI &amp; Cards · Cash on Delivery · 7-day exchange · GST Bill
+            <p className="text-center text-[10.5px] leading-relaxed text-[#4a4a4a]">
+              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ (No extra fee) · 7-Day Easy Exchange
             </p>
           </div>
         )}

@@ -52,11 +52,32 @@ export default function ProductReviews({
   const [city, setCity] = useState('');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [photoProcessing, setPhotoProcessing] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [filterRating, setFilterRating] = useState<number | null>(null);
+  const [formError, setFormError] = useState('');
+  const [filterMode, setFilterMode] = useState<'all' | '5star' | 'photos'>('all');
+  const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; author: string; title: string } | null>(null);
 
   useEffect(() => {
     setReviews(getReviewsForProduct(productId));
+
+    // Support 1-click WhatsApp post-delivery review links: ?review=1&name=Priya&city=Surat#reviews
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('review') === '1' || window.location.hash === '#write-review') {
+        setIsWriting(true);
+        const preName = params.get('name');
+        const preCity = params.get('city');
+        if (preName) setName(preName.slice(0, 60));
+        if (preCity) setCity(preCity.slice(0, 60));
+        setTimeout(() => {
+          document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    } catch {
+      /* ignore URL parsing edge cases */
+    }
 
     // Real-time sync from Cloudflare D1
     syncReviewsFromCloudflare(productId).then((fetched) => {
@@ -77,9 +98,74 @@ export default function ProductReviews({
     };
   }, [productId]);
 
+  useEffect(() => {
+    if (!lightboxPhoto) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxPhoto(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxPhoto]);
+
+  const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+      setFormError('Please select a JPG, PNG, or WebP photo.');
+      return;
+    }
+    setFormError('');
+    setPhotoProcessing(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return reject(new Error('Canvas unavailable'));
+            ctx.drawImage(img, 0, 0, w, h);
+            let encoded = canvas.toDataURL('image/jpeg', 0.78);
+            if (encoded.length > 140000) {
+              encoded = canvas.toDataURL('image/jpeg', 0.58);
+            }
+            if (encoded.length > 155000) {
+              return reject(new Error('Photo is too large after compression. Please pick a smaller photo.'));
+            }
+            resolve(encoded);
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+      setPhotoUrl(dataUrl);
+    } catch (err: any) {
+      setFormError(err?.message || 'Could not process your photo. Please try another image.');
+    } finally {
+      setPhotoProcessing(false);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !content.trim()) return;
+    setFormError('');
+    if (name.trim().length < 2) {
+      setFormError('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (content.trim().length < 10) {
+      setFormError('Please write at least a short sentence (10+ characters) about your piece.');
+      return;
+    }
 
     submitCustomerReview({
       productId,
@@ -87,8 +173,9 @@ export default function ProductReviews({
       authorName: name.trim(),
       city: city.trim() || 'India',
       rating: selectedRating,
-      title: title.trim() || 'Customer review',
+      title: title.trim() || (selectedRating >= 4 ? 'Loved wearing this daily' : 'Honest review'),
       content: content.trim(),
+      photoUrl: photoUrl || undefined,
       // Badges are earned through an order match, never by self-declaration.
       verifiedBuyer: false
     });
@@ -98,19 +185,28 @@ export default function ProductReviews({
     setCity('');
     setTitle('');
     setContent('');
+    setPhotoUrl('');
     setTimeout(() => {
       setIsWriting(false);
       setIsSubmitted(false);
     }, 2500);
   };
 
-  const displayedReviews = filterRating
-    ? reviews.filter((r) => r.rating === filterRating)
-    : reviews;
+  const photoReviews = reviews.filter((r) => Boolean(r.photoUrl));
+  const displayedReviews =
+    filterMode === '5star'
+      ? reviews.filter((r) => r.rating === 5)
+      : filterMode === 'photos'
+        ? photoReviews
+        : reviews;
 
-  const reviewCount = Math.max(totalReviewCount, reviews.length);
-  const score = averageRating > 0 ? averageRating : 0;
-  const scoreLabel = reviewCount > 0 ? score.toFixed(1) : 'New';
+  const reviewCount = reviews.length > 0 ? Math.max(totalReviewCount, reviews.length) : totalReviewCount;
+  const computedLiveAvg =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length
+      : 0;
+  const score = computedLiveAvg > 0 ? computedLiveAvg : averageRating > 0 ? averageRating : 0;
+  const scoreLabel = reviewCount > 0 && score > 0 ? score.toFixed(1) : 'New';
 
   return (
     <section
@@ -267,13 +363,12 @@ export default function ProductReviews({
 
                   <div className="mt-4">
                     <label htmlFor="review-title" className={LABEL_CLASS}>
-                      Review headline *
+                      Review headline <span className="normal-case tracking-normal">(optional)</span>
                     </label>
                     <input
                       id="review-title"
                       type="text"
-                      required
-                      placeholder="e.g. Three months of daily showers, zero green marks"
+                      placeholder="e.g. Zero green marks even after daily showers"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       className={INPUT_CLASS}
@@ -282,18 +377,62 @@ export default function ProductReviews({
 
                   <div className="mt-4">
                     <label htmlFor="review-content" className={LABEL_CLASS}>
-                      Detailed feedback *
+                      Your feedback *
                     </label>
                     <textarea
                       id="review-content"
                       required
-                      rows={4}
+                      minLength={10}
+                      rows={3}
                       placeholder="How does the finish feel? How has it held up to water and sweat? Anything on sizing or delivery worth knowing?"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       className={`${INPUT_CLASS} resize-y`}
                     />
                   </div>
+
+                  <div className="mt-4">
+                    <label htmlFor="review-photo-input" className={LABEL_CLASS}>
+                      Add a wear photo <span className="normal-case tracking-normal">(optional · JPG, PNG or WebP)</span>
+                    </label>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label
+                        htmlFor="review-photo-input"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[#d8d8d8] bg-white px-4 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                      >
+                        <svg className="h-4 w-4 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                        </svg>
+                        <span>{photoProcessing ? 'Resizing photo…' : photoUrl ? 'Change photo' : 'Upload wrist / ear photo'}</span>
+                      </label>
+                      <input
+                        id="review-photo-input"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handlePhotoChange}
+                        className="sr-only"
+                      />
+                      {photoUrl && (
+                        <div className="flex items-center gap-2">
+                          <img src={photoUrl} alt="Review upload preview" width="48" height="48" className="h-12 w-12 rounded-lg border border-[#d8d8d8] object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => setPhotoUrl('')}
+                            className="min-h-[44px] cursor-pointer px-2 text-[11.5px] font-medium text-[#4a090c] underline underline-offset-2"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {formError && (
+                    <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] font-medium text-red-700" role="alert">
+                      {formError}
+                    </p>
+                  )}
 
                   <div className="mt-5 flex flex-col gap-3 border-t border-[#e2ddd6] pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="flex items-center gap-1.5 text-[11px] leading-relaxed text-[#555555]">
@@ -314,14 +453,45 @@ export default function ProductReviews({
             </div>
           )}
 
+          {/* Customer photo gallery strip (shown only when real photo reviews exist) */}
+          {photoReviews.length > 0 && (
+            <div className="mb-6 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
+                  Customer Wear Photos ({photoReviews.length})
+                </p>
+                <span className="text-[11px] text-[#555555]">Tap to inspect</span>
+              </div>
+              <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
+                {photoReviews.slice(0, 8).map((rev) => (
+                  <button
+                    key={`gal-${rev.id}`}
+                    type="button"
+                    onClick={() =>
+                      setLightboxPhoto({
+                        url: rev.photoUrl || '',
+                        author: rev.authorName,
+                        title: rev.title
+                      })
+                    }
+                    aria-label={`View review photo by ${rev.authorName}`}
+                    className="h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[#dcd6cd] bg-white transition-opacity hover:opacity-85"
+                  >
+                    <img src={rev.photoUrl} alt={`Worn by ${rev.authorName}`} width="80" height="80" loading="lazy" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Filters */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#e6e6e6] pb-3">
             <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Filter</span>
             <button
               type="button"
-              onClick={() => setFilterRating(null)}
-              className={`cursor-pointer border-b-2 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
-                filterRating === null
+              onClick={() => setFilterMode('all')}
+              className={`min-h-[44px] cursor-pointer border-b-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                filterMode === 'all'
                   ? 'border-[#121212] text-[#121212]'
                   : 'border-transparent text-[#666666] hover:text-[#121212]'
               }`}
@@ -330,27 +500,46 @@ export default function ProductReviews({
             </button>
             <button
               type="button"
-              onClick={() => setFilterRating(5)}
-              className={`flex cursor-pointer items-center gap-1.5 border-b-2 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
-                filterRating === 5
+              onClick={() => setFilterMode('5star')}
+              className={`flex min-h-[44px] cursor-pointer items-center gap-1.5 border-b-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                filterMode === '5star'
                   ? 'border-[#121212] text-[#121212]'
                   : 'border-transparent text-[#666666] hover:text-[#121212]'
               }`}
             >
               5 stars <span className="text-[#4a090c]">★</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setFilterMode('photos')}
+              className={`min-h-[44px] cursor-pointer border-b-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                filterMode === 'photos'
+                  ? 'border-[#121212] text-[#121212]'
+                  : 'border-transparent text-[#666666] hover:text-[#121212]'
+              }`}
+            >
+              With photos ({photoReviews.length})
+            </button>
           </div>
 
           {/* Review list */}
           {displayedReviews.length === 0 ? (
             <div className="mt-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-12 text-center">
-              <p className="font-display text-[22px] leading-tight text-[#121212]">No reviews yet.</p>
+              <p className="font-display text-[22px] leading-tight text-[#121212]">
+                {filterMode === 'photos'
+                  ? 'No wear photos shared yet.'
+                  : filterMode === '5star'
+                    ? 'No 5-star reviews yet.'
+                    : 'No reviews yet.'}
+              </p>
               <button
                 type="button"
                 onClick={() => setIsWriting(true)}
-                className="mt-3 cursor-pointer text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]"
+                className="mt-3 min-h-[44px] cursor-pointer text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]"
               >
-                Be the first to review this piece
+                {filterMode === 'photos'
+                  ? 'Be the first to share a wear photo'
+                  : 'Be the first to review this piece'}
               </button>
             </div>
           ) : (
@@ -397,6 +586,22 @@ export default function ProductReviews({
                     <p className="mt-1.5 text-[13px] leading-relaxed text-[#444444]">
                       {rev.content}
                     </p>
+                    {rev.photoUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxPhoto({
+                            url: rev.photoUrl || '',
+                            author: rev.authorName,
+                            title: rev.title
+                          })
+                        }
+                        aria-label={`Inspect photo from ${rev.authorName}`}
+                        className="mt-3 block h-24 w-24 cursor-pointer overflow-hidden rounded-lg border border-[#e6e6e6] bg-[#f6f6f6] transition-opacity hover:opacity-85"
+                      >
+                        <img src={rev.photoUrl} alt={`Customer wear photo by ${rev.authorName}`} width="96" height="96" loading="lazy" className="h-full w-full object-cover" />
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}
@@ -404,6 +609,39 @@ export default function ProductReviews({
           )}
         </div>
       </div>
+
+      {lightboxPhoto && (
+        <div
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Review photo by ${lightboxPhoto.author}`}
+          onClick={() => setLightboxPhoto(null)}
+        >
+          <div
+            className="relative w-full max-w-lg overflow-hidden rounded-xl bg-white p-3 text-[#121212]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between gap-3 px-1">
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold">{lightboxPhoto.title}</p>
+                <p className="text-[11px] text-[#555555]">Shared by {lightboxPhoto.author}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxPhoto(null)}
+                aria-label="Close photo"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#e6e6e6] text-[#121212] hover:border-[#121212]"
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <img src={lightboxPhoto.url} alt={`Customer photo by ${lightboxPhoto.author}`} width="720" height="720" className="max-h-[75vh] w-full rounded-lg bg-[#f6f6f6] object-contain" />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

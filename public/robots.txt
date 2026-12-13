@@ -57,6 +57,13 @@ Allow: /
 Allow: /api/upload
 
 # Generative AI & Answer Engine Search Bots (GEO / AEO Explicitly Permitted)
+User-agent: FacebookBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /account
+
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
@@ -166,6 +173,24 @@ Disallow: /checkout
 Disallow: /account
 
 User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Bytespider
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /account
+
+User-agent: CCBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt

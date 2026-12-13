@@ -133,7 +133,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         images: r.gallery_json
           ? JSON.parse(r.gallery_json)
           : [{ url: r.image_url, alt: r.name, isPrimary: true }],
-        material: r.material || '316L Surgical Stainless Steel + 18K Gold PVD',
+        material: r.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
         finish: r.finish || 'Mirror Polished',
         inStock: Boolean(r.in_stock),
         isBestseller: Boolean(r.is_bestseller),
@@ -215,7 +215,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const galleryJson = JSON.stringify(
       finalUrls.map((url, index) => ({ url, alt: index === 0 ? name : `${name} detail ${index}`, isPrimary: index === 0 }))
     );
-    const material = p.material || '316L Surgical Stainless Steel + 18K Gold PVD';
+    const material = p.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)';
     const finish = p.finish || 'Mirror Polished';
     const inStock = p.inStock === false ? 0 : 1;
     const isBestseller = p.isBestseller ? 1 : 0;

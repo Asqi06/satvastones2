@@ -8,6 +8,7 @@ import * as adminAuthHandler from '../functions/api/admin-auth';
 import * as customerHandler from '../functions/api/customer';
 import * as productsHandler from '../functions/api/products';
 import * as couponsHandler from '../functions/api/coupons';
+import * as creatorsHandler from '../functions/api/creators';
 import * as reviewsHandler from '../functions/api/reviews';
 import * as uploadHandler from '../functions/api/upload';
 import * as blogsHandler from '../functions/api/blogs';
@@ -17,6 +18,7 @@ import * as growthAgentHandler from '../functions/api/growth-agent';
 import * as whatsappWebhookHandler from '../functions/api/whatsapp-webhook';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
+import { buildMysteryJarVideoSchema, renderMysteryJarVideoHtml } from './data/socialVideo';
 import {
   computeLatestContentDate,
   filterCollectionProducts,
@@ -36,6 +38,7 @@ import {
 } from './lib/merchant';
 import { notifyIndexNow } from './lib/indexnow';
 import { estimateReadTimeMinutes, renderEditorialMarkdown } from './lib/markdown';
+import { buildProductSeoMeta, resolveProductMaterialSpec } from './lib/seo-meta';
 import { STATIC_JOURNAL_GUIDES, getJournalGuideFaqs } from './data/journalGuides';
 
 export interface Env {
@@ -69,7 +72,7 @@ const FALLBACK_IMAGE = `${SITE_URL}/satvastones-logo.png`;
 // SEO-safe Cloudflare Workers Edge Cache (caches.default) helpers
 // - Only caches 200 OK public GET responses (never 404/5xx, never auth/admin/checkout/cart)
 // - Automatically purges affected edge keys on admin product/blog writes
-const HTML_CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600';
+const HTML_CACHE_CONTROL = 'public, max-age=0, s-maxage=300';
 const FEED_CACHE_CONTROL = 'public, max-age=300, s-maxage=300, stale-while-revalidate=600';
 const API_PUBLIC_CACHE_CONTROL = 'public, max-age=30, s-maxage=120, stale-while-revalidate=300';
 
@@ -81,7 +84,78 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v18';
+const EDGE_CACHE_VERSION = 'v31';
+
+const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
+  'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': 'crescent-moon-rabbit-gold-pendant-necklace',
+  'satvastones-women-gold-tennis-bracelet-multi-color-rhinestone-stainless-steel-free-size': 'rainbow-crystal-gold-tennis-bracelet',
+  'satvastones-women-gold-signet-ring-304-stainless-steel-adjustable': 'minimalist-gold-signet-adjustable-ring',
+  'satvastones-women-botanical-resin-oval-stud-earrings-gold-304-stainless-steel': 'pressed-botanical-resin-oval-gold-stud-earrings',
+  'satvastones-women-convertible-clover-heart-necklace-304-stainless-steel-gold': 'convertible-clover-heart-gold-necklace',
+  'satvastones-women-gold-open-ring-304-stainless-steel-textured-band': 'molten-textured-gold-open-adjustable-ring',
+  'satvastones-women-oxidized-silver-jhumka-earrings-with-crystal-stones': 'oxidized-silver-crystal-jhumka-earrings',
+  'satvastones-women-green-floral-drop-earrings-304-stainless-steel-gold': 'green-enamel-floral-gold-drop-earrings',
+  'satvastones-women-heart-ring-gold-304-stainless-steel-adjustable': 'textured-gold-heart-adjustable-ring',
+  'satvastones-women-gold-snake-ring-304-stainless-steel-adjustable': 'gold-snake-head-adjustable-ring',
+  'satvastones-women-gold-snake-ring-304-stainless-steel-free-size': 'coiled-gold-snake-wrap-ring',
+  'satvastones-women-gold-open-ring-304-stainless-steel-crater-texture': 'crater-textured-gold-open-adjustable-ring',
+  'satvastones-women-gold-teardrop-ring-304-stainless-steel-adjustable': 'gold-teardrop-bypass-adjustable-ring',
+  'satvastones-women-gold-wavy-ring-304-stainless-steel-organic-band': 'liquid-wave-gold-open-band-ring',
+  'satvastones-women-gold-chain-link-ring-304-stainless-steel-band': 'interlocking-gold-chain-link-ring',
+  'satvastones-women-gold-multi-band-ring-304-stainless-steel-stackable': 'stacked-gold-multi-band-statement-ring',
+  'satvastones-women-gold-leaf-ring-304-stainless-steel-botanical-band': 'gold-laurel-leaf-botanical-ring',
+  'satvastones-women-gold-heart-ring-304-stainless-steel-adjustable-band': 'cutout-gold-heart-adjustable-ring',
+  'satvastones-women-s-gold-feather-ring-304-stainless-steel-open-band': 'sculpted-gold-feather-adjustable-ring',
+  'satvastones-unisex-gold-hugging-hands-ring-304-stainless-steel-adjustable': 'gold-hugging-hands-adjustable-ring',
+  'satvastones-women-gold-seashell-ring-304-stainless-steel-band': 'ocean-seashell-gold-band-ring',
+  'satvastones-women-gold-flower-ring-304-stainless-steel-adjustable': 'dainty-gold-flower-adjustable-ring',
+  'satvastones-women-silver-stainless-steel-red-stone-vine-bracelet': 'red-stone-leaf-vine-silver-bracelet',
+  'satvastones-women-gold-bangle-bracelet-white-pink-marbled-enamel-304-stainless-steel': 'white-pink-marbled-enamel-gold-hinged-bangle',
+  'generic-women-gold-heart-bangle-black-enamel-hinged-bracelet': 'black-enamel-heart-gold-hinged-bangle',
+  'gold-tone-cable-wire-heart-bangle-bracelet-with-black-enamel-and-crystal': 'cable-wire-black-heart-crystal-gold-bangle',
+  'satvastones-women-multicolor-gemstone-vine-bracelet-gold-finish': 'multicolor-gemstone-vine-gold-bracelet',
+  'satvastones-women-butterfly-bangle-304-stainless-steel-gold-finish': 'black-white-enamel-butterfly-gold-bangle',
+  'satvastones-women-flower-bangle-gold-stainless-steel-crystal-cuff': 'floral-cutout-crystal-charm-gold-cuff-bangle',
+  'satvastones-women-golden-304-stainless-steel-openable-bangle-bracelet': 'classic-polished-gold-openable-kada-bangle',
+  'satvastones-women-golden-stainless-steel-greek-key-crystal-cuff-bracelet': 'greek-key-crystal-gold-cuff-bangle',
+  'satvastones-women-enamel-hinged-bangle-304-stainless-steel-gold-white-black': 'black-white-enamel-striped-gold-hinged-bangle',
+  'satvastones-women-s-clover-cable-bangle-304-stainless-steel-gold-black-free-size': 'black-clover-cable-wire-gold-bangle',
+  'satvastones-women-stethoscope-heart-bangle-304-stainless-steel-gold-crystal-bracelet-free-size': 'stethoscope-crystal-heart-gold-bangle-doctors',
+  'satvastones-unisex-rudraksha-bead-bracelet-304-stainless-steel-silver-finish-free-size': 'rudraksha-silver-stainless-steel-unisex-bracelet',
+  'satvastones-women-heart-mosaic-pendant-304-stainless-steel-gold-finish-necklace': 'pink-purple-mosaic-heart-snake-chain-necklace',
+  'satvastones-women-gold-medusa-emblem-304-stainless-steel-crystal-cuff-bracelet': 'medusa-greek-key-crystal-gold-cuff-bangle',
+  'satvastones-women-s-bangle-watch-gold-finish-304-stainless-steel-square-crystal-face': 'gold-crystal-square-dial-cuff-bangle-watch',
+  'satvastones-women-s-flower-teardrop-earrings-blue-enamel-stainless-steel': 'blue-enamel-flower-teardrop-crystal-gold-earrings',
+  'satvastones-women-s-double-flower-drop-earrings-white-304-stainless-steel': 'korean-white-double-flower-drop-earrings',
+  'satvastones-women-s-butterfly-stud-earrings-304-stainless-steel-diamond-finish': 'diamond-cut-gold-butterfly-stud-earrings',
+  'satvastones-women-s-turquoise-and-white-stone-drop-earrings-304-stainless-steel-blue': 'turquoise-white-stone-gold-drop-earrings',
+  'satvastones-women-pink-floral-cluster-stud-earrings-304-stainless-steel': 'pink-floral-cluster-gold-stud-earrings',
+  'satvastones-women-yellow-double-flower-earrings-304-stainless-steel-matte-floral-studs': 'matte-yellow-double-flower-stud-earrings',
+  'satvastones-women-s-cat-and-daisy-stud-earrings-304-stainless-steel-gold-finish': 'cute-cat-daisy-gold-stud-earrings',
+  'satvastones-women-gold-teardrop-stud-earrings-304-stainless-steel-hypoallergenic': 'mirror-gold-teardrop-statement-stud-earrings',
+  'satvastones-women-s-clover-bangle-304-stainless-steel-gold-openable-free-size': 'black-white-clover-openable-gold-bangle',
+  'satvastones-women-s-feather-bangle-304-stainless-steel-gold-free-size': 'crystal-feather-open-cuff-gold-bangle',
+  'satvastones-women-s-woven-knot-square-stud-earrings-304-stainless-steel-gold': 'gold-woven-knot-square-stud-earrings',
+  'satvastones-women-white-pearl-stud-earrings-304-stainless-steel-free-size': 'classic-white-pearl-stud-earrings',
+  'satvastones-puffed-square-stud-earrings-gold-finish-stainless-steel': 'puffed-gold-square-dome-stud-earrings',
+  'satvastones-gold-geometric-hoop-earrings-stainless-steel-pvd-coated': 'v-shaped-gold-geometric-hoop-earrings',
+  'satvastones-gold-crown-adjustable-ring-pvd-coated-stainless-steel': 'korean-gold-crown-crystal-adjustable-ring',
+  'gold-ribbed-heart-stud-earrings-textured-croissant-style-heart-jewelry-for-women': 'ribbed-croissant-heart-gold-stud-earrings',
+  'silver-double-layer-heart-charm-bracelet-paperclip-and-curb-chain-jewelry-for-women': 'double-layer-silver-heart-paperclip-bracelet',
+  'gold-olive-branch-wrap-ring-adjustable-laurel-leaf-greek-goddess-jewelry-for-women': 'korean-gold-olive-leaf-adjustable-wrap-ring',
+  'gold-heart-necklace-with-white-enamel-and-crystal-border-dainty-heart-pendant-for-women': 'korean-white-enamel-heart-gold-pendant-necklace',
+  'silver-flower-band-ring-textured-plumeria-floral-wide-ring-for-women-nature-inspired-jewelry': 'silver-plumeria-flower-textured-band-ring',
+  'silver-flower-open-ring-adjustable-minimalist-floral-band-for-women': 'korean-silver-open-flower-adjustable-ring',
+  'silver-butterfly-statement-ring-chunky-openwork-butterfly-wing-jewelry-for-women-modernist-abstract-ring': 'korean-silver-butterfly-openwork-statement-ring',
+  'gold-triple-band-marquise-black-stone-ring-boho-statement-jewelry-for-women': 'triple-band-black-stone-gold-statement-ring',
+  'gold-adjustable-heart-ring-with-white-marbled-enamel-dainty-open-band-jewelry-for-women': 'korean-white-marbled-enamel-heart-gold-ring',
+  'mystery-jewellery-jar-gift-for-girlfriends-under-800': 'anti-tarnish-mystery-jewellery-jar-gift-set',
+  'light-blue-flower-drop-earrings-with-clear-teardrop-crystal-dangles-floral-enamel-jewelry-for-spring': 'korean-sky-blue-flower-crystal-silver-drop-earrings',
+  'gold-heart-sunburst-stud-earrings-with-green-stones-sacred-heart-inspired-celestial-jewelry': 'gold-sacred-heart-sunburst-green-stone-studs',
+  'elegant-gold-toned-swan-stud-earrings-with-pave-crystals-and-purple-gemstone-pendants': 'korean-gold-pave-swan-amethyst-crystal-drop-earrings',
+  'aurelia-daisy-solitaire-cuff-bangle-bracelet': 'daisy-solitaire-crystal-gold-cuff-bracelet',
+  'celestial-pink-heart-star-tassel-drop-earrings': 'korean-celestial-pink-heart-star-crystal-drop-earrings'
+};
 
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
   const u = new URL(requestUrl);
@@ -179,6 +253,10 @@ async function withEdgeCache(
         }
         const hitHeaders = new Headers(cached.headers);
         hitHeaders.set('X-Satva-Cache', 'HIT');
+        if (cacheControl === HTML_CACHE_CONTROL) {
+          hitHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate');
+          hitHeaders.set('Cloudflare-CDN-Cache-Control', 'no-store');
+        }
         return new Response(cached.body, {
           status: cached.status,
           statusText: cached.statusText,
@@ -210,10 +288,11 @@ async function withEdgeCache(
 
   if (cache) {
     try {
+      const storeHeaders = new Headers(headers);
       const toStore = new Response(bodyBuf, {
         status: fresh.status,
         statusText: fresh.statusText,
-        headers: new Headers(headers)
+        headers: storeHeaders
       });
       const putPromise = cache.put(cacheKey, toStore).catch(() => {});
       if (ctx?.waitUntil) ctx.waitUntil(putPromise);
@@ -221,6 +300,11 @@ async function withEdgeCache(
     } catch {
       /* ignore cache write failure */
     }
+  }
+
+  if (cacheControl === HTML_CACHE_CONTROL) {
+    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
   }
 
   if (isConditionalNotModified(request, headers.get('ETag'), headers.get('Last-Modified'))) {
@@ -369,7 +453,7 @@ async function loadLivePublishedProducts(db: any): Promise<FeedProduct[]> {
         compareAtPricePaise: r.compare_at_price_paise ? Number(r.compare_at_price_paise) : null,
         imageUrl: safeHttpUrl(r.image_url, FALLBACK_IMAGE),
         gallery,
-        material: String(r.material || '316L Surgical Stainless Steel + 18K Gold PVD'),
+        material: String(r.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)'),
         finish: String(r.finish || 'Mirror Polished'),
         dimensions: typeof meta.dimensions === 'string' ? meta.dimensions : undefined,
         inStock: Number(r.in_stock) !== 0,
@@ -406,12 +490,18 @@ async function loadLivePublishedBlogs(db: any): Promise<FeedBlog[]> {
         )
         .all();
       for (const b of res.results || []) {
+        const rawCover = String(b.cover_image || '').trim();
+        const fallbackBlogOg = `${SITE_URL}/images/og/og-home.jpg`;
+        const resolvedCover =
+          rawCover && !rawCover.includes('images.unsplash.com')
+            ? safeHttpUrl(rawCover, fallbackBlogOg)
+            : fallbackBlogOg;
         d1Blogs.push({
           id: String(b.id),
           title: String(b.title || ''),
           slug: String(b.slug || ''),
           excerpt: String(b.excerpt || ''),
-          coverImage: b.cover_image ? safeHttpUrl(b.cover_image, '') : '',
+          coverImage: resolvedCover,
           category: String(b.category || 'Styling Guide'),
           status: 'published',
           publishedAt: b.published_at || b.created_at,
@@ -548,6 +638,14 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
     if (request.method === 'DELETE') return couponsHandler.onRequestDelete(context as any);
   }
 
+  if (url.pathname === '/api/creators' || url.pathname.startsWith('/api/creators/')) {
+    if (request.method === 'OPTIONS') return creatorsHandler.onRequestOptions(context as any);
+    if (request.method === 'GET') return creatorsHandler.onRequestGet(context as any);
+    if (request.method === 'POST') return creatorsHandler.onRequestPost(context as any);
+    if (request.method === 'PUT') return creatorsHandler.onRequestPut(context as any);
+    if (request.method === 'DELETE') return creatorsHandler.onRequestDelete(context as any);
+  }
+
   if (url.pathname === '/api/reviews' || url.pathname.startsWith('/api/reviews/')) {
     if (request.method === 'OPTIONS') return reviewsHandler.onRequestOptions();
     if (request.method === 'GET') return reviewsHandler.onRequestGet(context as any);
@@ -621,7 +719,7 @@ function formatReadableDate(value?: string): string {
 }
 
 const HTML_CSP =
-  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com; frame-src 'self' https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://www.merchant-center-analytics.goog https://accounts.google.com https://apis.google.com https://www.google.com https://cloudflareinsights.com; child-src 'self' blob: https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
+  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://cdn.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://cdn.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://www.merchant-center-analytics.goog https://accounts.google.com https://apis.google.com https://www.google.com https://cloudflareinsights.com; child-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
 
 function optimizeSsrImage(url: string, width = 450): string {
   if (!url) return url;
@@ -677,17 +775,29 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
   const singleBadgeHtml = badgeLabel
     ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-[#121212] shadow-2xs">${escapeHtml(badgeLabel)}</span>`
     : '';
-  const silverOnly = isSilverOnlyProduct(p);
-  const steelGrade = /\b304\b/.test(`${p.name || ''} ${p.material || ''}`) ? '304 Steel' : '316L Steel';
-  const shortMaterial = silverOnly ? `Waterproof Silver, ${steelGrade}` : `18K Gold PVD, ${steelGrade}`;
-  const swatchColor = silverOnly ? '#cfd3d8' : '#e2cc8c';
+  const cardMaterial = resolveProductMaterialSpec({
+    name: p.name,
+    description: p.description,
+    material: p.material,
+    finish: p.finish
+  });
+  const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(
+    `${p.name || ''} ${p.dimensions || ''}`
+  );
+  const fitCue = isAdjustable
+    ? 'Adjustable Fit · Zero Green Skin'
+    : p.dimensions
+      ? String(p.dimensions).split(';')[0].trim()
+      : 'Zero Green Skin · Nickel-Free';
+  const shortMaterial = `${cardMaterial.badgeLabel} · ${fitCue}`;
+  const swatchColor = cardMaterial.isSilverOnly ? '#cfd3d8' : '#e2cc8c';
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
   const quickAddHtml = includeQuickAdd
     ? `<button type="button" data-add-to-bag="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}" data-slug="${escapeHtml(p.slug)}" data-price="${p.pricePaise}" data-image="${img360}" aria-label="Add ${escapeHtml(p.name)} to bag" class="custom-add-to-bag absolute bottom-2 left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-[#121212] hover:text-white active:scale-95"><svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg></button>`
     : '';
   return `
-    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}">
+    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="">
       <div class="product-card group relative flex flex-col" data-product-card>
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
@@ -705,11 +815,31 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
             <span class="text-[13px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
             ${compareRupees && compareRupees > priceRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
           </div>
-          <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
-            <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true">
               <span class="h-full w-full rounded-full" style="background:${swatchColor}"></span>
             </span>
+            <button
+              type="button"
+              data-quick-view-slug="${escapeHtml(p.slug)}"
+              data-quick-view-id="${escapeHtml(p.id)}"
+              aria-label="Quick view ${escapeHtml(p.name)}"
+              class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+            >
+              Quick view
+            </button>
           </div>
+          <button
+            type="button"
+            data-add-to-bag="${escapeHtml(p.id)}"
+            data-name="${escapeHtml(p.name)}"
+            data-slug="${escapeHtml(p.slug)}"
+            data-price="${p.pricePaise}"
+            data-image="${img360}"
+            class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+          >
+            + Add to Bag
+          </button>
         </div>
       </div>
     </div>`;
@@ -783,7 +913,10 @@ export default {
         '/blog/best-jewelry-gifts-for-girlfriend-under-500':
           '/journal/best-anti-tarnish-jewellery-gifts-for-girlfriend-under-500-india',
         '/blog/top-raksha-bandhan-gifts-for-sister-jewellery-edition':
-          '/collections/gifts-for-girlfriend-under-500'
+          '/collections/gifts-for-girlfriend-under-500',
+        '/journal/best-affordable-anti-tarnish-waterproof-jewellery-brand-in-india-complete-2026-buyer-s-guide':
+          '/affordable-anti-tarnish-jewellery-india',
+        '/products/mystery-jewellery-jar': '/collections/mystery-jewellery-jar'
       };
 
       const cleanPath =
@@ -809,6 +942,16 @@ export default {
           legacyTarget = '/journal';
         }
         stripSearch = true;
+      }
+
+      // Legacy old product slugs -> clean new search-friendly slugs (single-hop 301)
+      if (!legacyTarget && (lowerCleanPath.startsWith('/products/') || lowerCleanPath.startsWith('/product/'))) {
+        const candidateSlug = lowerCleanPath.replace(/^\/products?\//, '').trim();
+        const mappedSlug = OLD_PRODUCT_SLUG_REDIRECTS[candidateSlug];
+        if (mappedSlug) {
+          legacyTarget = `/products/${mappedSlug}`;
+          stripSearch = true;
+        }
       }
 
       // Legacy /shop?category=..., /shop?style=..., /shop?page=... and /shop/<subpath>
@@ -1021,6 +1164,19 @@ export default {
                 notifyIndexNow(env, request.url, indexNowTargets)
               ]);
               if (ctx?.waitUntil) ctx.waitUntil(backgroundJob);
+            } else if (url.pathname === '/api/reviews' || url.pathname.startsWith('/api/reviews/')) {
+              const reviewPurgeTargets: string[] = ['/api/products'];
+              try {
+                const cloned = apiResponse.clone();
+                const data: any = await cloned.json().catch(() => null);
+                if (typeof data?.productSlug === 'string' && data.productSlug.trim()) {
+                  reviewPurgeTargets.push(`/products/${data.productSlug.trim()}`);
+                }
+              } catch {
+                /* ignore */
+              }
+              const purgeJob = purgeEdgePaths(url.origin, reviewPurgeTargets);
+              if (ctx?.waitUntil) ctx.waitUntil(purgeJob);
             } else if (url.pathname === '/api/settings') {
               const settingsPurgeTargets = [
                 '/',
@@ -1148,16 +1304,16 @@ export default {
       // Exact live replacement product matches for high-impression historical URLs
       const directReplacementMap: Array<{ match: RegExp; targetSlug: string }> = [
         {
-          match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar)/,
-          targetSlug: 'hexagonal-glass-gift-jar-with-red-satin-ribbon-and-for-you-tag-small-decorative-keepsake-jar'
+          match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar|hexagonal-glass-gift-jar)/,
+          targetSlug: 'anti-tarnish-mystery-jewellery-jar-gift-set'
         },
         {
-          match: /(laurel|olive-leaf|wreath-ring)/,
-          targetSlug: 'gold-olive-branch-wrap-ring-adjustable-laurel-leaf-greek-goddess-jewelry-for-women'
+          match: /(laurel|olive-leaf|wreath-ring|olive-branch-wrap-ring)/,
+          targetSlug: 'korean-gold-olive-leaf-adjustable-wrap-ring'
         },
         {
-          match: /(open-hollow-heart-adjustable-ring|adjustable-gold-open-heart-ring)/,
-          targetSlug: 'gold-adjustable-heart-ring-with-white-marbled-enamel-dainty-open-band-jewelry-for-women'
+          match: /(open-hollow-heart-adjustable-ring|adjustable-gold-open-heart-ring|adjustable-heart-ring-with-white-marbled)/,
+          targetSlug: 'korean-white-marbled-enamel-heart-gold-ring'
         }
       ];
       for (const entry of directReplacementMap) {
@@ -1267,7 +1423,7 @@ export default {
           const rawSku = String(row.sku || `SAT-${row.id}`);
           const rawDescription =
             String(row.description || '').trim() ||
-            `${rawName} - Handcrafted waterproof fine jewellery in 316L stainless steel & 18K vacuum gold PVD.`;
+            `${rawName} - Anti-tarnish waterproof stainless steel jewellery from Satvastones.`;
           const pricePaise = Number(row.price_paise) || 0;
           const compareAtPricePaise = row.compare_at_price_paise ? Number(row.compare_at_price_paise) : null;
           const priceRupees = Math.round(pricePaise / 100);
@@ -1290,8 +1446,26 @@ export default {
               .toLowerCase()
               .replace(/[^a-z0-9-]/g, '') || slugValue;
 
-          const materialRaw = String(row.material || '316L Surgical Stainless Steel + 18K Gold PVD');
-          const finishRaw = String(row.finish || 'Mirror Polished');
+          const seoResult = buildProductSeoMeta({
+            name: rawName,
+            description: rawDescription,
+            category,
+            pricePaise,
+            material: String(row.material || ''),
+            finish: String(row.finish || ''),
+            customSeoTitle: typeof meta.seoTitle === 'string' ? meta.seoTitle : '',
+            customSeoDescription: typeof meta.seoDescription === 'string' ? meta.seoDescription : ''
+          });
+          const materialSpec = seoResult.materialSpec;
+          const materialRaw = materialSpec.displayMaterial;
+          const finishRaw = String(
+            row.finish ||
+              (materialSpec.isOxidized
+                ? 'Oxidized Silver Finish'
+                : materialSpec.isSilverOnly
+                  ? 'Waterproof Silver Finish'
+                  : '18K Gold Plated (Anti-Tarnish)')
+          );
           const material = escapeHtml(materialRaw);
           const finish = escapeHtml(finishRaw);
           const dimensions = typeof meta.dimensions === 'string' ? escapeHtml(meta.dimensions.trim()) : '';
@@ -1344,77 +1518,10 @@ export default {
               lowerNameDesc.includes('cuff'));
 
           const priceText = `₹${priceRupees.toLocaleString('en-IN')}`;
-          const isSilverFinish = /\bsilver\b/i.test(rawName);
-          const cleanNameForSeo = rawName
-            .replace(/\bJewelry\b/g, 'Jewellery')
-            .replace(/\bjewelry\b/g, 'jewellery')
-            .replace(/\s+/g, ' ')
-            .trim();
-          const shortHeadlineName = cleanNameForSeo
-            .split(',')[0]
-            .replace(/\s+(?:for Women|Women)$/i, '')
-            .trim();
-          const candidatePdpTitle =
-            category === 'earrings'
-              ? isHoopOrBali
-                ? `${shortHeadlineName} — Gold Hoops (${priceText})`
-                : `${shortHeadlineName} — Nickel-Free (${priceText})`
-              : category === 'rings'
-                ? `${shortHeadlineName} (${priceText})`
-                : category === 'bracelets'
-                  ? `${shortHeadlineName} Bracelet (${priceText})`
-                  : category === 'necklaces'
-                    ? `${shortHeadlineName} Necklace (${priceText})`
-                    : category === 'bangles'
-                      ? `${shortHeadlineName} Kada (${priceText})`
-                      : `${shortHeadlineName} (${priceText})`;
-
-          const rawCustomTitle = typeof meta.seoTitle === 'string' ? meta.seoTitle.trim() : '';
-          const hasUnbalancedParens = (s: string) =>
-            (s.match(/\(/g) || []).length !== (s.match(/\)/g) || []).length;
-          const looksTruncated = (s: string) =>
-            hasUnbalancedParens(s) || /\s[A-Za-z]$/.test(s);
-          const staleCustomTitle =
-            !rawCustomTitle.includes('₹') ||
-            /\b(brass|lightweight 6g|1 pair|jewelry)\b/i.test(rawCustomTitle) ||
-            looksTruncated(rawCustomTitle);
-
-          let finalRawTitle: string;
-          if (rawCustomTitle && !staleCustomTitle) {
-            const hasBrand = /satvastones/i.test(rawCustomTitle);
-            finalRawTitle = hasBrand
-              ? clampMetaText(rawCustomTitle, 60)
-              : buildBrandedTitle(rawCustomTitle, ' | Satvastones', 60);
-          } else {
-            finalRawTitle =
-              candidatePdpTitle.length + ' | Satvastones'.length <= 60
-                ? `${candidatePdpTitle} | Satvastones`
-                : buildBrandedTitle(shortHeadlineName, ` (${priceText}) | Satvastones`, 60);
-          }
+          const isSilverFinish = materialSpec.isSilverOnly;
+          const finalRawTitle = seoResult.title;
           const title = escapeHtml(finalRawTitle);
-
-          const metalPhrase = isSilverFinish ? '316L stainless steel silver' : 'waterproof 18K gold-plated 316L steel';
-          const generatedRawDescription =
-            category === 'earrings'
-              ? `Buy ${shortHeadlineName} for ${priceText}. Nickel-free ${metalPhrase} earrings safe for sensitive ears. 15% off 2+ pieces, free shipping > ₹499 & COD.`
-              : category === 'rings'
-                ? `Buy ${shortHeadlineName} for ${priceText}. Waterproof ${metalPhrase} anti-tarnish ring that never turns fingers green. 15% off 2+ pieces & COD.`
-                : category === 'bracelets' || category === 'bangles'
-                  ? `Buy ${shortHeadlineName} for ${priceText}. Sweat-proof ${metalPhrase} bracelet for daily wear. 15% off any 2+, free shipping > ₹499 & COD.`
-                  : category === 'mystery-jewellery-jar'
-                    ? `Unbox the ${shortHeadlineName} for ${priceText}. 3–4 waterproof anti-tarnish pieces worth over ₹599 inside a ribbon glass gift jar. Free shipping & COD.`
-                    : `Buy ${shortHeadlineName} for ${priceText}. Waterproof ${metalPhrase} jewellery built for daily wear. 15% off 2+ pieces, free shipping > ₹499 & COD.`;
-
-          const rawCustomDesc = typeof meta.seoDescription === 'string' ? meta.seoDescription.trim() : '';
-          const staleCustomDesc =
-            !rawCustomDesc.includes('₹') ||
-            /^discover\b/i.test(rawCustomDesc) ||
-            /\b(brass|jewelry)\b/i.test(rawCustomDesc) ||
-            looksTruncated(rawCustomDesc);
-          const finalRawDesc = clampMetaText(
-            rawCustomDesc && !staleCustomDesc ? rawCustomDesc : generatedRawDescription,
-            155
-          );
+          const finalRawDesc = seoResult.description;
           const seoDescription = escapeHtml(finalRawDesc);
 
           html = html.replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`);
@@ -1423,6 +1530,7 @@ export default {
             /<meta name="description" content=".*?">/,
             () => `<meta name="description" content="${seoDescription}">`
           );
+          html = html.replace(/<meta name="thumbnail" content=".*?">/, () => `<meta name="thumbnail" content="${effectiveImageUrl}">`);
           html = html.replace(/<meta property="og:type" content=".*?">/, () => `<meta property="og:type" content="product">`);
           html = html.replace(/<meta property="og:title" content=".*?">/, () => `<meta property="og:title" content="${title}">`);
           html = html.replace(/<meta property="twitter:title" content=".*?">/, () => `<meta property="twitter:title" content="${title}">`);
@@ -1439,8 +1547,20 @@ export default {
             () => `<meta property="og:image" content="${effectiveImageUrl}">`
           );
           html = html.replace(
+            /<meta property="og:image:secure_url" content=".*?">/,
+            () => `<meta property="og:image:secure_url" content="${effectiveImageUrl}">`
+          );
+          html = html.replace(
+            /<meta property="og:image:alt" content=".*?">/,
+            () => `<meta property="og:image:alt" content="${title}">`
+          );
+          html = html.replace(
             /<meta property="twitter:image" content=".*?">/,
             () => `<meta property="twitter:image" content="${effectiveImageUrl}">`
+          );
+          html = html.replace(
+            /<meta property="twitter:image:alt" content=".*?">/,
+            () => `<meta property="twitter:image:alt" content="${title}">`
           );
 
           // Product title & specs in the rendered DOM
@@ -1530,7 +1650,7 @@ export default {
           const quickSpecRows = [
             `<tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Base Metal</th><td class="px-3.5 py-2.5 text-[#555555]">${material}</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Plating / Finish</th><td class="px-3.5 py-2.5 text-[#555555]">${finish}</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Waterproof &amp; Sweat-Proof</th><td class="px-3.5 py-2.5 text-[#555555]">Yes, safe for daily showers, workouts &amp; Indian humidity</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Water &amp; Spray Care</th><td class="px-3.5 py-2.5 text-[#555555]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off plating)</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2.5 text-[#555555]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 49900 ? 'Free Express Shipping Included' : 'Free Express &gt; ₹499 (₹49 below)'} · COD</td></tr>`
@@ -1572,31 +1692,102 @@ export default {
               `${open}01 / ${String(gallery.length).padStart(2, '0')}${close}`
           );
 
-          // Structured data & live D1 related/bundle hydration: zero mock 404 links & zero fake reviews
-          const ratingValue = Number(meta.rating);
-          const reviewCount = Math.floor(Number(meta.reviewCount) || 0);
+          // Structured data & live D1 reviews + related/bundle hydration: zero mock 404 links & zero fake reviews
+          let liveProductReviews: Array<{
+            id: string;
+            authorName: string;
+            city: string;
+            rating: number;
+            title: string;
+            content: string;
+            createdAt: number;
+          }> = [];
+          try {
+            const revRes = await env.DB.prepare(
+              `SELECT id, author_name, city, rating, title, content, created_at
+               FROM reviews
+               WHERE product_id = ? AND status = 'APPROVED'
+               ORDER BY created_at DESC
+               LIMIT 25`
+            )
+              .bind(String(row.id))
+              .all();
+            liveProductReviews = (revRes.results || []).map((r: any) => ({
+              id: String(r.id),
+              authorName: String(r.author_name || 'Verified Customer'),
+              city: String(r.city || 'India'),
+              rating: Math.min(5, Math.max(1, Number(r.rating) || 5)),
+              title: String(r.title || 'Customer review'),
+              content: String(r.content || ''),
+              createdAt: Number(r.created_at) || Date.now()
+            }));
+          } catch {
+            /* reviews table optional */
+          }
+
+          let ratingValue = Number(meta.rating) || 0;
+          let reviewCount = Math.floor(Number(meta.reviewCount) || 0);
+          if (liveProductReviews.length > 0) {
+            const sum = liveProductReviews.reduce((acc, r) => acc + r.rating, 0);
+            ratingValue = Math.round((sum / liveProductReviews.length) * 10) / 10;
+            reviewCount = liveProductReviews.length;
+          } else if (reviewCount <= 0) {
+            ratingValue = 0;
+          }
+
+          // Hydrate ProductReviews Astro island props so real productId, rating & count are passed (never mock prod-001 / 128!)
+          html = html.replace(
+            /(component-url="[^"]*ProductReviews[^"]*"[^>]*props=")([^"]*)(")/,
+            (_m, before: string, rawProps: string, after: string) => {
+              try {
+                const decoded = rawProps
+                  .replace(/&quot;/g, '"')
+                  .replace(/&amp;/g, '&')
+                  .replace(/&#39;/g, "'")
+                  .replace(/&lt;/g, '<')
+                  .replace(/&gt;/g, '>');
+                const parsed = JSON.parse(decoded);
+                parsed.productId = [0, String(row.id)];
+                parsed.productName = [0, rawName];
+                parsed.averageRating = [0, ratingValue];
+                parsed.totalReviewCount = [0, reviewCount];
+                const reencoded = escapeHtml(JSON.stringify(parsed));
+                return `${before}${reencoded}${after}`;
+              } catch {
+                return `${before}${rawProps}${after}`;
+              }
+            }
+          );
+
           const nextYearDate = new Date();
           nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
           const priceValidUntil = nextYearDate.toISOString().slice(0, 10);
 
-          // Hydrate category-specific badges & key feature bullets (Nickel-Free & Hypoallergenic / 18K Gold Plated / Sona Bali)
-          const metalFinishLabel = isSilverFinish ? '316L Stainless Steel · Silver' : '18K Gold Plated';
+          // Hydrate category-specific badges & key feature bullets accurately matching Silver/Gold stainless steel
+          const metalFinishLabel = materialSpec.badgeLabel;
           const pdpBadgesHtml =
             category === 'earrings'
-              ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">Nickel-Free &amp; Hypoallergenic</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">${isHoopOrBali ? 'Gold-Plated Bali Hoop' : `${metalFinishLabel} · Waterproof`}</span>`
+              ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">Nickel-Free &amp; Hypoallergenic</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoop' : `${escapeHtml(metalFinishLabel)} · Anti-Tarnish`}</span>`
               : category === 'rings'
-                ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${metalFinishLabel} · Waterproof</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Daily Wear · ₹${priceRupees.toLocaleString('en-IN')}</span>`
-                : `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${metalFinishLabel} · Anti-Tarnish</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Waterproof &amp; Skin-Safe</span>`;
+                ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)} · Waterproof</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Daily Wear · ₹${priceRupees.toLocaleString('en-IN')}</span>`
+                : `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)} · Anti-Tarnish</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Waterproof &amp; Skin-Safe</span>`;
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-badges[^>]*>/, pdpBadgesHtml);
 
+          if (category === 'mystery-jewellery-jar' || /mystery|jar/i.test(safeSlug)) {
+            html = html.replace(
+              /(id="jar-vibe-selector"[^>]*\bclass=")\s*hidden\s+/g,
+              '$1'
+            );
+          }
+
           if (category === 'earrings') {
-            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Nickel-Free &amp; Hypoallergenic</strong>Safe for sensitive ears, zero itch</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Gold-Plated Bali Hoops' : `${metalFinishLabel} · Anti-Tarnish`}</strong>Waterproof daily shine at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Featherlight All-Day Fit</strong>Gentle on sensitive piercings</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Free Shipping &gt; ₹499 &amp; COD</strong>24–48h dispatch · 7-day returns</span></li>`;
+            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Safe for sensitive ears, zero itch</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoops' : `${escapeHtml(metalFinishLabel)}`}</strong>Daily comfort at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Spray Perfume Before Wearing</strong>Keep direct sprays off plating</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">UPI ₹25 Off (₹199+)</strong>Free shipping ₹499+ · COD ₹349+</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${earringHighlights}${c}`
             );
           } else if (category === 'rings') {
-            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${metalFinishLabel}</strong>Everyday wear finish at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Anti-Tarnish &amp; Waterproof</strong>Zero green finger marks</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Nickel-Free 316L Steel</strong>Handwash &amp; shower safe</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>COD &amp; free shipping &gt; ₹499</span></li>`;
+            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${escapeHtml(metalFinishLabel)}</strong>Everyday wear finish at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Water-safe anti-tarnish steel</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">UPI ₹25 Off (₹199+)</strong>COD ₹349+ &amp; free shipping &gt; ₹499</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>Sheer drawstring pouch included</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${ringHighlights}${c}`
@@ -1700,7 +1891,7 @@ export default {
             node.category = inferGmcProductType(currentAsFeed);
             node.color = inferProductColor(currentAsFeed);
             node.image = gallery.map((img) => img.url);
-            node.material = materialRaw;
+            node.material = materialSpec.schemaMaterial;
             node.audience = {
               '@type': 'PeopleAudience',
               suggestedGender: gmcGender,
@@ -1734,13 +1925,39 @@ export default {
             } else {
               delete node.aggregateRating;
             }
+            if (liveProductReviews.length > 0) {
+              node.review = liveProductReviews.slice(0, 10).map((r) => ({
+                '@type': 'Review',
+                author: { '@type': 'Person', name: r.authorName },
+                datePublished: new Date(r.createdAt).toISOString().slice(0, 10),
+                name: r.title,
+                reviewBody: r.content,
+                reviewRating: {
+                  '@type': 'Rating',
+                  ratingValue: r.rating,
+                  bestRating: '5',
+                  worstRating: '1'
+                }
+              }));
+            } else {
+              delete node.review;
+            }
           });
 
           html = updateJsonLdNodes(html, 'WebPage', (node) => {
             node['@id'] = `${canonicalPdpUrl}#webpage`;
             node.url = canonicalPdpUrl;
-            node.name = rawName;
-            node.description = rawDescription;
+            node.name = finalRawTitle;
+            node.description = finalRawDesc;
+            node.image = effectiveRawImageUrl;
+            node.thumbnailUrl = effectiveRawImageUrl;
+            node.primaryImageOfPage = {
+              '@type': 'ImageObject',
+              '@id': `${canonicalPdpUrl}#primaryimage`,
+              url: effectiveRawImageUrl,
+              contentUrl: effectiveRawImageUrl,
+              caption: finalRawTitle
+            };
           });
 
           html = updateJsonLdNodes(html, 'BreadcrumbList', (node) => {
@@ -1756,10 +1973,10 @@ export default {
             node.mainEntity = [
               {
                 '@type': 'Question',
-                name: `Is ${rawName} genuinely waterproof and anti-tarnish?`,
+                name: `Is ${rawName} waterproof, anti-tarnish, and how should I care for it?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: `Yes. ${rawName} is crafted on ${materialRaw} with ${finishRaw}, engineered to resist daily showers, sweat, and Indian humidity without losing color.`
+                  text: `Yes. ${rawName} is crafted on ${materialRaw} with ${finishRaw}, built to resist water splashes and sweat without turning skin green. Always apply perfume, deodorant, or chemical sprays before wearing so the finish stays bright; Satvastones offers free transit damage replacement (with 48h unboxing video) and 7-day size exchange on rings, bracelets, bangles, and necklaces rather than a colour warranty.`
                 }
               },
               {
@@ -1767,7 +1984,7 @@ export default {
                 name: `Will ${rawName} turn skin green or irritate sensitive skin?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'No. Satvastones pieces are 100% nickel-free, lead-free, and hypoallergenic — built for all-day comfort on sensitive skin with zero green marks.'
+                  text: 'No. Satvastones stainless steel pieces are nickel-free and lead-free with zero copper or brass base alloy, built for comfortable everyday wear without green skin marks.'
                 }
               },
               {
@@ -1873,7 +2090,21 @@ export default {
           );
           const rawAuthor = String(row.author || 'Satvastones Editorial');
           const rawCategory = String(row.category || 'Styling Guide');
-          const rawCover = row.cover_image ? safeHttpUrl(row.cover_image, FALLBACK_IMAGE) : FALLBACK_IMAGE;
+          const pickBrandJournalOg = (s: string) => {
+            const low = s.toLowerCase();
+            if (low.includes('mystery') || low.includes('jar')) return `${SITE_URL}/images/og/og-mystery-jar.jpg`;
+            if (low.includes('korean')) return `${SITE_URL}/images/og/og-korean.jpg`;
+            if (low.includes('ring')) return `${SITE_URL}/images/og/og-rings.jpg`;
+            if (low.includes('earring') || low.includes('sensitive')) return `${SITE_URL}/images/og/og-earrings.jpg`;
+            if (low.includes('bracelet') || low.includes('bangle')) return `${SITE_URL}/images/og/og-bracelets.jpg`;
+            if (low.includes('gift') || low.includes('gujarat')) return `${SITE_URL}/images/og/og-gifts.jpg`;
+            return `${SITE_URL}/images/og/og-home.jpg`;
+          };
+          const rawCoverInput = String(row.cover_image || '').trim();
+          const rawCover =
+            rawCoverInput && !rawCoverInput.includes('images.unsplash.com')
+              ? safeHttpUrl(rawCoverInput, pickBrandJournalOg(slug))
+              : pickBrandJournalOg(slug);
           const readTime = Number(row.read_time_minutes) || estimateReadTimeMinutes(row.content || '');
           const publishedIso = row.published_at || row.created_at || new Date().toISOString();
           const modifiedIso = row.updated_at || publishedIso;
@@ -1901,11 +2132,15 @@ export default {
           html = html.replace(/<meta property="og:url" content=".*?">/, () => `<meta property="og:url" content="${escapeHtml(canonical)}">`);
           html = html.replace(/<meta property="og:title" content=".*?">/, () => `<meta property="og:title" content="${safeTitle}">`);
           html = html.replace(/<meta property="og:description" content=".*?">/, () => `<meta property="og:description" content="${safeDesc}">`);
+          html = html.replace(/<meta name="thumbnail" content=".*?">/, () => `<meta name="thumbnail" content="${safeCover}">`);
           html = html.replace(/<meta property="og:image" content=".*?">/, () => `<meta property="og:image" content="${safeCover}">`);
+          html = html.replace(/<meta property="og:image:secure_url" content=".*?">/, () => `<meta property="og:image:secure_url" content="${safeCover}">`);
+          html = html.replace(/<meta property="og:image:alt" content=".*?">/, () => `<meta property="og:image:alt" content="${safeTitle}">`);
           html = html.replace(/<meta property="twitter:url" content=".*?">/, () => `<meta property="twitter:url" content="${escapeHtml(canonical)}">`);
           html = html.replace(/<meta property="twitter:title" content=".*?">/, () => `<meta property="twitter:title" content="${safeTitle}">`);
           html = html.replace(/<meta property="twitter:description" content=".*?">/, () => `<meta property="twitter:description" content="${safeDesc}">`);
           html = html.replace(/<meta property="twitter:image" content=".*?">/, () => `<meta property="twitter:image" content="${safeCover}">`);
+          html = html.replace(/<meta property="twitter:image:alt" content=".*?">/, () => `<meta property="twitter:image:alt" content="${safeTitle}">`);
 
           // Hydrate DOM placeholders
           html = html.replace(
@@ -1963,6 +2198,11 @@ export default {
           // SSR-inject live topic-matched shoppable product cards into the journal guide
           const liveJournalProducts = (await loadLivePublishedProducts(env.DB)).filter((p) => p.inStock);
           const slugLower = slug.toLowerCase();
+          if (slugLower.includes('mystery') && slugLower.includes('jar')) {
+            html = replaceBalancedDiv(html, /<div[^>]*data-journal-video-slot[^>]*>/, renderMysteryJarVideoHtml());
+            const videoJsonLd = `<script type="application/ld+json">${JSON.stringify(buildMysteryJarVideoSchema(canonical))}</script>`;
+            html = html.replace('</head>', `${videoJsonLd}</head>`);
+          }
           let matchedGuideProducts: FeedProduct[] = [];
           if (slugLower.includes('mystery') || slugLower.includes('jar')) {
             const jarItems = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
@@ -2056,6 +2296,15 @@ export default {
               node.url = canonical;
               node.name = rawSeoTitle;
               node.description = rawSeoDesc;
+              node.image = rawCover;
+              node.thumbnailUrl = rawCover;
+              node.primaryImageOfPage = {
+                '@type': 'ImageObject',
+                '@id': `${canonical}#primaryimage`,
+                url: rawCover,
+                contentUrl: rawCover,
+                caption: rawSeoTitle
+              };
             }
           });
           html = html.replace(
@@ -2205,6 +2454,35 @@ export default {
                       .replace(/\bdata-jar-image="[^"]*"/, `data-jar-image="${safeJarImg}"`);
                     return `<button${updatedAttrs}>Add Jar · ₹${Math.round(liveJar.pricePaise / 100).toLocaleString('en-IN')}</button>`;
                   }
+                );
+              }
+
+              // Replace the static placeholder "Inspiration Station" picks (build-time sample products that
+              // 301 on the live site) with real in-stock D1 products so every homepage link returns 200.
+              const liveInStock = allProducts.filter((p) => p.inStock);
+              const ringPick = liveInStock.find((p) => p.category === 'rings');
+              const earringPick = liveInStock.find((p) => p.category === 'earrings');
+              const thirdPick =
+                liveInStock.find((p) => p.category === 'bracelets' || p.category === 'necklaces') ||
+                liveInStock.find((p) => p !== ringPick && p !== earringPick);
+              const stackPicks = [ringPick, earringPick, thirdPick].filter((p): p is FeedProduct => Boolean(p));
+              if (stackPicks.length === 3) {
+                const stackMarkup = stackPicks
+                  .map((item) => {
+                    const img = escapeHtml(optimizeSsrImage(item.imageUrl, 400));
+                    return `<a href="/products/${encodeURIComponent(item.slug)}" class="group snap-center block"><div class="aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]"><img src="${img}" alt="${escapeHtml(item.name)}" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div><div class="mt-2.5 flex items-center justify-between rounded-lg border border-[#e8e8e8] bg-white px-3 py-2"><span class="truncate text-[12px] font-medium text-[#121212]">${escapeHtml(item.name)}</span><span class="ml-2 shrink-0 text-[12px] font-semibold text-[#121212]">₹${Math.round(item.pricePaise / 100).toLocaleString('en-IN')}</span></div></a>`;
+                  })
+                  .join('');
+                html = replaceBalancedDiv(html, /<div[^>]*data-home-stack-thumbs[^>]*>/, stackMarkup, 'data-ssr-hydrated="true"');
+                const stackTotal = stackPicks.reduce((sum, item) => sum + item.pricePaise, 0);
+                const stackSale = Math.round(stackTotal * 0.85);
+                html = html.replace(
+                  /(<strong[^>]*id="home-bundle-sale-price"[^>]*>)[\s\S]*?(<\/strong>)/,
+                  (_m, o: string, c: string) => `${o}₹${Math.round(stackSale / 100).toLocaleString('en-IN')}${c}`
+                );
+                html = html.replace(
+                  /(<span[^>]*id="home-bundle-mrp-price"[^>]*>)[\s\S]*?(<\/span>)/,
+                  (_m, o: string, c: string) => `${o}₹${Math.round(stackTotal / 100).toLocaleString('en-IN')}${c}`
                 );
               }
             } else if (colSlug && categoryImageMap[colSlug] && !html.includes('/images/promo/')) {

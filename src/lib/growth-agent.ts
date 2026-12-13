@@ -1083,7 +1083,7 @@ function buildRecoveryEmailHtml(opts: {
         <p style="margin:20px 0 0;">
           <a href="${SITE_URL}/checkout" style="display:inline-block;background:#14110f;color:#f6f1e8;text-decoration:none;padding:12px 22px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;">${opts.ctaLabel} →</a>
         </p>
-        <p style="margin:18px 0 0;font-size:11px;color:#8a8279;">18K Gold PVD · 316L Waterproof Steel · Free Shipping > ₹499 · Cash on Delivery Available</p>
+        <p style="margin:18px 0 0;font-size:11px;color:#8a8279;">18K Gold Plated · Waterproof Stainless Steel · Free Shipping > ₹499 · Cash on Delivery Available</p>
       </div>
     </div>
   `;
@@ -1559,10 +1559,10 @@ export async function runAutonomousGrowthCycle(
       nextStep = 2;
       triggerType = 'cart_abandon_6h';
       couponCode = config.exitOfferCouponCode || 'STAY10';
-      waText = `Hi ${name}, quick reminder from Satvastones Vapi Atelier 💛 Your *${leadItemName}${extraCount}* is waterproof, nickel-free 316L steel & dispatches in 24–48h. Code *${couponCode}* (10% OFF) is still active: ${SITE_URL}/checkout`;
-      emailSubject = `10% OFF on your Satvastones bag (${couponCode}) — 24–48h dispatch`;
+      waText = `Hi ${name}, quick reminder from Satvastones Vapi 💛 Your *${leadItemName}${extraCount}* is waterproof, nickel-free stainless steel & dispatches in 24-48h. Code *${couponCode}* (10% OFF) is still active: ${SITE_URL}/checkout`;
+      emailSubject = `10% OFF on your Satvastones bag (${couponCode}) | 24-48h dispatch`;
       emailHeadline = 'Hand-inspected & ready to ship.';
-      emailIntro = `Every piece in your bag is crafted in waterproof 18K gold PVD over nickel-free 316L surgical steel. Apply <strong>${couponCode}</strong> at checkout for 10% off — COD & free shipping above ₹499 available.`;
+      emailIntro = `Every piece in your bag is crafted in nickel-free waterproof stainless steel. Apply <strong>${couponCode}</strong> at checkout for 10% off (COD & free shipping above ₹499 available).`;
     } else if (step === 2 && ageMins >= 1440 && minsSinceReminder >= 720) {
       nextStep = 3;
       triggerType = 'cart_abandon_24h';
@@ -1708,7 +1708,7 @@ export async function runAutonomousGrowthCycle(
             html: buildRecoveryEmailHtml({
               name: 'there',
               headline: `${prodName} caught your eye.`,
-              intro: `Crafted in waterproof 18K gold PVD over nickel-free 316L surgical steel. Use code <strong>SATVA10</strong> for 10% off or bundle 2+ pieces in Stack Studio for 15% off automatically.`,
+              intro: `Crafted in nickel-free waterproof stainless steel. Use code <strong>SATVA10</strong> for 10% off or bundle 2+ pieces in Stack Studio for 15% off automatically.`,
               items: [{ name: prodName, pricePaise: Number(b.price_paise) || 0, quantity: 1 }],
               subtotalPaise: Number(b.price_paise) || 0,
               couponCode: 'SATVA10',

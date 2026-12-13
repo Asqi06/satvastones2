@@ -7,45 +7,24 @@ const breadcrumbs = [
   { name: 'Care Guide', url: '/jewellery-care' }
 ];
 
-const howToSchema = {
+// HowTo rich results were retired by Google in 2023, so this page uses Article markup.
+const careArticleSchema = {
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How to Clean Gold and Anti-Tarnish Jewellery at Home',
+  '@type': 'Article',
+  headline: 'How to Clean Gold and Anti-Tarnish Jewellery at Home',
   description:
-    'A safe, step-by-step DIY cleaning ritual for solid gold, 18K gold PVD, and 316L stainless steel jewellery without abrasive scratching.',
-  totalTime: 'PT15M',
-  supply: [
-    { '@type': 'HowToSupply', name: 'Lukewarm water' },
-    { '@type': 'HowToSupply', name: 'Mild liquid dish soap or baby shampoo' },
-    { '@type': 'HowToSupply', name: 'Microfiber polishing cloth or velvet pouch' }
-  ],
-  tool: [{ '@type': 'HowToTool', name: 'Ultra-soft baby toothbrush' }],
-  step: [
-    {
-      '@type': 'HowToStep',
-      name: 'Warm Soapy Soak',
-      text: 'Submerge jewellery in a bowl of lukewarm water with 2-3 drops of mild baby shampoo or dish soap for 10-15 minutes.',
-      position: 1
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Gentle Soft-Bristle Clean',
-      text: 'Use an ultra-soft baby toothbrush to gently remove lotion and sweat buildup around crevices and clasps without scrubbing harshly.',
-      position: 2
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Fresh Water Rinse',
-      text: 'Rinse thoroughly under running lukewarm water to eliminate all soap residue.',
-      position: 3
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Microfiber Pat Dry',
-      text: 'Gently pat dry with a lint-free microfiber cloth or your Satvastones velvet pouch before wearing or storing.',
-      position: 4
-    }
-  ]
+    'A safe, step-by-step cleaning routine for 18K gold plated and stainless steel jewellery without abrasive scratching.',
+  image: ['https://www.satvastones.in/images/og/og-home.jpg'],
+  datePublished: '2025-06-01',
+  dateModified: '2026-11-25',
+  author: {
+    '@type': 'Person',
+    '@id': 'https://www.satvastones.in/about#founder',
+    name: 'Anirudh A Verma',
+    url: 'https://www.satvastones.in/about'
+  },
+  publisher: { '@id': 'https://www.satvastones.in/#store' },
+  mainEntityOfPage: 'https://www.satvastones.in/jewellery-care'
 };
 
 const steps = [
@@ -63,18 +42,18 @@ const steps = [
   },
   {
     title: 'Microfibre pat dry',
-    body: 'Pat dry with the velvet pouch or a lint-free microfibre cloth. Make sure the piece is completely dry before you wear or store it.'
+    body: 'Pat dry with a lint-free microfibre cloth. Make sure the piece is completely dry before you wear or store it in your drawstring pouch.'
   }
 ];
 
 const rules = [
   {
     title: 'Last on, first off',
-    body: 'Apply perfume, moisturiser, hairspray and sanitiser before putting jewellery on, and remove it before bed. Let lotions absorb fully so nothing sits on the surface overnight.'
+    body: 'Spray perfume, deodorant, hairspray, and sanitiser before putting jewellery on. While stainless steel resists ordinary water, any chemical spray other than water can fade plated colour over time.'
   },
   {
     title: 'Rinse after pool or ocean',
-    body: '316L handles showers and sweat easily, but pool chlorine and sea salt leave dried mineral deposits. A quick fresh-water rinse and pat dry resets the finish.'
+    body: 'Stainless steel handles everyday water and sweat well, but pool chlorine and sea salt leave dried mineral deposits. A quick fresh-water rinse and pat dry resets the finish.'
   },
   {
     title: 'Store it dry, separately',
@@ -85,15 +64,15 @@ const rules = [
 
 <BaseLayout
   title="How to Clean Gold & Anti-Tarnish Jewellery | Satvastones"
-  description="Learn how to clean gold and anti-tarnish jewellery safely at home using mild soap and microfibre. Understand why 316L PVD gold resists fading."
-  schema={howToSchema}
+  description="Learn how to clean stainless steel anti-tarnish jewellery at home with mild soap and microfibre, and how to avoid perfume spray fading."
+  schema={careArticleSchema}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-white text-[#121212]">
     <PageIntro
       eyebrow="Longevity & Care"
       title="Keep the finish, lose the upkeep."
-      lede="316L and 304 steel with 18K vacuum gold PVD or mirror silver finish. Fifteen minutes once a month keeps every piece bright."
+      lede="Nickel-free stainless steel in 18K gold plated, waterproof silver, or oxidized silver finishes. Fifteen minutes once a month keeps pieces clean."
       crumbs={breadcrumbs}
     >
       <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
@@ -135,7 +114,7 @@ const rules = [
             <li>Lukewarm water</li>
             <li>Mild, ammonia-free soap</li>
             <li>An ultra-soft baby toothbrush</li>
-            <li>A microfibre cloth or velvet pouch</li>
+            <li>A soft lint-free microfibre cloth</li>
           </ul>
         </div>
 
@@ -221,18 +200,18 @@ const rules = [
           </div>
           <div class="space-y-3 text-[13.5px] leading-relaxed text-[#444444] lg:col-span-8">
             <p>
-              316L surgical stainless steel will never rust, turn black, or oxidise green. The 18K vacuum PVD coating is atom-bonded and up to ten times more durable than conventional flash plating, resisting showers, sweat, and daily wear for years.
+              Nickel-free stainless steel will never rust or turn skin green like copper or brass. Our anti-tarnish finishes handle ordinary water splashes and daily sweat well without tarnishing in normal water use.
             </p>
             <p>
-              No metal surface is immune to heavy chemical scrubbing or abrasive sanding. Mindful everyday care (the cleaning steps and three habits above) keeps the colour bright. If a piece ever fails within 180 days of normal wear, write to us and we will replace it.
+              However, no plated finish is invincible against sprays or chemicals: applying perfume, deodorant, hairspray, sanitizer, or harsh detergent directly onto jewellery will fade its colour. For that reason, Satvastones does not promise chemical immunity or offer a colour warranty, though every order is covered by our free transit damage replacement and 7-day size exchange policy.
             </p>
             <p>
               <a href="/materials" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-                Read the full metallurgy
+                Read about our materials
               </a>{' '}
               or{' '}
-              <a href="/refund-policy" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-                see the 180-day colour warranty
+              <a href="/policies/warranty" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
+                see our quality and replacement policy
               </a>
               .
             </p>
@@ -250,7 +229,7 @@ const rules = [
             Waterproof pieces,<br class="hidden sm:block" /> built for everyday life.
           </h2>
           <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
-            Every piece ships with a velvet pouch and care card. Start with a best seller, or add 2+ pieces to save 15%.
+            Every piece ships in a sheer drawstring pouch with a care card. Start with a best seller, or add 2+ pieces to save 15%.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">

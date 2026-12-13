@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MysteryJarVideoShowcase from '../../components/MysteryJarVideoShowcase.astro';
 import { STATIC_JOURNAL_GUIDES, getJournalGuideFaqs } from '../../data/journalGuides';
+import { buildMysteryJarVideoSchema } from '../../data/socialVideo';
 import { renderEditorialMarkdown } from '../../lib/markdown';
 import type { BlogPost } from '../../stores/blogStore';
 
@@ -48,7 +50,7 @@ const articleSchema = {
   datePublished: guide?.publishedAt || new Date().toISOString(),
   dateModified: guide?.updatedAt || guide?.publishedAt || new Date().toISOString(),
   articleSection: guide?.category || 'Styling Guide',
-  keywords: guide?.tags?.join(', ') || 'anti-tarnish jewellery, 18K gold PVD, 316L stainless steel',
+  keywords: guide?.tags?.join(', ') || 'anti-tarnish jewellery, 18K gold plated, stainless steel jewellery',
   author: {
     '@type': 'Person',
     name: guide?.author || 'Satvastones Editorial'
@@ -73,18 +75,12 @@ const guideFaqs = getJournalGuideFaqs(
   guide?.category || 'Anti-Tarnish Jewellery'
 );
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: guideFaqs.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a
-    }
-  }))
-};
+const isMysteryJarGuide = guide?.slug === 'mystery-jewellery-jar-india-whats-inside-guide';
+const journalSchemas: Record<string, any>[] = [articleSchema];
+if (isMysteryJarGuide && canonicalUrl) {
+  journalSchemas.push(buildMysteryJarVideoSchema(canonicalUrl));
+}
+
 ---
 
 <BaseLayout
@@ -93,7 +89,7 @@ const faqSchema = {
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
   type="article"
-  schema={[articleSchema, faqSchema]}
+  schema={journalSchemas}
   breadcrumbs={breadcrumbs}
 >
   <article class="bg-white text-[#121212]">
@@ -160,7 +156,7 @@ const faqSchema = {
       <!-- High-intent AI visitor quick-shop bar -->
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[12px] text-[#121212]">
         <p class="leading-snug">
-          <strong class="font-semibold text-[#4a090c]">Quick shop:</strong> Waterproof 316L steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
+          <strong class="font-semibold text-[#4a090c]">Quick shop:</strong> Waterproof stainless steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
         </p>
         <div class="flex flex-wrap items-center gap-2">
           <a
@@ -197,6 +193,10 @@ const faqSchema = {
     <!-- Article Body -->
     <div class="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
       <div data-blog-body class="editorial-prose" set:html={renderedBody} />
+
+      <div data-journal-video-slot class="mt-10">
+        {isMysteryJarGuide && <MysteryJarVideoShowcase />}
+      </div>
 
       <!-- Tags -->
       <div data-blog-tags class="mt-10 flex flex-wrap gap-2 border-t border-[#e6e6e6] pt-6">
@@ -250,10 +250,10 @@ const faqSchema = {
       <div class="mt-12 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-9">
         <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Wear It Every Day</p>
         <h2 class="font-display mt-2 text-[26px] text-[#121212] sm:text-[32px]">
-          Waterproof 18K gold PVD jewellery built for Indian weather.
+          Waterproof stainless steel jewellery built for Indian weather.
         </h2>
         <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#4a4a4a]">
-          Made from 316L surgical steel that never turns your skin green, safe for showers, workouts, and monsoon humidity. Dispatched in 24–48 hours from Vapi.
+          Made from nickel-free stainless steel that never turns your skin green and handles daily water splashes and sweat cleanly (keep direct perfume and chemical sprays off plated finishes). Dispatched in 24–48 hours from Vapi.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a

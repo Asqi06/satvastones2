@@ -138,7 +138,7 @@ export default function HomeCuratedTabs() {
             Engineered For Everyday Elegance
           </h2>
           <p className="text-xs sm:text-sm text-[#6e6863] mt-1 max-w-lg">
-            Guaranteed 100% waterproof, sweat-resistant 18K vacuum gold PVD over 316L surgical stainless steel. Zero green skin marks.
+            Waterproof, sweat-resistant stainless steel finished in 18K gold or silver tone. Zero green skin marks.
           </p>
         </div>
 

@@ -16,13 +16,13 @@ const giftIdeas = [
   },
   {
     title: 'Minimal Anti-Tarnish Rings',
-    copy: 'Everyday 18K gold PVD rings in 316L surgical steel that never turn fingers green.',
+    copy: 'Everyday 18K gold plated rings in stainless steel that never turn fingers green.',
     href: '/collections/rings',
     cta: 'Shop rings'
   },
   {
     title: 'Waterproof Bracelets & Bangles',
-    copy: 'Daily-wear bracelets and cuffs she can wear to college, office, showers, and outings without losing color.',
+    copy: 'Daily-wear stainless steel bracelets and cuffs she can wear to college, office, and outings cleanly.',
     href: '/collections/bracelets',
     cta: 'Shop bracelets'
   },
@@ -37,11 +37,11 @@ const giftIdeas = [
 const giftFaqs = [
   {
     q: 'What is the best birthday gift for a girlfriend under ₹500 in India?',
-    a: 'Waterproof, anti-tarnish jewellery is one of the best birthday gifts for a girlfriend under ₹500 because she can wear it every day without it turning black. Satvastones offers 18K gold PVD plated earrings, bracelets, rings, and necklaces in 316L surgical stainless steel with fast pan-India delivery.'
+    a: 'Waterproof, anti-tarnish jewellery is one of the best birthday gifts for a girlfriend under ₹500 because she can wear it daily without it turning fingers green. Satvastones offers 18K gold plated earrings, bracelets, rings, and necklaces in stainless steel with fast pan-India delivery.'
   },
   {
-    q: 'Can I get good quality anti-tarnish jewellery gifts under ₹500 that won’t lose color?',
-    a: 'Yes. While cheap brass alloy jewellery tarnishes in days and stains skin green, Satvastones crafts affordable 316L surgical stainless steel + 18K gold vacuum PVD jewellery that is waterproof, sweat-proof, hypoallergenic, and nickel-free.'
+    q: 'Can I get good quality anti-tarnish jewellery gifts under ₹500 without green skin marks?',
+    a: 'Yes. While cheap brass alloy jewellery tarnishes in days and stains skin green, Satvastones crafts stainless steel jewellery that resists everyday water and sweat cleanly without turning skin green (just apply perfume before wearing so harsh sprays do not dull the plating).'
   },
   {
     q: 'Do you offer combo discounts and free delivery on gifts?',
@@ -53,40 +53,20 @@ const giftFaqs = [
   }
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: giftFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
-
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Satvastones Anti-Tarnish Jewellery Gifts Under ₹500',
-  numberOfItems: 0,
-  itemListElement: []
-};
 ---
 
 <BaseLayout
   title="Jewellery Gifts for Girlfriend Under ₹500 | Satvastones"
-  description="Shop the best birthday & everyday jewellery gifts for girlfriend under ₹500 from ₹149. Waterproof 18K gold PVD rings, earrings & bracelets. Free COD."
+  description="Shop the best birthday & everyday jewellery gifts for girlfriend under ₹500 from ₹99. Waterproof 18K gold plated steel rings, earrings & bracelets. Free COD."
   canonicalUrl="https://www.satvastones.in/collections/gifts-for-girlfriend-under-500"
-  schema={[itemListSchema, faqSchema]}
+  
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-white text-[#121212]">
     <PageIntro
       eyebrow="Gifting Under ₹500 · Waterproof & Non-Tarnish"
       title="Best jewellery gifts for girlfriend under ₹500."
-      lede="Thoughtful birthday, anniversary, and everyday jewellery gifts she can wear daily. 18K gold PVD on nickel-free 316L surgical steel, live from our catalogue."
+      lede="Thoughtful birthday, anniversary, and everyday jewellery gifts she can wear daily. 18K gold plated and silver finishes on nickel-free stainless steel, live from our catalogue."
       crumbs={breadcrumbs}
     >
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666]">
@@ -227,7 +207,7 @@ const itemListSchema = {
                   <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
                     <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
                   </h3>
-                  <p class="mt-0.5 truncate text-[12px] text-[#666666]">${isSilver ? 'Waterproof Silver, 316L Steel' : '18K Gold PVD, 316L Steel'}</p>
+                  <p class="mt-0.5 truncate text-[12px] text-[#666666]">${isSilver ? 'Waterproof Silver, Stainless Steel' : '18K Gold Plated, Stainless Steel'}</p>
                   <div class="mt-1 flex items-baseline gap-1.5">
                     <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
                     ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}

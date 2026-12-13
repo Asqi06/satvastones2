@@ -40,6 +40,7 @@ export function renderEditorialMarkdown(markdown: string): string {
   let listType: 'ul' | 'ol' | null = null;
   let listItems: string[] = [];
   let quoteLines: string[] = [];
+  let tableRows: string[] = [];
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
@@ -67,6 +68,45 @@ export function renderEditorialMarkdown(markdown: string): string {
     quoteLines = [];
   };
 
+  const flushTable = () => {
+    if (!tableRows.length) return;
+    const parseCells = (row: string) =>
+      row
+        .replace(/^\|/, '')
+        .replace(/\|$/, '')
+        .split('|')
+        .map((c) => c.trim());
+
+    const isSeparator = (row: string) =>
+      parseCells(row).every((c) => /^:?-{2,}:?$/.test(c));
+
+    if (tableRows.length >= 2 && isSeparator(tableRows[1])) {
+      const headers = parseCells(tableRows[0]);
+      const bodyRows = tableRows.slice(2).map(parseCells);
+      const thead = `<thead><tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[10.5px] uppercase tracking-[0.1em] text-[#4a090c]">${headers
+        .map((h) => `<th scope="col" class="px-4 py-3 text-left font-semibold">${formatInline(h)}</th>`)
+        .join('')}</tr></thead>`;
+      const tbody = `<tbody class="divide-y divide-[#ececec] text-[13px] text-[#3d3732]">${bodyRows
+        .map(
+          (cells) =>
+            `<tr class="hover:bg-[#faf7f4]/60">${cells
+              .map(
+                (cell, idx) =>
+                  `<td class="px-4 py-3 leading-relaxed ${idx === 0 ? 'font-medium text-[#14110f]' : ''}">${formatInline(cell)}</td>`
+              )
+              .join('')}</tr>`
+        )
+        .join('')}</tbody>`;
+      blocks.push(
+        `<div class="my-7 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-white"><table class="w-full min-w-[540px] border-collapse text-left">${thead}${tbody}</table></div>`
+      );
+    } else {
+      for (const r of tableRows) paragraph.push(r);
+      flushParagraph();
+    }
+    tableRows = [];
+  };
+
   for (const rawLine of lines) {
     const line = rawLine.trim();
 
@@ -74,8 +114,18 @@ export function renderEditorialMarkdown(markdown: string): string {
       flushParagraph();
       flushList();
       flushQuote();
+      flushTable();
       continue;
     }
+
+    if (/^\|.+\|$/.test(line)) {
+      flushParagraph();
+      flushList();
+      flushQuote();
+      tableRows.push(line);
+      continue;
+    }
+    flushTable();
 
     if (/^---+$/.test(line) || /^\*\*\*+$/.test(line)) {
       flushParagraph();
@@ -154,6 +204,7 @@ export function renderEditorialMarkdown(markdown: string): string {
   flushParagraph();
   flushList();
   flushQuote();
+  flushTable();
 
   return blocks.join('\n');
 }

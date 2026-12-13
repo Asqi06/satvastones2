@@ -11,7 +11,7 @@ const FAQS: FAQItem[] = [
     question: 'Will Satvastones jewellery really never turn my skin green or black?',
     badge: 'Zero Green Skin',
     answer:
-      'Yes, 100% guaranteed. Traditional fashion jewellery turns skin green because it is made from cheap brass or copper alloys that react with human sweat to form copper carbonate. Satvastones uses certified hypoallergenic 316L medical stainless steel with a molecular 18K vacuum gold PVD coating. It is completely nickel-free, lead-free, and biologically inert.'
+      'No. Green marks come from cheap brass or copper alloys reacting with sweat. Satvastones uses nickel-free, lead-free stainless steel that never turns skin green.'
   },
   {
     question: 'Can I wear this jewellery in the daily shower, gym, or swimming pool?',

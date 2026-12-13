@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import PromoPicture from '../components/PromoPicture.astro';
 import { PROMO_IMAGES } from '../data/promoImages';
 
 const breadcrumbs = [
@@ -8,32 +9,46 @@ const breadcrumbs = [
   { name: 'About', url: '/about' }
 ];
 
-const aboutSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'About Satvastones Jewellery',
-  description:
-    'The story behind Satvastones: anti-tarnish everyday jewellery in 316L surgical steel and 18K gold PVD, hand-inspected and dispatched from Vapi, Gujarat.',
-  url: 'https://www.satvastones.in/about',
-  mainEntity: {
-    '@type': 'JewelryStore',
-    name: 'Satvastones Jewellery',
-    foundingLocation: { '@type': 'Place', name: 'Vapi, Gujarat, India' },
-    founder: { '@type': 'Person', name: 'Anirudh A Verma' },
-    taxID: '24DDAPV4074H1ZF'
+const aboutSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Satvastones Jewellery',
+    description:
+      'The story behind Satvastones: anti-tarnish everyday jewellery on nickel-free stainless steel, hand-inspected and dispatched from Vapi, Gujarat.',
+    url: 'https://www.satvastones.in/about',
+    mainEntity: { '@id': 'https://www.satvastones.in/#store' }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: 'https://www.satvastones.in/about#founder',
+    name: 'Anirudh A Verma, Founder and Quality Lead at Satvastones Jewellery',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://www.satvastones.in/about#founder',
+      name: 'Anirudh A Verma',
+      jobTitle: 'Founder, Proprietor & Quality Inspection Lead',
+      worksFor: { '@id': 'https://www.satvastones.in/#store' },
+      knowsAbout: [
+        'Stainless steel anti-tarnish jewellery craftsmanship',
+        'Waterproof 18K gold plated everyday jewellery care',
+        'Nickel-free hypoallergenic jewellery standards'
+      ]
+    }
   }
-};
+];
 
 const pillars = [
   {
     kicker: '01',
-    title: '18K gold PVD',
-    copy: 'A vacuum-deposited gold layer that bonds to steel at a molecular level, roughly ten times thicker than standard electroplating.'
+    title: '18K gold & silver finish',
+    copy: 'Durable anti-tarnish 18K gold plated and waterproof silver finishes crafted for everyday wear without turning skin green.'
   },
   {
     kicker: '02',
-    title: 'Skin-safe 316L steel',
-    copy: 'Surgical-grade stainless steel, nickel-free and lead-free. Made for sensitive ears, active wrists, and Indian humidity.'
+    title: 'Skin-safe stainless steel',
+    copy: 'Nickel-free and lead-free stainless steel with zero brass or copper core, made for sensitive ears, active wrists, and Indian humidity.'
   },
   {
     kicker: '03',
@@ -45,7 +60,7 @@ const pillars = [
 
 <BaseLayout
   title="About Satvastones | Anti-Tarnish Jewellery in Vapi, India"
-  description="Why Satvastones exists: waterproof everyday jewellery for showers, workouts & Indian summers. 316L steel, 18K gold PVD, hand-inspected in Vapi, Gujarat."
+  description="Why Satvastones exists: waterproof stainless steel everyday jewellery for Indian summers. Nickel-free, hand-inspected in Vapi, Gujarat."
   schema={aboutSchema}
   breadcrumbs={breadcrumbs}
 >
@@ -53,7 +68,7 @@ const pillars = [
     <PageIntro
       eyebrow="Our Story"
       title="Jewellery you never have to take off."
-      lede="Waterproof everyday pieces in 316L and 304 stainless steel with 18K vacuum gold PVD, hand-inspected and dispatched directly from Chala, Vapi in Gujarat."
+      lede="Waterproof everyday pieces in nickel-free stainless steel with 18K gold plated or silver finishes, hand-inspected and dispatched directly from Chala, Vapi in Gujarat."
       crumbs={breadcrumbs}
     >
       <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
@@ -67,11 +82,12 @@ const pillars = [
 
     <!-- Full-bleed image -->
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f6f6] sm:aspect-[21/9]">
-      <img
+      <PromoPicture
         src={PROMO_IMAGES.homeVapiWorkshop}
         alt="Satvastones gold chains and rings on warm stone"
-        width="1800"
-        height="900"
+        width="941"
+        height="1672"
+        sizes="100vw"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -97,10 +113,10 @@ const pillars = [
             Satvastones exists to remove that choice. We make pieces you can wear through a morning workout, a rushed commute, a shower, and a late dinner without taking them off first.
           </p>
           <p>
-            We will never claim that any coated metal stays 100% untouched under harsh chemicals. What we do stand behind is honest quality: medical-grade 316L and 304 stainless steel finished with 18K vacuum gold PVD, built to handle sweat, water, and Indian humidity.
+            We will never claim that any plated jewellery is invincible against sprays or chemicals. What we do stand behind is honest quality: nickel-free stainless steel that resists ordinary water, handwashing, and sweat without leaving green skin marks, alongside honest advice to spray perfume, deodorant, and sanitizer before wearing so colour stays bright.
           </p>
           <p>
-            That honesty is the brand. No inflated fake prices, no made-up reviews, and no claims we cannot back up. Just reliable jewellery, fair pricing starting at ₹99, and a real person answering your message.
+            That honesty is the brand. No inflated fake prices, no made-up customer reviews, and no claims we cannot verify in our workshop. We personally test sample batches in warm saline water and humid South Gujarat wear conditions before listing them. Read our <a href="/policies/warranty" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">quality review &amp; editorial testing policy</a>, <a href="/grievance-redressal" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">consumer grievance standards</a>, and <a href="/refund-policy" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">replacement policy</a>.
           </p>
         </div>
       </div>

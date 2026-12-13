@@ -9,43 +9,71 @@ const BUNDLED_VARIANT_RE = /^(?:stack|bundle)-\d+off$/i;
 export interface CartDiscountBreakdown {
   totalQty: number;
   rawSubtotalPaise: number;
+  baseSubtotalPaise: number;
   autoStackDiscountPaise: number;
   hasPreBundledItems: boolean;
 }
 
+export function resolveCartItemDisplayPricePaise(
+  item: CartItem,
+  stackDiscountPercent = 15,
+  disableAutoStack = false
+): number {
+  const price = Number(item.pricePaise) || 0;
+  const pct = Math.max(0, Math.min(80, stackDiscountPercent));
+  const isBundled = BUNDLED_VARIANT_RE.test(String(item.variantId || ''));
+  if (!disableAutoStack) return price;
+  if (item.basePricePaise && item.basePricePaise > 0) return Number(item.basePricePaise);
+  if (isBundled && pct > 0 && pct < 100) {
+    return Math.round(price / (1 - pct / 100));
+  }
+  return price;
+}
+
 /**
  * Computes both total quantity and automatic 15% stack savings on any 2+ pieces.
- * Items added via Stack Studio / PDP bundles (variantId: stack-15off / bundle-15off)
- * already carry discounted unit prices and are never double-discounted.
+ * When `disableAutoStack` is true (e.g. an exclusive Creator coupon is active),
+ * stack/bundle reductions are bypassed so the creator discount applies cleanly once.
  */
 export function calculateCartPricing(
   items: CartItem[],
-  stackDiscountPercent = 15
+  stackDiscountPercent = 15,
+  disableAutoStack = false
 ): CartDiscountBreakdown {
   const totalQty = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
-  const rawSubtotalPaise = items.reduce(
-    (sum, item) => sum + (Number(item.pricePaise) || 0) * (Number(item.quantity) || 1),
-    0
-  );
-  const eligible = totalQty >= 2 && stackDiscountPercent > 0;
+  const pct = Math.max(0, Math.min(80, stackDiscountPercent));
+  const eligible = !disableAutoStack && totalQty >= 2 && pct > 0;
+
+  let rawSubtotalPaise = 0;
+  let baseSubtotalPaise = 0;
   let autoStackDiscountPaise = 0;
   let hasPreBundledItems = false;
 
   for (const item of items) {
     const qty = Number(item.quantity) || 1;
     const price = Number(item.pricePaise) || 0;
-    if (BUNDLED_VARIANT_RE.test(String(item.variantId || ''))) {
-      hasPreBundledItems = true;
-      continue;
-    }
-    if (eligible) {
-      autoStackDiscountPaise += Math.round(price * (stackDiscountPercent / 100)) * qty;
+    const isBundled = BUNDLED_VARIANT_RE.test(String(item.variantId || ''));
+    if (isBundled) hasPreBundledItems = true;
+
+    const unitBase =
+      item.basePricePaise && item.basePricePaise > 0
+        ? Number(item.basePricePaise)
+        : isBundled && pct > 0 && pct < 100
+          ? Math.round(price / (1 - pct / 100))
+          : price;
+
+    baseSubtotalPaise += unitBase * qty;
+    rawSubtotalPaise += (disableAutoStack ? unitBase : price) * qty;
+
+    if (eligible && !isBundled) {
+      autoStackDiscountPaise += Math.round(price * (pct / 100)) * qty;
     }
   }
 
   return {
     totalQty,
     rawSubtotalPaise,
+    baseSubtotalPaise,
     autoStackDiscountPaise,
     hasPreBundledItems
   };

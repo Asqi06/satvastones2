@@ -44,11 +44,23 @@ function optimizedImage(url: string, width = 360): string {
 
 function formatCardMaterial(product: Product): { label: string; swatch: string } {
   const haystack = `${product.name || ''} ${product.finish || ''} ${product.material || ''}`.toLowerCase();
-  const steelGrade = /\b304\b/.test(haystack) ? '304 Steel' : '316L Steel';
-  if (haystack.includes('silver') && !haystack.includes('gold')) {
-    return { label: `Waterproof Silver, ${steelGrade}`, swatch: '#cfd3d8' };
+  const isOxidized = haystack.includes('oxidized') || haystack.includes('oxidised');
+  const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(
+    `${product.name || ''} ${product.dimensions || ''}`
+  );
+  const fitCue = isAdjustable
+    ? 'Adjustable Fit · Zero Green Skin'
+    : product.dimensions
+      ? product.dimensions.split(';')[0].trim()
+      : 'Zero Green Skin · Nickel-Free';
+  if (isOxidized && !haystack.includes('gold')) {
+    return { label: `Oxidized Silver · ${fitCue}`, swatch: '#b8bec6' };
   }
-  return { label: `18K Gold PVD, ${steelGrade}`, swatch: '#e2cc8c' };
+  if (haystack.includes('silver') && !haystack.includes('gold')) {
+    return { label: `Waterproof Silver · ${fitCue}`, swatch: '#cfd3d8' };
+  }
+  const goldLabel = haystack.includes('pvd') ? '18K Gold PVD' : '18K Gold Plated';
+  return { label: `${goldLabel} · ${fitCue}`, swatch: '#e2cc8c' };
 }
 
 export function renderProductCard(product: Product): string {
@@ -132,11 +144,33 @@ export function renderProductCard(product: Product): string {
       <span class="text-[13px] font-medium text-[#121212]">${formatPrice(product.pricePaise)}</span>
       ${compare > product.pricePaise ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">${formatPrice(compare)}</span>` : ''}
     </div>
-    <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
-      <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
-        <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
-      </span>
+    <div class="mt-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5" aria-hidden="true">
+        <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
+          <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
+        </span>
+      </div>
+      <button
+        type="button"
+        data-quick-view-slug="${esc(product.slug)}"
+        data-quick-view-id="${esc(product.id)}"
+        aria-label="Quick view ${esc(product.name)}"
+        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+      >
+        Quick view
+      </button>
     </div>
+    <button
+      type="button"
+      data-product-id="${esc(product.id)}"
+      data-product-name="${esc(product.name)}"
+      data-product-slug="${esc(product.slug)}"
+      data-product-price="${esc(product.pricePaise)}"
+      data-product-image="${esc(primary)}"
+      class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+    >
+      + Add to Bag
+    </button>
   </div>
 </div>`;
 }
@@ -150,6 +184,7 @@ export function bindProductCards(root: ParentNode = document): void {
 
     const wishlistBtn = card.querySelector<HTMLElement>('.card-wishlist-btn');
     const addBtn = card.querySelector<HTMLElement>('.quick-add-btn');
+    const cardAddBtn = card.querySelector<HTMLElement>('.card-add-bag-btn');
 
     if (wishlistBtn) {
       const id = wishlistBtn.dataset.wishlistId || '';
@@ -201,6 +236,26 @@ export function bindProductCards(root: ParentNode = document): void {
         addBtn.classList.add('bg-[#121212]', 'text-white');
         setTimeout(() => {
           addBtn.classList.remove('bg-[#121212]', 'text-white');
+        }, 900);
+      });
+    }
+
+    if (cardAddBtn) {
+      cardAddBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        addToCart({
+          productId: cardAddBtn.dataset.productId || '',
+          name: cardAddBtn.dataset.productName || '',
+          slug: cardAddBtn.dataset.productSlug || '',
+          pricePaise: parseInt(cardAddBtn.dataset.productPrice || '0', 10),
+          image: cardAddBtn.dataset.productImage || '',
+          quantity: 1
+        });
+        const prev = cardAddBtn.textContent;
+        cardAddBtn.textContent = 'Added';
+        setTimeout(() => {
+          cardAddBtn.textContent = prev || '+ Add to Bag';
         }, 900);
       });
     }

@@ -19,10 +19,13 @@ export interface Props {
 // Verified official brand social & Google Business Profile URLs for Google Knowledge Graph entity linking
 const OFFICIAL_SAME_AS: string[] = [
   'https://www.instagram.com/satvastonesjewellery/',
+  'https://www.pinterest.com/satvastones/',
   'https://in.pinterest.com/satvastones/',
   'https://share.google/5mu0zcTqwqz6VQZ3G'
 ];
 const OFFICIAL_GBP_MAP_URL = 'https://share.google/5mu0zcTqwqz6VQZ3G';
+const OFFICIAL_GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191';
 
 const rawCanonical = Astro.props.canonicalUrl || Astro.url.href
   .replace('://satvastones.in', '://www.satvastones.in')
@@ -35,9 +38,9 @@ const canonicalUrl =
     : rawCanonical;
 
 const {
-  title = 'Satvastones: Waterproof Anti-Tarnish 18K Gold Jewellery India',
-  description = 'Shop waterproof anti-tarnish 18K gold plated jewellery for women in India from ₹99. 316L steel rings, necklaces, bracelets & earrings. Free delivery over ₹499.',
-  ogImage = 'https://www.satvastones.in/images/promo/home-most-gifted.jpg',
+  title = 'Anti-Tarnish Waterproof Jewellery India ₹99+ | Satvastones',
+  description = 'Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, bracelets & Mystery Jar in India. Stainless steel, zero green marks. 15% off 2+ & COD.',
+  ogImage = 'https://www.satvastones.in/images/og/og-home.jpg',
   type = 'website',
   schema,
   breadcrumbs,
@@ -46,12 +49,14 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://www.satvastones.in';
+const isHomePage = canonicalUrl === siteUrl || canonicalUrl === `${siteUrl}/`;
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+const isStandardOgLandscape = resolvedOgImage.includes('/images/og/');
 
-// Enhanced Google, AEO & GEO Organization / JewelryStore Entity Graph
+// Enhanced Google, AEO, GEO & Local Pack Entity Graph
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': ['JewelryStore', 'Organization'],
+  '@type': ['JewelryStore', 'LocalBusiness', 'Organization'],
   '@id': `${siteUrl}/#store`,
   'name': 'Satvastones Jewellery',
   'alternateName': [
@@ -62,7 +67,7 @@ const organizationSchema = {
     'Satvastones Vapi'
   ],
   'legalName': 'Satvastones Jewellery (Proprietor: Anirudh A Verma)',
-  'slogan': 'Jewellery you never have to take off — 100% waterproof 18K gold PVD on 316L surgical steel.',
+  'slogan': 'Waterproof anti-tarnish stainless steel and 18K gold plated jewellery for everyday wear.',
   'taxID': '24DDAPV4074H1ZF',
   'foundingDate': '2024',
   'founder': {
@@ -82,7 +87,7 @@ const organizationSchema = {
     'caption': 'Satvastones Jewellery'
   },
   'image': `${siteUrl}/satvastones-logo-clean.png`,
-  'description': 'Affordable anti-tarnish, waterproof, and non-tarnish jewellery brand in India offering 18K gold PVD plated rings, bracelets, necklaces, Korean crystal earrings, and bangles on medical-grade 316L surgical stainless steel starting from ₹99. Dispatched from Chala, Vapi, Gujarat in 24–48 hours across 19,000+ Indian pincodes.',
+  'description': 'Affordable anti-tarnish and waterproof jewellery brand in India offering 18K gold plated rings, bracelets, necklaces, Korean crystal earrings, and bangles on nickel-free stainless steel starting from ₹99. Dispatched from Chala, Vapi, Gujarat in 24-48 hours across 19,000+ Indian pincodes.',
   'telephone': '+91 90167 03180',
   'email': 'support@satvastones.in',
   'contactPoint': [
@@ -108,7 +113,7 @@ const organizationSchema = {
     'latitude': 20.3721,
     'longitude': 72.9106
   },
-  'hasMap': OFFICIAL_GBP_MAP_URL,
+  'hasMap': OFFICIAL_GOOGLE_MAPS_URL,
   'openingHoursSpecification': [
     {
       '@type': 'OpeningHoursSpecification',
@@ -142,7 +147,7 @@ const organizationSchema = {
     'Nickel-free hypoallergenic Korean crystal earrings for sensitive ears',
     'Jewellery gifts for girlfriend under ₹500 in India',
     'Mystery jewellery jar India',
-    '316L surgical stainless steel jewellery',
+    'Stainless steel everyday jewellery',
     'Anti-tarnish jewellery shop in Vapi, Gujarat'
   ],
   'hasOfferCatalog': {
@@ -222,6 +227,7 @@ const organizationSchema = {
   'hasMerchantReturnPolicy': {
     '@type': 'MerchantReturnPolicy',
     'applicableCountry': 'IN',
+    'returnPolicyCountry': 'IN',
     'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
     'merchantReturnDays': 7,
     'returnMethod': 'https://schema.org/ReturnByMail',
@@ -261,22 +267,26 @@ const webPageSchema = !noindex ? {
   'name': title,
   'description': description,
   'inLanguage': 'en-IN',
-  'isPartOf': { '@id': `${siteUrl}/#website` },
+  'isPartOf': {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    'url': siteUrl,
+    'name': 'Satvastones Jewellery'
+  },
   'about': { '@id': `${siteUrl}/#store` },
   'primaryImageOfPage': {
     '@type': 'ImageObject',
     '@id': `${canonicalUrl}#primaryimage`,
     'url': resolvedOgImage,
     'contentUrl': resolvedOgImage,
-    'width': 900,
-    'height': 900,
+    ...(isStandardOgLandscape ? { 'width': 1200, 'height': 630 } : {}),
     'caption': title
   },
   'thumbnailUrl': resolvedOgImage,
   'image': resolvedOgImage,
   'speakable': {
     '@type': 'SpeakableSpecification',
-    'cssSelector': ['h1', '[data-speakable]']
+    'cssSelector': ['h1', '[data-speakable]', '.aeo-answer']
   }
 } : null;
 
@@ -331,6 +341,9 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta property="og:description" content={description} />
 <meta property="og:image" content={resolvedOgImage} />
 <meta property="og:image:secure_url" content={resolvedOgImage} />
+{isStandardOgLandscape && <meta property="og:image:type" content="image/jpeg" />}
+{isStandardOgLandscape && <meta property="og:image:width" content="1200" />}
+{isStandardOgLandscape && <meta property="og:image:height" content="630" />}
 <meta property="og:image:alt" content={title} />
 <meta property="og:site_name" content="Satvastones" />
 <meta property="og:locale" content="en_IN" />
@@ -364,9 +377,11 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   />
 </noscript>
 
-<!-- Core Structured Data: Organization, Website & Speakable WebPage -->
+<!-- Core Structured Data: Organization/LocalBusiness, Homepage WebSite SearchAction & Speakable WebPage -->
 <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+{isHomePage && !noindex && (
+  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+)}
 {webPageSchema && (
   <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
 )}
@@ -376,7 +391,7 @@ const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 )}
 
-<!-- Custom Page Schemas (e.g. Product, FAQPage, ItemList) -->
+<!-- Custom Page Schemas (e.g. Product, Article, CollectionPage, ItemList) -->
 {customSchemas.map((s) => (
   <script type="application/ld+json" set:html={JSON.stringify(s)} />
 ))}

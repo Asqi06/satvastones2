@@ -1,0 +1,69 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number | string;
+  height: number | string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+  class?: string;
+}
+
+const FULL_WIDTHS: Record<string, number> = {
+  '/images/promo/hero-poster.jpg': 941,
+  '/images/promo/home-mystery-jar.jpg': 1400,
+  '/images/promo/home-vapi-workshop.jpg': 941,
+  '/images/promo/home-stack-studio.jpg': 941
+};
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  sizes = '100vw',
+  loading = 'lazy',
+  fetchpriority,
+  decoding = 'async',
+  class: className = ''
+} = Astro.props;
+
+const isPromoJpg = src.startsWith('/images/promo/') && /\.jpg$/i.test(src);
+const base = src.replace(/\.jpg$/i, '');
+const fullWidth = FULL_WIDTHS[src] ?? 900;
+const avifSrcset = isPromoJpg ? `${base}-480w.avif 480w, ${base}.avif ${fullWidth}w` : undefined;
+const webpSrcset = isPromoJpg ? `${base}-480w.webp 480w, ${base}.webp ${fullWidth}w` : undefined;
+const jpgSrcset = isPromoJpg ? `${base}-480w.jpg 480w, ${src} ${fullWidth}w` : undefined;
+---
+
+{isPromoJpg ? (
+  <picture class="contents">
+    <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
+    <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+    <img
+      src={src}
+      srcset={jpgSrcset}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={decoding}
+      class={className}
+    />
+  </picture>
+) : (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={decoding}
+    class={className}
+  />
+)}

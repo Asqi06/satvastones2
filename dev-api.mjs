@@ -10,11 +10,111 @@
  * so admin writes are shared, persistent and visible to every visitor/browser exactly
  * like production. It only runs for `astro dev`; production code is untouched.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const API_PREFIX = '/api/';
 const DEMO_TOKEN = 'dev-admin-token';
+const DEV_CREATOR_SECRET = 'satvastones-local-dev-creator-session-key-v1';
+
+function hashPinDev(pin, salt) {
+  return crypto.pbkdf2Sync(String(pin || '').trim(), String(salt || ''), 100000, 32, 'sha256').toString('hex');
+}
+
+function signCreatorTokenDev(creator) {
+  const payloadObj = {
+    sub: creator.id,
+    code: String(creator.couponCode || '').toUpperCase().trim(),
+    name: creator.name,
+    role: 'CREATOR',
+    exp: Math.floor(Date.now() / 1000) + 7 * 86400
+  };
+  const data = Buffer.from(JSON.stringify(payloadObj), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', DEV_CREATOR_SECRET).update(data).digest('base64url');
+  return `${data}.${sig}`;
+}
+
+function verifyCreatorTokenDev(req) {
+  const auth = req.headers.authorization || '';
+  let token = '';
+  if (auth.startsWith('Bearer ')) token = auth.slice(7).trim();
+  else {
+    const m = (req.headers.cookie || '').match(/satva_creator_session=([^;]+)/);
+    if (m) token = m[1].trim();
+  }
+  if (!token || !token.includes('.')) return null;
+  const [data, sig] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', DEV_CREATOR_SECRET).update(data).digest('base64url');
+  if (sig !== expectedSig) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+    if (payload.role !== 'CREATOR' || !payload.sub || (payload.exp && payload.exp < Math.floor(Date.now() / 1000))) {
+      return null;
+    }
+    return { creatorId: String(payload.sub), code: String(payload.code || '') };
+  } catch {
+    return null;
+  }
+}
+
+function classifyCreatorEarningDev(paymentStatus, fulfillmentStatus, payoutStatus) {
+  const p = String(paymentStatus || '').toUpperCase();
+  const f = String(fulfillmentStatus || '').toUpperCase();
+  const pay = String(payoutStatus || '').toUpperCase();
+  if (pay === 'CANCELLED' || ['CANCELLED', 'REFUNDED', 'RETURNED', 'FAILED'].includes(f) || ['FAILED', 'REFUNDED', 'CANCELLED'].includes(p)) {
+    return 'CANCELLED';
+  }
+  if (p === 'PAID' || f === 'DELIVERED') return 'CONFIRMED';
+  return 'PENDING';
+}
+
+function summarizeCommissionsDev(rows) {
+  let totalOrders = 0;
+  let totalPieces = 0;
+  let cancelledOrders = 0;
+  let totalFollowerSalesPaise = 0;
+  let totalFollowerSavingsPaise = 0;
+  let totalProfitPoolPaise = 0;
+  let confirmedEarningsPaise = 0;
+  let pendingEarningsPaise = 0;
+  let paidOutPaise = 0;
+  let hasEstimatedProfits = false;
+  for (const r of rows) {
+    const st = classifyCreatorEarningDev(r.orderPaymentStatus, r.orderFulfillmentStatus, r.payoutStatus);
+    if (st === 'CANCELLED') {
+      cancelledOrders += 1;
+      continue;
+    }
+    totalOrders += 1;
+    totalPieces += Number(r.itemCount || 0);
+    totalFollowerSalesPaise += Number(r.netOrderPaise || 0);
+    totalFollowerSavingsPaise += Number(r.discountPaise || 0);
+    totalProfitPoolPaise += Number(r.estimatedProfitPaise || 0);
+    if (r.isEstimated) hasEstimatedProfits = true;
+    const comm = Number(r.commissionPaise || 0);
+    if (st === 'CONFIRMED') {
+      confirmedEarningsPaise += comm;
+      if (String(r.payoutStatus || '').toUpperCase() === 'PAID') paidOutPaise += comm;
+    } else {
+      pendingEarningsPaise += comm;
+    }
+  }
+  return {
+    totalOrders,
+    totalPieces,
+    cancelledOrders,
+    totalFollowerSalesPaise,
+    totalFollowerSavingsPaise,
+    totalProfitPoolPaise,
+    confirmedEarningsPaise,
+    pendingEarningsPaise,
+    totalValidEarningsPaise: confirmedEarningsPaise + pendingEarningsPaise,
+    paidOutPaise,
+    balanceDuePaise: Math.max(0, confirmedEarningsPaise - paidOutPaise),
+    hasEstimatedProfits
+  };
+}
 
 // Launch offers mirrored from the production coupons endpoint.
 const DEFAULT_COUPONS = [
@@ -121,17 +221,17 @@ function normalizeProduct(input) {
     category: input.category || 'necklaces',
     collection: input.collection || '',
     headline: input.headline || name,
-    description: input.description || `${name} — anti-tarnish, waterproof fine jewellery.`,
+    description: input.description || `${name}, anti-tarnish waterproof stainless steel jewellery.`,
     pricePaise,
     compareAtPricePaise: compareAt && compareAt > pricePaise ? compareAt : null,
     image,
     images: gallery,
-    material: input.material || '316L Surgical Stainless Steel + 18K Gold PVD',
-    finish: input.finish || 'Mirror Polished',
+    material: input.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    finish: input.finish || '18K Gold Plated (Anti-Tarnish)',
     dimensions: input.dimensions || '',
     weightGrams: input.weightGrams ? Number(input.weightGrams) : null,
     careInstructions: Array.isArray(input.careInstructions) ? input.careInstructions : [],
-    warranty: input.warranty || '6 Months Anti-Tarnish Assurance',
+    warranty: input.warranty || 'Free Transit Replacement & 7-Day Size Exchange',
     inStock: input.inStock !== false,
     stockQuantity: Number.isFinite(Number(input.stockQuantity)) ? Number(input.stockQuantity) : null,
     lowStockThreshold: Number.isFinite(Number(input.lowStockThreshold)) ? Number(input.lowStockThreshold) : 3,
@@ -210,6 +310,8 @@ export function devApi() {
             version: 1,
             products: seed.map(seedProduct),
             coupons: DEFAULT_COUPONS.map((c) => ({ ...c })),
+            creators: [],
+            creatorCommissions: [],
             orders: [],
             reviews: [],
             claims: [],
@@ -222,6 +324,11 @@ export function devApi() {
         store.products ||= [];
         if (!Array.isArray(store.coupons) || store.coupons.length === 0) {
           store.coupons = DEFAULT_COUPONS.map((c) => ({ ...c }));
+        }
+        store.creators ||= [];
+        store.creatorCommissions ||= [];
+        if (store.settings && store.settings.creatorDefaultMarginPercent === undefined) {
+          store.settings.creatorDefaultMarginPercent = 50;
         }
         store.orders ||= [];
         store.reviews ||= [];
@@ -422,7 +529,14 @@ export function devApi() {
             if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
             if (method === 'POST') {
               const input = parseJsonBody(bodyText);
-              const coupon = { ...input, id: input.id || `coup-${Date.now()}` };
+              const coupon = {
+                ...input,
+                id: input.id || `coup-${Date.now()}`,
+                code: String(input.code || '').trim().toUpperCase(),
+                minPieces: Math.max(1, Math.round(Number(input.minPieces || 1))),
+                isCreatorCoupon: Boolean(input.isCreatorCoupon),
+                overrideStackDiscount: Boolean(input.overrideStackDiscount)
+              };
               const index = db.coupons.findIndex((c) => c.id === coupon.id);
               if (index >= 0) db.coupons[index] = coupon;
               else db.coupons.unshift(coupon);
@@ -432,6 +546,204 @@ export function devApi() {
             if (method === 'DELETE') {
               const id = url.searchParams.get('id');
               db.coupons = db.coupons.filter((c) => c.id !== id);
+              await persist();
+              return send(json(200, { success: true }));
+            }
+          }
+
+          // ---- Creators & Profit Commissions -------------------------------
+          if (route === '/api/creators') {
+            if (method === 'GET') {
+              const wantAll = url.searchParams.get('all') === '1';
+              const defaultMarginPercent = Math.max(5, Math.min(95, Number(db.settings?.creatorDefaultMarginPercent ?? 50)));
+              if (wantAll) {
+                if (!isAuthed(req)) return send(json(401, { error: 'Unauthorized' }));
+                const creators = db.creators.map((c) => {
+                  const rows = db.creatorCommissions.filter((r) => r.creatorId === c.id);
+                  const { accessPinHash, accessPinSalt, ...safe } = c;
+                  return { ...safe, stats: summarizeCommissionsDev(rows) };
+                });
+                const commissions = db.creatorCommissions.map((r) => ({
+                  ...r,
+                  maskedOrderNumber: `SAT-••••${String(r.orderNumber || '').slice(-4)}`,
+                  earningState: classifyCreatorEarningDev(r.orderPaymentStatus, r.orderFulfillmentStatus, r.payoutStatus)
+                }));
+                return send(json(200, {
+                  defaultMarginPercent,
+                  creators,
+                  commissions,
+                  summary: summarizeCommissionsDev(db.creatorCommissions)
+                }));
+              }
+
+              const isProbe = url.searchParams.get('probe') === '1';
+              const session = verifyCreatorTokenDev(req);
+              if (!session) {
+                if (isProbe) return send(json(200, { authenticated: false }));
+                return send(json(401, { error: 'Creator login required' }));
+              }
+              const creator = db.creators.find((c) => c.id === session.creatorId);
+              if (!creator) return send(json(404, { error: 'Creator account not found' }));
+              if (!creator.isActive) return send(json(403, { error: 'Creator account is currently paused.' }));
+
+              const rows = db.creatorCommissions.filter((r) => r.creatorId === creator.id);
+              const { accessPinHash, accessPinSalt, ...safeCreator } = creator;
+              const orders = rows.map((r) => ({
+                id: r.id,
+                maskedOrderNumber: `SAT-••••${String(r.orderNumber || '').slice(-4)}`,
+                orderCreatedAt: r.orderCreatedAt,
+                city: r.customerCity || 'India',
+                itemCount: r.itemCount,
+                grossSubtotalPaise: r.grossSubtotalPaise,
+                discountPaise: r.discountPaise,
+                netOrderPaise: r.netOrderPaise,
+                estimatedProfitPaise: r.estimatedProfitPaise,
+                commissionPercent: r.commissionPercent,
+                commissionPaise: r.commissionPaise,
+                isEstimated: Boolean(r.isEstimated),
+                marginPercentUsed: r.marginPercentUsed,
+                orderPaymentStatus: r.orderPaymentStatus,
+                orderFulfillmentStatus: r.orderFulfillmentStatus,
+                earningState: classifyCreatorEarningDev(r.orderPaymentStatus, r.orderFulfillmentStatus, r.payoutStatus),
+                payoutStatus: r.payoutStatus,
+                payoutReference: r.payoutReference || '',
+                paidAt: r.paidAt || ''
+              }));
+              return send(json(200, {
+                defaultMarginPercent,
+                creator: safeCreator,
+                stats: summarizeCommissionsDev(rows),
+                orders
+              }));
+            }
+
+            if (method === 'POST') {
+              const input = parseJsonBody(bodyText);
+              if (input.action === 'logout') {
+                return send(json(200, { success: true }, { 'Set-Cookie': 'satva_creator_session=; Path=/; Max-Age=0' }));
+              }
+              if (input.action === 'login') {
+                const code = String(input.code || input.couponCode || '').toUpperCase().trim();
+                const pin = String(input.pin || '').trim();
+                const creator = db.creators.find((c) => String(c.couponCode).toUpperCase() === code);
+                if (!creator) return send(json(401, { error: 'Invalid creator coupon code or PIN.' }));
+                if (!creator.isActive) return send(json(403, { error: 'This creator code is currently paused.' }));
+                if (hashPinDev(pin, creator.accessPinSalt) !== creator.accessPinHash) {
+                  return send(json(401, { error: 'Invalid creator coupon code or PIN.' }));
+                }
+                const token = signCreatorTokenDev(creator);
+                const { accessPinHash, accessPinSalt, ...safeCreator } = creator;
+                return send(json(200, { success: true, token, creator: safeCreator }, {
+                  'Set-Cookie': `satva_creator_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${7 * 86400}`
+                }));
+              }
+
+              if (!isAuthed(req)) return send(json(401, { error: 'Unauthorized' }));
+              const name = String(input.name || '').trim();
+              const normalizedCode = String(input.couponCode || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').trim();
+              if (!name || normalizedCode.length < 3 || normalizedCode.length > 24) {
+                return send(json(400, { error: 'Creator name and valid 3-24 char coupon code required.' }));
+              }
+              const creatorId = input.id ? String(input.id).trim() : `creator-${Date.now()}`;
+              const existing = db.creators.find((c) => c.id === creatorId);
+              const pinInput = String(input.pin || '').trim();
+              if (!existing && pinInput.length < 4) {
+                return send(json(400, { error: 'Access PIN (4+ chars) required for new creator.' }));
+              }
+              if (db.creators.some((c) => String(c.couponCode).toUpperCase() === normalizedCode && c.id !== creatorId)) {
+                return send(json(409, { error: `Coupon code ${normalizedCode} already belongs to another creator.` }));
+              }
+              let accessPinSalt = existing?.accessPinSalt || crypto.randomBytes(16).toString('hex');
+              let accessPinHash = existing?.accessPinHash || '';
+              if (pinInput.length >= 4) {
+                accessPinSalt = crypto.randomBytes(16).toString('hex');
+                accessPinHash = hashPinDev(pinInput, accessPinSalt);
+              }
+              const nextCreator = {
+                id: creatorId,
+                name,
+                handle: String(input.handle || '').trim(),
+                phone: String(input.phone || '').trim(),
+                email: String(input.email || '').trim(),
+                upiId: String(input.upiId || '').trim(),
+                couponCode: normalizedCode,
+                commissionPercent: Math.max(1, Math.min(80, Number(input.commissionPercent ?? 20))),
+                discountPercent: Math.max(1, Math.min(80, Math.round(Number(input.discountPercent ?? 10)))),
+                minPieces: Math.max(1, Math.round(Number(input.minPieces ?? 2))),
+                isActive: input.isActive === undefined ? true : Boolean(input.isActive),
+                notes: String(input.notes || '').trim(),
+                accessPinHash,
+                accessPinSalt,
+                createdAt: existing?.createdAt || new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              };
+              if (existing) {
+                const idx = db.creators.findIndex((c) => c.id === creatorId);
+                db.creators[idx] = nextCreator;
+              } else {
+                db.creators.unshift(nextCreator);
+              }
+              // Sync linked coupon
+              const linkedCouponId = `coup-creator-${creatorId}`;
+              db.coupons = db.coupons.filter((c) => c.id !== linkedCouponId && c.creatorId !== creatorId);
+              db.coupons.unshift({
+                id: linkedCouponId,
+                code: normalizedCode,
+                discountPercent: nextCreator.discountPercent,
+                minOrderPaise: 0,
+                minPieces: nextCreator.minPieces,
+                isCreatorCoupon: true,
+                creatorId,
+                overrideStackDiscount: true,
+                isActive: nextCreator.isActive,
+                description: `${nextCreator.discountPercent}% OFF on min ${nextCreator.minPieces} pieces (Creator: ${name})`
+              });
+              await persist();
+              const { accessPinHash: _h, accessPinSalt: _s, ...safe } = nextCreator;
+              return send(json(200, { success: true, creator: safe }));
+            }
+
+            if (method === 'PUT') {
+              if (!isAuthed(req)) return send(json(401, { error: 'Unauthorized' }));
+              const input = parseJsonBody(bodyText);
+              if (input.action === 'update_settings') {
+                const margin = Math.max(5, Math.min(95, Number(input.defaultMarginPercent ?? 50)));
+                db.settings = { ...(db.settings || {}), creatorDefaultMarginPercent: margin };
+                await persist();
+                return send(json(200, { success: true, defaultMarginPercent: margin }));
+              }
+              if (input.action === 'mark_creator_paid') {
+                const ref = String(input.payoutReference || '').trim();
+                let updatedCount = 0;
+                for (const r of db.creatorCommissions) {
+                  const st = classifyCreatorEarningDev(r.orderPaymentStatus, r.orderFulfillmentStatus, r.payoutStatus);
+                  if (r.creatorId === input.creatorId && st === 'CONFIRMED' && String(r.payoutStatus).toUpperCase() !== 'PAID') {
+                    r.payoutStatus = 'PAID';
+                    r.payoutReference = ref;
+                    r.paidAt = new Date().toISOString();
+                    updatedCount += 1;
+                  }
+                }
+                await persist();
+                return send(json(200, { success: true, updatedCount }));
+              }
+              const row = db.creatorCommissions.find((r) => r.id === (input.id || input.commissionId));
+              if (!row) return send(json(404, { error: 'Commission row not found' }));
+              row.payoutStatus = String(input.payoutStatus || 'PAID').toUpperCase();
+              if (input.payoutReference) row.payoutReference = String(input.payoutReference).trim();
+              if (row.payoutStatus === 'PAID') row.paidAt = row.paidAt || new Date().toISOString();
+              await persist();
+              return send(json(200, { success: true }));
+            }
+
+            if (method === 'DELETE') {
+              if (!isAuthed(req)) return send(json(401, { error: 'Unauthorized' }));
+              const id = url.searchParams.get('id');
+              const creator = db.creators.find((c) => c.id === id);
+              db.creators = db.creators.filter((c) => c.id !== id);
+              if (creator) {
+                db.coupons = db.coupons.filter((c) => c.creatorId !== id && String(c.code).toUpperCase() !== String(creator.couponCode).toUpperCase());
+              }
               await persist();
               return send(json(200, { success: true }));
             }
@@ -507,19 +819,38 @@ export function devApi() {
                 Math.max(0, Number(settings.stackDiscountPercent ?? 15) || 15)
               );
               const rawItems = Array.isArray(input.items) ? input.items.slice(0, 50) : [];
+              const totalQuantity = rawItems.reduce(
+                (sum, it) => sum + Math.max(1, Math.min(99, Math.floor(Number(it?.quantity) || 1))),
+                0
+              );
+              const eligibleForStack = totalQuantity >= 2;
               let subtotalPaise = 0;
+              let rawBaseSubtotalPaise = 0;
+              let autoStackDiscountPaise = 0;
+              const rawUnitPrices = [];
+              const costMap = new Map();
+
               const items = rawItems.map((item) => {
                 const quantity = Math.max(1, Math.min(99, Math.floor(Number(item?.quantity) || 1)));
                 const productId = String(item?.productId || item?.id || '');
                 const product = db.products.find((p) => p.id === productId);
-                let pricePaise = product?.pricePaise
+                if (product?.costPaise && Number(product.costPaise) > 0) {
+                  costMap.set(productId, Number(product.costPaise));
+                }
+                const basePricePaise = product?.pricePaise
                   ? Number(product.pricePaise)
-                  : Math.max(0, Math.round(Number(item?.pricePaise) || 0));
+                  : Math.max(0, Math.round(Number(item?.basePricePaise || item?.pricePaise) || 0));
+                let pricePaise = basePricePaise;
                 const variantId = String(item?.variantId || '');
-                if (/^(stack|bundle)-\d+off$/.test(variantId)) {
+                const isPreBundled = /^(stack|bundle)-\d+off$/.test(variantId);
+                if (eligibleForStack && isPreBundled) {
                   pricePaise = Math.round(pricePaise * (1 - stackDiscount / 100));
+                } else if (eligibleForStack && stackDiscount > 0) {
+                  autoStackDiscountPaise += Math.round(pricePaise * (stackDiscount / 100)) * quantity;
                 }
                 subtotalPaise += pricePaise * quantity;
+                rawBaseSubtotalPaise += basePricePaise * quantity;
+                rawUnitPrices.push(basePricePaise);
                 return {
                   productId,
                   name: String(item?.name || ''),
@@ -533,23 +864,48 @@ export function devApi() {
 
               const freeShippingThreshold = Number(settings.freeShippingThresholdPaise ?? 49900) || 49900;
               const shippingCharge = Number(settings.shippingChargePaise ?? 4900) || 4900;
-              const shippingPaise = subtotalPaise >= freeShippingThreshold ? 0 : shippingCharge;
+              const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
+              let shippingPaise = postStackSubtotalPaise >= freeShippingThreshold ? 0 : shippingCharge;
 
               const couponCode = String(input.couponCode || '').trim().toUpperCase();
-              let discountPaise = 0;
+              let appliedCouponCode = '';
+              let couponDiscountPaise = 0;
+              let matchedCreator = null;
               if (couponCode) {
                 const coupon = db.coupons.find(
                   (c) => String(c.code).toUpperCase() === couponCode && c.isActive
                 );
-                if (coupon && subtotalPaise >= Number(coupon.minOrderPaise || 0)) {
-                  discountPaise = coupon.discountPercent
+                const minPieces = Math.max(1, Number(coupon?.minPieces || 1));
+                const checkSubtotal = coupon?.overrideStackDiscount ? rawBaseSubtotalPaise : subtotalPaise;
+                if (coupon && totalQuantity >= minPieces && checkSubtotal >= Number(coupon.minOrderPaise || 0)) {
+                  if (coupon.overrideStackDiscount) {
+                    items.forEach((it, idx) => {
+                      it.pricePaise = rawUnitPrices[idx];
+                    });
+                    subtotalPaise = rawBaseSubtotalPaise;
+                    autoStackDiscountPaise = 0;
+                  }
+                  couponDiscountPaise = coupon.discountPercent
                     ? Math.round((subtotalPaise * Math.min(100, Math.max(0, Number(coupon.discountPercent)))) / 100)
                     : Math.min(subtotalPaise, Math.max(0, Number(coupon.flatDiscountPaise) || 0));
+                  if (coupon.overrideStackDiscount || couponDiscountPaise >= autoStackDiscountPaise || coupon.freeShipping) {
+                    appliedCouponCode = couponCode;
+                  }
+                  if (coupon.freeShipping) shippingPaise = 0;
+                  else if (coupon.overrideStackDiscount) {
+                    shippingPaise = Math.max(0, subtotalPaise - couponDiscountPaise) >= freeShippingThreshold ? 0 : shippingCharge;
+                  }
                 }
               }
 
+              const discountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
               const paymentMethod = input.paymentMethod || 'RAZORPAY';
-              const codFeePaise = /cod|cash on delivery/i.test(paymentMethod) ? 2500 : 0;
+              const isCod = /cod|cash on delivery/i.test(paymentMethod);
+              const netOrderPaise = Math.max(0, subtotalPaise - discountPaise);
+              if (isCod && netOrderPaise < 34900) {
+                return send(json(400, { success: false, error: 'Cash on Delivery is available on orders of ₹349 or more. Please choose UPI or online payment.' }));
+              }
+              const giftPackagingFeePaise = input.giftPackaging ? 2500 : 0;
               const order = {
                 ...input,
                 id: input.id || `ord-${Date.now()}`,
@@ -559,18 +915,107 @@ export function devApi() {
                 subtotalPaise,
                 shippingPaise,
                 discountPaise,
-                couponCode: couponCode || undefined,
-                totalPaise: Math.max(0, subtotalPaise - discountPaise + shippingPaise + codFeePaise)
+                giftPackaging: Boolean(input.giftPackaging),
+                giftPackagingPaise: giftPackagingFeePaise,
+                giftNote: String(input.giftNote || '').trim().slice(0, 240) || undefined,
+                couponCode: appliedCouponCode || undefined,
+                totalPaise: Math.max(0, netOrderPaise + shippingPaise + giftPackagingFeePaise)
               };
               const index = db.orders.findIndex((o) => o.id === order.id || o.orderNumber === order.orderNumber);
               if (index >= 0) db.orders[index] = order;
               else db.orders.unshift(order);
+
+              if (appliedCouponCode) {
+                matchedCreator = db.creators.find(
+                  (c) => String(c.couponCode).toUpperCase() === appliedCouponCode && c.isActive
+                );
+                if (matchedCreator) {
+                  const fallbackMargin = Math.max(5, Math.min(95, Number(settings.creatorDefaultMarginPercent ?? 50)));
+                  let estCost = 0;
+                  let estProfit = 0;
+                  let anyEst = false;
+                  let distDisc = 0;
+                  items.forEach((it, idx) => {
+                    const lineGross = it.pricePaise * it.quantity;
+                    const lineDisc = idx === items.length - 1
+                      ? Math.max(0, discountPaise - distDisc)
+                      : subtotalPaise > 0
+                        ? Math.round((discountPaise * lineGross) / subtotalPaise)
+                        : 0;
+                    distDisc += lineDisc;
+                    const lineNet = Math.max(0, lineGross - lineDisc);
+                    const unitCost = Number(costMap.get(it.productId) || 0);
+                    if (unitCost > 0) {
+                      const lc = unitCost * it.quantity;
+                      estCost += lc;
+                      estProfit += Math.max(0, lineNet - lc);
+                    } else {
+                      anyEst = true;
+                      const lp = Math.round((lineNet * fallbackMargin) / 100);
+                      estProfit += lp;
+                      estCost += Math.max(0, lineNet - lp);
+                    }
+                  });
+                  const commPct = Number(matchedCreator.commissionPercent ?? 20);
+                  db.creatorCommissions.unshift({
+                    id: `ccom-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+                    creatorId: matchedCreator.id,
+                    creatorCode: matchedCreator.couponCode,
+                    orderId: order.id,
+                    orderNumber: order.orderNumber,
+                    orderCreatedAt: order.createdAt,
+                    customerCity: order.city || 'India',
+                    itemCount: totalQuantity,
+                    grossSubtotalPaise: subtotalPaise,
+                    discountPaise,
+                    netOrderPaise,
+                    estimatedCostPaise: estCost,
+                    estimatedProfitPaise: estProfit,
+                    commissionPercent: commPct,
+                    commissionPaise: Math.round((estProfit * commPct) / 100),
+                    isEstimated: anyEst,
+                    marginPercentUsed: fallbackMargin,
+                    orderPaymentStatus: order.paymentStatus || (isCod ? 'PENDING_ON_DELIVERY' : 'PAID'),
+                    orderFulfillmentStatus: order.fulfillmentStatus || 'VERIFIED',
+                    payoutStatus: 'PENDING',
+                    payoutReference: '',
+                    paidAt: ''
+                  });
+                }
+              }
+
               await persist();
               return send(json(200, { success: true, order }));
+            }
+            if (method === 'PUT') {
+              if (!isAuthed(req)) return send(json(401, { success: false, error: 'Unauthorized' }));
+              const input = parseJsonBody(bodyText);
+              const { orderNumber, fulfillmentStatus, courierPartner, trackingNumber } = input;
+              if (!orderNumber || !fulfillmentStatus) {
+                return send(json(400, { success: false, error: 'Missing orderNumber or fulfillmentStatus' }));
+              }
+              const target = db.orders.find((o) => o.orderNumber === orderNumber);
+              if (!target) {
+                return send(json(404, { success: false, error: `Order ${orderNumber} not found.` }));
+              }
+              target.fulfillmentStatus = fulfillmentStatus;
+              if (courierPartner) target.courierPartner = courierPartner;
+              if (trackingNumber) target.trackingNumber = trackingNumber;
+              for (const comm of db.creatorCommissions) {
+                if (comm.orderNumber === orderNumber) {
+                  comm.orderFulfillmentStatus = fulfillmentStatus;
+                  if (['CANCELLED', 'REFUNDED', 'RETURNED', 'FAILED'].includes(String(fulfillmentStatus).toUpperCase()) && comm.payoutStatus !== 'PAID') {
+                    comm.payoutStatus = 'CANCELLED';
+                  }
+                }
+              }
+              await persist();
+              return send(json(200, { success: true, order: target }));
             }
             if (method === 'DELETE') {
               const ref = url.searchParams.get('orderNumber') || url.searchParams.get('id');
               db.orders = db.orders.filter((o) => o.orderNumber !== ref && o.id !== ref);
+              db.creatorCommissions = db.creatorCommissions.filter((c) => c.orderNumber !== ref && c.orderId !== ref);
               await persist();
               return send(json(200, { success: true }));
             }

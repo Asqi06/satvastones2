@@ -1,6 +1,11 @@
 // Cloudflare Pages Function: /api/orders
 // Connects directly to Cloudflare D1 (SQLite) binding: context.env.DB
 import { verifyAdminAuth } from '../../src/lib/server-auth';
+import {
+  calculateCreatorCommissionBreakdown,
+  ensureCreatorTables,
+  getCreatorDefaultMarginPercent
+} from '../../src/lib/creator-ledger';
 import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
 import {
   dispatchWhatsapp,
@@ -91,7 +96,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
               city: '',
               state: '',
               pincode: '',
-              items: []
+              items: [],
+              giftPackaging: false,
+              giftPackagingPaise: 0,
+              giftNote: undefined
             },
             message: 'Add the email or phone used at checkout to see full order details.'
           }),
@@ -168,7 +176,18 @@ async function lookupCoupon(db: any, code: string) {
   const isWelcomeCode = code === 'WELCOME15FREE';
   try {
     const row: any = await db
-      .prepare('SELECT * FROM coupons WHERE code = ? AND is_active = 1 LIMIT 1')
+      .prepare(`
+        SELECT
+          c.*,
+          COALESCE(m.min_pieces, 1) AS min_pieces,
+          COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+          m.creator_id AS meta_creator_id,
+          COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+        FROM coupons c
+        LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+        WHERE UPPER(c.code) = ? AND c.is_active = 1
+        LIMIT 1
+      `)
       .bind(code)
       .first();
     if (row) {
@@ -176,6 +195,10 @@ async function lookupCoupon(db: any, code: string) {
         discountPercent: Number(row.discount_percent) || undefined,
         flatDiscountPaise: Number(row.flat_discount_paise) || undefined,
         minOrderPaise: Number(row.min_order_paise) || 0,
+        minPieces: Math.max(1, Number(row.min_pieces || 1)),
+        isCreatorCoupon: Boolean(row.is_creator_coupon),
+        creatorId: row.meta_creator_id ? String(row.meta_creator_id) : undefined,
+        overrideStackDiscount: Boolean(row.override_stack_discount),
         freeShipping: isWelcomeCode,
         firstOrderOnly: isWelcomeCode
       };
@@ -183,7 +206,8 @@ async function lookupCoupon(db: any, code: string) {
   } catch {
     /* fall through to seeded defaults */
   }
-  return FALLBACK_COUPONS[code] || null;
+  const fallback = FALLBACK_COUPONS[code];
+  return fallback ? { ...fallback, minPieces: 1, isCreatorCoupon: false, overrideStackDiscount: false } : null;
 }
 
 // POST /api/orders (Checkout completion)
@@ -197,6 +221,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       { status: 503, headers: corsHeaders }
     );
   }
+
+  await ensureCreatorTables(db);
 
   try {
     if (isRateLimited(`order:${clientIp(request)}`, 6, 10 * 60 * 1000)) {
@@ -240,8 +266,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const eligibleForStack = totalQuantity >= 2;
 
     const items: Array<Record<string, any>> = [];
+    const rawUnitPrices: number[] = [];
+    const productCostMap = new Map<string, number>();
     const stockUpdates: Array<{ productId: string; quantity: number }> = [];
     let subtotalPaise = 0;
+    let rawBaseSubtotalPaise = 0;
     let autoStackDiscountPaise = 0;
 
     for (const item of rawItems) {
@@ -268,7 +297,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         );
       }
 
-      // Check per-item stockQuantity in product_meta if configured
+      // Check per-item stockQuantity & wholesale cost in product_meta if configured
       try {
         const metaRow: any = await db
           .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
@@ -276,6 +305,9 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           .first();
         if (metaRow?.meta_json) {
           const meta = JSON.parse(metaRow.meta_json);
+          if (typeof meta?.costPaise === 'number' && meta.costPaise > 0) {
+            productCostMap.set(product.id, Number(meta.costPaise));
+          }
           if (typeof meta?.stockQuantity === 'number' && meta.stockQuantity < quantity) {
             return new Response(
               JSON.stringify({ success: false, error: `${product.name} does not have enough stock left.` }),
@@ -287,7 +319,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         /* product_meta table optional */
       }
 
-      let pricePaise = Number(product.price_paise);
+      const basePricePaise = Number(product.price_paise);
+      let pricePaise = basePricePaise;
       const isPreBundled = /^(stack|bundle)-\d+off$/i.test(variantId);
       if (eligibleForStack && isPreBundled) {
         pricePaise = Math.round(pricePaise * (1 - stackDiscountPercent / 100));
@@ -296,6 +329,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
 
       subtotalPaise += pricePaise * quantity;
+      rawBaseSubtotalPaise += basePricePaise * quantity;
+      rawUnitPrices.push(basePricePaise);
       stockUpdates.push({ productId: product.id, quantity });
       items.push({
         productId: product.id,
@@ -307,8 +342,6 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         variantId: variantId || undefined
       });
     }
-
-    const itemsJson = JSON.stringify(items);
 
     // Shipping follows the owner's settings, with env override for one-off deployments.
     const freeShippingThreshold = Math.max(
@@ -322,13 +355,19 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
     let shippingPaise = postStackSubtotalPaise >= freeShippingThreshold ? 0 : shippingChargePaise;
 
-    // Coupon discounts (and first-order free delivery for WELCOME15FREE) are recomputed server-side.
+    // Coupon discounts (including min-piece Creator codes & WELCOME15FREE) are recomputed server-side.
     const couponCode = String(data.couponCode || '').trim().toUpperCase();
+    let appliedCouponCode = '';
+    let matchedCreatorId = '';
     let couponDiscountPaise = 0;
     let welcomeCouponRedeemed = false;
+
     if (couponCode) {
       const coupon = await lookupCoupon(db, couponCode);
-      if (coupon && subtotalPaise >= coupon.minOrderPaise) {
+      const effectiveSubtotalForCheck = coupon?.overrideStackDiscount ? rawBaseSubtotalPaise : subtotalPaise;
+      const minPieces = Math.max(1, Number(coupon?.minPieces || 1));
+
+      if (coupon && totalQuantity >= minPieces && effectiveSubtotalForCheck >= coupon.minOrderPaise) {
         let couponAllowed = true;
         if (coupon.firstOrderOnly) {
           const cleanOrderEmail = email.toLowerCase();
@@ -349,12 +388,31 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           }
         }
         if (couponAllowed) {
+          if (coupon.overrideStackDiscount) {
+            // Creator coupon replaces the automatic 15% stack discount cleanly on raw prices
+            items.forEach((it, idx) => {
+              it.pricePaise = rawUnitPrices[idx];
+            });
+            subtotalPaise = rawBaseSubtotalPaise;
+            autoStackDiscountPaise = 0;
+          }
+
           couponDiscountPaise = coupon.discountPercent
             ? Math.round((subtotalPaise * Math.min(100, Math.max(0, coupon.discountPercent))) / 100)
             : Math.min(subtotalPaise, Math.max(0, coupon.flatDiscountPaise || 0));
+
+          if (coupon.overrideStackDiscount || couponDiscountPaise >= autoStackDiscountPaise || coupon.freeShipping) {
+            appliedCouponCode = couponCode;
+            if (coupon.creatorId) matchedCreatorId = coupon.creatorId;
+          }
+
           if (coupon.freeShipping) {
             shippingPaise = 0;
+          } else if (coupon.overrideStackDiscount) {
+            const netAfterCreator = Math.max(0, subtotalPaise - couponDiscountPaise);
+            shippingPaise = netAfterCreator >= freeShippingThreshold ? 0 : shippingChargePaise;
           }
+
           if (coupon.firstOrderOnly) {
             welcomeCouponRedeemed = true;
           }
@@ -362,12 +420,33 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
     }
 
-    const discountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
+    const itemsJson = JSON.stringify(items);
+    const baseDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
+    const netOrderPaise = Math.max(0, subtotalPaise - baseDiscountPaise);
 
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
     const isCod = /cod|cash on delivery/i.test(paymentMethod);
-    const codFeePaise = isCod ? 2500 : 0;
-    const totalPaise = Math.max(0, subtotalPaise - discountPaise + shippingPaise + codFeePaise);
+    const COD_MIN_ORDER_PAISE = 34900; // ₹349 minimum order value for COD
+    if (isCod && netOrderPaise < COD_MIN_ORDER_PAISE) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: 'Cash on Delivery is available on orders of ₹349 or more. Please complete your order via UPI or online payment.'
+        }),
+        { status: 400, headers: corsHeaders }
+      );
+    }
+
+    // Instant ₹25 prepaid reward on Razorpay/UPI orders of ₹199+ (reduces RTO & rewards prepaid checkout)
+    const PREPAID_PERK_MIN_PAISE = 19900;
+    const PREPAID_PERK_PAISE = 2500;
+    const prepaidDiscountPaise = !isCod && netOrderPaise >= PREPAID_PERK_MIN_PAISE ? PREPAID_PERK_PAISE : 0;
+    const discountPaise = baseDiscountPaise + prepaidDiscountPaise;
+
+    const giftPackaging = Boolean(data.giftPackaging);
+    const giftPackagingFeePaise = giftPackaging ? 2500 : 0; // Optional ₹25 gift packaging
+    const giftNote = String(data.giftNote || '').trim().slice(0, 240);
+    const totalPaise = Math.max(0, netOrderPaise - prepaidDiscountPaise + shippingPaise + giftPackagingFeePaise);
 
     // Server-controlled payment verification + replay protection
     let paymentStatus: 'PENDING_ON_DELIVERY' | 'PAID' | 'PENDING' = 'PENDING_ON_DELIVERY';
@@ -382,8 +461,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       if (rzpPaymentId && /^pay_[A-Za-z0-9]+$/.test(rzpPaymentId)) {
         const paymentTag = `rzp:${rzpPaymentId}`;
         const existingReplay = await db
-          .prepare('SELECT id FROM orders WHERE internal_notes = ? LIMIT 1')
-          .bind(paymentTag)
+          .prepare('SELECT id FROM orders WHERE internal_notes = ? OR internal_notes LIKE ? LIMIT 1')
+          .bind(paymentTag, `${paymentTag} |%`)
           .first();
         if (existingReplay) {
           return new Response(
@@ -449,18 +528,80 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const courierPartner = 'BlueDart Express (Vapi Hub)';
     const trackingNumber = `VAP-${Math.floor(10000000 + Math.random() * 90000000)}`;
 
-    // Plain INSERT (never ON CONFLICT UPDATE) with payment replay tag in internal_notes
+    const noteParts: string[] = [];
+    if (verifiedPaymentRef) noteParts.push(verifiedPaymentRef);
+    if (appliedCouponCode) noteParts.push(`Coupon: ${appliedCouponCode}`);
+    if (prepaidDiscountPaise > 0) noteParts.push('Prepaid UPI Reward (-₹25)');
+    if (giftPackaging) noteParts.push('Gift Packaging (+₹25)');
+    if (giftNote) noteParts.push(`Note: ${giftNote}`);
+    const internalNotesValue = noteParts.length > 0 ? noteParts.join(' | ') : null;
+
+    // Plain INSERT (never ON CONFLICT UPDATE) with payment replay tag & gift metadata in internal_notes
     await db.prepare(`
       INSERT INTO orders (
         id, order_number, customer_name, email, phone, address, city, state, pincode,
-        items_json, subtotal_paise, shipping_paise, discount_paise, total_paise,
+        items_json, subtotal_paise, shipping_paise, discount_paise, coupon_code, total_paise,
         payment_method, payment_status, fulfillment_status, courier_partner, tracking_number, internal_notes
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       id, orderNumber, customerName, email, phone, address, city, state, pincode,
-      itemsJson, subtotalPaise, shippingPaise, discountPaise, totalPaise,
-      paymentMethod, paymentStatus, fulfillmentStatus, courierPartner, trackingNumber, verifiedPaymentRef
+      itemsJson, subtotalPaise, shippingPaise, discountPaise, appliedCouponCode || null, totalPaise,
+      paymentMethod, paymentStatus, fulfillmentStatus, courierPartner, trackingNumber, internalNotesValue
     ).run();
+
+    // Attribute 20% net-profit share to creator when order uses an active creator coupon
+    if (appliedCouponCode) {
+      try {
+        const creatorRow: any = matchedCreatorId
+          ? await db.prepare(`SELECT * FROM creators WHERE id = ? AND is_active = 1 LIMIT 1`).bind(matchedCreatorId).first()
+          : await db.prepare(`SELECT * FROM creators WHERE UPPER(coupon_code) = ? AND is_active = 1 LIMIT 1`).bind(appliedCouponCode).first();
+        if (creatorRow) {
+          const fallbackMargin = await getCreatorDefaultMarginPercent(db);
+          const calc = calculateCreatorCommissionBreakdown({
+            items: items.map((it) => ({
+              productId: String(it.productId || ''),
+              quantity: Number(it.quantity || 1),
+              unitPricePaise: Number(it.pricePaise || 0)
+            })),
+            productCostMap,
+            grossSubtotalPaise: subtotalPaise,
+            discountPaise,
+            commissionPercent: Number(creatorRow.commission_percent ?? 20),
+            fallbackMarginPercent: fallbackMargin
+          });
+          await db.prepare(`
+            INSERT INTO creator_commissions (
+              id, creator_id, creator_code, order_id, order_number, order_created_at,
+              customer_city, item_count, gross_subtotal_paise, discount_paise, net_order_paise,
+              estimated_cost_paise, estimated_profit_paise, commission_percent, commission_paise,
+              is_estimated, margin_percent_used, order_payment_status, order_fulfillment_status,
+              payout_status
+            ) VALUES (?, ?, ?, ?, ?, datetime('now', 'utc'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
+          `).bind(
+            `ccom-${crypto.randomUUID()}`,
+            creatorRow.id,
+            creatorRow.coupon_code,
+            id,
+            orderNumber,
+            city,
+            calc.totalQty,
+            calc.grossSubtotalPaise,
+            calc.discountPaise,
+            calc.netOrderPaise,
+            calc.estimatedCostPaise,
+            calc.estimatedProfitPaise,
+            calc.commissionPercent,
+            calc.commissionPaise,
+            calc.isEstimated,
+            calc.marginPercentUsed,
+            paymentStatus,
+            fulfillmentStatus
+          ).run();
+        }
+      } catch (commErr) {
+        console.error('[api/orders creator commission]', commErr);
+      }
+    }
 
     // Mark WhatsApp welcome offer as redeemed on first order
     if (welcomeCouponRedeemed) {
@@ -537,7 +678,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       await notifyOwnerUrgent(db, env, {
         triggerType: 'new_order_confirmed',
         title: `New Order ${orderNumber} — ${formatRupees(totalPaise)}`,
-        summary: `${customerName} placed an order via ${paymentMethod}${couponCode ? ` using coupon ${couponCode}` : ''}.${lowStockAlerts.length ? ` Low stock alert: ${lowStockAlerts.join(', ')}.` : ''}`,
+        summary: `${customerName} placed an order via ${paymentMethod}${appliedCouponCode ? ` using coupon ${appliedCouponCode}` : ''}.${lowStockAlerts.length ? ` Low stock alert: ${lowStockAlerts.join(', ')}.` : ''}`,
         priority: lowStockAlerts.length ? 'HIGH' : 'MEDIUM',
         details: {
           OrderNumber: orderNumber,
@@ -592,6 +733,13 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         trackingNumber,
         courierPartner,
         paymentStatus,
+        subtotalPaise,
+        shippingPaise,
+        discountPaise,
+        couponCode: appliedCouponCode || undefined,
+        giftPackaging,
+        giftPackagingPaise: giftPackagingFeePaise,
+        totalPaise,
         message: 'Order recorded in Cloudflare D1 edge database.'
       }),
       { status: 201, headers: corsHeaders }
@@ -641,6 +789,14 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
       .bind(orderNumber)
       .first();
 
+    if (!prevOrder) {
+      return new Response(
+        JSON.stringify({ success: false, error: `Order ${orderNumber} not found.` }),
+        { status: 404, headers: corsHeaders }
+      );
+    }
+
+    await ensureCreatorTables(db);
     await db.prepare(`
       UPDATE orders
       SET fulfillment_status = ?,
@@ -650,13 +806,28 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
       WHERE order_number = ?
     `).bind(fulfillmentStatus, courierPartner || null, trackingNumber || null, orderNumber).run();
 
-    // Transactional AiSensy Order Dispatched / Shipped WhatsApp when marked SHIPPED or OUT_FOR_DELIVERY
+    // Sync creator commission status with order fulfillment / cancellation
+    try {
+      const nextFulfillUpper = String(fulfillmentStatus || '').toUpperCase();
+      const cancelSync = ['CANCELLED', 'REFUNDED', 'RETURNED', 'FAILED'].includes(nextFulfillUpper) ? 'CANCELLED' : null;
+      await db.prepare(`
+        UPDATE creator_commissions
+        SET order_fulfillment_status = ?,
+            payout_status = CASE WHEN ? IS NOT NULL AND payout_status != 'PAID' THEN ? ELSE payout_status END,
+            updated_at = datetime('now', 'utc')
+        WHERE order_number = ?
+      `).bind(fulfillmentStatus, cancelSync, cancelSync, orderNumber).run();
+    } catch {
+      /* creator_commissions optional */
+    }
+
+    // Transactional AiSensy Order Dispatched / Shipped WhatsApp when marked DISPATCHED, SHIPPED or OUT_FOR_DELIVERY
     let whatsappShippingStatus: string | undefined;
     try {
       const nextStatusUpper = String(fulfillmentStatus || '').toUpperCase();
       const prevStatusUpper = String(prevOrder?.fulfillment_status || '').toUpperCase();
       const isShippingTransition =
-        (nextStatusUpper === 'SHIPPED' || nextStatusUpper === 'OUT_FOR_DELIVERY') &&
+        (nextStatusUpper === 'DISPATCHED' || nextStatusUpper === 'SHIPPED' || nextStatusUpper === 'OUT_FOR_DELIVERY') &&
         (prevStatusUpper !== nextStatusUpper ||
           (trackingNumber && trackingNumber !== prevOrder?.tracking_number));
 
@@ -755,7 +926,9 @@ export async function onRequestDelete(context: { request: Request; env: Env }) {
       );
     }
 
+    await ensureCreatorTables(db);
     await db.prepare(`DELETE FROM orders WHERE order_number = ? OR id = ?`).bind(orderNumber, orderNumber).run();
+    await db.prepare(`DELETE FROM creator_commissions WHERE order_number = ? OR order_id = ?`).bind(orderNumber, orderNumber).run();
 
     return new Response(
       JSON.stringify({ success: true, message: `Order ${orderNumber} deleted.` }),
@@ -779,6 +952,12 @@ function formatOrderRow(row: any) {
     items = [];
   }
 
+  const notes = String(row.internal_notes || '');
+  const noteSegments = notes ? notes.split(' | ') : [];
+  const giftPackaging = noteSegments.some((seg) => seg.startsWith('Gift Packaging'));
+  const giftNoteSeg = noteSegments.find((seg) => seg.startsWith('Note: '));
+  const giftNote = giftNoteSeg ? giftNoteSeg.slice(6).trim() : '';
+
   return {
     id: row.id,
     orderNumber: row.order_number,
@@ -794,11 +973,15 @@ function formatOrderRow(row: any) {
     subtotalPaise: Number(row.subtotal_paise) || 0,
     shippingPaise: Number(row.shipping_paise) || 0,
     discountPaise: Number(row.discount_paise) || 0,
+    couponCode: row.coupon_code || undefined,
     totalPaise: Number(row.total_paise) || 0,
     paymentMethod: row.payment_method || 'RAZORPAY',
     paymentStatus: row.payment_status || 'PAID',
     fulfillmentStatus: row.fulfillment_status || 'VERIFIED',
     courierPartner: row.courier_partner || 'BlueDart Air Express',
-    trackingNumber: row.tracking_number || ''
+    trackingNumber: row.tracking_number || '',
+    giftPackaging,
+    giftPackagingPaise: giftPackaging ? 2500 : 0,
+    ...(giftNote ? { giftNote } : {})
   };
 }

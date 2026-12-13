@@ -75,6 +75,7 @@ export interface CartItem {
   name: string;
   slug: string;
   pricePaise: number;
+  basePricePaise?: number;
   image: string;
   quantity: number;
 }

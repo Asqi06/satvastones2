@@ -7,47 +7,58 @@ import { PROMO_IMAGES } from '../data/promoImages';
   class="hero relative isolate flex min-h-[470px] h-[64svh] max-h-[620px] w-full flex-col justify-end overflow-hidden bg-[#2b1a14] text-white"
   aria-label="Satvastones featured campaign"
 >
-  <img
-    src={PROMO_IMAGES.heroPoster}
-    alt="Satvastones waterproof anti-tarnish 18K gold plated jewellery India"
-    width="1600"
-    height="900"
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-    class="hero-bg-img absolute inset-0 h-full w-full object-cover"
-  />
+  <picture class="contents">
+    <source
+      type="image/avif"
+      srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 941w"
+      sizes="100vw"
+    />
+    <source
+      type="image/webp"
+      srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 941w"
+      sizes="100vw"
+    />
+    <img
+      src={PROMO_IMAGES.heroPoster}
+      srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 941w"
+      sizes="100vw"
+      alt="Satvastones waterproof anti-tarnish 18K gold plated jewellery India"
+      width="941"
+      height="1671"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-bg-img absolute inset-0 h-full w-full object-cover"
+    />
+  </picture>
 
   <video
     id="hero-video"
     class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
-    src="/videos/hero.mp4"
-    poster={PROMO_IMAGES.heroPoster}
+    data-video-src="/videos/hero.mp4"
+    poster="/images/promo/hero-poster.webp"
     width="1920"
     height="1080"
-    autoplay
     muted
     loop
     playsinline
     webkit-playsinline="true"
-    preload="auto"
+    preload="none"
     disablepictureinpicture
     aria-hidden="true"
     tabindex="-1"
-  >
-    <source src="/videos/hero.mp4" type="video/mp4" />
-  </video>
+  ></video>
 
   <!-- Subtle bottom vignette for readable hero typography -->
   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-7 sm:px-8 sm:pb-11 lg:px-12">
-    <div class="max-w-lg">
-      <h1 class="hero-fade font-display text-[32px] font-light leading-[1.08] tracking-[-0.01em] text-white sm:text-[46px] lg:text-[54px]">
-        Waterproof Everyday Gold
+    <div class="max-w-xl">
+      <h1 class="hero-fade font-display text-[30px] font-light leading-[1.08] tracking-[-0.01em] text-white sm:text-[44px] lg:text-[52px]">
+        Waterproof Anti-Tarnish Everyday Gold
       </h1>
       <p class="hero-fade hero-fade--delay mt-2 text-[13.5px] font-medium leading-snug text-white/95 sm:text-[15px]">
-        Save 15% automatically when you pick any 2+ pieces. Rings from ₹99.
+        Anti-tarnish stainless steel &amp; 18K gold plated jewellery in India. Rings from ₹99, save 15% on any 2+ pieces.
       </p>
       <div class="hero-fade hero-fade--late mt-4 flex items-center gap-6">
         <a
@@ -133,7 +144,12 @@ import { PROMO_IMAGES } from '../data/promoImages';
       video.addEventListener('canplay', revealVideo, { once: true });
       video.addEventListener('loadeddata', revealVideo, { once: true });
 
-      const attemptPlay = () => {
+      const startDeferredVideo = () => {
+        const videoSrc = video.dataset.videoSrc;
+        if (videoSrc && !video.getAttribute('src')) {
+          video.src = videoSrc;
+          video.load();
+        }
         const playPromise = video.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise
@@ -154,10 +170,20 @@ import { PROMO_IMAGES } from '../data/promoImages';
         }
       };
 
-      if (video.readyState >= 2) {
-        revealVideo();
+      // Defer compressed ~0.98 MB hero video fetch until after LCP poster image finishes loading
+      const scheduleVideo = () => {
+        if ('requestIdleCallback' in window) {
+          (window as any).requestIdleCallback(startDeferredVideo, { timeout: 1500 });
+        } else {
+          setTimeout(startDeferredVideo, 400);
+        }
+      };
+
+      if (document.readyState === 'complete') {
+        scheduleVideo();
+      } else {
+        window.addEventListener('load', scheduleVideo, { once: true });
       }
-      attemptPlay();
     }
   }
 </script>

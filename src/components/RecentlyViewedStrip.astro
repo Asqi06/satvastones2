@@ -1,0 +1,131 @@
+---
+interface Props {
+  excludeProductId?: string;
+  title?: string;
+}
+
+const { excludeProductId = '', title = 'Pieces you checked recently' } = Astro.props;
+---
+
+<section
+  class="recently-viewed-section hidden border-t border-[#e6e6e6] bg-white"
+  data-recently-viewed-root
+  data-exclude-id={excludeProductId}
+  aria-labelledby="recently-viewed-heading"
+>
+  <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Recently Viewed</p>
+        <h2 id="recently-viewed-heading" class="font-display mt-1 text-[24px] leading-tight text-[#121212] sm:text-[30px]">
+          {title}
+        </h2>
+      </div>
+      <a href="/shop" class="min-h-[44px] inline-flex items-center text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
+        Browse all pieces
+      </a>
+    </div>
+
+    <div
+      data-recently-viewed-grid
+      class="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 md:gap-6"
+    ></div>
+  </div>
+</section>
+
+<script>
+  import { getRecentlyViewed } from '../stores/recentlyViewedStore';
+  import { addToCart } from '../stores/cartStore';
+
+  const ESC_MAP: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  };
+  const esc = (val: unknown) => String(val ?? '').replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
+
+  const formatINR = (paise: number) =>
+    new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(Math.round((Number(paise) || 0) / 100));
+
+  function mountRecentlyViewed() {
+    document.querySelectorAll<HTMLElement>('[data-recently-viewed-root]').forEach((root) => {
+      const excludeId = root.dataset.excludeId || '';
+      const grid = root.querySelector<HTMLElement>('[data-recently-viewed-grid]');
+      if (!grid) return;
+
+      const items = getRecentlyViewed(excludeId).slice(0, 4);
+      if (items.length === 0) {
+        root.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          const hasCompare = item.compareAtPricePaise && item.compareAtPricePaise > item.pricePaise;
+          return `
+            <article class="flex flex-col">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+                <a href="/products/${esc(item.slug)}" class="block h-full w-full" aria-label="${esc(item.name)}">
+                  <img
+                    src="${esc(item.image)}"
+                    alt="${esc(item.name)}"
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                  />
+                </a>
+              </div>
+              <div class="mt-2.5 flex flex-1 flex-col justify-between gap-2">
+                <div>
+                  <h3 class="truncate text-[13px] font-semibold text-[#121212]">
+                    <a href="/products/${esc(item.slug)}" class="hover:underline hover:underline-offset-2">${esc(item.name)}</a>
+                  </h3>
+                  <div class="mt-0.5 flex items-baseline gap-2">
+                    <span class="text-[13px] font-medium text-[#121212]">${formatINR(item.pricePaise)}</span>
+                    ${hasCompare ? `<span class="text-[11.5px] text-[#6b6b6b] line-through">${formatINR(item.compareAtPricePaise || 0)}</span>` : ''}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-rv-add-id="${esc(item.id)}"
+                  class="min-h-[44px] w-full cursor-pointer rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+                >
+                  Add to Bag
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll<HTMLButtonElement>('[data-rv-add-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = items.find((i) => i.id === btn.dataset.rvAddId);
+          if (!target) return;
+          addToCart({
+            productId: target.id,
+            name: target.name,
+            slug: target.slug,
+            pricePaise: target.pricePaise,
+            image: target.image,
+            quantity: 1
+          });
+        });
+      });
+
+      root.classList.remove('hidden');
+    });
+  }
+
+  mountRecentlyViewed();
+  window.addEventListener('satvastones:recently_viewed_updated', mountRecentlyViewed);
+</script>

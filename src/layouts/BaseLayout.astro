@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import MobileBottomNav from '../components/MobileBottomNav.astro';
 import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer';
+import QuickViewModal from '../components/QuickViewModal';
 import SearchModal from '../components/SearchModal';
 import SocialProofToast from '../components/SocialProofToast';
 import RingSizeModal from '../components/RingSizeModal';
@@ -33,9 +34,6 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index';
 const isSensitiveRoute =
   Astro.url.pathname.startsWith('/checkout') ||
   Astro.url.pathname.startsWith('/admin');
-const heroPosterBase =
-  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=75&fm=webp';
-const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080 1080w, ${heroPosterBase}&w=1600 1600w`;
 ---
 
 <!doctype html>
@@ -46,8 +44,8 @@ const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080
       <link
         rel="preload"
         as="image"
-        href={`${heroPosterBase}&w=1080`}
-        imagesrcset={heroPosterSrcset}
+        type="image/avif"
+        imagesrcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 941w"
         imagesizes="100vw"
         fetchpriority="high"
       />
@@ -114,6 +112,7 @@ const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080
 
     <!-- Client-side Interactive Islands (Deferred to client:idle to avoid hydration blocking LCP/FCP) -->
     <CartDrawer client:idle />
+    <QuickViewModal client:idle />
     <SearchModal client:idle />
     <SocialProofToast client:idle />
     <RingSizeModal client:idle />
@@ -128,6 +127,39 @@ const heroPosterSrcset = `${heroPosterBase}&w=640 640w, ${heroPosterBase}&w=1080
       import '../scripts/catalog-cards';
       import { initAutoFunnelTracking } from '../lib/funnel-tracker';
       initAutoFunnelTracking();
+
+      (async function captureCreatorReferralLink() {
+        try {
+          const path = window.location.pathname;
+          if (path.startsWith('/admin') || path.startsWith('/creator') || path.startsWith('/track-order')) return;
+          const params = new URLSearchParams(window.location.search);
+          const rawParam = params.get('creator') || params.get('coupon') || params.get('ref');
+          if (!rawParam) return;
+          const code = rawParam.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+          if (!code || code.length < 3 || code.startsWith('SAT-') || code.startsWith('VAP-')) return;
+
+          const res = await fetch(`/api/coupons?code=${encodeURIComponent(code)}`);
+          const data = await res.json().catch(() => null);
+          const coupon = data?.success && data?.coupon;
+          if (!coupon) return;
+
+          localStorage.setItem(
+            'satvastones_applied_coupon',
+            JSON.stringify({
+              code: coupon.code,
+              discountPaise: 0,
+              discountPercent: coupon.discountPercent,
+              freeShipping: Boolean(coupon.freeShipping),
+              overrideStackDiscount: Boolean(coupon.overrideStackDiscount || coupon.isCreatorCoupon),
+              minPieces: Number(coupon.minPieces || 1),
+              description: coupon.description || ''
+            })
+          );
+          window.dispatchEvent(new CustomEvent('satvastones:coupon_applied'));
+        } catch {
+          // Non-blocking referral lookup
+        }
+      })();
     </script>
   </body>
 </html>

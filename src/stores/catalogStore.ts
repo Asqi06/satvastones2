@@ -29,18 +29,19 @@ function adminProductToProduct(ap: AdminProduct): Product {
     collection: ap.collection || 'atelier-curations',
     headline: ap.headline || ap.name,
     description: ap.description || ap.headline || ap.name,
-    material: ap.material || '316L Surgical Stainless Steel + 18K Gold PVD',
-    finish: ap.finish || 'Mirror Polished',
+    material: ap.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    finish: ap.finish || '18K Gold Plated (Anti-Tarnish)',
     dimensions: ap.dimensions || '',
     weightGrams: ap.weightGrams,
     careInstructions:
       ap.careInstructions && ap.careInstructions.length
         ? ap.careInstructions
         : [
-            'Safe for regular showers, gym sessions, and humid weather',
-            'Wipe dry with the included microfiber pouch'
+            'Waterproof against daily handwashing, rain, and everyday sweat',
+            'Apply perfume, deodorant, hairspray, and sanitizer before wearing',
+            'Wipe dry with a soft cloth and store separately in the provided pouch'
           ],
-    warranty: ap.warranty || '6 Months Anti-Tarnish Assurance',
+    warranty: ap.warranty || 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: ap.pricePaise,
     compareAtPricePaise: ap.compareAtPricePaise,
     rating: ap.rating ?? 4.9,

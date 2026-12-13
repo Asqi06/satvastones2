@@ -45,6 +45,21 @@ const breadcrumbs = [
           </div>
         </div>
 
+        <!-- Move All to Bag bar -->
+        <div id="wishlist-bulk-bar" class="mb-6 hidden flex-col items-start justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-5 py-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Ready to Wear</p>
+            <p id="wishlist-bulk-summary" class="mt-0.5 text-[13.5px] font-medium text-[#121212]"></p>
+          </div>
+          <button
+            id="wishlist-move-all-btn"
+            type="button"
+            class="min-h-[44px] w-full cursor-pointer rounded-lg bg-[#121212] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] sm:w-auto"
+          >
+            Move All to Bag
+          </button>
+        </div>
+
         <!-- Grid -->
         <div id="wishlist-grid" class="hidden grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"></div>
 
@@ -68,7 +83,7 @@ const breadcrumbs = [
 
 <script>
   import { getWishlistItems, saveWishlistItems } from '../stores/wishlistStore';
-  import { addToCart } from '../stores/cartStore';
+  import { addToCart, addMultipleToCart } from '../stores/cartStore';
 
   function formatINR(paise: number) {
     return new Intl.NumberFormat('en-IN', {
@@ -82,9 +97,14 @@ const breadcrumbs = [
     const items = getWishlistItems();
     const emptyEl = document.getElementById('wishlist-empty');
     const gridEl = document.getElementById('wishlist-grid');
+    const bulkBar = document.getElementById('wishlist-bulk-bar');
+    const bulkSummary = document.getElementById('wishlist-bulk-summary');
+    const moveAllBtn = document.getElementById('wishlist-move-all-btn');
 
     if (!items || items.length === 0) {
       emptyEl?.classList.remove('hidden');
+      bulkBar?.classList.add('hidden');
+      bulkBar?.classList.remove('flex');
       if (gridEl) {
         gridEl.classList.add('hidden');
         gridEl.classList.remove('grid');
@@ -93,6 +113,32 @@ const breadcrumbs = [
     }
 
     emptyEl?.classList.add('hidden');
+    if (bulkBar) {
+      bulkBar.classList.remove('hidden');
+      bulkBar.classList.add('flex');
+    }
+    if (bulkSummary) {
+      bulkSummary.textContent =
+        items.length >= 2
+          ? `${items.length} saved pieces · Move all to bag for automatic 15% stack discount`
+          : '1 saved piece · Add 1 more piece to unlock 15% stack discount';
+    }
+    if (moveAllBtn) {
+      moveAllBtn.textContent =
+        items.length >= 2 ? `Move All ${items.length} to Bag (15% Off)` : 'Move Saved Piece to Bag';
+      moveAllBtn.onclick = () => {
+        addMultipleToCart(
+          items.map((p) => ({
+            productId: p.id,
+            name: p.name,
+            slug: p.slug,
+            pricePaise: p.pricePaise,
+            image: p.images[0]?.url || '',
+            quantity: 1
+          }))
+        );
+      };
+    }
 
     if (gridEl) {
       gridEl.classList.remove('hidden');
@@ -109,7 +155,7 @@ const breadcrumbs = [
               Waterproof
             </span>
             <button
-              class="remove-wishlist-btn absolute right-2.5 top-2.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
+              class="remove-wishlist-btn absolute right-2 top-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
               data-id="${p.id}"
               title="Remove from wishlist"
               aria-label="Remove ${p.name} from wishlist"
@@ -129,7 +175,7 @@ const breadcrumbs = [
             </div>
 
             <button
-              class="move-to-bag-btn flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="move-to-bag-btn flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
               data-id="${p.id}"
               data-name="${p.name}"
               data-slug="${p.slug}"

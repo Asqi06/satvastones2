@@ -37,8 +37,13 @@ export default function CookieConsentManager() {
       console.warn('DPDP Consent parser error:', e);
     }
 
-    // No valid consent found -> Show banner with strict prior blocking
-    setIsOpen(true);
+    // No valid consent found -> Keep checkout & admin distraction-free; show banner on storefront routes
+    const isQuietRoute =
+      typeof window !== 'undefined' &&
+      (window.location.pathname.startsWith('/checkout') || window.location.pathname.startsWith('/admin'));
+    if (!isQuietRoute) {
+      setIsOpen(true);
+    }
     applyScriptConsent({
       necessary: true,
       analytics: false,

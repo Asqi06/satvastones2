@@ -82,12 +82,11 @@ import DPDPNotice from '../components/DPDPNotice';
                 />
               </div>
               <div>
-                <label for="checkout-email" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Email (tax invoice) *</label>
+                <label for="checkout-email" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Email for GST invoice <span class="normal-case tracking-normal text-[#666666]">(optional)</span></label>
                 <input
                   type="email"
-                  required
                   autocomplete="email"
-                  placeholder="name@example.com"
+                  placeholder="name@example.com (optional)"
                   id="checkout-email"
                   class="checkout-input"
                 />
@@ -140,6 +139,7 @@ import DPDPNotice from '../components/DPDPNotice';
                     id="checkout-pin"
                     class="checkout-input"
                   />
+                  <p id="checkout-pin-status" class="mt-1 hidden text-[11px] text-[#555555]" aria-live="polite"></p>
                 </div>
                 <div>
                   <label for="checkout-city" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">City *</label>
@@ -154,45 +154,102 @@ import DPDPNotice from '../components/DPDPNotice';
                 </div>
                 <div>
                   <label for="checkout-state" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">State *</label>
-                  <input
-                    type="text"
+                  <select
                     required
                     autocomplete="address-level1"
-                    placeholder="Gujarat"
                     id="checkout-state"
-                    class="checkout-input"
-                  />
+                    class="checkout-input bg-white"
+                  >
+                    <option value="">Select state</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Mizoram">Mizoram</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                    <option value="Ladakh">Ladakh</option>
+                    <option value="Lakshadweep">Lakshadweep</option>
+                    <option value="Puducherry">Puducherry</option>
+                  </select>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Gift -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5" aria-labelledby="checkout-gift-title">
-            <label class="flex cursor-pointer items-start gap-3">
+          <!-- Packaging, Special Note & Optional Gift Wrap -->
+          <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 space-y-4" aria-labelledby="checkout-gift-title">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="checkout-gift-title" class="text-[13.5px] font-semibold text-[#121212]">
+                  Special note &amp; gift options
+                </h2>
+                <span class="rounded-full border border-[#e2ddd6] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#4a4a4a]">
+                  Sheer drawstring pouch included
+                </span>
+              </div>
+              <p class="mt-1 text-[12px] leading-relaxed text-[#555555]">
+                Every order comes neatly packed in a sheer net drawstring pouch with a care card.
+              </p>
+            </div>
+
+            <div id="gift-message-box">
+              <label for="gift-note-input" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.08em] text-[#555555]">
+                Add a special note <span class="normal-case tracking-normal text-[#767676]">(optional · free)</span>
+              </label>
+              <input
+                type="text"
+                id="gift-note-input"
+                maxlength="240"
+                placeholder="Write a personal message to include inside the parcel (e.g. 'Happy Birthday Rhea!')"
+                class="checkout-input bg-white"
+              />
+            </div>
+
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e6] bg-white p-3.5 transition-colors hover:border-[#121212]">
               <input
                 type="checkbox"
                 id="gift-packaging-check"
                 class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
               />
-              <span class="flex-1">
-                <span id="checkout-gift-title" class="flex items-center gap-1.5 text-[13px] font-semibold text-[#121212]">
-                  Complimentary velvet pouch &amp; handwritten note
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[13px] font-semibold text-[#121212]">Add gift packaging</span>
+                  <span class="rounded-full border border-[#e2ddd6] bg-[#faf7f4] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#121212]">
+                    +₹25
+                  </span>
                 </span>
-                <span class="mt-1 block text-[12px] leading-relaxed text-[#555555]">
-                  Includes an anti-tarnish pouch, care card, and optional handwritten note free on every order.
+                <span class="mt-0.5 block text-[12px] leading-relaxed text-[#555555]">
+                  Sending this as a gift? We will pack your jewellery in gift-ready presentation wrapping on top of the drawstring pouch.
                 </span>
               </span>
             </label>
-            <div id="gift-message-box" class="mt-3 pl-7">
-              <label for="gift-note-input" class="sr-only">Gift note</label>
-              <input
-                type="text"
-                id="gift-note-input"
-                placeholder="Optional gift note (e.g. 'To Rhea, with love')"
-                class="checkout-input bg-white"
-              />
-            </div>
           </section>
 
           <!-- 03 Payment -->
@@ -219,13 +276,13 @@ import DPDPNotice from '../components/DPDPNotice';
                 <input type="radio" name="payment-method" value="RAZORPAY" checked class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#121212]">Razorpay online (UPI, cards, netbanking)</span>
-                    <span class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[10px] font-medium text-[#18603e]">
-                      Zero extra fees · save ₹25
+                    <span class="text-[13.5px] font-semibold text-[#121212]">UPI, cards &amp; netbanking (Razorpay)</span>
+                    <span id="prepaid-perk-pill" class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[10px] font-semibold text-[#18603e]">
+                      Save ₹25 on UPI / prepaid (orders ₹199+)
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] leading-relaxed text-[#555555]">
-                    Pay instantly with Google Pay, PhonePe, Paytm, any card, or netbanking. Priority workshop dispatch.
+                    Pay smoothly with Google Pay, PhonePe, Paytm, any card, or netbanking with zero extra charges.
                   </span>
                   <span class="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#e6e6e6] pt-2.5 text-[10px] text-[#555555]">
                     <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">Google Pay</span>
@@ -242,19 +299,19 @@ import DPDPNotice from '../components/DPDPNotice';
                 id="payment-card-cod"
                 class="pay-card flex cursor-pointer items-start gap-3.5 rounded-xl p-4"
               >
-                <input type="radio" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]" />
+                <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
                     <span class="text-[13.5px] font-semibold text-[#121212]">Cash on delivery</span>
-                    <span class="rounded-full border border-[#e6e6e6] bg-[#faf7f4] px-2.5 py-0.5 text-[10px] font-medium text-[#4a090c]">
-                      +₹25 handling fee
+                    <span id="cod-availability-pill" class="rounded-full border border-[#e6e6e6] bg-[#faf7f4] px-2.5 py-0.5 text-[10px] font-medium text-[#555555]">
+                      Orders ₹349+
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] leading-relaxed text-[#555555]">
-                    Pay cash or scan the courier's QR at your doorstep when the parcel arrives.
+                    Pay cash or scan the delivery partner's UPI QR at your doorstep when your parcel arrives.
                   </span>
-                  <span class="mt-2.5 block border-t border-[#e6e6e6] pt-2.5 text-[11.5px] leading-relaxed text-[#4a090c]">
-                    Skip the ₹25 fee by choosing Razorpay online with UPI so your order ships sooner.
+                  <span id="cod-threshold-note" class="mt-2 hidden block rounded-lg bg-[#faf7f4] px-3 py-2 text-[11.5px] leading-relaxed text-[#555555]">
+                    Cash on delivery is available on orders of ₹349 or more. For orders below ₹349, you can check out smoothly via UPI above.
                   </span>
                 </span>
               </label>
@@ -272,6 +329,18 @@ import DPDPNotice from '../components/DPDPNotice';
 
             <div id="checkout-cart-items" class="divide-y divide-[#e2ddd6] text-[12.5px]">
               <p class="py-4 text-[12px] text-[#555555]">Loading your bag…</p>
+            </div>
+
+            <!-- In-checkout threshold bridge (unlock COD ₹349+, 15% stack, or Free Express Shipping ₹499+) -->
+            <div id="checkout-bridge-box" class="mt-3 hidden rounded-xl border border-[#e2ddd6] bg-white p-3.5" aria-live="polite">
+              <div class="flex items-center justify-between gap-2">
+                <p id="checkout-bridge-title" class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
+                  Add a piece to unlock perks
+                </p>
+                <span class="text-[10.5px] font-medium text-[#555555]">1-tap add</span>
+              </div>
+              <p id="checkout-bridge-copy" class="mt-1 text-[12px] leading-relaxed text-[#4a4a4a]"></p>
+              <div id="checkout-bridge-list" class="mt-2.5 space-y-2"></div>
             </div>
 
             <!-- Inline coupon input so shoppers can apply a promo code right at checkout -->
@@ -309,10 +378,17 @@ import DPDPNotice from '../components/DPDPNotice';
                 </div>
               </div>
 
-              <div id="cod-fee-row" class="hidden">
-                <div class="flex justify-between rounded-lg border border-[#e6e6e6] bg-white px-2.5 py-1.5 font-medium text-[#4a090c]">
-                  <span>Cash on delivery handling fee</span>
-                  <span id="checkout-cod-fee">+₹25</span>
+              <div id="prepaid-discount-row" class="hidden">
+                <div class="flex justify-between font-medium text-[#18603e]">
+                  <span>UPI / Prepaid instant reward</span>
+                  <span id="checkout-prepaid-discount">−₹25</span>
+                </div>
+              </div>
+
+              <div id="gift-fee-row" class="hidden">
+                <div class="flex justify-between text-[#4a4a4a]">
+                  <span>Gift packaging</span>
+                  <span id="checkout-gift-fee" class="font-medium text-[#121212]">+₹25</span>
                 </div>
               </div>
 
@@ -322,26 +398,17 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
             </div>
 
-            <div id="cod-nudge-banner" class="hidden mt-4 rounded-lg border border-[#cfe3d6] bg-[#f0f7f2] p-3 text-[12px] leading-relaxed text-[#18603e]">
-              <p class="font-semibold">Save ₹25 on this order</p>
-              <p class="mt-0.5">Switch to Razorpay online (UPI) to remove the handling fee and pay zero extra charges.</p>
-            </div>
-
-            <div class="mt-4">
-              <DPDPNotice client:load context="checkout" />
-            </div>
-
-            <!-- Optional B2B GSTIN (Input Tax Credit) -->
-            <div class="mt-4 rounded-lg border border-[#e6e6e6] bg-white p-3">
-              <label class="flex cursor-pointer items-start gap-2.5 text-[12px] text-[#4a4a4a]">
-                <input
-                  type="checkbox"
-                  id="checkout-b2b-gst-check"
-                  class="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[#121212]"
-                />
-                <span>Claim GST Input Tax Credit (add business GSTIN to invoice)</span>
-              </label>
-              <div id="checkout-b2b-gst-wrap" class="mt-2.5 hidden space-y-2">
+            <!-- Subtle optional B2B GSTIN toggle -->
+            <div class="mt-3.5">
+              <button
+                type="button"
+                id="checkout-b2b-gst-toggle"
+                aria-expanded="false"
+                class="cursor-pointer text-[11.5px] font-medium text-[#555555] underline decoration-[#cfc7bc] underline-offset-2 transition-colors hover:text-[#121212]"
+              >
+                + Add business GSTIN for tax invoice (optional)
+              </button>
+              <div id="checkout-b2b-gst-wrap" class="mt-2 hidden space-y-1.5">
                 <input
                   id="checkout-buyer-gstin"
                   type="text"
@@ -351,22 +418,6 @@ import DPDPNotice from '../components/DPDPNotice';
                 />
               </div>
             </div>
-
-            <!-- Mandatory Unchecked Legal Consent (CCPA Dark Patterns 2023 & DPDP Act 2023) -->
-            <label class="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-relaxed text-[#4a4a4a]">
-              <input
-                type="checkbox"
-                id="checkout-legal-consent"
-                required
-                class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
-              />
-              <span>
-                I agree to the{' '}
-                <a href="/terms-and-conditions" target="_blank" class="text-[#121212] underline underline-offset-2">Terms &amp; Conditions</a>,{' '}
-                <a href="/privacy-policy" target="_blank" class="text-[#121212] underline underline-offset-2">Privacy Policy</a>, and{' '}
-                <a href="/refund-policy" target="_blank" class="text-[#121212] underline underline-offset-2">Return &amp; Unboxing Policy</a>.
-              </span>
-            </label>
 
             <button
               id="complete-order-btn"
@@ -379,9 +430,16 @@ import DPDPNotice from '../components/DPDPNotice';
               <span id="complete-btn-text">Pay via Razorpay &amp; Confirm Order</span>
             </button>
 
-            <p class="mt-2.5 text-center text-[11px] text-[#666666]">
-              UPI · Cards · Netbanking · GST invoice
+            <p class="mt-2.5 text-center text-[11px] leading-relaxed text-[#6b6b6b]">
+              By placing your order, you agree to our{' '}
+              <a href="/terms-and-conditions" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Terms</a>,{' '}
+              <a href="/privacy-policy" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Privacy</a>, and{' '}
+              <a href="/refund-policy" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Exchange Policy</a>.
             </p>
+
+            <div class="mt-3.5 border-t border-[#e2ddd6] pt-3.5">
+              <DPDPNotice client:load context="checkout" />
+            </div>
 
             <!-- Success -->
             <div id="order-success-modal" class="mt-4 hidden rounded-xl border border-[#121212] bg-white p-6 text-center">
@@ -397,7 +455,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 <p id="order-awb-display" class="text-[12px] text-[#4a4a4a]"></p>
                 <p id="order-payment-mode-display" class="text-[12px] font-medium text-[#18603e]"></p>
                 <p id="order-success-note" class="pt-1.5 text-[12px] leading-relaxed text-[#555555]">
-                  Payment authorised. Your order is scheduled for inspection and gift packaging at our Vapi workshop within 24–48 hours.
+                  Payment authorised. Your order is scheduled for inspection and packing in a sheer drawstring pouch at our Vapi workshop within 24–48 hours.
                 </p>
               </div>
 
@@ -424,12 +482,12 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
             </div>
 
-            <!-- Policies -->
-            <ul class="mt-5 space-y-2 border-t border-[#e2ddd6] pt-4 text-[11.5px] leading-relaxed text-[#555555]">
+            <!-- Calm Trust Points -->
+            <ul class="mt-4 space-y-1.5 border-t border-[#e2ddd6] pt-3.5 text-[11.5px] leading-relaxed text-[#555555]">
               <li>· Dispatched from our Vapi workshop in 24–48 hours</li>
+              <li>· Complimentary sheer net drawstring pouch with every order</li>
               <li>· Free express delivery automatically applied above ₹499</li>
-              <li>· Cancellations accepted before dispatch; no cash refunds</li>
-              <li>· Uncut 360° unboxing video required to verify damaged goods</li>
+              <li>· 7-day easy size exchange · Support on WhatsApp</li>
             </ul>
           </div>
         </div>
@@ -617,9 +675,15 @@ import DPDPNotice from '../components/DPDPNotice';
 </style>
 
 <script>
-  import { getCartItems, saveCartItems, calculateCartPricing } from '../stores/cartStore';
+  import {
+    getCartItems,
+    saveCartItems,
+    calculateCartPricing,
+    resolveCartItemDisplayPricePaise
+  } from '../stores/cartStore';
+  import { ensureCatalog } from '../stores/catalogStore';
   import { addAdminOrder, getSiteSettings, syncSiteSettingsFromCloudflare, syncCouponsFromCloudflare, validateCouponCode, type AdminOrder } from '../stores/adminStore';
-  import { syncOrderToCloudflare } from '../lib/cloudflare';
+  import { submitOrderToCloudflare } from '../lib/cloudflare';
   import { syncOrderToSupabase } from '../lib/supabase';
   import { trackFunnelEvent } from '../lib/funnel-tracker';
 
@@ -634,8 +698,17 @@ import DPDPNotice from '../components/DPDPNotice';
   const subtotalEl = document.getElementById('checkout-subtotal');
   const shippingEl = document.getElementById('checkout-shipping');
   const totalEl = document.getElementById('checkout-total');
-  const codFeeRow = document.getElementById('cod-fee-row');
-  const codNudgeBanner = document.getElementById('cod-nudge-banner');
+  const giftFeeRow = document.getElementById('gift-fee-row');
+  const prepaidDiscountRow = document.getElementById('prepaid-discount-row');
+  const prepaidPerkPill = document.getElementById('prepaid-perk-pill');
+  const bridgeBox = document.getElementById('checkout-bridge-box');
+  const bridgeTitle = document.getElementById('checkout-bridge-title');
+  const bridgeCopy = document.getElementById('checkout-bridge-copy');
+  const bridgeList = document.getElementById('checkout-bridge-list');
+  const codAvailabilityPill = document.getElementById('cod-availability-pill');
+  const codThresholdNote = document.getElementById('cod-threshold-note');
+  const codRadio = document.getElementById('payment-radio-cod') as HTMLInputElement | null;
+  const rzpRadio = document.querySelector<HTMLInputElement>('input[name="payment-method"][value="RAZORPAY"]');
   const completeBtn = document.getElementById('complete-order-btn') as HTMLButtonElement;
   const completeBtnText = document.getElementById('complete-btn-text');
   const successModal = document.getElementById('order-success-modal');
@@ -664,19 +737,27 @@ import DPDPNotice from '../components/DPDPNotice';
   const rzpProcessing = document.getElementById('rzp-processing-indicator');
 
   let currentCreatedOrder: AdminOrder | null = null;
-  const items = getCartItems();
-  const COD_FEE_PAISE = 2500; // ₹25 fixed COD fee
+  let items = getCartItems();
+  const COD_MIN_ORDER_PAISE = 34900; // ₹349 minimum order value for COD
+  const PREPAID_PERK_MIN_PAISE = 19900; // ₹199+ unlocks ₹25 instant UPI/online reward
+  const PREPAID_PERK_PAISE = 2500; // ₹25 instant reward
+  const GIFT_PACKAGING_FEE_PAISE = 2500; // Optional ₹25 gift packaging
   let isCodSelected = false;
+  let isCodEligible = false;
+  let catalogCache: any[] = [];
 
   // Sync edge settings (including Razorpay Key ID) from Cloudflare D1
   syncSiteSettingsFromCloudflare().catch(() => {});
 
   function formatINR(paise: number) {
+    const roundedPaise = Math.round(Number(paise) || 0);
+    const hasPaise = roundedPaise % 100 !== 0;
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
-      maximumFractionDigits: 0
-    }).format(Math.round(paise / 100));
+      minimumFractionDigits: hasPaise ? 2 : 0,
+      maximumFractionDigits: hasPaise ? 2 : 0
+    }).format(roundedPaise / 100);
   }
 
   const setFormError = (message: string, field?: HTMLElement | null) => {
@@ -697,12 +778,93 @@ import DPDPNotice from '../components/DPDPNotice';
     }
   };
 
-  // Gift note visibility
+  // Optional paid gift packaging (+₹25) & special note
   const giftCheck = document.getElementById('gift-packaging-check') as HTMLInputElement | null;
-  const giftMessageBox = document.getElementById('gift-message-box');
-  giftCheck?.addEventListener('change', () => {
-    if (!giftMessageBox) return;
-    giftMessageBox.classList.toggle('hidden', !giftCheck.checked);
+  const giftNoteInput = document.getElementById('gift-note-input') as HTMLInputElement | null;
+
+  // Smart Indian PIN code auto-fill for City & State dropdown
+  const pinInputEl = document.getElementById('checkout-pin') as HTMLInputElement | null;
+  const cityInputEl = document.getElementById('checkout-city') as HTMLInputElement | null;
+  const stateSelectEl = document.getElementById('checkout-state') as HTMLSelectElement | null;
+  const pinStatusEl = document.getElementById('checkout-pin-status');
+
+  const matchIndianState = (rawState: string): string => {
+    if (!stateSelectEl || !rawState) return '';
+    const cleaned = rawState.trim().toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ');
+    const aliases: Record<string, string> = {
+      'orissa': 'Odisha',
+      'pondicherry': 'Puducherry',
+      'nct of delhi': 'Delhi',
+      'new delhi': 'Delhi',
+      'daman and diu': 'Dadra and Nagar Haveli and Daman and Diu',
+      'dadra and nagar haveli': 'Dadra and Nagar Haveli and Daman and Diu',
+      'jammu & kashmir': 'Jammu and Kashmir',
+      'andaman & nicobar islands': 'Andaman and Nicobar Islands',
+      'andaman and nicobar': 'Andaman and Nicobar Islands'
+    };
+    if (aliases[cleaned]) return aliases[cleaned];
+    for (const opt of Array.from(stateSelectEl.options)) {
+      const optClean = opt.value.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ');
+      if (optClean && (optClean === cleaned || optClean.includes(cleaned) || cleaned.includes(optClean))) {
+        return opt.value;
+      }
+    }
+    return '';
+  };
+
+  let pinAbort: AbortController | null = null;
+  let lastLookedUpPin = '';
+  const lookupPinCode = async (pin: string) => {
+    if (pin.length !== 6 || pin === lastLookedUpPin) return;
+    lastLookedUpPin = pin;
+    pinAbort?.abort();
+    pinAbort = new AbortController();
+
+    if (pinStatusEl) {
+      pinStatusEl.textContent = 'Checking PIN code…';
+      pinStatusEl.className = 'mt-1 block text-[11px] text-[#6b6b6b]';
+    }
+
+    try {
+      const res = await fetch(`https://api.postalpincode.in/pincode/${encodeURIComponent(pin)}`, {
+        signal: pinAbort.signal
+      });
+      if (!res.ok) throw new Error('PIN lookup failed');
+      const data = await res.json();
+      const postOffice = Array.isArray(data) && data[0]?.Status === 'Success' ? data[0]?.PostOffice?.[0] : null;
+      if (!postOffice) {
+        if (pinStatusEl) {
+          pinStatusEl.textContent = 'Please enter city & state manually.';
+          pinStatusEl.className = 'mt-1 block text-[11px] text-[#6b6b6b]';
+        }
+        return;
+      }
+
+      const detectedCity = String(postOffice.District || postOffice.Block || postOffice.Name || '').trim();
+      const detectedState = matchIndianState(String(postOffice.State || ''));
+
+      if (cityInputEl && detectedCity) cityInputEl.value = detectedCity;
+      if (stateSelectEl && detectedState) stateSelectEl.value = detectedState;
+
+      if (pinStatusEl) {
+        pinStatusEl.textContent = detectedCity && detectedState ? `✓ ${detectedCity}, ${detectedState}` : '✓ PIN code found';
+        pinStatusEl.className = 'mt-1 block text-[11px] font-medium text-[#18603e]';
+      }
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+      if (pinStatusEl) pinStatusEl.className = 'mt-1 hidden text-[11px] text-[#555555]';
+    }
+  };
+
+  pinInputEl?.addEventListener('input', () => {
+    const digits = (pinInputEl.value || '').replace(/\D/g, '').slice(0, 6);
+    if (pinInputEl.value !== digits) pinInputEl.value = digits;
+    if (digits.length === 6) {
+      lookupPinCode(digits);
+    } else {
+      lastLookedUpPin = '';
+      if (pinStatusEl) pinStatusEl.className = 'mt-1 hidden text-[11px] text-[#555555]';
+    }
   });
 
   if (items.length === 0) {
@@ -718,13 +880,31 @@ import DPDPNotice from '../components/DPDPNotice';
     if (completeBtn) completeBtn.disabled = true;
   } else {
     syncCouponsFromCloudflare().catch(() => {});
-    const { rawSubtotalPaise: subtotalPaise, autoStackDiscountPaise } = calculateCartPricing(items, 15);
+    const readPricingSettings = () => {
+      const s = getSiteSettings();
+      const rawStack = Number(s.stackDiscountPercent);
+      const rawThreshold = Number(s.freeShippingThresholdPaise);
+      const rawShip = Number(s.shippingChargePaise);
+      return {
+        stackPercent: Number.isFinite(rawStack) ? Math.min(50, Math.max(0, rawStack)) : 15,
+        freeThreshold: Number.isFinite(rawThreshold) && rawThreshold >= 0 ? rawThreshold : 49900,
+        shipCharge: Number.isFinite(rawShip) && rawShip >= 0 ? rawShip : 4900
+      };
+    };
 
-    // Compute automatic 15% stack discount on 2+ pieces AND/OR saved promo coupon
+    let totalCartQty = items.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+    let { rawSubtotalPaise: subtotalPaise, baseSubtotalPaise, autoStackDiscountPaise } = calculateCartPricing(
+      items,
+      readPricingSettings().stackPercent
+    );
+
+    // Compute automatic stack discount on 2+ pieces OR creator/promo coupon
     let couponDiscountPaise = 0;
     let discountPaise = autoStackDiscountPaise;
     let appliedCouponCode = '';
     let couponFreeShipping = false;
+    let couponOverrideStack = false;
+    let couponIsEligible = false;
 
     const discountRow = document.getElementById('checkout-discount-row');
     const couponCodeEl = document.getElementById('checkout-coupon-code');
@@ -733,21 +913,238 @@ import DPDPNotice from '../components/DPDPNotice';
     const checkoutCouponInput = document.getElementById('checkout-coupon-input') as HTMLInputElement | null;
     const checkoutCouponMsg = document.getElementById('checkout-coupon-msg');
 
-    const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
+    let postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
     let shippingPaise = 4900;
+    let giftPackagingPaise = 0;
+    let prepaidDiscountPaise = 0;
+    let orderNetPaise = 0;
     let baseTotalPaise = 0;
 
+    const escHtml = (val: unknown) =>
+      String(val ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
+
+    const renderCheckoutItems = (stackPct: number, disableStack: boolean) => {
+      if (!cartList) return;
+      if (items.length === 0) {
+        cartList.innerHTML = `
+          <div class="py-8 text-center">
+            <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
+            <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the waterproof everyday pieces customers reorder most.</p>
+            <a href="/collections/bestsellers" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
+          </div>
+        `;
+        if (completeBtn) completeBtn.disabled = true;
+        return;
+      }
+      if (completeBtn) completeBtn.disabled = false;
+      cartList.innerHTML = items
+        .map((item, idx) => {
+          const unitPrice = resolveCartItemDisplayPricePaise(item, stackPct, disableStack);
+          return `
+          <div class="flex items-center gap-3 py-3">
+            <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" width="48" height="56" class="h-14 w-12 shrink-0 rounded-lg bg-white object-cover" />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[12.5px] font-medium leading-snug text-[#121212]">${escHtml(item.name)}</p>
+              <div class="mt-1.5 flex items-center gap-2">
+                <div class="inline-flex items-center rounded-md border border-[#d8d0c4] bg-white">
+                  <button type="button" data-checkout-qty-dec="${idx}" class="flex h-8 w-8 cursor-pointer items-center justify-center text-[13px] text-[#121212] hover:bg-[#f4efe7]" aria-label="Decrease quantity of ${escHtml(item.name)}">−</button>
+                  <span class="w-6 text-center text-[11.5px] font-medium">${item.quantity}</span>
+                  <button type="button" data-checkout-qty-inc="${idx}" class="flex h-8 w-8 cursor-pointer items-center justify-center text-[13px] text-[#121212] hover:bg-[#f4efe7]" aria-label="Increase quantity of ${escHtml(item.name)}">+</button>
+                </div>
+                <span class="text-[11px] text-[#555555]">${/\bsilver\b/i.test(item.name) ? 'Silver steel' : '18K gold plated'}</span>
+              </div>
+            </div>
+            <span class="shrink-0 text-[12.5px] font-semibold text-[#121212]">${formatINR(unitPrice * item.quantity)}</span>
+          </div>
+        `;
+        })
+        .join('');
+
+      cartList.querySelectorAll<HTMLButtonElement>('[data-checkout-qty-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.checkoutQtyDec);
+          const target = items[idx];
+          if (!target) return;
+          if (target.quantity <= 1) {
+            items = items.filter((_, i) => i !== idx);
+          } else {
+            items = items.map((it, i) => (i === idx ? { ...it, quantity: it.quantity - 1 } : it));
+          }
+          saveCartItems(items);
+          totalCartQty = items.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+          recomputeCheckoutTotals();
+        });
+      });
+
+      cartList.querySelectorAll<HTMLButtonElement>('[data-checkout-qty-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.checkoutQtyInc);
+          const target = items[idx];
+          if (!target || target.quantity >= 10) return;
+          items = items.map((it, i) => (i === idx ? { ...it, quantity: it.quantity + 1 } : it));
+          saveCartItems(items);
+          totalCartQty = items.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+          recomputeCheckoutTotals();
+        });
+      });
+    };
+
+    const renderThresholdBridge = () => {
+      if (!bridgeBox || !bridgeTitle || !bridgeCopy || !bridgeList) return;
+      if (items.length === 0) {
+        bridgeBox.classList.add('hidden');
+        return;
+      }
+      const cfg = readPricingSettings();
+      const needsCod = orderNetPaise < COD_MIN_ORDER_PAISE;
+      const needsFreeShip = shippingPaise > 0 && postStackSubtotalPaise < cfg.freeThreshold;
+      const needsStack = totalCartQty === 1 && cfg.stackPercent > 0;
+
+      if ((!needsCod && !needsFreeShip && !needsStack) || catalogCache.length === 0) {
+        bridgeBox.classList.add('hidden');
+        return;
+      }
+
+      const inCartIds = new Set(items.map((i) => i.productId));
+      const targetGap = needsCod
+        ? COD_MIN_ORDER_PAISE - orderNetPaise
+        : needsFreeShip
+          ? cfg.freeThreshold - postStackSubtotalPaise
+          : 9900;
+
+      const candidates = catalogCache
+        .filter((p) => p && p.inStock && !inCartIds.has(p.id) && p.pricePaise > 0)
+        .sort((a, b) => {
+          const aBridges = a.pricePaise >= targetGap ? 0 : 1;
+          const bBridges = b.pricePaise >= targetGap ? 0 : 1;
+          if (aBridges !== bBridges) return aBridges - bBridges;
+          return Math.abs(a.pricePaise - targetGap) - Math.abs(b.pricePaise - targetGap);
+        })
+        .slice(0, 2);
+
+      if (candidates.length === 0) {
+        bridgeBox.classList.add('hidden');
+        return;
+      }
+
+      if (needsCod) {
+        bridgeTitle.textContent = `Unlock Cash on Delivery (${formatINR(COD_MIN_ORDER_PAISE)}+)`;
+        bridgeCopy.textContent = `Add ${formatINR(COD_MIN_ORDER_PAISE - orderNetPaise)} more to open Cash on Delivery${needsStack ? ` and save ${cfg.stackPercent}% on your bag` : ''}.`;
+      } else if (needsFreeShip) {
+        bridgeTitle.textContent = 'Save ₹49 shipping';
+        bridgeCopy.textContent = `Add ${formatINR(cfg.freeThreshold - postStackSubtotalPaise)} more to get free Pan-India express shipping.`;
+      } else {
+        bridgeTitle.textContent = `Save ${cfg.stackPercent}% on your bag`;
+        bridgeCopy.textContent = `Add 1 more piece to unlock the automatic ${cfg.stackPercent}% 2+ pieces stack discount.`;
+      }
+
+      bridgeList.innerHTML = candidates
+        .map((p) => {
+          const img = p.images?.[0]?.url || '';
+          return `
+          <div class="flex items-center gap-2.5 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-2">
+            <img src="${escHtml(img)}" alt="${escHtml(p.name)}" width="40" height="48" class="h-12 w-10 shrink-0 rounded-md bg-white object-cover" />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[12px] font-medium text-[#121212]">${escHtml(p.name)}</p>
+              <p class="text-[11.5px] font-semibold text-[#121212]">${formatINR(p.pricePaise)}</p>
+            </div>
+            <button type="button" data-bridge-add="${escHtml(p.id)}" class="min-h-[44px] shrink-0 cursor-pointer rounded-lg border border-[#121212] bg-white px-3.5 text-[11.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">+ Add</button>
+          </div>
+        `;
+        })
+        .join('');
+
+      bridgeList.querySelectorAll<HTMLButtonElement>('[data-bridge-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prod = catalogCache.find((p) => p.id === btn.dataset.bridgeAdd);
+          if (!prod) return;
+          items = [
+            ...items,
+            {
+              productId: prod.id,
+              name: prod.name,
+              slug: prod.slug,
+              pricePaise: prod.pricePaise,
+              image: prod.images?.[0]?.url || '',
+              quantity: 1
+            }
+          ];
+          saveCartItems(items);
+          totalCartQty = items.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+          recomputeCheckoutTotals();
+        });
+      });
+
+      bridgeBox.classList.remove('hidden');
+    };
+
+    const evaluateActiveCoupon = () => {
+      const cfg = readPricingSettings();
+      if (!appliedCouponCode) {
+        couponDiscountPaise = 0;
+        couponFreeShipping = false;
+        couponOverrideStack = false;
+        couponIsEligible = false;
+        return;
+      }
+
+      const rawBase = calculateCartPricing(items, cfg.stackPercent, false);
+      const probe = validateCouponCode(appliedCouponCode, rawBase.baseSubtotalPaise, totalCartQty);
+      const checkSubtotal = probe.overrideStackDiscount ? rawBase.baseSubtotalPaise : rawBase.rawSubtotalPaise;
+      const res = validateCouponCode(appliedCouponCode, checkSubtotal, totalCartQty);
+
+      if (res.valid) {
+        couponDiscountPaise = res.discountPaise;
+        couponFreeShipping = Boolean(res.freeShipping);
+        couponOverrideStack = Boolean(res.overrideStackDiscount);
+        couponIsEligible = true;
+        if (checkoutCouponMsg) {
+          checkoutCouponMsg.textContent = couponOverrideStack
+            ? `Creator code ${appliedCouponCode} applied (${res.coupon?.discountPercent || 10}% OFF on ${totalCartQty} pieces).`
+            : rawBase.autoStackDiscountPaise > couponDiscountPaise && !couponFreeShipping
+              ? `${appliedCouponCode} saved, and your ${cfg.stackPercent}% 2+ pieces stack discount already gives a bigger saving.`
+              : `Code ${appliedCouponCode} applied.`;
+          checkoutCouponMsg.className = 'mt-1.5 block text-[11px] font-medium text-[#2f7d5a]';
+        }
+      } else {
+        couponDiscountPaise = 0;
+        couponFreeShipping = false;
+        couponOverrideStack = false;
+        couponIsEligible = false;
+        if (checkoutCouponMsg && (res.needsMorePieces || res.coupon)) {
+          checkoutCouponMsg.textContent = res.message;
+          checkoutCouponMsg.className = 'mt-1.5 block text-[11px] font-medium text-[#4a090c]';
+        }
+      }
+    };
+
     const recomputeCheckoutTotals = () => {
-      discountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
-      shippingPaise = couponFreeShipping || postStackSubtotalPaise >= 49900 ? 0 : 4900;
-      baseTotalPaise = Math.max(0, subtotalPaise - discountPaise + shippingPaise);
+      evaluateActiveCoupon();
+      const cfg = readPricingSettings();
+      const disableStack = couponIsEligible && couponOverrideStack;
+      const priced = calculateCartPricing(items, cfg.stackPercent, disableStack);
+      subtotalPaise = priced.rawSubtotalPaise;
+      baseSubtotalPaise = priced.baseSubtotalPaise;
+      autoStackDiscountPaise = priced.autoStackDiscountPaise;
+      postStackSubtotalPaise = disableStack
+        ? Math.max(0, subtotalPaise - couponDiscountPaise)
+        : Math.max(0, subtotalPaise - autoStackDiscountPaise);
+
+      discountPaise = disableStack ? couponDiscountPaise : Math.max(autoStackDiscountPaise, couponDiscountPaise);
+      orderNetPaise = Math.max(0, subtotalPaise - discountPaise);
+      shippingPaise = couponFreeShipping || postStackSubtotalPaise >= cfg.freeThreshold ? 0 : cfg.shipCharge;
+      giftPackagingPaise = giftCheck?.checked ? GIFT_PACKAGING_FEE_PAISE : 0;
+      baseTotalPaise = Math.max(0, orderNetPaise + shippingPaise + giftPackagingPaise);
+
+      renderCheckoutItems(cfg.stackPercent, disableStack);
 
       if (discountPaise > 0) {
         discountRow?.classList.remove('hidden');
         if (couponCodeEl) {
-          couponCodeEl.textContent =
-            autoStackDiscountPaise >= couponDiscountPaise
-              ? '2+ pieces · 15% off'
+          couponCodeEl.textContent = disableStack
+            ? `Creator code ${appliedCouponCode}`
+            : autoStackDiscountPaise >= couponDiscountPaise
+              ? `2+ pieces · ${cfg.stackPercent}% off`
               : couponFreeShipping
                 ? `${appliedCouponCode} · Free Delivery`
                 : appliedCouponCode;
@@ -756,6 +1153,7 @@ import DPDPNotice from '../components/DPDPNotice';
       } else {
         discountRow?.classList.add('hidden');
       }
+      giftFeeRow?.classList.toggle('hidden', giftPackagingPaise === 0);
       if (subtotalEl) subtotalEl.textContent = formatINR(subtotalPaise);
       if (shippingEl) shippingEl.textContent = shippingPaise === 0 ? 'FREE' : formatINR(shippingPaise);
       if (typeof updatePaymentUI === 'function') {
@@ -766,6 +1164,29 @@ import DPDPNotice from '../components/DPDPNotice';
       }
     };
 
+    window.addEventListener('satvastones:settings_updated', recomputeCheckoutTotals);
+    window.addEventListener('satvastones:coupons_updated', recomputeCheckoutTotals);
+
+    giftCheck?.addEventListener('change', () => {
+      try {
+        localStorage.setItem('satvastones_gift_packaging', giftCheck.checked ? '1' : '0');
+      } catch (_) {}
+      recomputeCheckoutTotals();
+    });
+
+    try {
+      if (giftCheck && localStorage.getItem('satvastones_gift_packaging') === '1') {
+        giftCheck.checked = true;
+      }
+      window.addEventListener('satvastones:gift_pref_updated', (ev: Event) => {
+        const enabled = Boolean((ev as CustomEvent<{ enabled?: boolean }>).detail?.enabled);
+        if (giftCheck) {
+          giftCheck.checked = enabled;
+          recomputeCheckoutTotals();
+        }
+      });
+    } catch (_) {}
+
     try {
       const storedCoupon = localStorage.getItem('satvastones_applied_coupon');
       if (storedCoupon) {
@@ -773,30 +1194,46 @@ import DPDPNotice from '../components/DPDPNotice';
         const codeUpper = String(parsed.code || '').trim().toUpperCase();
         if (codeUpper) {
           appliedCouponCode = codeUpper;
-          couponFreeShipping = Boolean(parsed.freeShipping || codeUpper === 'WELCOME15FREE');
-          if (parsed.discountPercent) {
-            couponDiscountPaise = Math.round((subtotalPaise * Number(parsed.discountPercent)) / 100);
-          } else if (codeUpper === 'WELCOME15FREE') {
-            couponDiscountPaise = Math.round((subtotalPaise * 15) / 100);
-          } else if (parsed.discountPaise) {
-            couponDiscountPaise = Number(parsed.discountPaise) || 0;
-          }
           if (checkoutCouponInput) checkoutCouponInput.value = codeUpper;
         }
       }
     } catch (_) {}
 
     recomputeCheckoutTotals();
+    ensureCatalog()
+      .then((prods) => {
+        catalogCache = Array.isArray(prods) ? prods : [];
+        renderThresholdBridge();
+      })
+      .catch(() => {});
+    syncCouponsFromCloudflare()
+      .then(() => {
+        recomputeCheckoutTotals();
+      })
+      .catch(() => {});
 
-    checkoutCouponForm?.addEventListener('submit', (e) => {
+    checkoutCouponForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const rawCode = checkoutCouponInput?.value.trim().toUpperCase() || '';
       if (!rawCode) return;
-      const res = validateCouponCode(rawCode, subtotalPaise);
+
+      const cfg = readPricingSettings();
+      const rawBase = calculateCartPricing(items, cfg.stackPercent, false);
+      let probe = validateCouponCode(rawCode, rawBase.baseSubtotalPaise, totalCartQty);
+      if (!probe.valid && !probe.coupon) {
+        await syncCouponsFromCloudflare().catch(() => {});
+        probe = validateCouponCode(rawCode, rawBase.baseSubtotalPaise, totalCartQty);
+      }
+
+      const checkSubtotal = probe.overrideStackDiscount ? rawBase.baseSubtotalPaise : rawBase.rawSubtotalPaise;
+      const res = validateCouponCode(rawCode, checkSubtotal, totalCartQty);
+
       if (res.valid) {
         appliedCouponCode = rawCode;
         couponDiscountPaise = res.discountPaise;
         couponFreeShipping = Boolean(res.freeShipping);
+        couponOverrideStack = Boolean(res.overrideStackDiscount);
+        couponIsEligible = true;
         try {
           localStorage.setItem(
             'satvastones_applied_coupon',
@@ -805,67 +1242,88 @@ import DPDPNotice from '../components/DPDPNotice';
               discountPaise: res.discountPaise,
               discountPercent: res.coupon?.discountPercent,
               freeShipping: couponFreeShipping,
+              overrideStackDiscount: couponOverrideStack,
+              minPieces: Number(res.coupon?.minPieces || 1),
               description: res.message
             })
           );
         } catch (_) {}
         recomputeCheckoutTotals();
-        if (checkoutCouponMsg) {
-          checkoutCouponMsg.textContent =
-            autoStackDiscountPaise > couponDiscountPaise && !couponFreeShipping
-              ? `${rawCode} saved, and your 15% 2+ pieces stack discount already gives a bigger saving.`
-              : `Code ${rawCode} applied.`;
-          checkoutCouponMsg.className = 'mt-1.5 block text-[11px] font-medium text-[#2f7d5a]';
+      } else {
+        if (res.needsMorePieces && res.coupon) {
+          appliedCouponCode = rawCode;
         }
-      } else if (checkoutCouponMsg) {
-        checkoutCouponMsg.textContent = res.message || 'Invalid coupon code.';
-        checkoutCouponMsg.className = 'mt-1.5 block text-[11.5px] font-medium text-[#4a090c]';
+        recomputeCheckoutTotals();
+        if (checkoutCouponMsg) {
+          checkoutCouponMsg.textContent = res.message || 'Invalid coupon code.';
+          checkoutCouponMsg.className = 'mt-1.5 block text-[11.5px] font-medium text-[#4a090c]';
+        }
       }
     });
 
-    if (cartList) {
-      cartList.innerHTML = items
-        .map(
-          (item) => `
-          <div class="flex items-center gap-3 py-3">
-            <img src="${item.image}" alt="${item.name}" class="h-14 w-12 shrink-0 rounded-lg bg-white object-cover" />
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-[12.5px] font-medium leading-snug text-[#121212]">${item.name}</p>
-              <p class="mt-0.5 text-[11px] text-[#666666]">Qty ${item.quantity} · ${/\bsilver\b/i.test(item.name) ? '316L steel' : '316L steel · 18K gold plated'}</p>
-            </div>
-            <span class="shrink-0 text-[12.5px] font-semibold text-[#121212]">${formatINR(item.pricePaise * item.quantity)}</span>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    // Handle Payment Selection Toggle (Razorpay vs Cash on Delivery)
+    // Handle Payment Selection Toggle (Razorpay vs Cash on Delivery — ₹349+ rule)
     function updatePaymentUI() {
+      isCodEligible = orderNetPaise >= COD_MIN_ORDER_PAISE;
+
+      if (!isCodEligible) {
+        if (codRadio) {
+          codRadio.checked = false;
+          codRadio.disabled = true;
+        }
+        if (rzpRadio) rzpRadio.checked = true;
+        cardCod?.classList.add('opacity-65', 'cursor-not-allowed');
+        cardCod?.classList.remove('cursor-pointer', 'is-selected');
+        const remainingPaise = Math.max(0, COD_MIN_ORDER_PAISE - orderNetPaise);
+        if (codAvailabilityPill) {
+          codAvailabilityPill.textContent = 'Orders ₹349+';
+          codAvailabilityPill.className = 'rounded-full border border-[#e6e6e6] bg-[#faf7f4] px-2.5 py-0.5 text-[10px] font-medium text-[#666666]';
+        }
+        if (codThresholdNote) {
+          codThresholdNote.textContent = `Cash on delivery opens on orders of ₹349 or more (add ${formatINR(remainingPaise)} more). For this order, you can pay smoothly via UPI or cards above.`;
+          codThresholdNote.classList.remove('hidden');
+        }
+      } else {
+        if (codRadio) codRadio.disabled = false;
+        cardCod?.classList.remove('opacity-65', 'cursor-not-allowed');
+        cardCod?.classList.add('cursor-pointer');
+        if (codAvailabilityPill) {
+          codAvailabilityPill.textContent = 'Available · No extra fee';
+          codAvailabilityPill.className = 'rounded-full border border-[#e2ddd6] bg-[#faf7f4] px-2.5 py-0.5 text-[10px] font-medium text-[#3a3a3a]';
+        }
+        codThresholdNote?.classList.add('hidden');
+      }
+
       const selected = (document.querySelector('input[name="payment-method"]:checked') as HTMLInputElement)?.value;
-      isCodSelected = selected === 'COD';
+      isCodSelected = isCodEligible && selected === 'COD';
+      prepaidDiscountPaise = !isCodSelected && orderNetPaise >= PREPAID_PERK_MIN_PAISE ? PREPAID_PERK_PAISE : 0;
+      baseTotalPaise = Math.max(0, orderNetPaise - prepaidDiscountPaise + shippingPaise + giftPackagingPaise);
+
+      prepaidDiscountRow?.classList.toggle('hidden', prepaidDiscountPaise === 0);
+      if (prepaidPerkPill) {
+        if (orderNetPaise >= PREPAID_PERK_MIN_PAISE) {
+          prepaidPerkPill.textContent = isCodSelected ? 'Switch to UPI to save ₹25' : '₹25 UPI reward applied';
+        } else {
+          prepaidPerkPill.textContent = 'Save ₹25 on UPI / prepaid (orders ₹199+)';
+        }
+      }
 
       if (isCodSelected) {
         cardCod?.classList.add('is-selected');
         cardRazorpay?.classList.remove('is-selected');
-
-        codFeeRow?.classList.remove('hidden');
-        codNudgeBanner?.classList.remove('hidden');
-
-        const codTotalPaise = baseTotalPaise + COD_FEE_PAISE;
-        if (totalEl) totalEl.textContent = formatINR(codTotalPaise);
-        if (completeBtnText) completeBtnText.textContent = `Confirm cash on delivery (${formatINR(codTotalPaise)})`;
+        if (totalEl) totalEl.textContent = formatINR(baseTotalPaise);
+        if (completeBtnText) completeBtnText.textContent = `Confirm cash on delivery (${formatINR(baseTotalPaise)})`;
       } else {
         cardRazorpay?.classList.add('is-selected');
         cardCod?.classList.remove('is-selected');
-
-        codFeeRow?.classList.add('hidden');
-        codNudgeBanner?.classList.add('hidden');
-
         if (totalEl) totalEl.textContent = formatINR(baseTotalPaise);
         if (completeBtnText) completeBtnText.textContent = `Pay via Razorpay (${formatINR(baseTotalPaise)}) & confirm order`;
       }
+
+      renderThresholdBridge();
     }
+
+    // Re-run once updatePaymentUI is defined so COD eligibility initializes immediately
+    updatePaymentUI();
 
     methodRadios.forEach((radio) => {
       radio.addEventListener('change', updatePaymentUI);
@@ -971,14 +1429,13 @@ import DPDPNotice from '../components/DPDPNotice';
       const tenPercentPaise = Math.round(subtotalPaise * 0.1);
       if (discountPaise < tenPercentPaise) {
         appliedCouponCode = 'STAY10';
-        discountPaise = tenPercentPaise;
-        baseTotalPaise = Math.max(0, subtotalPaise - discountPaise + shippingPaise);
+        couponDiscountPaise = tenPercentPaise;
         try {
           localStorage.setItem(
             'satvastones_applied_coupon',
             JSON.stringify({
               code: 'STAY10',
-              discountPaise,
+              discountPaise: tenPercentPaise,
               discountPercent: 10,
               freeShipping: couponFreeShipping,
               description: 'Instant 10% OFF Checkout Save Privilege'
@@ -986,13 +1443,7 @@ import DPDPNotice from '../components/DPDPNotice';
           );
         } catch {}
 
-        const discountRow = document.getElementById('checkout-discount-row');
-        const couponCodeEl = document.getElementById('checkout-coupon-code');
-        const discountEl = document.getElementById('checkout-discount');
-        if (discountRow) discountRow.classList.remove('hidden');
-        if (couponCodeEl) couponCodeEl.textContent = 'STAY10 · Instant Save';
-        if (discountEl) discountEl.textContent = `−${formatINR(discountPaise)}`;
-        updatePaymentUI();
+        recomputeCheckoutTotals();
       }
       emitCheckoutEvent('exit_offer_accepted');
       closeExitRescueModal(false);
@@ -1065,7 +1516,7 @@ import DPDPNotice from '../components/DPDPNotice';
         const phoneInput = document.getElementById('checkout-phone') as HTMLInputElement;
         const addr1Input = document.getElementById('checkout-addr1') as HTMLInputElement;
         const cityInput = document.getElementById('checkout-city') as HTMLInputElement;
-        const stateInput = document.getElementById('checkout-state') as HTMLInputElement;
+        const stateInput = document.getElementById('checkout-state') as HTMLSelectElement;
         const pinInput = document.getElementById('checkout-pin') as HTMLInputElement;
 
         if (nameInput && cust.fullName) nameInput.value = cust.fullName;
@@ -1073,16 +1524,21 @@ import DPDPNotice from '../components/DPDPNotice';
         if (phoneInput && cust.phone) phoneInput.value = `+91 ${cust.phone}`;
         if (addr1Input && cust.address) addr1Input.value = cust.address;
         if (cityInput && cust.city) cityInput.value = cust.city;
-        if (stateInput && cust.state) stateInput.value = cust.state;
+        if (stateInput && cust.state) {
+          const matchedState = matchIndianState(cust.state);
+          if (matchedState) stateInput.value = matchedState;
+        }
         if (pinInput && cust.pincode) pinInput.value = cust.pincode;
       } catch {}
     }
 
     // Order Finalizer
-    const finalizeOrder = (opts: {
+    const finalizeOrder = async (opts: {
       paymentMethod: string;
       paymentStatus: 'PAID' | 'PENDING_ON_DELIVERY';
       paymentId: string;
+      razorpayOrderId?: string;
+      razorpaySignature?: string;
       totalAmountPaise: number;
       isCod: boolean;
     }) => {
@@ -1092,17 +1548,26 @@ import DPDPNotice from '../components/DPDPNotice';
       const addr1Input = document.getElementById('checkout-addr1') as HTMLInputElement;
       const addr2Input = document.getElementById('checkout-addr2') as HTMLInputElement;
       const cityInput = document.getElementById('checkout-city') as HTMLInputElement;
-      const stateInput = document.getElementById('checkout-state') as HTMLInputElement;
+      const stateInput = document.getElementById('checkout-state') as HTMLSelectElement;
       const pinInput = document.getElementById('checkout-pin') as HTMLInputElement;
+      const wantsGiftPackaging = Boolean(giftCheck?.checked);
+      const customerNote = (giftNoteInput?.value || '').trim().slice(0, 240);
+
+      if (completeBtn) completeBtn.disabled = true;
+      if (completeBtnText) completeBtnText.textContent = 'Recording your order…';
 
       const randomId = Math.floor(100000 + Math.random() * 900000);
-      const orderNumber = `SAT-2026-${randomId}`;
-      const trackingNumber = `BLR-${Math.floor(100000000 + Math.random() * 900000000)}`;
-      const courierPartner = 'BlueDart Air Express (Vapi Hub)';
+      const fallbackOrderNumber = `SAT-${new Date().getFullYear()}-${randomId}`;
+      const fallbackTrackingNumber = `VAP-${Math.floor(10000000 + Math.random() * 90000000)}`;
+      const courierPartner = 'BlueDart Express (Vapi Hub)';
 
-      const newOrder: AdminOrder & { razorpayPaymentId?: string } = {
+      const newOrder: AdminOrder & {
+        razorpayPaymentId?: string;
+        razorpayOrderId?: string;
+        razorpaySignature?: string;
+      } = {
         id: `ord-${Date.now()}`,
-        orderNumber,
+        orderNumber: fallbackOrderNumber,
         createdAt: new Date().toISOString(),
         customerName: nameInput?.value.trim() || 'Valued Patron',
         email: emailInput?.value.trim() || '',
@@ -1122,16 +1587,51 @@ import DPDPNotice from '../components/DPDPNotice';
         })),
         subtotalPaise,
         shippingPaise,
-        discountPaise,
-        couponCode: appliedCouponCode || undefined,
+        discountPaise: discountPaise + (opts.isCod ? 0 : prepaidDiscountPaise),
+        giftPackaging: wantsGiftPackaging,
+        giftPackagingPaise: wantsGiftPackaging ? GIFT_PACKAGING_FEE_PAISE : 0,
+        giftNote: customerNote || undefined,
+        couponCode: couponIsEligible ? appliedCouponCode || undefined : undefined,
         totalPaise: opts.totalAmountPaise,
         paymentMethod: opts.paymentMethod,
         paymentStatus: opts.paymentStatus,
         razorpayPaymentId: opts.isCod ? undefined : opts.paymentId,
+        razorpayOrderId: opts.isCod ? undefined : opts.razorpayOrderId,
+        razorpaySignature: opts.isCod ? undefined : opts.razorpaySignature,
         fulfillmentStatus: 'VERIFIED',
         courierPartner,
-        trackingNumber
+        trackingNumber: fallbackTrackingNumber
       };
+
+      // Record authoritatively in Cloudflare D1 first so the customer sees the exact
+      // server-assigned orderNumber & trackingNumber and errors are never hidden.
+      const serverRes = await submitOrderToCloudflare(newOrder);
+      if (!serverRes.ok) {
+        if (completeBtn) completeBtn.disabled = false;
+        updatePaymentUI();
+        const reason = serverRes.error || 'Could not record your order right now.';
+        setFormError(
+          opts.isCod
+            ? reason
+            : `Your payment (${opts.paymentId}) was authorised, but we could not confirm the order in our database (${reason}). Please WhatsApp +91 90167 03180 or email support@satvastones.in with this payment ID so we confirm your dispatch immediately.`
+        );
+        return;
+      }
+
+      if (serverRes.orderId) newOrder.id = serverRes.orderId;
+      if (serverRes.orderNumber) newOrder.orderNumber = serverRes.orderNumber;
+      if (serverRes.trackingNumber) newOrder.trackingNumber = serverRes.trackingNumber;
+      if (serverRes.courierPartner) newOrder.courierPartner = serverRes.courierPartner;
+      if (serverRes.paymentStatus) newOrder.paymentStatus = serverRes.paymentStatus;
+      if (serverRes.subtotalPaise !== undefined) newOrder.subtotalPaise = serverRes.subtotalPaise;
+      if (serverRes.shippingPaise !== undefined) newOrder.shippingPaise = serverRes.shippingPaise;
+      if (serverRes.discountPaise !== undefined) newOrder.discountPaise = serverRes.discountPaise;
+      if (serverRes.totalPaise !== undefined) newOrder.totalPaise = serverRes.totalPaise;
+
+      const orderNumber = newOrder.orderNumber;
+      const trackingNumber = newOrder.trackingNumber || fallbackTrackingNumber;
+      const finalCourier = newOrder.courierPartner || courierPartner;
+      const finalTotalPaise = newOrder.totalPaise;
 
       orderCompleted = true;
       currentCreatedOrder = newOrder;
@@ -1140,16 +1640,15 @@ import DPDPNotice from '../components/DPDPNotice';
         eventType: 'order_completed',
         pagePath: '/checkout',
         orderNumber,
-        subtotalPaise,
-        valuePaise: opts.totalAmountPaise,
+        subtotalPaise: newOrder.subtotalPaise,
+        valuePaise: finalTotalPaise,
         fullName: newOrder.customerName,
         email: newOrder.email,
         phone: newOrder.phone,
         items
       });
 
-      // Synchronize to Cloudflare D1 edge database (and Supabase if configured)
-      syncOrderToCloudflare(newOrder).catch((e) => console.warn('Cloudflare D1 edge sync notice:', e));
+      // Optional secondary mirror to Supabase if configured
       syncOrderToSupabase(newOrder).catch((e) => console.warn('Supabase background sync notice:', e));
 
       // Update Confirmation Screen
@@ -1157,11 +1656,11 @@ import DPDPNotice from '../components/DPDPNotice';
         orderNumDisplay.textContent = `Order reference: ${orderNumber}`;
       }
       if (orderAwbDisplay) {
-        orderAwbDisplay.textContent = `Courier AWB: ${trackingNumber} · ${courierPartner}`;
+        orderAwbDisplay.textContent = `Courier AWB: ${trackingNumber} · ${finalCourier}`;
       }
       if (orderPaymentModeDisplay) {
         if (opts.isCod) {
-          orderPaymentModeDisplay.textContent = `Payable on delivery: ${formatINR(opts.totalAmountPaise)} (cash / QR to courier)`;
+          orderPaymentModeDisplay.textContent = `Payable on delivery: ${formatINR(finalTotalPaise)} (cash / QR to courier)`;
           orderPaymentModeDisplay.className = 'inline-block border border-[#e6d6bb] bg-[#faf3e6] px-3 py-1 text-[10px] font-medium text-[#8a5314]';
         } else {
           orderPaymentModeDisplay.textContent = `Payment verified via Razorpay (${opts.paymentId})`;
@@ -1170,9 +1669,9 @@ import DPDPNotice from '../components/DPDPNotice';
       }
       if (orderSuccessNote) {
         if (opts.isCod) {
-          orderSuccessNote.innerHTML = `Your <strong class="font-semibold">cash on delivery</strong> order is confirmed. Please keep <strong class="font-semibold">${formatINR(opts.totalAmountPaise)}</strong> ready in cash or UPI for the delivery partner. Checked by hand and dispatched from our Vapi workshop within 24–48 hours.`;
+          orderSuccessNote.innerHTML = `Your <strong class="font-semibold">cash on delivery</strong> order is confirmed. Please keep <strong class="font-semibold">${formatINR(finalTotalPaise)}</strong> ready in cash or UPI for the delivery partner. Checked by hand and packed in ${wantsGiftPackaging ? 'gift-ready wrapping &amp; a sheer drawstring pouch' : 'a sheer drawstring pouch'} at our Vapi workshop within 24–48 hours.`;
         } else {
-          orderSuccessNote.innerHTML = `Your payment of <strong class="font-semibold">${formatINR(opts.totalAmountPaise)}</strong> was authorised via Razorpay. Your order is scheduled for inspection and velvet gift packaging at our <strong class="font-semibold">Vapi workshop</strong> within 24–48 hours.`;
+          orderSuccessNote.innerHTML = `Your payment of <strong class="font-semibold">${formatINR(finalTotalPaise)}</strong> was authorised via Razorpay. Your order is scheduled for inspection and packing in ${wantsGiftPackaging ? 'gift-ready wrapping &amp; a sheer drawstring pouch' : 'a sheer drawstring pouch'} at our <strong class="font-semibold">Vapi workshop</strong> within 24–48 hours.`;
         }
       }
       if (successTitle) {
@@ -1248,12 +1747,18 @@ import DPDPNotice from '../components/DPDPNotice';
     };
 
     // Primary CTA Button Click Handler
-    // Toggle optional B2B GSTIN input
-    const b2bGstCheck = document.getElementById('checkout-b2b-gst-check') as HTMLInputElement | null;
+    // Subtle optional B2B GSTIN toggle
+    const b2bGstToggle = document.getElementById('checkout-b2b-gst-toggle') as HTMLButtonElement | null;
     const b2bGstWrap = document.getElementById('checkout-b2b-gst-wrap');
     const buyerGstinInput = document.getElementById('checkout-buyer-gstin') as HTMLInputElement | null;
-    b2bGstCheck?.addEventListener('change', () => {
-      b2bGstWrap?.classList.toggle('hidden', !b2bGstCheck.checked);
+    b2bGstToggle?.addEventListener('click', () => {
+      const willOpen = b2bGstWrap?.classList.contains('hidden');
+      b2bGstWrap?.classList.toggle('hidden', !willOpen);
+      b2bGstToggle.setAttribute('aria-expanded', String(Boolean(willOpen)));
+      b2bGstToggle.textContent = willOpen
+        ? '− Hide business GSTIN'
+        : '+ Add business GSTIN for tax invoice (optional)';
+      if (willOpen) buyerGstinInput?.focus();
     });
 
     completeBtn?.addEventListener('click', async () => {
@@ -1264,7 +1769,7 @@ import DPDPNotice from '../components/DPDPNotice';
       const phoneInput = document.getElementById('checkout-phone') as HTMLInputElement;
       const addr1Input = document.getElementById('checkout-addr1') as HTMLInputElement;
       const cityInput = document.getElementById('checkout-city') as HTMLInputElement;
-      const stateInput = document.getElementById('checkout-state') as HTMLInputElement;
+      const stateInput = document.getElementById('checkout-state') as HTMLSelectElement;
       const pinInput = document.getElementById('checkout-pin') as HTMLInputElement;
 
       const digitsOnlyPhone = (phoneInput?.value || '').replace(/\D/g, '');
@@ -1279,44 +1784,41 @@ import DPDPNotice from '../components/DPDPNotice';
         setFormError('Please enter a valid 10-digit WhatsApp/mobile number for delivery updates.', phoneInput);
         return;
       }
-      if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-        setFormError('Please enter a valid email address for the order confirmation and GST invoice.', emailInput);
+      if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setFormError('Please enter a valid email address for the GST invoice, or leave the field blank.', emailInput);
         return;
       }
-      if (!addr1Input?.value.trim() || !cityInput?.value.trim() || cleanPin.length !== 6) {
+      if (!addr1Input?.value.trim() || !cityInput?.value.trim() || !stateInput?.value.trim() || cleanPin.length !== 6) {
         setFormError(
           cleanPin.length !== 6
             ? 'Please enter a valid 6-digit Indian PIN code.'
-            : 'Please complete your house/street address and city.',
-          !addr1Input?.value.trim() ? addr1Input : !cityInput?.value.trim() ? cityInput : pinInput
+            : !stateInput?.value.trim()
+              ? 'Please select your state for delivery.'
+              : 'Please complete your house/street address and city.',
+          !addr1Input?.value.trim() ? addr1Input : !cityInput?.value.trim() ? cityInput : !stateInput?.value.trim() ? stateInput : pinInput
         );
         return;
       }
 
-      const legalConsent = document.getElementById('checkout-legal-consent') as HTMLInputElement | null;
-      if (legalConsent && !legalConsent.checked) {
-        setFormError('Please agree to the Terms & Conditions, Privacy Policy, and Return Policy to continue.', legalConsent);
+      const gstinVal = (buyerGstinInput?.value || '').trim().toUpperCase();
+      if (gstinVal && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstinVal)) {
+        setFormError('Please enter a valid 15-character GSTIN (e.g. 24ABCDE1234F1Z5) or leave the field blank.', buyerGstinInput || undefined);
         return;
       }
 
-      if (b2bGstCheck?.checked) {
-        const gstinVal = (buyerGstinInput?.value || '').trim().toUpperCase();
-        if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstinVal)) {
-          setFormError('Please enter a valid 15-character GSTIN (e.g. 24ABCDE1234F1Z5) or uncheck GST ITC.', buyerGstinInput || undefined);
+      // CASE A: CASH ON DELIVERY (₹349+ orders only)
+      if (isCodSelected) {
+        if (!isCodEligible) {
+          setFormError('Cash on delivery is available on orders of ₹349 or more. Please choose UPI / online payment above.');
           return;
         }
-      }
-
-      // CASE A: CASH ON DELIVERY
-      if (isCodSelected) {
         completeBtn.disabled = true;
         if (completeBtnText) completeBtnText.textContent = 'Confirming order…';
-        const finalCodAmountPaise = baseTotalPaise + COD_FEE_PAISE;
         finalizeOrder({
           paymentMethod: 'Cash on Delivery (COD)',
           paymentStatus: 'PENDING_ON_DELIVERY',
           paymentId: `cod_${Date.now()}`,
-          totalAmountPaise: finalCodAmountPaise,
+          totalAmountPaise: baseTotalPaise,
           isCod: true
         });
         return;
@@ -1364,10 +1866,12 @@ import DPDPNotice from '../components/DPDPNotice';
             description: 'Anti-Tarnish Fine Jewellery Acquisition',
             image: '/satvastones-logo.png',
             handler: function (response: any) {
-              finalizeOrder({
+              void finalizeOrder({
                 paymentMethod: `Razorpay Online (${response.razorpay_payment_id || 'Instant'})`,
                 paymentStatus: 'PAID',
                 paymentId: response.razorpay_payment_id || `pay_${Date.now()}`,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpaySignature: response.razorpay_signature,
                 totalAmountPaise: currentRazorpayTotalPaise,
                 isCod: false
               });

@@ -18,13 +18,13 @@ const pageSchema = {
   '@type': 'WebPage',
   name: 'Stack Studio: Build a 15% Off Jewellery Set',
   description:
-    'Build a three-piece anti-tarnish jewellery stack and save 15%. Waterproof 18K gold PVD over 316L surgical steel, dispatched from Vapi, Gujarat.',
+    'Build a three-piece anti-tarnish jewellery stack and save 15%. Waterproof 18K gold plated stainless steel, dispatched from Vapi, Gujarat.',
   url: 'https://www.satvastones.in/stack-builder',
   isPartOf: { '@type': 'WebSite', name: 'Satvastones Jewellery', url: 'https://www.satvastones.in' }
 };
 
 const steps = [
-  { key: 'necklace', label: 'Necklace', title: 'Choose your necklace', note: '18K vacuum PVD', items: necklaces },
+  { key: 'necklace', label: 'Necklace', title: 'Choose your necklace', note: '18K gold plated', items: necklaces },
   { key: 'ring', label: 'Ring', title: 'Choose your ring', note: 'Comfort-fit band', items: rings },
   { key: 'earring', label: 'Earring', title: 'Choose your earrings', note: 'Zero ear irritation', items: earrings }
 ];
@@ -32,7 +32,7 @@ const steps = [
 
 <BaseLayout
   title="Stack Studio: Build a 15% Off Jewellery Set | Satvastones"
-  description="Build your own anti-tarnish jewellery stack: pick a necklace, ring & earrings to save 15% instantly. Waterproof 18K gold PVD, free delivery > ₹499."
+  description="Build your own anti-tarnish jewellery stack: pick a necklace, ring & earrings to save 15% instantly. Waterproof stainless steel, free delivery > ₹499."
   schema={pageSchema}
   breadcrumbs={breadcrumbs}
 >
@@ -185,12 +185,12 @@ const steps = [
             </button>
 
             <p class="mt-2.5 text-center text-[11px] text-[#555555]">
-              Free delivery over ₹499 · Velvet pouch · 7-day exchanges
+              Free delivery over ₹499 · Drawstring pouch · 7-day exchanges
             </p>
 
             <ul class="mt-5 space-y-2.5 border-t border-[#e2ddd6] pt-4 text-[12px] leading-relaxed text-[#4a4a4a]">
               <li><strong class="font-semibold text-[#121212]">Waterproof steel.</strong> Shower, gym, and monsoon safe without turning skin green.</li>
-              <li><strong class="font-semibold text-[#121212]">Gift-ready packing.</strong> Arrives in a protective velvet pouch with care card.</li>
+              <li><strong class="font-semibold text-[#121212]">Gift-ready packing.</strong> Arrives in a sheer mesh drawstring pouch with care card.</li>
               <li><strong class="font-semibold text-[#121212]">24–48h Vapi dispatch.</strong> Checked by hand with an official GST invoice.</li>
             </ul>
           </div>
@@ -414,6 +414,7 @@ const steps = [
       ...item,
       variantId: `stack-${discountPercent}off`,
       name: `${item.name} (Stack ${discountPercent}% off)`,
+      basePricePaise: item.pricePaise,
       pricePaise: Math.round(item.pricePaise * multiplier)
     }));
 

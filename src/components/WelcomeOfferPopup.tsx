@@ -482,7 +482,7 @@ export default function WelcomeOfferPopup() {
           <div className="relative mt-6 space-y-2 border-t border-white/15 pt-5 text-[11.5px] text-white/85">
             <div><strong className="font-semibold text-white">15% OFF</strong> your entire first bag</div>
             <div><strong className="font-semibold text-white">Free express delivery</strong> (even under ₹499)</div>
-            <div>316L waterproof surgical steel · Vapi dispatch</div>
+            <div>Waterproof stainless steel · Vapi dispatch</div>
           </div>
 
           <p className="relative mt-5 text-[10px] leading-relaxed text-white/60">

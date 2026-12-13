@@ -2,6 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import ProductReviews from '../../components/ProductReviews';
+import ProductZoomLightbox from '../../components/ProductZoomLightbox.astro';
+import RecentlyViewedStrip from '../../components/RecentlyViewedStrip.astro';
+import MysteryJarVideoShowcase from '../../components/MysteryJarVideoShowcase.astro';
 import { PRODUCTS, formatPrice } from '../../data/products';
 import type { Product } from '../../types/ecommerce';
 
@@ -64,15 +67,19 @@ const productBreadcrumbs = [
   { name: product.name, url: `/products/${product.slug}` }
 ];
 
+const priceValidUntilDate = new Date();
+priceValidUntilDate.setFullYear(priceValidUntilDate.getFullYear() + 1);
+const priceValidUntil = priceValidUntilDate.toISOString().slice(0, 10);
+
 const productSchema: Record<string, any> = {
   '@context': 'https://schema.org/',
   '@type': 'Product',
   name: product.name,
   image: product.images.map((i) => i.url),
-  description: `${product.description} Made with waterproof 316L surgical stainless steel and 18K gold vacuum PVD coating. Inspected by hand and dispatched from our Vapi workshop in 24–48 hours.`,
+  description: `${product.description} Made with nickel-free stainless steel and an anti-tarnish finish. Inspected by hand and dispatched from our Vapi workshop in 24-48 hours.`,
   sku: product.sku,
   mpn: product.sku,
-  material: '316L Surgical Stainless Steel, 18K Gold Vacuum PVD Coating',
+  material: product.material || 'Stainless Steel, 18K Gold Plated (Anti-Tarnish)',
   countryOfOrigin: {
     '@type': 'Country',
     'name': 'India'
@@ -86,11 +93,12 @@ const productSchema: Record<string, any> = {
     url: Astro.url.href.replace('satvastonesjewellery.in', 'www.satvastones.in').split('?')[0],
     priceCurrency: 'INR',
     price: (product.pricePaise / 100).toFixed(2),
-    priceValidUntil: '2026-12-31',
+    priceValidUntil: priceValidUntil,
     availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     itemCondition: 'https://schema.org/NewCondition',
     seller: {
       '@type': 'JewelryStore',
+      '@id': 'https://www.satvastones.in/#store',
       name: 'Satvastones Jewellery'
     },
     shippingDetails: {
@@ -123,6 +131,7 @@ const productSchema: Record<string, any> = {
     hasMerchantReturnPolicy: {
       '@type': 'MerchantReturnPolicy',
       applicableCountry: 'IN',
+      returnPolicyCountry: 'IN',
       returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       merchantReturnDays: 7,
       returnMethod: 'https://schema.org/ReturnByMail',
@@ -141,66 +150,26 @@ if (product.reviewCount && product.reviewCount > 0) {
   };
 }
 const formatSeoTitle = (name: string) => {
-  const full = `${name} — 18K Gold PVD | Satvastones`;
+  const full = `${name} | Satvastones`;
   if (full.length <= 60) return full;
-  const compact = `${name} | Satvastones`;
-  if (compact.length <= 60) return compact;
   return `${name.slice(0, 43).replace(/\s+\S*$/, '')} | Satvastones`;
 };
 const formatSeoDesc = (name: string, pricePaise: number) => {
   const priceStr = (pricePaise / 100).toLocaleString('en-IN');
-  const full = `Buy ${name} for ₹${priceStr}. Waterproof 18K gold PVD on 316L steel. Free PAN-India delivery > ₹499, COD & 7-day returns.`;
+  const full = `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. Free PAN-India delivery > ₹499, COD & 7-day exchange.`;
   if (full.length <= 155) return full;
-  return `Buy ${name} for ₹${priceStr}. Waterproof 18K gold PVD 316L steel. Free India delivery > ₹499 & COD.`.slice(0, 155);
+  return `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. Free India delivery > ₹499 & COD.`.slice(0, 155);
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
 const productPriceDisplay = formatPrice(product.pricePaise);
-
-const pdpFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: `Is ${product.name} genuinely waterproof and anti-tarnish?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Yes. ${product.name} is crafted on ${product.material || '316L surgical stainless steel'} with ${product.finish || '18K gold vacuum PVD'}, engineered to resist daily showers, sweat, and Indian humidity without losing color.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `Will ${product.name} turn skin green or irritate sensitive skin?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. Satvastones pieces are 100% nickel-free, lead-free, and hypoallergenic — built for all-day comfort on sensitive ears and fingers with zero green skin marks.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `What is the price, COD availability & delivery time for ${product.name} in India?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${product.name} is priced at ${productPriceDisplay}. Dispatched in 24–48 hours from Vapi, Gujarat (1–2 days across Gujarat, 2–4 days pan-India). Free Express Shipping above ₹499 (flat ₹49 below ₹499), with UPI, Cards & Cash on Delivery available.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'How do I unlock 15% off and free shipping?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Add any 2 or more Satvastones pieces to your bag (or use Stack Studio) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
-      }
-    }
-  ]
-};
 ---
 
 <BaseLayout
   title={productMetaTitle}
   description={productMetaDescription}
-  schema={[productSchema, pdpFaqSchema]}
+  ogImage={product.images[0]?.url}
+  schema={[productSchema]}
   breadcrumbs={productBreadcrumbs}
 >
   <div class="bg-white text-[#121212]">
@@ -243,7 +212,7 @@ const pdpFaqSchema = {
               fetchpriority="high"
               decoding="async"
               onerror="this.onerror=null;this.src='/satvastones-logo.png';"
-              class="h-full w-full object-cover"
+              class="h-full w-full cursor-zoom-in object-cover"
             />
 
             {discountPercent > 0 && (
@@ -256,7 +225,7 @@ const pdpFaqSchema = {
               id="pdp-wishlist-heart"
               type="button"
               data-saved="false"
-              class="pdp-wishlist absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#121212] backdrop-blur-xs transition-colors hover:bg-white hover:text-[#4a090c]"
+              class="pdp-wishlist absolute right-3 top-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#121212] transition-colors hover:bg-white hover:text-[#4a090c]"
               aria-label={`Save ${product.name} to wishlist`}
               aria-pressed="false"
             >
@@ -265,10 +234,21 @@ const pdpFaqSchema = {
               </svg>
             </button>
 
-            <div class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex items-center justify-center">
-              <span data-pdp-counter class="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#121212] shadow-2xs">
+            <div class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex items-center justify-between px-3">
+              <span data-pdp-counter class="rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#121212] shadow-2xs">
                 {String(1).padStart(2, '0')} / {String(product.images.length).padStart(2, '0')}
               </span>
+              <button
+                id="pdp-open-zoom-btn"
+                type="button"
+                aria-label={`Zoom in on ${product.name}`}
+                class="pointer-events-auto inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[11px] font-semibold text-[#121212] shadow-2xs transition-colors hover:bg-[#121212] hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                </svg>
+                <span>Zoom</span>
+              </button>
             </div>
           </div>
 
@@ -307,9 +287,13 @@ const pdpFaqSchema = {
             </span>
           )}
           <span class="rounded-full bg-[#f4f4f4] px-3 py-1 text-[11px] font-medium text-[#121212]">
-            {/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
-              ? 'Waterproof Silver Steel'
-              : '18K Gold PVD · Waterproof'}
+            {/\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish}`)
+              ? 'Nickel-Free · Oxidized Silver'
+              : /\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
+                ? 'Waterproof Silver · Stainless Steel'
+                : /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`)
+                  ? '18K Gold PVD · Stainless Steel'
+                  : '18K Gold Plated · Anti-Tarnish'}
           </span>
         </div>
 
@@ -403,6 +387,43 @@ const pdpFaqSchema = {
           </div>
         )}
 
+        <div
+          id="jar-vibe-selector"
+          class={product.category === 'mystery-jewellery-jar'
+            ? 'mt-5 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-4'
+            : 'hidden mt-5 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-4'}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
+              Choose Your Jar Vibe
+            </p>
+            <span class="text-[11px] text-[#555555]">Packed to match your preference</span>
+          </div>
+          <div class="mt-2.5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Mystery jar style preference">
+            {[
+              { id: 'vibe-minimal-gold', label: 'Minimal Gold' },
+              { id: 'vibe-statement-bold', label: 'Statement & Bold' },
+              { id: 'vibe-mix', label: 'Mix of Both' }
+            ].map((vibe, idx) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={idx === 2 ? 'true' : 'false'}
+                data-jar-vibe-id={vibe.id}
+                data-jar-vibe-label={vibe.label}
+                class:list={[
+                  'jar-vibe-btn min-h-[44px] cursor-pointer rounded-lg border px-2 text-[11.5px] font-semibold transition-colors',
+                  idx === 2
+                    ? 'border-[#121212] bg-[#121212] text-white'
+                    : 'border-[#d8d8d8] bg-white text-[#121212] hover:border-[#121212]'
+                ]}
+              >
+                {vibe.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <!-- Quantity + add -->
         <div class="mt-6">
           <div class="flex items-stretch gap-3">
@@ -460,7 +481,7 @@ const pdpFaqSchema = {
             <span class="mx-1.5 text-[#cccccc]">·</span>
             7-day exchange
             <span class="mx-1.5 text-[#cccccc]">·</span>
-            Velvet pouch included
+            Drawstring pouch included
           </p>
         </div>
 
@@ -473,23 +494,23 @@ const pdpFaqSchema = {
             <span>
               <strong class="block font-semibold text-[#121212]">
                 {/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
-                  ? '316L Waterproof Steel'
-                  : '18K Vacuum Gold PVD'}
+                  ? 'Waterproof Silver Steel'
+                  : 'Anti-Tarnish Stainless Steel'}
               </strong>
-              Anti-tarnish &amp; shower-safe
+              Waterproof &amp; sweat-safe daily wear
             </span>
           </li>
           <li class="flex gap-2.5">
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
             </svg>
-            <span><strong class="block font-semibold text-[#121212]">Nickel-Free &amp; Hypoallergenic</strong>Safe for sensitive ears &amp; skin</span>
+            <span><strong class="block font-semibold text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Hypoallergenic for sensitive ears &amp; skin</span>
           </li>
           <li class="flex gap-2.5">
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
             </svg>
-            <span><strong class="block font-semibold text-[#121212]">Free express shipping</strong>Above ₹499 · COD available</span>
+            <span><strong class="block font-semibold text-[#121212]">UPI ₹25 Off (₹199+)</strong>Free delivery ₹499+ · COD ₹349+</span>
           </li>
           <li class="flex gap-2.5">
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -503,12 +524,12 @@ const pdpFaqSchema = {
         <div class="mt-6 overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
           <table class="w-full border-collapse text-left text-[12px]">
             <caption class="border-b border-[#e6e6e6] bg-[#faf7f4] px-3.5 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
-              Quick Specifications · Waterproof Anti-Tarnish Guarantee
+              Quick Specifications · Stainless Steel Anti-Tarnish
             </caption>
             <tbody data-pdp-quick-specs class="divide-y divide-[#ececec]">
               <tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Base Metal</th><td class="px-3.5 py-2 text-[#4a4a4a]">{product.material}</td></tr>
               <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Plating / Finish</th><td class="px-3.5 py-2 text-[#4a4a4a]">{product.finish}</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Waterproof &amp; Sweat-Proof</th><td class="px-3.5 py-2 text-[#4a4a4a]">Yes, safe for daily showers, workouts, and Indian humidity</td></tr>
+              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Water &amp; Sweat Care</th><td class="px-3.5 py-2 text-[#4a4a4a]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off)</td></tr>
               <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2 text-[#4a4a4a]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>
               <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 font-medium text-[#121212]">{productPriceDisplay} · 15% off automatically on 2+ pieces</td></tr>
               <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#4a4a4a]">24–48h from Vapi, Gujarat · Free Express &gt; ₹499 · COD</td></tr>
@@ -552,6 +573,12 @@ const pdpFaqSchema = {
         </div>
       </div>
     </section>
+
+    {product.category === 'mystery-jewellery-jar' && (
+      <div class="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 lg:px-10">
+        <MysteryJarVideoShowcase />
+      </div>
+    )}
 
     <!-- Complete the stack -->
     <section id="complete-the-stack" class="border-y border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="stack-title">
@@ -685,7 +712,7 @@ const pdpFaqSchema = {
                 <li><strong class="font-semibold text-[#121212]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat – 396191</li>
               </ul>
               <p class="mt-3 border-l-2 border-[#4a090c] pl-3 text-[12px] text-[#555555]">
-                <strong class="font-semibold text-[#121212]">Our honest shine policy:</strong> 316L steel and 18K PVD gold resist water and sweat, though no plated piece is invincible against harsh chemicals. Basic care keeps its shine for years.
+                <strong class="font-semibold text-[#121212]">Our honest shine policy:</strong> Stainless steel jewellery is anti-tarnish in everyday water and sweat, though spraying perfume, deodorant, hairspray, or harsh chemicals directly onto plated finishes will fade their colour. Because external chemical spray contact cannot be controlled after delivery, we do not offer a colour warranty; every order is backed by our free transit damage replacement (with 48h unboxing video) and 7-day size exchange on rings, bracelets, bangles, and necklaces.
               </p>
             </div>
           </details>
@@ -749,7 +776,7 @@ const pdpFaqSchema = {
     <section class="bg-[#4a090c] text-white" aria-label="The Satvastones promise">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
-          { kicker: '01', title: 'Waterproof by design', copy: 'Wear it in the shower, the gym, and monsoon humidity. 18K PVD over 316L steel.' },
+          { kicker: '01', title: 'Waterproof stainless steel', copy: 'Handles daily splashes, sweat, and monsoon humidity. Spray perfume first before wearing.' },
           { kicker: '02', title: 'Skin-safe, always', copy: 'Nickel-free and lead-free. Made for sensitive ears and everyday wrists.' },
           { kicker: '03', title: 'Direct from Vapi', copy: 'Checked by hand in our Vapi workshop and dispatched within 24–48 hours.' }
         ].map((item) => (
@@ -797,7 +824,11 @@ const pdpFaqSchema = {
         ))}
       </div>
     </section>
+    <!-- Recently Viewed -->
+    <RecentlyViewedStrip excludeProductId={product.id} />
   </div>
+
+  <ProductZoomLightbox productName={product.name} images={product.images} />
 
   <!-- Missoma Split Sticky Bottom Buy Bar -->
   <div
@@ -856,12 +887,15 @@ const pdpFaqSchema = {
   import { addToCart, addMultipleToCart } from '../../stores/cartStore';
   import { toggleWishlist, isInWishlist } from '../../stores/wishlistStore';
   import { getSiteSettings } from '../../stores/adminStore';
+  import { recordRecentlyViewed } from '../../stores/recentlyViewedStore';
+  import { estimateDeliveryForPincode } from '../../utils/deliveryEta';
 
-  // Thumbnail switcher
+  // Thumbnail switcher + counter update
   const mainImage = document.getElementById('pdp-main-image') as HTMLImageElement;
   const thumbBtns = document.querySelectorAll('.pdp-thumb');
+  const counterEl = document.querySelector<HTMLElement>('[data-pdp-counter]');
 
-  thumbBtns.forEach((btn) => {
+  thumbBtns.forEach((btn, idx) => {
     btn.addEventListener('click', (e) => {
       const el = e.currentTarget as HTMLElement;
       const src = el.dataset.imgSrc;
@@ -869,6 +903,9 @@ const pdpFaqSchema = {
       if (mainImage && src) {
         mainImage.src = src;
         if (alt) mainImage.alt = alt;
+      }
+      if (counterEl) {
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(thumbBtns.length).padStart(2, '0')}`;
       }
       thumbBtns.forEach((b) => b.setAttribute('data-active', 'false'));
       el.setAttribute('data-active', 'true');
@@ -895,14 +932,40 @@ const pdpFaqSchema = {
     }
   });
 
+  // Mystery Jar Vibe preference (active whenever selector is visible on jar PDPs)
+  const jarSelectorWrap = document.getElementById('jar-vibe-selector');
+  const jarVibeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.jar-vibe-btn'));
+  const isJarVisible = Boolean(jarSelectorWrap && !jarSelectorWrap.classList.contains('hidden'));
+  let selectedJarVibeId: string | undefined = isJarVisible && jarVibeBtns.length > 0 ? 'vibe-mix' : undefined;
+  let selectedJarVibeLabel = isJarVisible && jarVibeBtns.length > 0 ? 'Mix of Both' : '';
+
+  jarVibeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedJarVibeId = btn.dataset.jarVibeId || 'vibe-mix';
+      selectedJarVibeLabel = btn.dataset.jarVibeLabel || 'Mix of Both';
+      jarVibeBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-checked', String(active));
+        b.classList.toggle('bg-[#121212]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-[#121212]', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-[#121212]', !active);
+        b.classList.toggle('border-[#d8d8d8]', !active);
+      });
+    });
+  });
+
   // Add to cart
   const addBtn = document.getElementById('pdp-add-to-cart');
   const stickyAddBtn = document.getElementById('sticky-add-btn');
 
   const handleAddCurrent = () => {
+    const baseName = addBtn?.dataset.productName || '';
     addToCart({
       productId: addBtn?.dataset.productId || '',
-      name: addBtn?.dataset.productName || '',
+      variantId: selectedJarVibeId,
+      name: selectedJarVibeId ? `${baseName} (${selectedJarVibeLabel})` : baseName,
       slug: addBtn?.dataset.productSlug || '',
       pricePaise: parseInt(addBtn?.dataset.productPrice || '0', 10),
       image: addBtn?.dataset.productImage || '',
@@ -1015,6 +1078,7 @@ const pdpFaqSchema = {
         name: isBundle ? `${originalName} (Bundle ${settingsDiscount}% OFF)` : originalName,
         slug: cb.dataset.itemSlug || '',
         pricePaise: discountedPrice,
+        basePricePaise: originalPrice,
         image: cb.dataset.itemImage || '',
         quantity: 1
       };
@@ -1023,9 +1087,19 @@ const pdpFaqSchema = {
     addMultipleToCart(itemsToAdd);
   });
 
-  // Wishlist
+  // Wishlist & Recently Viewed recording
   const wishlistHeart = document.getElementById('pdp-wishlist-heart');
   const prodId = addBtn?.dataset.productId || '';
+
+  if (prodId && addBtn?.dataset.productSlug) {
+    recordRecentlyViewed({
+      id: prodId,
+      name: addBtn.dataset.productName || '',
+      slug: addBtn.dataset.productSlug || '',
+      pricePaise: parseInt(addBtn.dataset.productPrice || '0', 10),
+      image: addBtn.dataset.productImage || ''
+    });
+  }
 
   if (wishlistHeart && prodId) {
     const setSaved = (saved: boolean) => {
@@ -1059,31 +1133,34 @@ const pdpFaqSchema = {
     });
   }
 
-  // PIN code checker
+  // PIN code checker (with dynamic calendar delivery date)
   const pinBtn = document.getElementById('check-pincode-btn');
   const pinInput = document.getElementById('pincode-input') as HTMLInputElement | null;
   const pinMsg = document.getElementById('pincode-msg');
 
   const checkPincode = () => {
     const code = pinInput?.value.trim() || '';
-    if (pinMsg) {
-      if (code.length === 6 && /^\d+$/.test(code) && !code.startsWith('0')) {
-        let eta = '3–5 business days across India';
-        if (/^396/.test(code)) {
-          eta = '1–2 business days (local Vapi, Daman & Valsad dispatch)';
-        } else if (/^(36|37|38|39)/.test(code)) {
-          eta = '1–2 business days across Gujarat';
-        } else if (/^(110|400|401|411|500|560|600|700)/.test(code)) {
-          eta = '2–3 business days (metro air express)';
-        }
-        pinMsg.textContent = `Delivery available to PIN ${code}: ${eta}. Cash on Delivery & free shipping over ₹499.`;
-        pinMsg.className = 'mt-2 block text-[11px] font-medium text-[#2f7d5a]';
-      } else {
-        pinMsg.textContent = 'Please enter a valid 6-digit Indian PIN code (e.g. 396191).';
-        pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#4a090c]';
-      }
+    if (!pinMsg) return;
+    const est = estimateDeliveryForPincode(code);
+    if (est.valid) {
+      try {
+        localStorage.setItem('satvastones_last_pincode', est.pincode);
+      } catch {}
+      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel}). COD ₹349+ & free shipping over ₹499.`;
+      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#18603e]';
+    } else {
+      pinMsg.textContent = 'Please enter a valid 6-digit Indian PIN code (e.g. 396191).';
+      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#4a090c]';
     }
   };
+
+  try {
+    const savedPin = localStorage.getItem('satvastones_last_pincode') || '';
+    if (savedPin.length === 6 && pinInput) {
+      pinInput.value = savedPin;
+      checkPincode();
+    }
+  } catch {}
 
   pinBtn?.addEventListener('click', checkPincode);
   pinInput?.addEventListener('keydown', (e) => {

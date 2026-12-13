@@ -2,8 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import HeroVideo from '../components/HeroVideo.astro';
+import PromoPicture from '../components/PromoPicture.astro';
+import Reviews from '../components/Reviews.astro';
 import { PRODUCTS } from '../data/products';
-import { PROMO_IMAGES } from '../data/promoImages';
+import { PROMO_IMAGES, OG_IMAGES } from '../data/promoImages';
 
 const bestsellers = [
   ...PRODUCTS.filter((product) => product.isBestseller),
@@ -69,7 +71,7 @@ const serviceGrid = [
 const FAQS = [
   {
     q: 'Will Satvastones jewellery turn my skin green or black?',
-    a: 'No. Satvastones pieces use nickel-free 316L and 304 stainless steel with 18K vacuum gold PVD or waterproof silver steel, so they never react with sweat or turn skin green.'
+    a: 'No. Satvastones pieces use nickel-free stainless steel with 18K gold plated or waterproof silver finishes, so they do not react with sweat or turn skin green. Just spray perfume or deodorant before wearing so harsh sprays stay off the plating.'
   },
   {
     q: 'Can I wear Satvastones in the shower, gym, or monsoon?',
@@ -85,25 +87,27 @@ const FAQS = [
   }
 ];
 
-const faqSchema = {
+const homeItemListSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
+  '@type': 'ItemList',
+  '@id': 'https://www.satvastones.in/#bestsellers',
+  name: 'Satvastones Most Wanted Waterproof Anti-Tarnish Jewellery',
+  numberOfItems: bestsellers.length,
+  itemListElement: bestsellers.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://www.satvastones.in/products/${product.slug}`,
+    name: product.name,
+    image: product.images[0]?.url
   }))
 };
 ---
 
 <BaseLayout
-  title="Rings ₹99, Earrings, Bracelets & Mystery Jar | Satvastones"
-  description="Shop everyday gold & silver rings from ₹99, stud & floral earrings, cuffs & the ₹599 Mystery Jewellery Jar. Waterproof anti-tarnish steel, 15% off 2+ & COD."
-  ogImage="/images/promo/hero-poster.jpg"
-  schema={[faqSchema]}
+  title="Anti-Tarnish Waterproof Jewellery India ₹99+ | Satvastones"
+  description="Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, cuffs & ₹599 Mystery Jar. Stainless steel, zero green marks. 15% off 2+ & COD."
+  ogImage={OG_IMAGES.home}
+  schema={[homeItemListSchema]}
 >
   <div class="bg-white text-[#121212]">
     <!-- 1. Full-Bleed Campaign Hero -->
@@ -113,12 +117,13 @@ const faqSchema = {
     <section class="mt-1 grid grid-cols-2 gap-1 lg:grid-cols-4" aria-label="Shop by category">
       {topMosaic.map((tile) => (
         <a href={tile.href} class="group relative block aspect-[4/5] overflow-hidden bg-[#1e1a17]">
-          <img
+          <PromoPicture
             src={tile.image}
             alt={tile.title}
             width="480"
             height="600"
-            loading="eager"
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            loading="lazy"
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -212,7 +217,7 @@ const faqSchema = {
         Jewellery designed to wear on repeat
       </p>
       <p class="mx-auto mt-2 max-w-md text-[13px] text-[#4a4a4a]">
-        Waterproof 316L and 304 steel, made for daily showers, sweat, and everyday Indian wear.
+        Waterproof stainless steel jewellery, built for daily handwashing, sweat, and everyday Indian wear.
       </p>
     </section>
 
@@ -220,11 +225,12 @@ const faqSchema = {
     <section class="bg-white" aria-label="Featured edits">
       <div class="grid grid-cols-2 gap-1">
         <a href="/collections/korean-jewellery" class="group relative block aspect-[4/5] overflow-hidden bg-[#1e1a17] sm:aspect-[16/11]">
-          <img
+          <PromoPicture
             src={PROMO_IMAGES.homeKoreanEdit}
             alt="Korean Minimal Edit"
             width="540"
             height="675"
+            sizes="50vw"
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -237,11 +243,12 @@ const faqSchema = {
         </a>
 
         <a href="/stack-builder" class="group relative block aspect-[4/5] overflow-hidden bg-[#1e1a17] sm:aspect-[16/11]">
-          <img
+          <PromoPicture
             src={PROMO_IMAGES.homeSaveWithSets}
             alt="Save With Sets 15% Off"
             width="540"
             height="675"
+            sizes="50vw"
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -256,11 +263,12 @@ const faqSchema = {
 
       <!-- Full-Bleed Feature Banner: Mystery Jewellery Jar ₹599 (static promo image from public/images/promo/) -->
       <div class="group relative mt-1 aspect-[4/3] w-full overflow-hidden bg-[#1b1714] sm:aspect-[16/7]">
-        <img
+        <PromoPicture
           src={PROMO_IMAGES.homeMysteryJar}
           alt="Satvastones Mystery Jewellery Jar ₹599"
           width="1200"
           height="600"
+          sizes="100vw"
           loading="lazy"
           decoding="async"
           class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -376,11 +384,12 @@ const faqSchema = {
         {serviceGrid.map((card) => (
           <a href={card.href} class="group block">
             <div class="aspect-square overflow-hidden bg-[#f6f6f6]">
-              <img
+              <PromoPicture
                 src={card.image}
                 alt={card.title}
                 width="420"
                 height="420"
+                sizes="(min-width: 1024px) 25vw, 50vw"
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -394,6 +403,38 @@ const faqSchema = {
             </span>
           </a>
         ))}
+      </div>
+    </section>
+
+    <!-- Authentic D1 Reviews (renders only when real reviews exist) -->
+    <Reviews />
+
+    <!-- 9. Editorial Brand Entity, Local Gujarat Provenance & Visible Direct Answers (AEO + GEO) -->
+    <section class="border-t border-[#efefef] bg-[#faf7f4] py-10 sm:py-14" aria-labelledby="home-answers-heading">
+      <div class="mx-auto grid max-w-[1440px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+        <div class="lg:col-span-5">
+          <h2 id="home-answers-heading" class="font-display text-[24px] font-light leading-tight text-[#121212] sm:text-[30px]">
+            What makes Satvastones anti-tarnish jewellery waterproof?
+          </h2>
+          <p data-speakable class="aeo-answer mt-3 text-[13.5px] leading-relaxed text-[#2a2a2a]">
+            Satvastones Jewellery is an affordable anti-tarnish jewellery brand in India operating from Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Every ring from ₹99, nickel-free earring, bracelet, and necklace is crafted on stainless steel with an anti-tarnish gold or silver finish, built to resist daily water and sweat without turning skin green.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[12px] font-medium text-[#121212]">
+            <a href="/affordable-anti-tarnish-jewellery-india" class="underline underline-offset-4 hover:text-[#4a090c]">India Buying Guide</a>
+            <a href="/anti-tarnish-jewellery-gujarat" class="underline underline-offset-4 hover:text-[#4a090c]">Gujarat 1–2 Day Express</a>
+            <a href="/anti-tarnish-jewellery-vapi" class="underline underline-offset-4 hover:text-[#4a090c]">Chala, Vapi Workshop</a>
+            <a href="/materials" class="underline underline-offset-4 hover:text-[#4a090c]">Materials &amp; Care Specs</a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {FAQS.map((faq) => (
+            <div class="rounded-xl border border-[#e6e6e6] bg-white p-4 sm:p-5">
+              <h3 class="font-display text-[17px] leading-snug text-[#121212]">{faq.q}</h3>
+              <p data-speakable class="aeo-answer mt-2 text-[12.5px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   </div>

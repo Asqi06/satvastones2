@@ -7,6 +7,7 @@ export interface CustomerReview {
   rating: number; // 1 to 5
   title: string;
   content: string;
+  photoUrl?: string;
   date: string;
   verifiedBuyer: boolean;
   createdAt: number;

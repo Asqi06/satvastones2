@@ -30,6 +30,9 @@ export interface AdminOrder {
   courierPartner?: string;
   trackingNumber?: string;
   couponCode?: string;
+  giftPackaging?: boolean;
+  giftPackagingPaise?: number;
+  giftNote?: string;
 }
 
 export interface DamageClaim {
@@ -99,6 +102,10 @@ export interface AdminCoupon {
   discountPercent?: number;
   flatDiscountPaise?: number;
   minOrderPaise: number;
+  minPieces?: number;
+  isCreatorCoupon?: boolean;
+  creatorId?: string;
+  overrideStackDiscount?: boolean;
   freeShipping?: boolean;
   firstOrderOnly?: boolean;
   isActive: boolean;
@@ -137,6 +144,8 @@ export interface SiteSettings {
   categories: CategoryDetail[];
   // Social Proof Toast Control (Real Orders Only)
   enableSocialProofToast?: boolean;
+  // Default assumed profit margin % when a product lacks costPaise (for Creator 20% profit share)
+  creatorDefaultMarginPercent?: number;
 }
 
 const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
@@ -145,7 +154,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'rings',
     name: 'Rings',
     tagline: 'Minimalist bands & statement signets',
-    description: 'Anti-tarnish rings sculpted in durable 316L stainless steel with rich 18K gold PVD finish.',
+    description: 'Anti-tarnish rings crafted in durable nickel-free stainless steel with rich 18K gold plated or silver finish.',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
   },
   {
@@ -153,7 +162,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'bracelets',
     name: 'Bracelets',
     tagline: 'Delicate chains & structured cuffs',
-    description: 'Designed for daily wear, effortless stacking, and total water resistance. Anti tarnish jewellery bracelet collection for women.',
+    description: 'Built for daily wear, easy stacking, and water resistance. Anti tarnish jewellery bracelet collection for women.',
     image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80'
   },
   {
@@ -176,7 +185,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'bangles',
     slug: 'bangles',
     name: 'Bangles',
-    tagline: 'Modern minimal Kada & seamless bangles',
+    tagline: 'Modern minimal Kada & hinged bangles',
     description: 'Contemporary interpretations of classic Indian wrists, engineered to never discolor.',
     image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80'
   },
@@ -184,7 +193,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'gift-sets',
     slug: 'gift-sets',
     name: 'Gift Sets',
-    tagline: 'Curated pairings in bespoke gift boxes',
+    tagline: 'Curated pairings in ribbon gift boxes',
     description: 'Thoughtfully paired jewellery ensembles ready for birthdays, anniversaries and self-love.',
     image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
   },
@@ -216,8 +225,8 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'rings-under-100',
     slug: 'rings-under-100',
     name: 'Rings Under ₹100',
-    tagline: 'All Rings ₹99 · Waterproof 316L Steel · Adjustable Fit',
-    description: 'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe 316L surgical stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
+    tagline: 'All Rings ₹99 · Waterproof Stainless Steel · Adjustable Fit',
+    description: 'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe nickel-free stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
   },
   {
@@ -225,15 +234,15 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'korean-jewellery',
     name: 'Korean Aesthetic Anti-Tarnish Jewellery',
     tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99 · Waterproof',
-    description: 'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), dainty floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic 316L steel + 18K gold PVD with COD & 15% stack savings.',
+    description: 'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic stainless steel with COD & 15% stack savings.',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'anti-tarnish-jewellery',
     slug: 'anti-tarnish-jewellery',
     name: 'Anti-Tarnish Jewellery',
-    tagline: '18K Gold PVD · 316L Surgical Steel · Starting at ₹99',
-    description: 'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on 316L surgical steel — free delivery over ₹499, COD & 7-day easy returns.',
+    tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
+    description: 'Buy waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on stainless steel, with free delivery over ₹499, COD & 7-day size exchanges.',
     image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
   },
   {
@@ -241,23 +250,23 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'anti-tarnish-jewellery-under-250',
     name: 'Anti-Tarnish Jewellery Under ₹250',
     tagline: 'Starting at ₹99 · Waterproof & Nickel-Free Budget Edit',
-    description: 'Explore affordable anti-tarnish jewellery under ₹250 in India — waterproof rings (₹99), earrings (₹149), cuffs, and daily wear stainless steel pieces with COD and 24–48h dispatch.',
+    description: 'Explore affordable anti-tarnish jewellery under ₹250 in India: waterproof rings (₹99), earrings (₹99-₹199), cuffs, and daily wear stainless steel pieces with COD and 24–48h dispatch.',
     image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'daily-wear-anti-tarnish-jewellery',
     slug: 'daily-wear-anti-tarnish-jewellery',
     name: 'Daily Wear Anti-Tarnish Jewellery',
-    tagline: 'Shower, Sweat & Office Safe · 316L Surgical Steel',
-    description: 'Waterproof anti-tarnish jewellery for daily use in India — built to survive hot showers, gym sweat, handwashing, and monsoon humidity without turning skin green or losing its 18K gold shine.',
+    tagline: 'Water, Sweat & Office Safe · Stainless Steel',
+    description: 'Waterproof anti-tarnish jewellery for daily use in India, built on nickel-free stainless steel to handle handwashing, gym sweat, and monsoon humidity without turning skin green (apply perfume before wearing).',
     image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'anti-tarnish-minimal-rings',
     slug: 'anti-tarnish-minimal-rings',
     name: 'Anti-Tarnish Minimal Rings',
-    tagline: 'Starting at ₹99 · 18K Gold PVD & Silver · Waterproof & Nickel-Free',
-    description: 'Minimalist anti-tarnish rings from ₹99 crafted in 316L surgical stainless steel with 18K gold vacuum PVD or silver finish. Shower-safe, sweat-proof daily rings for women that never turn fingers green.',
+    tagline: 'Starting at ₹99 · 18K Gold Plated & Silver · Waterproof & Nickel-Free',
+    description: 'Minimalist anti-tarnish rings from ₹99 crafted in nickel-free stainless steel with 18K gold plated or silver finish. Daily rings for women that never turn fingers green.',
     image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
   },
   {
@@ -282,9 +291,9 @@ const DEFAULT_SETTINGS: SiteSettings = {
   shippingChargePaise: 4900,
   freeShippingThresholdPaise: 49900,
   stackDiscountPercent: 15,
-  announcementText: 'LIMITED EDITION BIRTHDAY ATELIER — UPTO 60% PRIVILEGE SAVINGS · COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI ATELIER IN 24–48 HOURS · 18K VACUUM GOLD PVD · 100% WATERPROOF & SWEAT-PROOF',
+  announcementText: 'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES IN STACK STUDIO · FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI IN 24–48 HOURS · NICKEL-FREE STAINLESS STEEL',
   heroHeadline: 'Anti Tarnish Jewellery That Feels Like You.',
-  heroTagline: 'Waterproof, sweat-proof anti-tarnish fine jewellery engineered with 316L surgical stainless steel & 18K vacuum gold PVD. Hand-inspected and dispatched from our Vapi atelier.',
+  heroTagline: 'Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from Vapi.',
   heroImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85',
   categoryImages: {
     rings: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80',
@@ -300,6 +309,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   razorpayKeySecret: '',
   googleClientId: '',
   enableSocialProofToast: true,
+  creatorDefaultMarginPercent: 50,
   stackStudioEnabledProducts: [
     'aura-herringbone-snake-chain',
     'elysian-croissant-dome-ring',
@@ -730,7 +740,7 @@ export async function syncProductsFromCloudflare(): Promise<AdminProduct[]> {
         compareAtPricePaise: p.compareAtPricePaise ? Number(p.compareAtPricePaise) : undefined,
         headline: p.headline || p.name,
         image: heroImage,
-        material: p.material || '316L Surgical Stainless Steel + 18K Gold PVD',
+        material: p.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
         finish: p.finish || 'Mirror Polished',
         inStock: p.inStock !== false,
         description: p.description || '',
@@ -923,8 +933,17 @@ export async function syncCouponsFromCloudflare(): Promise<AdminCoupon[]> {
 
 export function validateCouponCode(
   code: string,
-  subtotalPaise: number
-): { valid: boolean; discountPaise: number; freeShipping?: boolean; message: string; coupon?: AdminCoupon } {
+  subtotalPaise: number,
+  totalQty = 1
+): {
+  valid: boolean;
+  discountPaise: number;
+  freeShipping?: boolean;
+  overrideStackDiscount?: boolean;
+  needsMorePieces?: number;
+  message: string;
+  coupon?: AdminCoupon;
+} {
   const coupons = getAdminCoupons();
   const normalized = code.trim().toUpperCase();
   const match =
@@ -932,7 +951,28 @@ export function validateCouponCode(
     DEFAULT_COUPONS.find((c) => c.code.toUpperCase() === normalized && c.isActive);
 
   if (!match) {
-    return { valid: false, discountPaise: 0, freeShipping: false, message: 'Invalid or expired coupon code. Try FIRSTBUY or SATVA10' };
+    return {
+      valid: false,
+      discountPaise: 0,
+      freeShipping: false,
+      overrideStackDiscount: false,
+      message: 'Invalid or expired coupon code. Try FIRSTBUY or SATVA10'
+    };
+  }
+
+  const minPieces = Math.max(1, Number(match.minPieces || 1));
+  if (totalQty < minPieces) {
+    const remaining = minPieces - Math.max(0, totalQty);
+    const offerText = match.discountPercent ? ` (${match.discountPercent}% OFF)` : '';
+    return {
+      valid: false,
+      discountPaise: 0,
+      freeShipping: false,
+      overrideStackDiscount: false,
+      needsMorePieces: remaining,
+      coupon: match,
+      message: `Add ${remaining} more ${remaining === 1 ? 'piece' : 'pieces'} (min ${minPieces} pcs) to activate ${match.code}${offerText}.`
+    };
   }
 
   if (match.minOrderPaise && subtotalPaise < match.minOrderPaise) {
@@ -941,6 +981,8 @@ export function validateCouponCode(
       valid: false,
       discountPaise: 0,
       freeShipping: false,
+      overrideStackDiscount: false,
+      coupon: match,
       message: `Minimum order of ₹${minRupees.toLocaleString('en-IN')} required for coupon ${match.code}.`
     };
   }
@@ -953,11 +995,13 @@ export function validateCouponCode(
   }
 
   const freeShipping = Boolean(match.freeShipping || normalized === 'WELCOME15FREE');
+  const overrideStackDiscount = Boolean(match.overrideStackDiscount || match.isCreatorCoupon);
 
   return {
     valid: true,
     discountPaise: discount,
     freeShipping,
+    overrideStackDiscount,
     message: match.description || `Coupon ${match.code} applied successfully!`,
     coupon: match
   };

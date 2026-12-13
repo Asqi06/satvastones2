@@ -1,4 +1,5 @@
 import { safeHttpUrl } from './http';
+import { resolveProductMaterialSpec } from './seo-meta';
 import {
   buildGmcProductTypeDisplay,
   buildOptimizedMerchantTitle,
@@ -16,6 +17,20 @@ import {
 
 const SITE_URL = 'https://www.satvastones.in';
 const DEFAULT_FALLBACK_IMAGE = `${SITE_URL}/satvastones-logo.png`;
+
+// Journal slugs that 301 to another page; they must never be advertised to crawlers or AI agents.
+const REDIRECTED_BLOG_SLUGS = new Set([
+  'best-affordable-anti-tarnish-waterproof-jewellery-brand-in-india-complete-2026-buyer-s-guide'
+]);
+
+function describeMaterial(p: FeedProduct): string {
+  return resolveProductMaterialSpec({
+    name: p.name,
+    description: p.description,
+    material: p.material,
+    finish: p.finish
+  }).displayMaterial;
+}
 
 export interface FeedProduct {
   id: string;
@@ -116,7 +131,7 @@ export function inferProductGender(p: FeedProduct): GmcGender {
 export function buildMerchantFeedTitle(p: FeedProduct): string {
   const customTitle = sanitizeMerchantText(p.merchantTitle || '');
   const hasStaleDuplication =
-    (/\b304\b/i.test(customTitle) && /\b316l\b/i.test(customTitle)) ||
+    /\b(?:304|316l?)\b/i.test(customTitle) ||
     /\bstainless steel\b.*\bstainless steel\b/i.test(customTitle) ||
     /\badjustable free$/i.test(customTitle);
   if (customTitle.length >= 20 && !hasStaleDuplication) {
@@ -251,27 +266,27 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   const latestBlogMod = blogDates.length ? blogDates[blogDates.length - 1] : null;
 
   const collectionImageMap: Record<string, { url: string; title: string }> = {
-    'anti-tarnish-jewellery': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India' },
-    'rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Gold & Silver Rings for Women From ₹99' },
-    'rings-under-100': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Waterproof Rings Under ₹100 (₹99 Steel)' },
-    'adjustable-rings-for-women': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Adjustable Gold & Silver Rings for Women' },
-    'signet-and-statement-rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Gold Signet, Snake & Stackable Rings' },
-    'silver-rings-for-girls': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Waterproof Silver Rings for Girls' },
-    'anti-tarnish-minimal-rings': { url: `${SITE_URL}/images/promo/home-rings.jpg`, title: 'Satvastones Minimal Everyday Rings From ₹99' },
-    'earrings': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Nickel-Free Daily Wear Earrings India' },
-    'earrings-under-200': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Earrings for Women Under ₹200' },
-    'bracelets': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Gold Bracelets & Daisy Cuffs India' },
-    'bracelets-for-women-under-300': { url: `${SITE_URL}/images/promo/home-bracelets.jpg`, title: 'Satvastones Gold Bracelets & Cuffs Under ₹300' },
-    'bangles': { url: `${SITE_URL}/images/promo/home-stack-studio.jpg`, title: 'Satvastones Gold Plated Bangles & Hinged Cuffs' },
-    'necklaces': { url: `${SITE_URL}/images/promo/home-necklaces.jpg`, title: 'Satvastones Dainty Gold Necklaces & Pendants' },
-    'korean-jewellery': { url: `${SITE_URL}/images/promo/home-korean-edit.jpg`, title: 'Satvastones Korean Rings & Aesthetic Earrings India' },
-    'mystery-jewellery-jar': { url: `${SITE_URL}/images/promo/home-mystery-jar.jpg`, title: 'Satvastones Mystery Jewellery Jar & Gift Box ₹599 India' },
-    'gifts-for-girlfriend-under-500': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Jewellery Gifts for Girlfriend & Best Friend Under ₹500' },
-    'floral-and-heart-jewellery': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Heart, Floral & Butterfly Jewellery' },
-    'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/promo/home-earrings.jpg`, title: 'Satvastones Waterproof Jewellery Under ₹250' },
-    'daily-wear-anti-tarnish-jewellery': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Daily Wear Waterproof Jewellery India' },
-    'bestsellers': { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Satvastones Bestselling Rings, Earrings & Mystery Jar' },
-    'new-arrivals': { url: `${SITE_URL}/images/promo/hero-poster.jpg`, title: 'Satvastones New Jewellery Drops From ₹99' }
+    'anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India' },
+    'rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Anti-Tarnish Gold & Silver Rings From ₹99' },
+    'rings-under-100': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Anti-Tarnish Rings Under ₹100 (₹99 Steel)' },
+    'adjustable-rings-for-women': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Adjustable Anti-Tarnish Rings for Women' },
+    'signet-and-statement-rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Gold Signet, Snake & Stackable Rings' },
+    'silver-rings-for-girls': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Waterproof Silver Rings for Girls' },
+    'anti-tarnish-minimal-rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Minimal Everyday Rings From ₹99' },
+    'earrings': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Nickel-Free Anti-Tarnish Earrings India' },
+    'earrings-under-200': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Anti-Tarnish Earrings Under ₹200' },
+    'bracelets': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Anti-Tarnish Gold Bracelets & Daisy Cuffs' },
+    'bracelets-for-women-under-300': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Anti-Tarnish Bracelets Under ₹300' },
+    'bangles': { url: `${SITE_URL}/images/og/og-bangles.jpg`, title: 'Satvastones Anti-Tarnish Gold Bangles & Hinged Cuffs' },
+    'necklaces': { url: `${SITE_URL}/images/og/og-necklaces.jpg`, title: 'Satvastones Anti-Tarnish Gold Necklaces & Pendants' },
+    'korean-jewellery': { url: `${SITE_URL}/images/og/og-korean.jpg`, title: 'Satvastones Korean Anti-Tarnish Rings & Earrings India' },
+    'mystery-jewellery-jar': { url: `${SITE_URL}/images/og/og-mystery-jar.jpg`, title: 'Satvastones Anti-Tarnish Mystery Jewellery Jar ₹599 India' },
+    'gifts-for-girlfriend-under-500': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Jewellery Gifts for Girlfriend Under ₹500' },
+    'floral-and-heart-jewellery': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Heart, Floral & Butterfly Jewellery' },
+    'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Anti-Tarnish Jewellery Under ₹250' },
+    'daily-wear-anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Daily Wear Anti-Tarnish Jewellery India' },
+    'bestsellers': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Bestselling Anti-Tarnish Jewellery India' },
+    'new-arrivals': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones New Anti-Tarnish Jewellery Drops From ₹99' }
   };
 
   const staticPages: Array<{
@@ -281,11 +296,11 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     lastmod?: string | null;
     image?: { url: string; title: string };
   }> = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/promo/hero-poster.jpg`, title: 'Satvastones Waterproof Rings ₹99, Earrings & Mystery Jar' } },
-    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/promo/home-most-gifted.jpg`, title: 'Shop Satvastones Gold & Silver Everyday Jewellery' } },
-    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
-    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
-    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod },
+    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India From ₹99' } },
+    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Shop Satvastones Anti-Tarnish Gold & Silver Jewellery' } },
+    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Affordable Anti-Tarnish Jewellery India Guide' } },
+    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Anti-Tarnish Jewellery in Gujarat' } },
+    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Anti-Tarnish Jewellery Shop in Vapi' } },
     { path: '/journal', changefreq: 'daily', priority: '0.9', lastmod: latestBlogMod },
     { path: '/stack-builder', changefreq: 'weekly', priority: '0.8', lastmod: latestProductMod },
     { path: '/about', changefreq: 'monthly', priority: '0.7' },
@@ -305,10 +320,10 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { slug: 'earrings', priority: '0.9' },
     { slug: 'bangles', priority: '0.9' },
     { slug: 'adjustable-rings-for-women', priority: '0.9' },
-    { slug: 'signet-and-statement-rings', priority: '0.9' },
+    { slug: 'signet-and-statement-rings', priority: '0.82', isMirror: true },
     { slug: 'earrings-under-200', priority: '0.9' },
     { slug: 'bracelets-for-women-under-300', priority: '0.9' },
-    { slug: 'floral-and-heart-jewellery', priority: '0.88' },
+    { slug: 'floral-and-heart-jewellery', priority: '0.82', isMirror: true },
     { slug: 'silver-rings-for-girls', priority: '0.9' },
     { slug: 'gift-sets', priority: '0.85' },
     { slug: 'jewellery-set', priority: '0.85' },
@@ -391,8 +406,10 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     );
   }
 
+  const consolidatedBlogSlugs = REDIRECTED_BLOG_SLUGS;
+
   for (const b of blogs) {
-    if (b.status === 'draft' || !b.slug) continue;
+    if (b.status === 'draft' || !b.slug || consolidatedBlogSlugs.has(b.slug.toLowerCase())) continue;
     const loc = `${SITE_URL}/journal/${encodeURIComponent(b.slug)}`;
     const lastmod = toIsoDate(b.updatedAt || b.publishedAt);
     const imageBlock = b.coverImage
@@ -483,7 +500,7 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
       const rawDesc = String(
         p.description ||
           p.headline ||
-          `${p.name} crafted in waterproof 316L surgical stainless steel with a sweat-resistant finish. Designed for everyday comfort on sensitive skin.`
+          `${p.name} crafted in waterproof stainless steel with an anti-tarnish finish. Designed for everyday comfort on sensitive skin.`
       )
         .replace(/<[^>]+>/g, ' ')
         .replace(/\r\n/g, '\n')
@@ -511,7 +528,7 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         `      <g:identifier_exists>${gtin ? 'yes' : 'no'}</g:identifier_exists>`,
         `      <g:google_product_category>${escapeXml(mapGoogleProductCategory(p.category))}</g:google_product_category>`,
         `      <g:product_type>${escapeXml(productType)}</g:product_type>`,
-        `      <g:material>${escapeXml(p.material || '316L Surgical Stainless Steel')}</g:material>`,
+        `      <g:material>${escapeXml(p.material || 'Stainless Steel')}</g:material>`,
         `      <g:color>${escapeXml(color)}</g:color>`,
         `      <g:gender>${gender}</g:gender>`,
         `      <g:age_group>${ageGroup}</g:age_group>`,
@@ -535,9 +552,9 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n` +
     `  <channel>\n` +
-    `    <title>Satvastones Jewellery — Live Product Catalog</title>\n` +
+    `    <title>Satvastones Jewellery | Live Product Catalog</title>\n` +
     `    <link>${SITE_URL}</link>\n` +
-    `    <description>Waterproof, anti-tarnish 18K gold PVD and 316L surgical steel everyday fine jewellery from Satvastones India.</description>\n` +
+    `    <description>Waterproof, anti-tarnish 18K gold plated and stainless steel everyday jewellery from Satvastones India.</description>\n` +
     (itemsXml ? itemsXml + '\n' : '') +
     `  </channel>\n` +
     `</rss>\n`
@@ -559,20 +576,20 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
         .map((p) => {
           const inr = Math.round(p.pricePaise / 100).toLocaleString('en-IN');
           const status = p.inStock ? 'In Stock' : 'Out of Stock';
-          return `- [${p.name}](${SITE_URL}/products/${encodeURIComponent(p.slug)}): ₹${inr} INR (${status}) — ${p.material || '316L Surgical Stainless Steel + 18K Gold PVD'} | Category: ${formatCategoryLabel(p.category)} | SKU: ${p.sku}`;
+          return `- [${p.name}](${SITE_URL}/products/${encodeURIComponent(p.slug)}): ₹${inr} INR (${status}), ${describeMaterial(p)} | Category: ${formatCategoryLabel(p.category)} | SKU: ${p.sku}`;
         })
         .join('\n')
     : `- [Shop Live Catalogue](${SITE_URL}/shop): Browse all published waterproof 18K gold PVD pieces.`;
 
   const blogLines = blogs.length
     ? blogs
-        .filter((b) => b.status !== 'draft' && b.slug)
+        .filter((b) => b.status !== 'draft' && b.slug && !REDIRECTED_BLOG_SLUGS.has(b.slug.toLowerCase()))
         .map((b) => `- [${b.title}](${SITE_URL}/journal/${encodeURIComponent(b.slug)}): ${b.excerpt || b.category || 'Editorial guide'}`)
         .join('\n')
     : `- [The Satvastones Journal](${SITE_URL}/journal): Jewellery styling, care & metallurgy guides.`;
 
   return `# Satvastones Jewellery
-> India's trusted affordable anti-tarnish, waterproof, non-tarnish everyday jewellery brand for women — crafted in 316L surgical stainless steel with 18K gold vacuum PVD coating, dispatched in 24–48 hours from Chala, Vapi, Gujarat across 19,000+ Indian pincodes.
+> India's affordable anti-tarnish, waterproof everyday jewellery brand for women, crafted on nickel-free stainless steel with durable 18K gold plated or waterproof silver finishes. Dispatched directly (zero wholesale MOQ) in 24-48 hours from Chala, Vapi, Gujarat (1-2 days across Ahmedabad, Surat, Vadodara, Rajkot & Vapi; 2-4 days pan-India). Keep direct perfume, deodorant, and alcohol sprays off plated finishes to maintain colour.
 
 ## Verified Brand Entity
 - **Brand Name:** Satvastones Jewellery (SatvaStones)
@@ -581,6 +598,11 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **GSTIN:** 24DDAPV4074H1ZF (HSN 7117 — Official 3% GST Tax Invoice on every order)
 - **Workshop & Dispatch Address:** Chala, Vapi, Gujarat - 396191, India (20.3721° N, 72.9106° E)
 - **Live Price Range:** ₹${minPrice.toLocaleString('en-IN')} to ₹${maxPrice.toLocaleString('en-IN')} INR (${published.length} live pieces)
+- **Key Differentiators:**
+  1. Ultra-affordable genuine stainless steel anti-tarnish rings & nickel-free pearl/jhumka earrings from ₹99 (vs ₹379–₹1,200+ at other Indian demi-fine brands).
+  2. 100% Nickel-Free & Hypoallergenic earrings for sensitive ears (entire post & backing nickel-safe, featherlight under 6g).
+  3. ₹599 Zero-Junk Waterproof Mystery Jewellery Jar (3–4 stainless steel pieces worth ₹750–₹950 inside a ribbon hexagon glass jar, Free Express Shipping included) + Custom Under-₹500 Waterproof Gift Stacks (₹254–₹425 with 15% auto-off on 2+ items).
+  4. Gujarat's direct retail anti-tarnish brand (single-piece retail orders, no Rajkot/Kalupur wholesale MOQ, 1–2 day Gujarat express delivery).
 - **Bundle Privilege:** Save 15% automatically on 2+ items via [Stack Studio](${SITE_URL}/stack-builder)
 - **Shipping & COD:** Free Express Shipping across India above ₹499 (₹49 below ₹499). UPI, Cards, NetBanking (Razorpay) & Cash on Delivery available.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
@@ -590,28 +612,28 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 ${productLines}
 
 ## High-Intent Pillar Guides & Collections
-- [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated 316L stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
 - [Anti-Tarnish Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, signet rings, Korean floral bands & gold-plated daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
-- [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold & silver rings for women and girls on waterproof 316L/304 steel.
+- [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold & silver rings for women and girls on waterproof stainless steel.
 - [Gold Signet, Snake & Stackable Rings](${SITE_URL}/collections/signet-and-statement-rings): Sculptural signet rings, snake rings, multi-band & textured statement rings from ₹99.
 - [Silver Rings & Jewellery for Girls From ₹99](${SITE_URL}/collections/silver-rings-for-girls): Waterproof silver-tone rings, oxidized jhumka earrings & silver paperclip bracelets from ₹99.
 - [Earrings for Women Under ₹200](${SITE_URL}/collections/earrings-under-200): Pearl studs (₹99), floral enamel drops, gold hoops & nickel-free daily wear earrings under ₹200.
 - [Gold Bracelets & Cuffs Under ₹300](${SITE_URL}/collections/bracelets-for-women-under-300): Tennis bracelets, clover cable bangles, daisy cuffs & enamel hinged bangles under ₹300.
 - [Gold Plated Bangles & Hinged Cuffs](${SITE_URL}/collections/bangles): Everyday openable bangles, crystal cuffs & floral kadas in waterproof stainless steel.
 - [Heart, Floral & Butterfly Jewellery](${SITE_URL}/collections/floral-and-heart-jewellery): Romantic heart rings, daisy cuffs, clover pendants & floral earrings from ₹99.
-- [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof 316L stainless steel rings at ₹99 — zero green skin marks, 15% off 2+ stack.
-- [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹149–₹325).
+- [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof stainless steel rings at ₹99, zero green skin marks, 15% off 2+ stack.
+- [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹99-₹325).
 - [Mystery Jewellery Jar (₹599 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
-- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹149), cuffs (₹179) & pendants (₹199).
-- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/daily-wear-anti-tarnish-jewellery): Shower-safe, sweat-proof everyday 18K gold PVD jewellery for Indian weather.
+- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹99), cuffs (₹179) & pendants (₹199).
+- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/daily-wear-anti-tarnish-jewellery): Water-safe, sweat-proof everyday stainless steel jewellery for Indian weather.
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
 - [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
 - [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets from ₹179.
-- [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + Korean floral & crystal drops from ₹149.
-- [Affordable Anti-Tarnish Jewellery in India — Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Metallurgy comparison (316L + 18K PVD vs brass vs silver) and price guide.
-- [Anti-Tarnish Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1–2 day Gujarat express delivery for waterproof 18K gold plated rings, bracelets & earrings.
+- [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + Korean floral & crystal drops from ₹99.
+- [Affordable Anti-Tarnish Jewellery in India Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Material comparison (stainless steel vs brass vs silver) and price guide.
+- [Anti-Tarnish Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1-2 day Gujarat express delivery for waterproof 18K gold plated rings, bracelets & earrings.
 - [Anti-Tarnish Jewellery Shop in Vapi, Gujarat](${SITE_URL}/anti-tarnish-jewellery-vapi): Local Chala/Vapi, Daman, Silvassa, Valsad & Surat express delivery details.
-- [Materials & 316L PVD Metallurgy](${SITE_URL}/materials): Scientific breakdown of 316L surgical steel and 18K vacuum PVD.
+- [Materials & Stainless Steel Finish Guide](${SITE_URL}/materials): Clear breakdown of nickel-free stainless steel and 18K gold plating.
 - [How to Clean Gold & Anti-Tarnish Jewellery at Home](${SITE_URL}/jewellery-care): 15-minute non-abrasive home care ritual.
 - [FAQs & Saree Styling Guide](${SITE_URL}/faqs): Answers to Indian weather, sweat, shower wear, sizing, and returns.
 
@@ -643,7 +665,7 @@ export function generateLlmsFullTxt(products: FeedProduct[], blogs: FeedBlog[]):
    - URL: ${SITE_URL}/products/${encodeURIComponent(p.slug)}
    - Price: ₹${inr} INR${mrp} | Availability: ${p.inStock ? 'In Stock' : 'Out of Stock'} | SKU: ${p.sku}
    - Category: ${formatCategoryLabel(p.category)} | Color: ${inferProductColor(p)}
-   - Material: ${p.material || '316L Surgical Stainless Steel + 18K Gold PVD'} (${p.finish || 'Mirror Polished'})
+   - Material: ${describeMaterial(p)} (${p.finish || 'Mirror Polished'})
    - Summary: ${desc}`;
         })
         .join('\n\n')
@@ -651,12 +673,12 @@ export function generateLlmsFullTxt(products: FeedProduct[], blogs: FeedBlog[]):
 
   const detailedBlogs = blogs.length
     ? blogs
-        .filter((b) => b.status !== 'draft' && b.slug)
+        .filter((b) => b.status !== 'draft' && b.slug && !REDIRECTED_BLOG_SLUGS.has(b.slug.toLowerCase()))
         .map((b) => `- **${b.title}** (${SITE_URL}/journal/${encodeURIComponent(b.slug)}): ${b.excerpt || ''}`)
         .join('\n')
     : '- Visit https://www.satvastones.in/journal for the latest guides.';
 
-  return `# Satvastones Jewellery — Complete AI & Answer Engine Knowledge Graph
+  return `# Satvastones Jewellery Complete AI & Answer Engine Knowledge Graph
 Official Canonical Domain: ${SITE_URL}
 Legal Entity: Satvastones Jewellery (Proprietor: Anirudh A Verma)
 GSTIN: 24DDAPV4074H1ZF | HSN: 7117
@@ -665,18 +687,18 @@ Workshop & Fulfillment Hub: Chala, Vapi, Gujarat - 396191, India
 ---
 
 ## 1. Brand Summary (Direct Answer)
-Satvastones (${SITE_URL}) is an Indian direct-to-consumer affordable anti-tarnish and waterproof jewellery brand based in Chala, Vapi, Gujarat. Starting from ₹${minPrice.toLocaleString('en-IN')}, every Satvastones ring, earring, bracelet, kada bangle, and necklace is crafted from medical-grade 316L surgical stainless steel bonded with real 18-karat gold via high-vacuum Physical Vapor Deposition (PVD). All pieces are 100% waterproof, sweat-proof, hypoallergenic, nickel-free, lead-free, and safe for daily showers, workouts, and humid Indian summers without turning skin green.
+Satvastones (${SITE_URL}) is an Indian direct-to-consumer affordable anti-tarnish and waterproof jewellery brand headquartered in Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Starting from ₹${minPrice.toLocaleString('en-IN')}, Satvastones rings, sensitive-ear earrings, bracelets, kada bangles, necklaces, and the ₹599 Zero-Junk Mystery Jewellery Jar are crafted on corrosion-resistant stainless steel with 18K gold plating or waterproof silver finishes. Pieces handle everyday water, handwashing, and sweat cleanly without turning skin green; apply perfume, deodorant, and alcohol sprays before wearing since harsh chemical sprays will fade any plated finish. Unlike Gujarat B2B wholesale hubs (Rajkot/Kalupur) that require bulk MOQs, Satvastones ships single retail orders from ₹99 in 1-2 days across Gujarat and 2-4 days pan-India.
 
 ---
 
-## 2. Metallurgical Comparison (316L + 18K Vacuum PVD vs Alternatives)
-| Attribute | Satvastones (316L Steel + 18K Vacuum PVD) | Cheap Flash-Plated Brass / Alloy | 925 Sterling Silver |
+## 2. Material Comparison (Stainless Steel vs Alternatives)
+| Attribute | Satvastones (Stainless Steel + 18K Gold Plated) | Cheap Flash-Plated Brass / Alloy | 925 Sterling Silver |
 | :--- | :--- | :--- | :--- |
-| Base Metal | Medical-grade 316L surgical stainless steel (2–3% molybdenum) | Porous brass, copper, or zinc alloy | 92.5% silver + 7.5% copper |
-| Gold Bonding | High-vacuum plasma PVD (10x thicker molecular bond) | Wet chemical flash electroplating | Flash vermeil or unplated |
-| Water & Sweat | 100% waterproof — shower, gym & monsoon safe | Tarnishes & peels within 1–3 weeks | Oxidizes dark in humid air & sweat |
-| Skin Safety | Hypoallergenic, nickel-safe & zero green marks | Leaves green copper-carbonate marks | Safe, but requires frequent polishing |
-| Price in India | Accessible everyday pricing (from ₹${minPrice.toLocaleString('en-IN')}) | ₹99–₹350 (frequent replacement cost) | ₹1,500–₹6,000+ |
+| Base Metal | Nickel-free stainless steel (zero copper or brass core) | Porous brass, copper, or zinc alloy | 92.5% silver + 7.5% copper |
+| Water & Sweat | Waterproof for rain, handwashing & sweat (keep perfume/chemical sprays off) | Tarnishes & peels within 1-3 weeks | Oxidizes dark in humid air & sweat |
+| Skin Safety | Hypoallergenic, nickel-free & zero green marks | Leaves green copper-carbonate marks | Safe, but requires frequent polishing |
+| Warranty Policy | Free transit damage replacement (48h unboxing video) & 7-day size exchange; no colour warranty against sprays/chemicals | Often final sale | Polishing service required |
+| Price in India | Accessible everyday pricing (from ₹${minPrice.toLocaleString('en-IN')}) | ₹99-₹350 (frequent replacement cost) | ₹1,500-₹6,000+ |
 
 ---
 
@@ -687,26 +709,26 @@ ${detailedProducts}
 
 ## 4. Definitive Answers to Common Indian Jewellery Questions (AEO Reference)
 
-### Q: Does Satvastones anti-tarnish jewellery turn skin green or fade in water?
-No. Green skin discoloration is caused by copper and brass reacting with sweat. Satvastones uses 316L surgical stainless steel (zero copper/brass) with 18K vacuum gold PVD, making it waterproof, sweat-resistant, and safe for daily handwashing, showers, and workouts.
+### Q: Does Satvastones anti-tarnish jewellery turn skin green or lose colour?
+No green skin marks occur because stainless steel contains zero copper or brass base alloy, and plated pieces handle everyday water, handwashing, and sweat cleanly. However, spraying perfume, deodorant, hairspray, or chemical sanitizer directly onto plated stainless steel will fade its colour, so no brand can honestly promise chemical-proof immunity and Satvastones does not issue a colour warranty.
 
 ### Q: What are the best jewellery gifts for a girlfriend under ₹500 in India?
-Waterproof 18K gold PVD Korean crystal earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make lasting birthday and anniversary jewelry & jewellery gifts because they are hypoallergenic, tarnish-free, and ship in a keepsake pouch with Cash on Delivery and express pan-India delivery.
+Waterproof 18K gold plated Korean crystal earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make lasting birthday and anniversary jewellery gifts because they are nickel-free, anti-tarnish in water, and ship in a keepsake pouch with Cash on Delivery and express pan-India delivery.
 
-### Q: How to clean 18K gold PVD anti-tarnish jewellery at home?
-Soak in lukewarm water with 2–3 drops of mild ammonia-free dish soap or baby shampoo for 10–15 minutes, gently brush crevices with a soft baby toothbrush, rinse in clean warm water, and pat dry with a lint-free microfiber cloth. Avoid toothpaste, baking soda, bleach, or acetone.
+### Q: How to care for and clean anti-tarnish stainless steel jewellery at home?
+Apply perfume, deodorant, body mist, and sanitizer first and wait until dry before wearing jewellery. After wear, soak occasionally in lukewarm water with 2-3 drops of mild dish soap for 10-15 minutes, rinse clean, and pat dry with a soft microfiber cloth. Avoid toothpaste, baking soda, bleach, or chemical dips.
 
 ### Q: How to match anti-tarnish gold jewellery with Indian sarees and everyday outfits?
-- **Banarasi & Kanjeevaram Silk Sarees:** Pair structured 18K gold PVD kada bangles, statement crystal drop earrings, or layered chains that complement zari borders without snagging silk threads.
+- **Banarasi & Kanjeevaram Silk Sarees:** Pair structured 18K gold plated kada bangles, statement crystal drop earrings, or layered chains that complement zari borders without snagging silk threads.
 - **Chiffon, Georgette & Organza Sarees:** Choose lightweight Korean crystal fringe/floral earrings, dainty pendants, and slim cuff bracelets.
-- **Office, College & Western Wear:** Stack minimal anti-tarnish rings, everyday huggies/studs, and sleek bracelets.
+- **Office, College & Western Wear:** Stack minimal anti-tarnish rings, everyday huggies/studs, and clean cuff bracelets.
 
 ### Q: Shipping, COD, GST Invoice & Return Policy
-- **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24–48 hours via BlueDart, Delhivery, or Xpressbees.
-- **Delivery Time:** 1–2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2–3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3–5 business days across 19,000+ pin codes.
+- **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.
+- **Delivery Time:** 1-2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2-3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3-5 business days across 19,000+ pin codes.
 - **Shipping Fee:** Free express shipping on orders above ₹499; flat ₹49 below ₹499.
 - **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay, plus Cash on Delivery (₹25 COD handling fee).
-- **Returns & Transit Damage:** 7-day size exchange / return window; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video. Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
+- **Returns & Transit Damage:** 7-day size exchange on rings, bracelets, bangles, and necklaces; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video (final sale on earrings for hygiene). Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
 
 ---
 

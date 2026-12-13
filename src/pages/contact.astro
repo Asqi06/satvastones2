@@ -16,10 +16,14 @@ const contactSchema = {
     'Reach the Satvastones support team in Vapi, Gujarat. WhatsApp, email and phone support for orders, sizing and dispatch questions.',
   url: 'https://www.satvastones.in/contact',
   mainEntity: {
-    '@type': 'Organization',
-    name: 'Satvastones Fine Jewellery',
+    '@type': ['JewelryStore', 'LocalBusiness', 'Organization'],
+    '@id': 'https://www.satvastones.in/#store',
+    name: 'Satvastones Jewellery',
+    url: 'https://www.satvastones.in',
+    image: 'https://www.satvastones.in/satvastones-logo-clean.png',
     email: 'support@satvastones.in',
-    telephone: '+91-90167-03180',
+    telephone: '+91 90167 03180',
+    priceRange: '₹99 – ₹2,499',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Chala',
@@ -28,6 +32,21 @@ const contactSchema = {
       postalCode: '396191',
       addressCountry: 'IN'
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 20.3721,
+      longitude: 72.9106
+    },
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191',
+    areaServed: ['Vapi', 'Gujarat', 'India'],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '10:00',
+        closes: '19:00'
+      }
+    ],
     sameAs: [
       'https://www.instagram.com/satvastonesjewellery/',
       'https://in.pinterest.com/satvastones/',
@@ -112,11 +131,12 @@ const contactSchema = {
               <dd class="mt-0.5 text-[#444444]">Instant on WhatsApp · 12–24h by email</dd>
             </div>
             <div>
-              <dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#666666]">Official profiles</dt>
+              <dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#666666]">Official profiles &amp; reviews</dt>
               <dd class="mt-1 flex flex-wrap gap-x-3 gap-y-1">
                 <a href="https://www.instagram.com/satvastonesjewellery/" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Instagram</a>
                 <a href="https://in.pinterest.com/satvastones/" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Pinterest</a>
-                <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Google Profile</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Google Maps</a>
+                <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Google Reviews</a>
               </dd>
             </div>
           </dl>
@@ -156,7 +176,7 @@ const contactSchema = {
           <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">Quick answers</h3>
           <ul class="mt-4 space-y-3 text-[13px] leading-relaxed text-[#444444]">
             <li>
-              · Orders dispatch from Vapi in 24–48 hours. <a href="/track-order" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Track yours</a>.
+              · Orders dispatch from Vapi in 24–48 hours. <a href="/track-order" rel="nofollow" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Track yours</a>.
             </li>
             <li>
               · Cancellations are free before dispatch; no cash refunds. <a href="/refund-policy" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Read the policy</a>.

@@ -10,38 +10,53 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
     title: '10 Best Anti-Tarnish Jewellery Brands in India (2026): Price, Metal & Waterproof Guide',
     slug: 'best-anti-tarnish-jewellery-brands-in-india-2026',
     excerpt:
-      'An honest 2026 comparison of India’s top anti-tarnish and waterproof jewellery brands — comparing base metals (316L steel vs 925 silver vs brass), realistic INR prices, and which brand fits your daily budget.',
+      'An honest 2026 comparison of India’s top anti-tarnish and waterproof jewellery brands, comparing base metals (stainless steel vs 925 silver vs brass), realistic INR prices, and daily care.',
     category: 'Materials & Craft',
     tags: [
       'best anti-tarnish jewellery brands india',
       'anti-tarnish jewellery',
       'waterproof jewellery india',
       'anti-tarnish jewellery under 250',
-      '316l stainless steel',
-      '18k gold pvd'
+      'stainless steel jewellery',
+      '18k gold plated'
     ],
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
     seoTitle: 'Best Anti-Tarnish Jewellery Brands India 2026 | Satvastones',
     seoDescription:
-      'Compare 10 top anti-tarnish jewellery brands in India (2026) by base metal (316L steel vs brass vs silver), price (₹99–₹5,000+), and durability.',
-    coverImage: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Compare 10 top anti-tarnish jewellery brands in India (2026) by base metal (stainless steel vs brass vs silver), price (₹99–₹5,000+), and durability.',
+    coverImage: 'https://www.satvastones.in/images/og/og-home.jpg',
     readTimeMinutes: 6,
     publishedAt: '2026-11-29T06:00:00.000Z',
     updatedAt: '2026-12-03T00:00:00.000Z',
     content: `## What Is Anti-Tarnish Jewellery?
 
-**Anti-tarnish jewellery** uses corrosion-resistant base metals — such as **316L surgical stainless steel**, **titanium**, or **925 sterling silver** — paired with protective finishes like **18K gold vacuum PVD (Physical Vapor Deposition)** or thick micron plating so pieces resist sweat, water, and Indian humidity without darkening or leaving green marks on your skin.
+**Anti-tarnish jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with durable 18K gold plating or waterproof finishes so pieces resist everyday water, sweat, and Indian humidity without turning skin green. (Note: even waterproof stainless steel plating loses colour if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
 
-Not every brand in India uses the same base metal or price point. Below is a transparent 2026 breakdown of the 10 most searched anti-tarnish jewellery brands in India so you can choose based on durability and budget.
+Not every brand in India uses the same base metal or price point. Below is a transparent 2026 side-by-side comparison of the 10 most searched anti-tarnish jewellery brands in India so you can choose based on durability and budget.
+
+## Quick Comparison: Top 10 Anti-Tarnish Jewellery Brands in India (2026)
+
+| Brand | Starting Price | Primary Base Metal | Waterproof Daily Wear | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Satvastones** | **₹99** | Nickel-Free Stainless Steel (18K Gold Plated / Silver) | Yes (Water & sweat safe; keep perfume off) | Ultra-budget waterproof rings (₹99), nickel-free earrings, ₹599 Zero-Junk Mystery Jar |
+| **Aferando** | ₹149 | Stainless Steel (18K Gold Plated) | Yes | Budget classic studs, chains & minimal rings |
+| **Estailo Fashion** | ₹150 | Mixed Stainless Steel & Alloy | Selected SKUs only | Pocket-friendly Korean hoops & college trends |
+| **Salty** | ₹300 | Stainless Steel & Fashion Alloy | Selected SKUs only | Trendy Gen-Z charm necklaces & BOGO packs |
+| **Nuyug** | ₹500 | Brass with Anti-Tarnish E-Coat | Water-resistant (avoid showers) | Ethnic-fusion & artistic statement designs |
+| **Swashaa** | ₹500 | Stainless Steel & Silver-Base | Yes (Steel lines) | Slim everyday bands & minimal rings |
+| **Zaisha** | ₹600 | Stainless Steel (Lab-Tested 18K Plated) | Yes | Sculptural zircon rings & geometric cuffs |
+| **Palmonas** | ₹700 | Stainless Steel & 925 Silver Vermeil | Yes | Celebrity-backed demi-fine office staples |
+| **Rubans** | ₹400 | Coated Brass / Fashion Alloy | No (Occasional wear) | Heavy festive & wedding-guest Kundan sets |
+| **GIVA** | ₹1,200 | Certified 925 Sterling Silver | Needs periodic polishing | Precious silver gifting with certification |
 
 ## 10 Best Anti-Tarnish Jewellery Brands in India (2026)
 
-### 1. Satvastones — Best Affordable 316L Steel + 18K Gold PVD (From ₹99)
-- **Base Metal & Finish:** Medical-grade 316L surgical stainless steel + 18K gold vacuum PVD coating
-- **Typical Price Range:** ₹99 – ₹2,499 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% off 2+ stacks in [Stack Studio](/stack-builder))
-- **Best For:** Everyday waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), hypoallergenic earrings, [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500 — hand-inspected and dispatched in 24–48h from Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
+### 1. Satvastones: Best Affordable Stainless Steel (From ₹99)
+- **Base Metal & Finish:** Nickel-free stainless steel with 18K gold plated, waterproof silver, or oxidized silver finish
+- **Typical Price Range:** ₹99–₹599 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [nickel-free earrings from ₹99](/collections/earrings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Zero-Junk Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
+- **Best For:** Everyday waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500; hand-inspected and dispatched in 24–48h from Chala, Vapi, Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
 
 ### 2. Palmonas — Popular Demi-Fine Everyday Staples
 - **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
@@ -90,11 +105,11 @@ Not every brand in India uses the same base metal or price point. Below is a tra
 
 ## Quick Answers to Common Buyer Questions
 
-### Which jewellery is truly tarnish proof?
-Solid gold, platinum, titanium, and **316L surgical stainless steel with 18K gold vacuum PVD** offer the highest resistance to tarnish. For affordable everyday Indian wear, 316L steel + vacuum PVD outperforms brass and even unplated silver in humid weather.
+### Which jewellery resists tarnish in water?
+Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water and sweat far better than brass or unplated copper. Always spray perfume or deodorant before wearing plated pieces so chemical sprays do not fade the surface.
 
 ### Can we wear anti-tarnish jewellery daily?
-Yes. Genuine 316L steel + 18K PVD [daily-wear anti-tarnish jewellery](/collections/daily-wear-anti-tarnish-jewellery) is engineered for everyday showers, sweat, handwashing, and office commutes. Keeping direct perfume sprays and pool chlorine off your pieces keeps them bright for years.
+Yes. Stainless steel [daily-wear anti-tarnish jewellery](/collections/daily-wear-anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly without turning skin green. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
 
 ### How do I start without overspending?
 Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250) — backed by free shipping above ₹499, Cash on Delivery, and a 7-day size exchange.`
@@ -104,7 +119,7 @@ Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarni
     title: 'Anti-Tarnish Jewellery in Gujarat: Buyer Guide for Ahmedabad, Surat, Vadodara & Rajkot',
     slug: 'anti-tarnish-jewellery-in-gujarat-buyer-guide',
     excerpt:
-      'Why ordinary brass imitation jewellery fails in Gujarat’s coastal humidity and 42°C summers — and how to choose waterproof 18K gold PVD 316L steel jewellery across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi.',
+      'Why ordinary brass imitation jewellery fails in Gujarat’s coastal humidity and 42°C summers, and how to choose waterproof stainless steel jewellery across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi.',
     category: 'Materials & Craft',
     tags: ['anti-tarnish jewellery gujarat', 'ahmedabad', 'surat', 'vadodara', 'rajkot', 'vapi', '18k gold pvd'],
     author: 'Satvastones Editorial',
@@ -113,7 +128,7 @@ Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarni
     seoTitle: 'Anti-Tarnish Jewellery in Gujarat: Buyer Guide | Satvastones',
     seoDescription:
       'Compare brass imitation vs waterproof 18K gold PVD anti-tarnish jewellery in Gujarat. 1–2 day delivery across Ahmedabad, Surat, Vadodara, Rajkot & Vapi.',
-    coverImage: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',
     readTimeMinutes: 5,
     publishedAt: '2026-11-26T09:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -121,22 +136,22 @@ Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarni
 
 Gujarat has two tough climates for everyday jewellery: **high coastal humidity** across Surat, Vapi, Valsad, and Navsari, and **intense dry heat and sweat** across Ahmedabad, Gandhinagar, Vadodara, and Rajkot. When ordinary brass, copper, or zinc-alloy imitation jewellery meets salty perspiration and humid monsoon air, copper chloride forms within days — leaving dark streaks on the piece and green marks on your fingers and wrists.
 
-That is why shoppers across Gujarat are switching from short-lived market imitation pieces to **medical-grade 316L surgical stainless steel with 18K gold vacuum PVD coating**.
+That is why shoppers across Gujarat are switching from short-lived market imitation pieces to **nickel-free stainless steel with durable 18K gold plating**.
 
-## Wholesale Imitation vs True Anti-Tarnish 18K Gold PVD
+## Wholesale Imitation vs Stainless Steel Anti-Tarnish
 
-Markets like Kalupur in Ahmedabad or Santkabir Road in Rajkot are famous for affordable artificial jewellery, but not every shiny piece labelled "anti-tarnish" actually survives daily showers or Navratri Garba nights.
+Markets like Kalupur in Ahmedabad or Santkabir Road in Rajkot are famous for affordable artificial jewellery, but ordinary alloy pieces rust or stain fingers green within weeks.
 
-Before ordering online or buying locally, verify two technical details:
+Before ordering online or buying locally, verify these practical details:
 
-- **Core base metal:** Must state **316L surgical stainless steel** or titanium — never vague terms like "gold-tone alloy" or "brass base".
-- **Gold bonding method:** Look for **18K Gold Vacuum PVD (Physical Vapor Deposition)**. Unlike wet flash electroplating that sits loosely on top, PVD bonds gold molecules inside a vacuum chamber, creating a finish roughly 10 times more wear-resistant.
-- **Skin safety:** True 316L steel is nickel-safe and lead-free, preventing earlobe itching and green ring marks.
+- **Core base metal:** Must state **stainless steel** or titanium, never vague terms like "gold-tone alloy" or "brass base".
+- **Skin safety:** Nickel-free stainless steel prevents earlobe itching and green ring marks.
+- **Honest spray care:** Stainless steel handles water and sweat cleanly, while perfume and sanitizer sprays should always be applied before wearing plated jewellery.
 
 ## Best Everyday Anti-Tarnish Categories for Gujarat Shoppers
 
 1. **[18K Gold Plated Anti-Tarnish Rings](/collections/rings):** Built to survive constant handwashing, soap, and desk friction without turning fingers green.
-2. **[Waterproof 18K Gold Plated Bracelets](/collections/bracelets):** Sweat-proof daisy cuffs and link bracelets that pair effortlessly with office watches and kurtis.
+2. **[Waterproof 18K Gold Plated Bracelets](/collections/bracelets):** Sweat-proof daisy cuffs and link bracelets that pair neatly with office watches and kurtis.
 3. **[Nickel-Free Hypoallergenic Earrings](/collections/earrings):** Lightweight daily hoops, Bali styles, and crystal studs under 6 grams for sensitive ears.
 4. **[Waterproof Necklaces & Chains](/collections/necklaces):** Liquid-gold herringbone chains and dainty pendants that hold their shine on your collarbone through summer commutes.
 
@@ -163,8 +178,8 @@ Ready to build a lasting daily rotation? Explore our [full waterproof collection
     isFeatured: false,
     seoTitle: '18K Gold Plated Rings India: Price & Guide | Satvastones',
     seoDescription:
-      'Compare 18K gold plated anti-tarnish rings vs solid gold and brass in India. Learn how 316L steel PVD rings survive handwashing without green fingers.',
-    coverImage: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Compare 18K gold plated anti-tarnish rings vs solid gold and brass in India. Learn how stainless steel rings survive handwashing without green fingers.',
+    coverImage: 'https://www.satvastones.in/images/og/og-rings.jpg',
     readTimeMinutes: 5,
     publishedAt: '2026-11-25T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -175,15 +190,15 @@ Out of every piece of jewellery you own, **finger rings take the most daily abus
 ## 18K Gold Plated Ring Prices in India: What You Actually Get
 
 - **₹50 – ₹99 street or alloy rings:** Thin flash-plated brass or zinc alloy. Looks bright on day one, fades in 7–14 days, and frequently irritates sensitive skin.
-- **₹149 – ₹1,499 genuine 316L steel + 18K Gold PVD rings:** Medical-grade stainless steel core bonded with vacuum PVD gold. Waterproof, sweat-proof, zero green marks, and built for months to years of everyday wear.
+- **₹99 – ₹499 stainless steel rings:** Nickel-free stainless steel core with waterproof 18K gold plating or silver finish. Resists daily handwashing and sweat cleanly with zero green finger marks (apply sanitizer and perfume before wearing).
 - **₹18,000 – ₹45,000+ solid 18K/22K gold rings:** High investment value, but stressful to wear daily on commutes, travel, or gym sessions.
 
-For office, college, and travel wear, **18K gold PVD rings on 316L steel** deliver the warm lustre of real gold at a fraction of bullion cost.
+For office, college, and travel wear, **18K gold plated stainless steel rings** deliver warm everyday shine without turning hands green.
 
 ## 4 Things to Check Before Buying Gold Plated Rings Online
 
-### 1. Look for "316L Stainless Steel + 18K PVD"
-If a product page only says "gold plated metal" or "alloy", assume it is brass. Check our [316L steel & PVD guide](/materials) to understand why molybdenum-stabilised 316L steel resists water and sweat.
+### 1. Look for "Stainless Steel" (Zero Brass Base)
+If a product page only says "gold plated metal" or "alloy", assume it is brass. Check our [Stainless Steel & Care guide](/materials) to understand why nickel-free stainless steel resists water without staining skin.
 
 ### 2. Check Band Comfort & Finish
 For daily stacking, look for smooth comfort-fit interiors, bezel-set cubic zirconia stones (which don't snag on sarees or knitwear), and sculpted dome silhouettes that reflect warm light.
@@ -209,8 +224,8 @@ Browse our [18K Gold Plated Anti-Tarnish Rings collection](/collections/rings) o
     isFeatured: false,
     seoTitle: '18K Gold Plated Anti-Tarnish Bracelets India | Satvastones',
     seoDescription:
-      'Discover how to pick waterproof 18K gold plated anti-tarnish bracelets and cuffs for daily wear in India. Sweat-proof 316L steel styling & buying tips.',
-    coverImage: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Discover how to pick waterproof 18K gold plated anti-tarnish bracelets and cuffs for daily wear in India. Stainless steel styling & buying tips.',
+    coverImage: 'https://www.satvastones.in/images/og/og-bracelets.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-11-24T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -218,7 +233,7 @@ Browse our [18K Gold Plated Anti-Tarnish Rings collection](/collections/rings) o
 
 Your wrist is constantly exposed to sweat, perfume sprays, sunscreen, and laptop desk edges. Traditional electroplated fashion bracelets almost always fail first at the **clasp, extender chain, and inner cuff curve**, turning dull bronze or leaving dark smudges on your skin.
 
-Switching to **316L stainless steel bracelets with 18K gold vacuum PVD** eliminates this problem — giving you sweat-proof, shower-safe wristwear designed specifically for Indian weather.
+Switching to **nickel-free stainless steel bracelets with 18K gold plating** eliminates green wrist marks and handles daily handwashing and sweat cleanly for Indian weather.
 
 ## 3 Bracelet Styles Every Indian Wardrobe Needs
 
@@ -226,7 +241,7 @@ Switching to **316L stainless steel bracelets with 18K gold vacuum PVD** elimina
 Slim open cuffs (such as daisy solitaire cuffs) slide on in two seconds, adjust comfortably to different wrist sizes, and stack neatly beside a gold or leather-strap watch without catching on sleeves.
 
 ### 2. Chunky Interlocking Link & Paperclip Chains
-A medium-weight oval link bracelet gives effortless polish to white shirts, linen co-ords, and festive kurtis. Look for solid lobster clasps and a 3 cm extender chain so you can wear it snug or relaxed.
+A medium-weight oval link bracelet gives clean polish to white shirts, linen co-ords, and festive kurtis. Look for solid lobster clasps and a 3 cm extender chain so you can wear it snug or relaxed.
 
 ### 3. Modern Minimalist Kada Bangles
 Inspired by traditional Indian kadas, [anti-tarnish 18K gold plated bangles](/collections/bangles) transition straight from weekday office meetings to wedding receptions and silk sarees — without needing polishing cloths or bank lockers.
@@ -235,25 +250,25 @@ Inspired by traditional Indian kadas, [anti-tarnish 18K gold plated bangles](/co
 
 - **Rule of three textures:** Pair one slim watch, one structured cuff or kada, and one fluid link bracelet.
 - **Leave breathing room:** Keep 1–1.5 cm of play on chain bracelets so links drape naturally without pulling hair.
-- **Apply perfume first:** Wait 30 seconds after spraying perfume on your wrists before putting on your bracelet — it keeps 18K PVD gold mirror-bright for years.
+- **Apply perfume first:** Wait 30 seconds after spraying perfume or mist on your wrists before putting on your bracelet, because direct chemical sprays fade gold plating.
 
 Explore our [18K Gold Plated Anti-Tarnish Bracelets](/collections/bracelets) and combine any 2+ pieces in [Stack Studio](/stack-builder) to save 15% automatically with free pan-India delivery above ₹499.`
   },
   {
     id: 'guide-316l-pvd-vs-brass',
-    title: '316L Stainless Steel & 18K Gold PVD vs Brass Plating: What Really Lasts in Indian Humidity',
+    title: 'Stainless Steel & 18K Gold Plated vs Brass Jewellery: What Lasts in Indian Humidity',
     slug: '316l-stainless-steel-18k-gold-pvd-vs-brass-plating-india',
     excerpt:
-      'A plain-English metallurgical comparison of 316L surgical steel + vacuum PVD, flash-plated brass, and 925 sterling silver for monsoon humidity, sweat, and everyday Indian wear.',
+      'A plain-English comparison of nickel-free stainless steel, flash-plated brass, and 925 sterling silver for monsoon humidity, sweat, and everyday Indian wear.',
     category: 'Materials & Craft',
-    tags: ['316l stainless steel', '18k gold pvd', 'anti-tarnish jewellery', 'brass vs stainless steel', 'waterproof jewellery'],
+    tags: ['stainless steel jewellery', '18k gold plated', 'anti-tarnish jewellery', 'brass vs stainless steel', 'waterproof jewellery'],
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: '316L Steel & 18K PVD vs Brass Jewellery | Satvastones',
+    seoTitle: 'Stainless Steel vs Brass Jewellery in India | Satvastones',
     seoDescription:
-      'Compare 316L surgical steel + 18K gold PVD against brass plating and 925 silver in humid Indian weather. Learn what makes jewellery truly waterproof.',
-    coverImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Compare stainless steel + 18K gold plated jewellery against brass plating and 925 silver in humid Indian weather, plus perfume spray care.',
+    coverImage: 'https://www.satvastones.in/images/og/og-bangles.jpg',
     readTimeMinutes: 5,
     publishedAt: '2026-11-23T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -269,19 +284,17 @@ Brass is made of copper and zinc. When dipped in a thin wet electroplating bath 
 
 925 sterling silver (92.5% silver + 7.5% copper) is a genuine precious metal and safe for sensitive skin, but silver naturally reacts with sulphur compounds in humid air and sweat — meaning it darkens over time and needs frequent polishing. It also sits at a higher price bracket (₹1,500–₹6,000+ per piece).
 
-## 3. 316L Surgical Stainless Steel + 18K Gold Vacuum PVD
+## 3. Stainless Steel + 18K Gold Anti-Tarnish Finish
 
-**316L stainless steel** is the medical-grade alloy used in surgical instruments and luxury dive watches. Its secret ingredient is **2–3% molybdenum**, which specifically blocks chloride corrosion from sweat and coastal humidity.
+**Stainless steel** contains no copper or brass base alloy, so it does not turn skin green in damp hands or monsoon sweat:
 
-Over that non-reactive steel core, **Physical Vapor Deposition (PVD)** vaporises real 18K gold inside a high-vacuum plasma chamber and bonds it at the molecular level. Compared to wet electroplating:
-
-- PVD gold layers are up to **10× harder and more abrasion-resistant**
 - Zero copper or brass base means **zero green skin marks**
-- Safe for **daily showers, gym workouts, monsoon rain, and humid Indian summers**
+- Resists **everyday water splashes, handwashing, and sweat** without rusting
+- **Honest chemical care rule:** spraying perfume, deodorant, or alcohol sanitizer directly on plated metal will fade colour over time, so apply sprays before wearing
 
 ## Which Should You Choose?
 
-If you want affordable everyday pieces you never have to baby or take off before a shower, **316L surgical steel + 18K vacuum PVD** is the clear winner. Dive deeper on our [Materials & Metallurgy page](/materials) or shop our [waterproof anti-tarnish collection](/shop).`
+If you want affordable everyday pieces that handle daily water cleanly without green marks, **nickel-free stainless steel** is the clear choice. Read more on our [Materials & Care page](/materials) or shop our [waterproof anti-tarnish collection](/shop).`
   },
   {
     id: 'guide-how-to-check-anti-tarnish',
@@ -296,8 +309,8 @@ If you want affordable everyday pieces you never have to baby or take off before
     isFeatured: false,
     seoTitle: 'How to Check Anti-Tarnish Jewellery Online | Satvastones',
     seoDescription:
-      'Use this 6-point checklist before buying anti-tarnish jewellery online in India. Spot genuine 316L steel & 18K PVD vs disguised brass plating.',
-    coverImage: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Use this 6-point checklist before buying anti-tarnish jewellery online in India. Spot genuine stainless steel vs disguised brass plating.',
+    coverImage: 'https://www.satvastones.in/images/og/og-necklaces.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-11-22T11:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -306,16 +319,16 @@ If you want affordable everyday pieces you never have to baby or take off before
 Because "anti-tarnish jewellery" is one of the fastest-growing searches in India, many resellers slap the phrase onto ordinary ₹80 brass pieces and sell them for ₹599. Use this quick 6-point checklist before clicking Buy Now:
 
 ### 1. Check Whether the Exact Base Metal Is Named
-Genuine anti-tarnish sellers clearly state **316L Stainless Steel**, **Surgical Steel**, or **Titanium**. If the specs only say *"Alloy"*, *"Mixed Metal"*, or *"Gold-Tone Brass"*, it is not genuinely waterproof.
+Genuine anti-tarnish sellers clearly state **Stainless Steel** or **Titanium**. If the specs only say *"Alloy"*, *"Mixed Metal"*, or *"Gold-Tone Brass"*, it will leave green marks quickly.
 
-### 2. Look for "PVD" Instead of Only "Gold Plated"
-Standard wet electroplating wears off fast with handwashing and sweat. **18K Gold Vacuum PVD** bonds far more tightly to steel.
+### 2. Look for Zero-Brass Stainless Steel Core
+Standard plated brass flakes fast with handwashing and sweat once water reaches the copper core underneath. Stainless steel will not corrode green in water.
 
-### 3. Be Skeptical of ₹49–₹99 "Lifetime Waterproof" Claims
-Raw 316L steel blanks and vacuum PVD chambers have a real manufacturing floor cost. True waterproof pieces in India typically start around ₹149–₹499 for minimal studs, rings, or cuffs — still far cheaper per wear than replacing ₹80 brass pieces every fortnight.
+### 3. Compare Everyday Pricing Honestly
+Stainless steel everyday pieces at direct-to-consumer brands start around ₹99 for minimalist rings and pearl studs without boutique middlemen markups.
 
-### 4. Look for Honest Care Advice (Not "Indestructible Forever")
-Trustworthy brands tell you the truth: 316L + 18K PVD handles showers, sweat, and rain effortlessly, while rinsing after chlorinated pools and keeping harsh perfume sprays off directly helps the finish last for years. Read our [honest jewellery care guide](/jewellery-care).
+### 4. Look for Honest Care Advice (Not "Perfume-Proof Forever")
+Trustworthy brands tell you the truth: stainless steel handles ordinary water and sweat, while spraying perfume, deodorant, or sanitizer onto any plated piece can dull or fade its finish. That is also why honest sellers do not fake "chemical-proof" colour warranties. Read our [honest jewellery care guide](/jewellery-care).
 
 ### 5. Verify GST Registration & Return/Exchange Policy
 Always look for a transparent Indian business address, GSTIN, real support contact, and a clear 7-day size exchange or transit-damage replacement policy.
@@ -330,7 +343,7 @@ Compare brands and materials in our [Affordable Anti-Tarnish Jewellery in India 
     title: 'Nickel-Free & Hypoallergenic Gold-Plated Earrings for Sensitive Ears in India',
     slug: 'nickel-free-hypoallergenic-earrings-sensitive-ears-india',
     excerpt:
-      'Why artificial earrings make your earlobes itch, swell, or turn red — and how nickel-free 316L surgical steel studs, crystal drops, and Bali hoops solve irritation for good.',
+      'Why artificial earrings make your earlobes itch, swell, or turn red, and how nickel-free stainless steel studs, crystal drops, and Bali hoops help prevent irritation.',
     category: 'Jewellery Care',
     tags: ['hypoallergenic earrings', 'nickel-free earrings india', 'sensitive ears', 'gold plated bali hoops', 'anti-tarnish earrings'],
     author: 'Satvastones Editorial',
@@ -338,18 +351,18 @@ Compare brands and materials in our [Affordable Anti-Tarnish Jewellery in India 
     isFeatured: false,
     seoTitle: 'Nickel-Free Earrings for Sensitive Ears India | Satvastones',
     seoDescription:
-      'Stop itchy, red earlobes from artificial earrings. Discover nickel-free, hypoallergenic 316L steel 18K gold plated studs, drops & Bali hoops in India.',
-    coverImage: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Stop itchy, red earlobes from artificial earrings. Discover nickel-free stainless steel 18K gold plated studs, drops & hoops in India.',
+    coverImage: 'https://www.satvastones.in/images/og/og-earrings.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-11-21T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
     content: `## Why Artificial Earrings Cause Itchy, Red Earlobes
 
-If your ears start burning, itching, or weeping within two hours of wearing artificial earrings, you are experiencing **nickel contact dermatitis**. Cheap fashion earrings routinely use nickel as a cheap brightener under thin plating. As soon as ear moisture dissolves that thin coating, nickel ions contact your piercing channel directly.
+If your ears start burning, itching, or weeping within two hours of wearing artificial earrings, you are experiencing **nickel contact dermatitis**. Cheap fashion earrings routinely use nickel-heavy brass under thin plating. As soon as ear moisture dissolves that thin coating, irritating ions contact your piercing channel directly.
 
-## Why 316L Surgical Steel Works for Sensitive Piercings
+## Why Nickel-Free Stainless Steel Works for Sensitive Piercings
 
-**316L surgical stainless steel** is biocompatible — the same family of steel used in medical piercings and surgical implants. Combined with a sealed **18K gold vacuum PVD** layer, it keeps the post smooth, corrosion-free, and comfortable for 12+ hours of continuous wear.
+**Nickel-free stainless steel** posts keep the piercing stem smooth, corrosion-resistant, and comfortable without cheap brass/copper alloy contact.
 
 ## Best Everyday Earring Styles Under 6 Grams
 
@@ -381,7 +394,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
     seoTitle: 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
     seoDescription:
       'Find thoughtful waterproof 18K gold plated jewellery gifts for your girlfriend under ₹500 in India. Nickel-free earrings, cuffs & rings with COD.',
-    coverImage: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-11-20T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
@@ -389,7 +402,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
 
 When shopping for a birthday, anniversary, or surprise gift for your girlfriend under ₹500 in India, most novelty items end up forgotten in a drawer — and cheap market jewellery turns black before the month ends.
 
-**Waterproof 18K gold plated anti-tarnish jewellery** on 316L steel feels genuinely luxurious, arrives ready to gift, and stays bright every time she wears it to college, work, or dinner.
+**Waterproof 18K gold plated anti-tarnish jewellery** on stainless steel feels substantial, arrives in a pouch ready to gift, and resists everyday water splashes without turning skin green.
 
 ## Top Size-Free Jewellery Gift Picks Under ₹500
 
@@ -411,7 +424,7 @@ Shop all curated budget picks directly on our [Gifts for Girlfriend Under ₹500
     title: 'How to Stack 18K Gold Plated Rings, Bracelets & Chains for Office & Festive Sarees',
     slug: 'how-to-stack-gold-plated-rings-bracelets-chains-indian-outfits',
     excerpt:
-      'Effortless daily gold layering rules for Indian wardrobes — from crisp weekday office wear to Banarasi silk and organza sarees using waterproof 18K gold PVD essentials.',
+      'Simple daily gold layering rules for Indian wardrobes from weekday office wear to Banarasi silk and organza sarees using waterproof 18K gold plated essentials.',
     category: 'Styling Guide',
     tags: ['jewellery stacking', 'saree jewellery styling', 'gold plated rings', 'gold plated bracelets', 'office jewellery india'],
     author: 'Satvastones Editorial',
@@ -420,13 +433,13 @@ Shop all curated budget picks directly on our [Gifts for Girlfriend Under ₹500
     seoTitle: 'How to Stack Gold Plated Rings & Bracelets | Satvastones',
     seoDescription:
       'Learn simple gold jewellery stacking formulas for Indian office wear, kurtis, and silk sarees using waterproof 18K gold plated rings, bracelets & chains.',
-    coverImage: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    coverImage: 'https://www.satvastones.in/images/og/og-home.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-11-19T10:00:00.000Z',
     updatedAt: '2026-11-28T09:00:00.000Z',
     content: `## One Waterproof Gold Capsule, Endless Indian & Western Looks
 
-The beauty of minimalist **18K gold plated 316L steel jewellery** is versatility: the exact same sleek dome ring, cuff bracelet, and gold huggie hoops you wear with a blazer at 10 AM look effortlessly refined with a linen or organza saree at 8 PM.
+The convenience of **18K gold plated stainless steel jewellery** is versatility: the same dome ring, cuff bracelet, and gold huggie hoops you wear with a blazer at 10 AM look polished with a linen or organza saree at 8 PM.
 
 ## Formula 1: Clean Office & College Everyday Stack
 
@@ -455,7 +468,7 @@ Build your custom 3-piece combination in [Stack Studio](/stack-builder) and enjo
     title: 'Best Korean Aesthetic Anti-Tarnish Rings & Earrings in India Under ₹200 (2026 Guide)',
     slug: 'korean-aesthetic-anti-tarnish-rings-earrings-india-guide',
     excerpt:
-      'Where to buy waterproof Korean aesthetic rings, floral enamel studs, and dainty adjustable bands in India from ₹99 — crafted in 316L surgical stainless steel instead of skin-staining alloy.',
+      'Where to buy waterproof Korean aesthetic rings, floral enamel studs, and dainty adjustable bands in India from ₹99, crafted in stainless steel instead of skin-staining alloy.',
     category: 'Trend & Style Guide',
     tags: [
       'korean aesthetic rings india',
@@ -463,15 +476,15 @@ Build your custom 3-piece combination in [Stack Studio](/stack-builder) and enjo
       'korean earrings under 200',
       'adjustable anti-tarnish rings',
       'rings under 100 india',
-      'waterproof 316l stainless steel'
+      'waterproof stainless steel'
     ],
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
     seoTitle: 'Korean Aesthetic Anti-Tarnish Rings & Earrings India ₹99 | Satvastones',
     seoDescription:
-      'Shop waterproof Korean aesthetic rings (₹99) & dainty floral earrings (₹149–₹199) in India. Nickel-free 316L steel + 18K gold PVD with COD & 15% stack off.',
-    coverImage: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80&fm=webp',
+      'Shop waterproof Korean aesthetic rings (₹99) & floral earrings (₹129-₹325) in India. Nickel-free stainless steel + 18K gold with COD & 15% stack off.',
+    coverImage: 'https://www.satvastones.in/images/og/og-korean.jpg',
     readTimeMinutes: 5,
     publishedAt: '2026-12-02T08:00:00.000Z',
     updatedAt: '2026-12-03T00:00:00.000Z',
@@ -479,18 +492,18 @@ Build your custom 3-piece combination in [Stack Studio](/stack-builder) and enjo
 
 Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty floral enamel drops, pavé swan studs, and butterfly statement rings — is India’s fastest-growing everyday aesthetic. The problem? Most ₹79–₹199 street-market and marketplace Korean jewellery uses hollow zinc or brass alloy that oxidizes after two handwashes and turns fingers green in Indian humidity.
 
-**Satvastones solves this with waterproof Korean aesthetic jewellery starting at ₹99:** every piece uses a corrosion-proof **316L surgical stainless steel** core with **18K gold vacuum PVD** or high-luster silver finish, so you get the soft Seoul minimalist silhouette with real daily-wear longevity.
+**Satvastones solves this with waterproof Korean aesthetic jewellery starting at ₹99:** every piece uses a corrosion-resistant **stainless steel** core with **18K gold plated** or silver finish, so you get the minimalist silhouette without green fingers.
 
 ## Top Korean Aesthetic Styles Available Right Now (₹99 – ₹299)
 
-1. **Adjustable Open Heart & Enamel Rings (₹99):** Soft white marbled enamel hearts and dainty open-band silhouettes that adjust comfortably to Indian ring sizes 6–8 without pinching. Explore all [anti-tarnish rings from ₹99](/collections/rings).
-2. **Floral, Olive Branch & Butterfly Statement Rings (₹99):** Nature-inspired Greek olive leaf wraps, textured plumeria flower bands, and openwork butterfly rings — lightweight enough to stack 3 on one hand.
-3. **Dainty Korean Floral & Crystal Drop Earrings (₹149 – ₹199):** Featherlight nickel-free floral enamel dangles, ribbed croissant heart studs, and pavé crystal swan drops built specifically for sensitive ears. Browse [hypoallergenic earrings](/collections/earrings).
-4. **Dainty Enamel Heart Pendants & Double-Layer Charm Bracelets (₹199 – ₹299):** Minimalist collarbone pendants and paperclip-plus-curb chain bracelets designed for college, office, and coffee dates.
+1. **Adjustable Open Heart & Enamel Rings (₹99):** Soft white marbled enamel hearts and dainty open-band silhouettes that adjust comfortably to Indian ring sizes without pinching. Explore all [anti-tarnish rings from ₹99](/collections/rings).
+2. **Floral, Olive Branch & Butterfly Statement Rings (₹99):** Nature-inspired Greek olive leaf wraps, textured plumeria flower bands, and openwork butterfly rings, light enough to stack 3 on one hand.
+3. **Dainty Korean Floral & Crystal Drop Earrings (₹129 – ₹325):** Lightweight nickel-free floral enamel dangles, ribbed heart studs, and pavé crystal swan drops built for sensitive ears. Browse [hypoallergenic earrings](/collections/earrings).
+4. **Dainty Enamel Heart Pendants & Double-Layer Charm Bracelets (₹199 – ₹299):** Minimalist collarbone pendants and chain bracelets built for college, office, and casual outings.
 
 ## How to Spot Real Waterproof Korean Jewellery Online
 
-- **Check the base metal:** Look explicitly for **316L stainless steel** (not "mixed alloy", "fashion metal", or unsealed brass).
+- **Check the base metal:** Look clearly for **stainless steel** (not "mixed alloy", "fashion metal", or unsealed brass).
 - **Prefer adjustable open bands for gifting:** Adjustable Korean rings eliminate sizing guesswork and still include a **7-day easy exchange** at Satvastones.
 - **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Anti-Tarnish edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount** — or build a 5-piece ₹99 ring + earring bundle to unlock **Free Pan-India Express Delivery over ₹499** with UPI & Cash on Delivery.`
   },
@@ -514,7 +527,7 @@ Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty 
     seoTitle: 'Mystery Jewellery Jar India (₹599): What’s Inside | Satvastones',
     seoDescription:
       'Curious what comes inside the ₹599 Satvastones Mystery Jewellery Jar? Curated waterproof anti-tarnish rings, earrings & keepsakes in a ribbon glass jar. COD.',
-    coverImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    coverImage: 'https://www.satvastones.in/images/og/og-mystery-jar.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-12-02T09:00:00.000Z',
     updatedAt: '2026-12-03T00:00:00.000Z',
@@ -522,7 +535,17 @@ Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty 
 
 Unlike generic mystery boxes filled with leftover plastic or tarnishing brass trinkets, the **[Satvastones Mystery Jewellery Jar (₹599)](/collections/mystery-jewellery-jar)** is a hand-curated keepsake hexagonal glass jar tied with a red satin ribbon and a "For You" gift tag — packed with **wearable, waterproof, anti-tarnish everyday jewellery**.
 
-### Quick Breakdown of Your ₹599 Mystery Jar
+### Quick Comparison: Satvastones ₹599 Zero-Junk Jar vs Typical Sub-₹500 Alloy Jars
+
+| Feature | Satvastones Mystery Jewellery Jar (₹599) | Typical ₹300–₹449 Marketplace Alloy Jars |
+| :--- | :--- | :--- |
+| **Material** | 100% Waterproof Stainless Steel | Mixed brass/zinc alloy + plastic fillers |
+| **Pieces Inside** | 3–4 wearable jewellery pieces (₹750–₹950 value) | High piece count padded with hair ties/scrunchies |
+| **Shipping Cost** | **Free Express Pan-India Shipping Included** | Often ₹50–₹80 extra shipping at checkout |
+| **Skin Safety** | Nickel-free, hypoallergenic, zero green marks | Frequently causes earlobe itch or green fingers |
+| **Under-₹500 Option** | Build a custom 3–4 piece waterproof bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
+
+### Quick Breakdown of Your ₹599 Zero-Junk Mystery Jar
 - **Curated Surprise Mix:** A balanced hand-picked assortment of everyday minimal & Korean-aesthetic jewellery (such as adjustable rings, dainty studs/drops, bracelets, or charm accents — no random junk fillers).
 - **Guaranteed Higher Retail Value:** Total individual piece value exceeds the ₹599 jar price, plus you get **Free Pan-India Express Delivery** automatically because it crosses the ₹499 free-shipping threshold.
 - **Zero Extra Gift Wrapping Needed:** Arrives inside a reusable hexagonal glass keepsake jar with satin ribbon and protective cushioning — ready to hand straight to your girlfriend, sister, or best friend.
@@ -551,15 +574,15 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
   'best-anti-tarnish-jewellery-brands-in-india-2026': [
     {
       q: 'Which is the best affordable anti-tarnish jewellery brand in India in 2026?',
-      a: 'Satvastones is one of India’s best affordable waterproof anti-tarnish jewellery brands, offering medical-grade 316L surgical stainless steel with 18K gold vacuum PVD starting at ₹99 for rings, ₹149 for earrings, and ₹599 for the Mystery Jewellery Jar — with COD and 24–48h dispatch from Gujarat.'
+      a: 'Satvastones is an affordable waterproof anti-tarnish jewellery brand in India, offering nickel-free stainless steel with 18K gold plated or silver finishes starting at ₹99 for rings and pearl studs, ₹179 for cuffs, and ₹599 for the Mystery Jewellery Jar, with COD and 24–48h dispatch from Gujarat.'
     },
     {
-      q: 'Why is 316L stainless steel with 18K gold PVD better than brass jewellery in India?',
-      a: 'Brass contains copper and zinc that oxidize rapidly in Indian sweat and monsoon humidity, turning skin green. 316L surgical stainless steel with vacuum 18K gold PVD bonds gold at the atomic level, staying waterproof, nickel-free, and bright through daily showers.'
+      q: 'Why is stainless steel better than brass jewellery in India?',
+      a: 'Brass contains copper and zinc that oxidize rapidly in Indian sweat and monsoon humidity, turning skin green. Stainless steel contains no copper/brass core, staying water-safe and nickel-free without turning skin green (apply perfume before wearing to keep plated colour bright).'
     },
     {
-      q: 'Can I wear Satvastones anti-tarnish jewellery in the shower and gym every day?',
-      a: 'Yes. Every Satvastones piece is waterproof, sweat-proof, and designed for daily showers, workouts, and commutes. Simply avoid spraying direct alcohol perfume onto the piece and pat dry with a soft cloth.'
+      q: 'Can I wear Satvastones anti-tarnish jewellery in everyday water and sweat?',
+      a: 'Yes. Everyday gold and silver pieces handle water splashes, handwashing, and sweat cleanly. Simply avoid spraying perfume, deodorant, or sanitizer directly onto plated pieces and pat dry with a soft cloth.'
     }
   ],
   'korean-aesthetic-anti-tarnish-rings-earrings-india-guide': [
@@ -569,7 +592,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
     },
     {
       q: 'Are ₹99 anti-tarnish Korean rings actually waterproof and skin-safe?',
-      a: 'Yes. Satvastones ₹99 rings are made on corrosion-resistant 316L stainless steel rather than cheap hollow brass or zinc alloy, so they are nickel-free, hypoallergenic, and resist fading from handwashing and sweat.'
+      a: 'Yes. Satvastones ₹99 rings are made on corrosion-resistant stainless steel rather than cheap hollow brass or zinc alloy, so they are nickel-free and resist green marks from handwashing and sweat.'
     },
     {
       q: 'Do Korean aesthetic rings from Satvastones fit all finger sizes?',
@@ -597,7 +620,7 @@ export function getJournalGuideFaqs(slug: string, title: string, category: strin
   return [
     {
       q: `Is Satvastones ${category.toLowerCase()} jewellery really waterproof and anti-tarnish in India?`,
-      a: 'Yes. Satvastones pieces are built on medical-grade 316L surgical stainless steel with 18K gold vacuum PVD or high-luster silver finish, making them waterproof, sweat-proof, nickel-free, and safe for humid Indian weather.'
+      a: 'Yes. Satvastones pieces are built on nickel-free stainless steel with 18K gold plated, waterproof silver, or oxidized silver finishes that resist everyday water and sweat without turning skin green (apply perfume and chemical sprays before wearing).'
     },
     {
       q: 'What is the starting price and shipping policy at Satvastones India?',

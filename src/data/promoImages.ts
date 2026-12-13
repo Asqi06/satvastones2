@@ -16,3 +16,17 @@ export const PROMO_IMAGES = {
   homeJournal: '/images/promo/home-journal.jpg',
   homeMaterials: '/images/promo/home-materials.jpg'
 } as const;
+
+// Dedicated 1200x630 (1.91:1 landscape, center-safe for 1:1 Google Mobile SERP thumbnails)
+// watermark-free Open Graph & Google Discover hero visuals in /public/images/og/.
+export const OG_IMAGES = {
+  home: '/images/og/og-home.jpg',
+  rings: '/images/og/og-rings.jpg',
+  earrings: '/images/og/og-earrings.jpg',
+  bracelets: '/images/og/og-bracelets.jpg',
+  bangles: '/images/og/og-bangles.jpg',
+  necklaces: '/images/og/og-necklaces.jpg',
+  korean: '/images/og/og-korean.jpg',
+  mysteryJar: '/images/og/og-mystery-jar.jpg',
+  gifts: '/images/og/og-gifts.jpg'
+} as const;

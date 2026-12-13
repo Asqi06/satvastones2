@@ -18,23 +18,72 @@ function getAdminAuthHeaders(explicitToken?: string): Record<string, string> {
 }
 
 // 1. ORDERS
-export async function syncOrderToCloudflare(order: AdminOrder): Promise<boolean> {
+export interface CreateOrderResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  orderId?: string;
+  orderNumber?: string;
+  trackingNumber?: string;
+  courierPartner?: string;
+  paymentStatus?: AdminOrder['paymentStatus'];
+  subtotalPaise?: number;
+  shippingPaise?: number;
+  discountPaise?: number;
+  giftPackaging?: boolean;
+  giftPackagingPaise?: number;
+  totalPaise?: number;
+}
+
+export async function submitOrderToCloudflare(order: AdminOrder & {
+  razorpayPaymentId?: string;
+  razorpayOrderId?: string;
+  razorpaySignature?: string;
+}): Promise<CreateOrderResult> {
   try {
     const res = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(order)
     });
-    if (!res.ok) {
-      console.warn('Cloudflare D1 order sync returned status:', res.status);
-      return false;
+    const json = (await res.json().catch(() => ({}))) as any;
+    if (!res.ok || !json?.success) {
+      console.warn('Cloudflare D1 order sync returned status:', res.status, json?.error);
+      return {
+        ok: false,
+        status: res.status,
+        error: json?.error || `Order API returned status ${res.status}`
+      };
     }
-    const json = await res.json() as any;
-    return !!json.success;
-  } catch (err) {
+    const serverOrder = json.order || {};
+    return {
+      ok: true,
+      status: res.status,
+      orderId: json.orderId || serverOrder.id,
+      orderNumber: json.orderNumber || serverOrder.orderNumber,
+      trackingNumber: json.trackingNumber || serverOrder.trackingNumber,
+      courierPartner: json.courierPartner || serverOrder.courierPartner,
+      paymentStatus: json.paymentStatus || serverOrder.paymentStatus,
+      subtotalPaise: json.subtotalPaise ?? serverOrder.subtotalPaise,
+      shippingPaise: json.shippingPaise ?? serverOrder.shippingPaise,
+      discountPaise: json.discountPaise ?? serverOrder.discountPaise,
+      giftPackaging: json.giftPackaging ?? serverOrder.giftPackaging,
+      giftPackagingPaise: json.giftPackagingPaise ?? serverOrder.giftPackagingPaise,
+      totalPaise: json.totalPaise ?? serverOrder.totalPaise
+    };
+  } catch (err: any) {
     console.warn('Cloudflare D1 edge sync not reachable (local/offline):', err);
-    return false;
+    return {
+      ok: false,
+      status: 0,
+      error: err?.message || 'Unable to reach the order server.'
+    };
   }
+}
+
+export async function syncOrderToCloudflare(order: AdminOrder): Promise<boolean> {
+  const result = await submitOrderToCloudflare(order);
+  return result.ok;
 }
 
 export async function fetchOrderFromCloudflare(ref: string, contact?: string): Promise<AdminOrder | null> {

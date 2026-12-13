@@ -11,14 +11,16 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline:
-    'The Metallurgy of Anti-Tarnish Jewellery: 316L Surgical Steel and 18K Gold Vacuum PVD',
+    'The Science of Anti-Tarnish Jewellery: Stainless Steel and 18K Gold Plating',
   description:
-    'Why are only a few metals suitable for making jewellery? Learn how 316L stainless steel and 18K vacuum PVD gold eliminate tarnishing, oxidation, and skin irritation.',
+    'Why stainless steel resists water, sweat, and green skin staining better than brass or copper alloy jewellery, plus how to protect plating from sprays.',
   image: ['https://www.satvastones.in/satvastones-logo-clean.png'],
   author: { '@type': 'Person', name: 'Anirudh A Verma' },
   publisher: {
     '@type': 'Organization',
+    '@id': 'https://www.satvastones.in/#store',
     name: 'Satvastones Jewellery',
+    url: 'https://www.satvastones.in',
     logo: {
       '@type': 'ImageObject',
       url: 'https://www.satvastones.in/satvastones-logo.png'
@@ -32,63 +34,63 @@ const articleSchema = {
 const chapters = [
   {
     number: '01',
-    kicker: 'Substrate foundation',
-    title: '316L surgical stainless steel',
-    body: '316L is the worldwide gold standard for surgical implants and luxury watchmaking. Formulated with 2–3% molybdenum, it resists the chlorides found in tap water, sweat, and sea salt. Unlike copper or brass, it will never react with your natural body oils to leave green rings on your skin.'
+    kicker: 'Base metal foundation',
+    title: 'Nickel-free stainless steel',
+    body: 'Stainless steel does not contain copper or brass alloys that react with Indian humidity, handwashing, or sweat to leave green marks on skin. It stays rust-resistant and comfortable for daily wear.'
   },
   {
     number: '02',
-    kicker: 'Molecular bonding',
-    title: '18-karat gold vacuum PVD',
-    body: 'Conventional flash electroplating submerges cheap metals in chemical baths, leaving a micro-thin layer that wears away in weeks. Our PVD coating happens inside a high-vacuum chamber, where real 18K gold and titanium nitride are vaporised into a plasma cloud and deposited atom by atom onto the steel, forming a dense bond up to ten times more durable than standard plating.'
+    kicker: 'Surface finish',
+    title: '18-karat gold anti-tarnish finish',
+    body: 'Rather than thin brass washes that flake off quickly, we pair stainless steel cores with durable 18K gold plating or waterproof silver finishes. Pieces handle everyday water splashes well; simply keep perfume, deodorant, and chemical sprays off the plating.'
   }
 ];
 
 const metals = [
   {
     title: 'Reactivity & oxidation',
-    body: 'Most base metals (iron, copper, zinc, and brass) react spontaneously with oxygen and humidity. Iron rusts, while copper and brass bloom green against sweat. Only noble metals and self-passivating alloys like 316L steel and titanium form a chromium-oxide barrier that halts oxidation.'
+    body: 'Most fashion alloys (copper, zinc, and brass) react quickly with oxygen and sweat, leaving green stains or dark patches. Stainless steel forms a passive chromium-oxide layer that resists everyday water corrosion.'
   },
   {
-    title: 'Biocompatibility',
-    body: 'Over 15% of women worldwide experience contact dermatitis from nickel, cadmium, and lead in cheap fashion jewellery. Medical-grade 316L binds nickel inside its crystalline lattice so it cannot leach onto skin.'
+    title: 'Skin comfort',
+    body: 'Cheap alloy posts and bands often cause redness, itching, and contact irritation. Nickel-free stainless steel stays gentle on sensitive earlobes and daily fingers.'
   },
   {
-    title: 'Tensile strength',
-    body: 'Pure gold and silver are too malleable: they scratch, bend, and deform under daily activity. 316L surgical steel offers the balance of hardness, scratch resistance, and structural integrity that everyday pieces need.'
+    title: 'Everyday strength',
+    body: 'Soft brass bends easily under daily chores. Solid stainless steel holds ring shapes, bangle hinges, and earring posts straight through regular wear.'
   }
 ];
 
 const tests = [
   {
-    title: 'Substrate transparency',
-    body: 'Genuine brands name 316L surgical stainless steel or titanium. If a listing says only “alloy” or “copper base”, it will tarnish.'
+    title: 'Base metal honesty',
+    body: 'Look for disclosed stainless steel rather than vague “alloy” or “mixed copper” descriptions.'
   },
   {
-    title: 'The magnet test',
-    body: 'Austenitic 316L has very weak to zero magnetic pull. A piece that snaps hard to a magnet is cheap iron; one that is soft and completely non-magnetic may be brass.'
+    title: 'Spray & chemical realism',
+    body: 'Avoid sellers promising plating is invincible to perfume or deodorant. Even stainless steel plating loses colour when sprayed directly with harsh alcohol or chemical mists.'
   },
   {
-    title: 'Saline immersion',
-    body: 'Submerge the piece in salt water for 24 hours. Cheap plating bubbles, peels or turns brown. An 18K PVD finish emerges unchanged.'
+    title: 'Water splash wear',
+    body: 'True stainless steel handles handwashing and rain without rusting or flaking green residue.'
   },
   {
-    title: 'The green-mark test',
-    body: 'Wear the ring or chain through a sweaty workout. Copper and brass discolour skin almost immediately; 316L leaves nothing behind.'
+    title: 'The green-mark check',
+    body: 'Copper and brass stains show up fast on damp palms. Stainless steel leaves zero green marks on skin.'
   }
 ];
 
 const comparison = [
-  { attribute: 'Water & sweat', us: 'Showers and gym safe', plated: 'Tarnishes in days', silver: 'Tarnishes in air' },
+  { attribute: 'Water & sweat', us: 'Water-safe (keep perfume off)', plated: 'Tarnishes in days', silver: 'Tarnishes in air' },
   { attribute: 'Green skin marks', us: 'None, nickel-free', plated: 'High risk', silver: 'Reacts to sulphur' },
-  { attribute: 'Durability', us: '10× thicker vacuum bond', plated: 'Flakes and peels', silver: 'Soft, scratches' },
+  { attribute: 'Core strength', us: 'Hard stainless steel', plated: 'Soft brass / zinc', silver: 'Soft, scratches' },
   { attribute: 'Cost of ownership', us: 'Everyday value', plated: 'Throwaway', silver: 'High maintenance' }
 ];
 ---
 
 <BaseLayout
-  title="316L Steel & 18K Gold PVD Metallurgy | Satvastones"
-  description="Learn why 316L surgical stainless steel and 18K gold vacuum PVD deliver true waterproof, nickel-free anti-tarnish jewellery for daily Indian wear."
+  title="Stainless Steel & Anti-Tarnish Jewellery Materials | Satvastones"
+  description="Learn how nickel-free stainless steel resists water, sweat, and green skin marks, plus honest care rules against perfume sprays."
   schema={articleSchema}
   breadcrumbs={breadcrumbs}
 >
@@ -112,10 +114,10 @@ const comparison = [
     <div class="border-y border-[#e6e6e6] bg-[#faf7f4]">
       <dl class="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[#e6e6e6] sm:grid-cols-4 sm:divide-y-0">
         {[
-          { term: 'Substrate', value: '316L surgical steel' },
-          { term: 'Finish', value: '18K gold PVD' },
-          { term: 'Nickel release', value: 'Below detection' },
-          { term: 'Warranty', value: '180-day colour' }
+          { term: 'Base Metal', value: 'Nickel-free stainless steel' },
+          { term: 'Finish', value: '18K gold plated / Silver steel' },
+          { term: 'Skin safety', value: 'Nickel-free, zero green marks' },
+          { term: 'Coverage', value: 'Transit replacement & size exchange' }
         ].map((spec) => (
           <div class="px-5 py-4">
             <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">{spec.term}</dt>
@@ -136,7 +138,7 @@ const comparison = [
             Two materials.<br />No filler.
           </p>
           <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            Every piece is a steel core under a vapour-deposited gold shell. No brass, no zinc alloy, no flash plating.
+            Every piece uses a nickel-free stainless steel core with an anti-tarnish 18K gold or silver finish. No brass, no copper, and honest guidance on keeping sprays off plating.
           </p>
 
           <a href="/shop" class="mt-5 inline-flex text-[12px] font-semibold text-[#121212] underline underline-offset-4">
@@ -241,7 +243,7 @@ const comparison = [
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#faf7f4]">
               <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Attribute</th>
-              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Satvastones · 18K PVD</th>
+              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Satvastones · Stainless Steel</th>
               <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Gold-plated alloy</th>
               <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">925 sterling silver</th>
             </tr>
@@ -260,8 +262,48 @@ const comparison = [
       </div>
 
       <p class="mt-4 max-w-2xl text-[12px] leading-relaxed text-[#555555]">
-        No finish is immortal. Heavy chemical scrubbing, abrasive pastes, and industrial chlorine can dull any coating, which is why our care guide exists. For normal daily wear, the PVD shell holds its colour.
+        No finish is invincible against chemicals. Ordinary water and sweat are fine, while spraying perfume, deodorant, hairspray, or harsh sanitizer directly onto plated stainless steel will fade its colour, which is why we do not issue a colour warranty and share plain care tips instead.
       </p>
+      <div class="mt-6 max-w-2xl border-t border-[#e5e5e5] pt-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#555555]">
+          Material &amp; Safety References
+        </p>
+        <ul class="mt-2.5 space-y-1.5 text-[12px] leading-relaxed text-[#4a4a4a]">
+          <li>
+            <a
+              href="https://en.wikipedia.org/wiki/Stainless_steel"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
+            >
+              Stainless Steel Corrosion Resistance Overview
+            </a>
+            : chromium-oxide passivation that resists water and sweat rusting.
+          </li>
+          <li>
+            <a
+              href="https://en.wikipedia.org/wiki/Physical_vapor_deposition"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
+            >
+              Physical Vapor Deposition (PVD) Thin-Film Process
+            </a>
+            : vacuum metal-bonding mechanism for durable gold surface finishes.
+          </li>
+          <li>
+            <a
+              href="https://echa.europa.eu/substances-restricted-under-reach/-/dis/name/818/max/val/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
+            >
+              EU REACH Annex XVII Entry 27 (Nickel Migration Standard)
+            </a>
+            : reference thresholds (&lt;0.5 &micro;g/cm&sup2;/week skin-contact limit) for sensitive-skin safety.
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- CTA -->

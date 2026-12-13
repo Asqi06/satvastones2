@@ -47,6 +47,7 @@ const footerGroups = [
       { label: 'Rings Under ₹100', href: '/collections/rings-under-100' },
       { label: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
       { label: 'Save With Sets (15% Off)', href: '/stack-builder' },
+      { label: 'Creator Portal', href: '/creator' },
       { label: 'Privacy Policy (DPDP)', href: '/privacy-policy' },
       { label: 'Terms & Conditions', href: '/terms-and-conditions' },
       { label: 'Grievance Redressal', href: '/grievance-redressal' },
@@ -67,28 +68,31 @@ const footerGroups = [
 
         <form id="footer-signup-form" class="mt-6">
           <label for="footer-signup-email" class="sr-only">Enter your email address</label>
-          <div class="flex items-center border-b border-[#121212] pb-2">
+          <div class="flex flex-wrap items-stretch gap-2 sm:flex-nowrap">
             <input
               id="footer-signup-email"
               type="email"
               required
               autocomplete="email"
               placeholder="Enter your email address"
-              class="w-full bg-transparent text-[15px] text-[#121212] placeholder:text-[#2a2a2a] focus:outline-none"
+              class="min-h-[44px] w-full flex-1 rounded-lg border border-[#121212]/40 bg-white px-3.5 text-[14px] text-[#121212] placeholder:text-[#555555] focus:border-[#121212] focus:outline-none"
             />
             <button
               type="submit"
-              aria-label="Submit email for 10% off"
-              class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#121212] transition-transform hover:translate-x-1"
+              class="min-h-[44px] shrink-0 cursor-pointer rounded-lg bg-[#121212] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
-              <svg class="h-5 w-5 stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
+              Unlock 10% Off
             </button>
           </div>
 
-          <label class="mt-4 flex cursor-pointer items-start gap-3 text-[12.5px] leading-snug text-[#2a2a2a]">
-            <input type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]" />
+          <label for="footer-signup-consent" class="mt-4 flex cursor-pointer items-start gap-3 text-[12.5px] leading-snug text-[#2a2a2a]">
+            <input
+              id="footer-signup-consent"
+              type="checkbox"
+              required
+              aria-label="Agree to Security and Privacy policy"
+              class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
+            />
             <span>
               By signing up, you agree to our <a href="/privacy-policy" class="underline underline-offset-2">Security &amp; Privacy</a>.*
             </span>
@@ -220,10 +224,22 @@ const footerGroups = [
         </a>
       </div>
 
-      <!-- Centered Copyright & GSTIN -->
+      <!-- Centered Copyright, Canonical NAP & GSTIN -->
       <div class="space-y-1 text-center text-[11px] text-[#4a4a4a]">
-        <p class="font-semibold tracking-[0.12em] text-[#121212] uppercase">SATVASTONES</p>
-        <p>© 2026 All Rights Reserved · Anirudh A Verma · GSTIN: 24DDAPV4074H1ZF · Chala, Vapi, Gujarat</p>
+        <p class="font-semibold tracking-[0.12em] text-[#121212] uppercase">SATVASTONES JEWELLERY</p>
+        <p>
+          © 2026 All Rights Reserved · Anirudh A Verma · GSTIN: 24DDAPV4074H1ZF ·{' '}
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline underline-offset-2 hover:text-[#121212]"
+          >
+            Chala, Vapi, Gujarat 396191
+          </a>
+          {' '}·{' '}
+          <a href="tel:+919016703180" class="underline underline-offset-2 hover:text-[#121212]">+91 90167 03180</a>
+        </p>
       </div>
     </div>
   </div>
@@ -248,9 +264,20 @@ const footerGroups = [
     if (!email) return;
     try {
       localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
+      localStorage.setItem(
+        'satvastones_applied_coupon',
+        JSON.stringify({
+          code: 'SATVA10',
+          discountPaise: 0,
+          discountPercent: 10,
+          freeShipping: false,
+          description: '10% OFF welcome code'
+        })
+      );
+      window.dispatchEvent(new CustomEvent('satvastones:coupon_applied'));
     } catch {}
     if (signupStatus) {
-      signupStatus.textContent = 'Welcome! Use code SATVA10 for 10% off (no minimum), or pick 2+ pieces for auto 15% off.';
+      signupStatus.textContent = 'Unlocked! Code SATVA10 (10% off) is applied to your bag automatically.';
     }
     signupForm.reset();
   });

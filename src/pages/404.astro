@@ -151,20 +151,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             category: raw.category || 'necklaces',
             collection: raw.collection || 'atelier-curations',
             headline: raw.headline || raw.name,
-            description: raw.description || `${raw.name} - Handcrafted with waterproof 316L surgical stainless steel and 18K gold vacuum PVD coating. Hand-inspected and dispatched from our Vapi atelier in 24–48 hours.`,
-            material: raw.material || '316L Surgical Stainless Steel + 18K Gold Vacuum PVD',
-            finish: raw.finish || 'Mirror Polished Liquid Gleam',
+            description: raw.description || `${raw.name} - Handcrafted with nickel-free stainless steel and an anti-tarnish finish. Hand-inspected and dispatched from our Vapi workshop in 24-48 hours.`,
+            material: raw.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+            finish: raw.finish || '18K Gold Plated (Anti-Tarnish)',
             dimensions: raw.dimensions || '',
             weightGrams: raw.weightGrams ?? undefined,
             careInstructions:
               Array.isArray(raw.careInstructions) && raw.careInstructions.length
                 ? raw.careInstructions
                 : [
-                    'Safe for regular showers, gym workouts, and tropical humidity',
-                    'Rinse with fresh water after ocean beach visits',
-                    'Wipe dry with the included velvet microfiber pouch'
+                    'Waterproof against daily handwashing, rain, and everyday sweat',
+                    'Apply perfume, deodorant, hairspray, and sanitizer before wearing',
+                    'Wipe dry with a soft cloth and store separately in the provided pouch'
                   ],
-            warranty: raw.warranty || '365-Day Anti-Tarnish Assurance',
+            warranty: raw.warranty || 'Free Transit Replacement & 7-Day Size Exchange',
             pricePaise: Number(raw.pricePaise || raw.price_paise) || 0,
             compareAtPricePaise: raw.compareAtPricePaise || raw.compare_at_price_paise ? Number(raw.compareAtPricePaise || raw.compare_at_price_paise) : null,
             rating: raw.rating || 4.9,
@@ -219,7 +219,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const safeHeadline = esc(product.headline || product.description);
     const safeMaterial = esc(product.material);
     const safeFinish = esc(product.finish);
-    const safeWarranty = esc(product.warranty || '6 Months Anti-Tarnish Assurance');
+    const safeWarranty = esc(product.warranty || 'Free Transit Replacement & 7-Day Size Exchange');
     const safeDimensions = esc(product.dimensions || '');
     const safeCare = (product.careInstructions || []).map((line) => esc(line));
     const safeImages = allImages.map((img) => ({ url: esc(img.url), alt: esc(img.alt || product!.name) }));
@@ -537,7 +537,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
                 <span class="text-[10px] font-bold text-gray-800">Hypoallergenic</span>
-                <p class="text-[9px] text-gray-500">Nickel-Free 316L</p>
+                <p class="text-[9px] text-gray-500">Nickel-Free Steel</p>
               </div>
               <div class="p-2 bg-gray-50 rounded-xl flex flex-col items-center">
                 <svg class="w-4 h-4 text-[#8d3f3d] mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -671,12 +671,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <li><strong class="text-gray-900">Skin Compatibility:</strong> 100% Nickel-free, Lead-free, Hypoallergenic (Zero Green Skin)</li>
               ${safeDimensions ? `<li><strong class="text-gray-900">Dimensions:</strong> ${safeDimensions}</li>` : ''}
               ${product.weightGrams ? `<li><strong class="text-gray-900">Weight:</strong> ${esc(product.weightGrams)} g</li>` : ''}
-              <li><strong class="text-gray-900">Warranty:</strong> ${safeWarranty}</li>
-              <li><strong class="text-gray-900">Waterproof Standard:</strong> Shower, sweat &amp; perfume safe 24/7</li>
+              <li><strong class="text-gray-900">Warranty Policy:</strong> ${safeWarranty}</li>
+              <li><strong class="text-gray-900">Water &amp; Spray Care:</strong> Water &amp; sweat safe (keep perfume and harsh chemical sprays off plating)</li>
             </ul>
             ${safeCare.length ? `<ul class="mt-3 space-y-1 border-t border-gray-100 pt-3">${safeCare.map((line) => `<li>· ${line}</li>`).join('')}</ul>` : ''}
             <div class="p-3 bg-[#f4efe7] border border-[#e5ded3] mt-3 text-xs text-[#5f5851]">
-              <strong>Honest Shine Policy:</strong> While our 316L Stainless Steel and 18K PVD Gold plating are highly water and sweat resistant, following basic care preserves its brilliant luster for years.
+              <strong>Honest Shine Policy:</strong> Stainless steel handles everyday water and sweat without turning skin green, while spraying perfume or chemicals directly on plated finishes will fade their colour. Because sprays cannot be controlled after delivery, there is no colour warranty; transit damage replacement and 7-day size exchange apply per policy.
             </div>
           </div>
         </details>
@@ -721,7 +721,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <p><strong class="text-gray-900">Country of Origin:</strong> India</p>
               <p><strong class="text-gray-900">Commodity:</strong> Anti-Tarnish Fashion Jewellery</p>
-              <p><strong class="text-gray-900">Net Quantity:</strong> 1 Unit (Includes Jewellery Piece, Velvet Pouch &amp; Care Card)</p>
+              <p><strong class="text-gray-900">Net Quantity:</strong> 1 Unit (Includes Jewellery Piece, Sheer Drawstring Pouch &amp; Care Card)</p>
               <p><strong class="text-gray-900">Manufactured &amp; Marketed by:</strong> Anirudh A Verma (SatvaStones Jewellery), Chala, Vapi, Gujarat - 396191, India</p>
               <p><strong class="text-gray-900">GSTIN:</strong> 24DDAPV4074H1ZF</p>
               <p class="sm:col-span-2"><strong class="text-gray-900">Consumer Care &amp; Grievance Officer:</strong> Anirudh A Verma, Email: support@satvastones.in, Helpline: +91 90167 03180</p>
@@ -960,6 +960,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           name: isBundle ? `${cb.dataset.itemName} (Bundle 15% OFF)` : (cb.dataset.itemName || ''),
           slug: cb.dataset.itemSlug || '',
           pricePaise: Math.round(origPrice * discountMult),
+          basePricePaise: origPrice,
           image: cb.dataset.itemImage || '',
           quantity: 1
         };

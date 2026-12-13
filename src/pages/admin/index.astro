@@ -224,6 +224,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <span>Coupons & Promos (<span id="tab-coupons-count">0</span>)</span>
             </button>
 
+            <button id="tab-btn-creators" class="admin-tab-btn py-3.5 px-6 text-gray-500 hover:text-black cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+              <span>Creators & Affiliates (<span id="tab-creators-count">0</span>)</span>
+            </button>
+
             <button id="tab-btn-categories" class="admin-tab-btn py-3.5 px-6 text-gray-500 hover:text-black cursor-pointer flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -409,6 +416,130 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
             <!-- Coupons List -->
             <div id="admin-coupons-list" class="space-y-3"></div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- PANEL 3B: CREATORS & AFFILIATE PROGRAM     -->
+          <!-- ========================================== -->
+          <div id="panel-creators" class="hidden p-5 sm:p-6 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#f4efe7] border border-[#e3d9c6] p-4 rounded-xl">
+              <div>
+                <h2 class="text-base font-bold text-gray-900">Creator & Affiliate Partner Program</h2>
+                <p class="text-xs text-gray-600 mt-0.5">
+                  Create creator codes (default 10% OFF on min 2 pieces, replaces 15% stack) and track transparent 20% net profit share on
+                  <a href="/creator" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#8d3f3d]">/creator</a>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5">
+                  <label for="creator-default-margin-input" class="text-[11px] font-semibold text-gray-700 whitespace-nowrap">
+                    Est. Profit Margin % (when Cost empty)
+                  </label>
+                  <input
+                    id="creator-default-margin-input"
+                    type="number"
+                    min="5"
+                    max="95"
+                    value="50"
+                    class="w-16 text-xs font-bold border border-gray-300 rounded px-2 py-1 text-center"
+                  />
+                  <button
+                    id="save-creator-margin-btn"
+                    type="button"
+                    class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded hover:bg-gray-800 cursor-pointer"
+                  >
+                    Save
+                  </button>
+                </div>
+                <button
+                  id="open-creator-modal-btn"
+                  type="button"
+                  class="px-4 py-2 bg-[#8d3f3d] text-white text-xs font-bold rounded-lg hover:bg-[#702f2d] cursor-pointer"
+                >
+                  + Add Creator Partner
+                </button>
+              </div>
+            </div>
+
+            <div id="creators-admin-feedback" class="hidden rounded-lg px-4 py-2.5 text-xs font-medium"></div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white border border-gray-200 rounded-xl p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Creator Net Sales</p>
+                <p id="creators-kpi-sales" class="text-xl font-bold text-gray-900 mt-1">₹0</p>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-xl p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Profit Pool (Est./Exact)</p>
+                <p id="creators-kpi-profit" class="text-xl font-bold text-gray-900 mt-1">₹0</p>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-xl p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Confirmed 20% Due</p>
+                <p id="creators-kpi-due" class="text-xl font-bold text-emerald-700 mt-1">₹0</p>
+              </div>
+              <div class="bg-white border border-gray-200 rounded-xl p-4">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Pending COD Delivery</p>
+                <p id="creators-kpi-pending" class="text-xl font-bold text-amber-700 mt-1">₹0</p>
+              </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between gap-3">
+                <h3 class="text-sm font-bold text-gray-900">Creator Partners</h3>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="creator-payout-ref-global"
+                    type="text"
+                    placeholder="Optional UTR / Ref for Settle All"
+                    class="hidden sm:block text-xs border border-gray-300 rounded-lg px-2.5 py-1.5 w-56"
+                  />
+                  <button id="refresh-creators-btn" type="button" class="text-xs font-semibold text-[#8d3f3d] hover:underline cursor-pointer">
+                    Refresh
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                    <tr>
+                      <th class="px-4 py-3">Creator & UPI</th>
+                      <th class="px-4 py-3">Coupon Rules</th>
+                      <th class="px-4 py-3 text-right">Orders</th>
+                      <th class="px-4 py-3 text-right">Confirmed Share</th>
+                      <th class="px-4 py-3 text-right">Balance Due</th>
+                      <th class="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creators-table-body" class="divide-y divide-gray-100">
+                    <tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">Open Creators tab to load partners...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-gray-900">Creator Order Commission Ledger</h3>
+                <span class="text-[11px] text-gray-500">Order-level cost/profit visibility & settlement</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                    <tr>
+                      <th class="px-4 py-3">Order</th>
+                      <th class="px-4 py-3">Code & City</th>
+                      <th class="px-4 py-3 text-right">Net Sale</th>
+                      <th class="px-4 py-3 text-right">Cost / Profit</th>
+                      <th class="px-4 py-3 text-right">Creator Share</th>
+                      <th class="px-4 py-3">Order Status</th>
+                      <th class="px-4 py-3 text-right">Payout Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creator-commissions-table-body" class="divide-y divide-gray-100">
+                    <tr><td colspan="7" class="px-4 py-6 text-center text-gray-500">No creator commissions recorded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
           <!-- ========================================== -->
@@ -1799,15 +1930,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Material</label>
-            <input id="prod-material" type="text" value="316L Surgical Stainless Steel" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+            <input id="prod-material" type="text" value="Stainless Steel" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Finish</label>
-            <input id="prod-finish" type="text" value="18K Vacuum Gold PVD" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+            <input id="prod-finish" type="text" value="18K Gold Plated (Anti-Tarnish)" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Dimensions</label>
-            <input id="prod-dimensions" type="text" placeholder="40cm + 5cm extender" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+            <input id="prod-dimensions" type="text" placeholder="Open Adjustable Band" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
           </div>
         </div>
 
@@ -1818,13 +1949,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">Warranty</label>
-            <input id="prod-warranty" type="text" value="6 Months Anti-Tarnish Assurance" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+            <input id="prod-warranty" type="text" value="Free Transit Replacement & 7-Day Size Exchange" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Care instructions <span class="font-normal text-gray-400">(one per line)</span></label>
-          <textarea id="prod-care" rows="2" placeholder="Safe for daily showers and gym sessions&#10;Wipe dry with the included pouch" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl"></textarea>
+          <textarea id="prod-care" rows="2" placeholder="Waterproof against daily handwashing, rain, and sweat&#10;Apply perfume, deodorant, and sanitizer before wearing" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl"></textarea>
         </div>
 
         <fieldset class="border border-gray-200 p-3.5 rounded-xl">
@@ -1904,7 +2035,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               id="prod-merchant-title"
               type="text"
               maxlength="150"
-              placeholder="Satvastones Women's Olive Branch Adjustable Ring 18K Gold Plated 316L Stainless Steel"
+              placeholder="Satvastones Women's Olive Branch Adjustable Ring Gold Anti-Tarnish Stainless Steel"
               class="w-full bg-white border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"
             />
             <div class="mt-1.5 rounded-lg border border-amber-200/80 bg-white px-3 py-2 text-[11px] space-y-1">
@@ -2005,7 +2136,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <textarea
               id="prod-highlights"
               rows="4"
-              placeholder="Vacuum PVD gold coating resists humidity, sweat, and everyday handwashing&#10;Nickel-free 316L steel base prevents green marks on sensitive fingers&#10;Open-back shank gently flexes for a comfortable adjustable fit&#10;Wipe clean with a soft dry cloth after workouts or monsoon wear"
+              placeholder="Nickel-free stainless steel resists water, sweat, and humidity without green marks&#10;Spray perfume and sanitizer before wearing to preserve 18K gold finish&#10;Open-back shank gently flexes for a comfortable adjustable fit&#10;Wipe clean with a soft dry cloth after wear"
               class="w-full bg-white border border-gray-200 px-3.5 py-2 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d]"
             ></textarea>
             <p id="prod-highlights-status" class="mt-1 text-[10px] text-gray-500">0 highlights · Target: 4–6 concise bullets under 150 chars</p>
@@ -2077,9 +2208,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Minimum Order Value (₹)</label>
-          <input id="coupon-min-order" type="number" min="0" placeholder="e.g. 1999" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coupon-min-order" class="block text-xs font-bold text-gray-700 mb-1">Minimum Order Value (₹)</label>
+            <input id="coupon-min-order" type="number" min="0" placeholder="e.g. 1999" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label for="coupon-min-pieces" class="block text-xs font-bold text-gray-700 mb-1">Minimum Pieces Required</label>
+            <input id="coupon-min-pieces" type="number" min="1" value="1" placeholder="1" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="coupon-override-stack" type="checkbox" class="w-4 h-4 accent-[#8d3f3d] rounded" />
+          <label for="coupon-override-stack" class="text-xs font-semibold text-gray-700">Replace auto 15% stack discount instead of comparing</label>
         </div>
 
         <div>
@@ -2095,6 +2237,81 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
           <button type="button" id="cancel-coupon-modal" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-black">Cancel</button>
           <button type="submit" class="bg-black hover:bg-gray-800 text-white px-5 py-2 text-xs font-bold uppercase rounded-xl">Save Coupon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Creator Partner Modal -->
+  <div id="creator-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h3 id="creator-modal-title" class="text-base font-bold text-gray-900">Add Creator Partner</h3>
+        <button id="close-creator-modal" type="button" class="text-gray-400 hover:text-black cursor-pointer text-lg font-bold">&times;</button>
+      </div>
+      <form id="creator-form" class="space-y-3 text-xs">
+        <input id="creator-id-input" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="creator-name-input" class="block font-bold text-gray-700 mb-1">Creator Name *</label>
+            <input id="creator-name-input" type="text" required placeholder="e.g. Priya Shah" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label for="creator-handle-input" class="block font-bold text-gray-700 mb-1">Social Handle</label>
+            <input id="creator-handle-input" type="text" placeholder="e.g. @priyastyles" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="creator-coupon-input" class="block font-bold text-gray-700 mb-1">Unique Coupon Code *</label>
+            <input id="creator-coupon-input" type="text" required placeholder="e.g. PRIYA10" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 uppercase font-mono font-bold" />
+          </div>
+          <div>
+            <label for="creator-pin-input" class="block font-bold text-gray-700 mb-1">
+              Portal Login PIN <span id="creator-pin-hint" class="text-gray-400 font-normal">(min 4 chars)</span>
+            </label>
+            <div class="flex gap-1.5">
+              <input id="creator-pin-input" type="text" placeholder="e.g. 4829" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 font-mono" />
+              <button id="gen-creator-pin-btn" type="button" class="px-3 border border-gray-200 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold cursor-pointer">Gen</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="creator-discount-input" class="block font-bold text-gray-700 mb-1">Follower Disc %</label>
+            <input id="creator-discount-input" type="number" min="1" max="80" value="10" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label for="creator-minpieces-input" class="block font-bold text-gray-700 mb-1">Min Pieces</label>
+            <input id="creator-minpieces-input" type="number" min="1" max="20" value="2" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label for="creator-comm-input" class="block font-bold text-gray-700 mb-1">Profit Share %</label>
+            <input id="creator-comm-input" type="number" min="1" max="80" step="0.5" value="20" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="creator-phone-input" class="block font-bold text-gray-700 mb-1">Phone / WhatsApp</label>
+            <input id="creator-phone-input" type="tel" placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label for="creator-upi-input" class="block font-bold text-gray-700 mb-1">UPI ID (Payouts)</label>
+            <input id="creator-upi-input" type="text" placeholder="name@okaxis" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label for="creator-notes-input" class="block font-bold text-gray-700 mb-1">Internal Notes</label>
+          <input id="creator-notes-input" type="text" placeholder="Optional notes about creator collaboration" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2" />
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer pt-1">
+          <input id="creator-active-input" type="checkbox" checked class="w-4 h-4 accent-[#8d3f3d] rounded" />
+          <span class="font-bold text-gray-800">Active (follower code & /creator login enabled)</span>
+        </label>
+        <div id="creator-form-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-red-700 font-semibold"></div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
+          <button id="cancel-creator-modal" type="button" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-black cursor-pointer">Cancel</button>
+          <button id="save-creator-btn" type="submit" class="bg-[#8d3f3d] hover:bg-[#702f2d] text-white px-5 py-2 text-xs font-bold uppercase rounded-xl cursor-pointer">Save Creator Partner</button>
         </div>
       </form>
     </div>
@@ -2313,6 +2530,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <script>
   import {
     getAdminOrders,
+    saveAdminOrders,
     updateOrderStatus,
     deleteAdminOrder,
     getAdminProducts,
@@ -2336,6 +2554,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     toggleStackStudioProduct,
     updateCloudinaryConfig,
     getDamageClaims,
+    saveDamageClaims,
     updateClaimStatus,
     type AdminOrder,
     type AdminProduct,
@@ -2521,11 +2740,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   });
 
   function formatINR(paise: number) {
+    const roundedPaise = Math.round(Number(paise) || 0);
+    const hasPaise = roundedPaise % 100 !== 0;
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
-      maximumFractionDigits: 0
-    }).format(Math.round(paise / 100));
+      minimumFractionDigits: hasPaise ? 2 : 0,
+      maximumFractionDigits: hasPaise ? 2 : 0
+    }).format(roundedPaise / 100);
   }
 
   /** Admin-entered text is inserted with innerHTML, so escape it first. */
@@ -2566,7 +2788,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     setInterval(updateClock, 1000);
 
     // Tab Navigation
-    const tabs = ['orders', 'growth', 'products', 'blogs', 'coupons', 'categories', 'stackstudio', 'settings', 'claims', 'reviews', 'whatsapp'];
+    const tabs = ['orders', 'growth', 'products', 'blogs', 'coupons', 'creators', 'categories', 'stackstudio', 'settings', 'claims', 'reviews', 'whatsapp'];
     tabs.forEach((tab) => {
       const btn = document.getElementById(`tab-btn-${tab}`);
       const panel = document.getElementById(`panel-${tab}`);
@@ -2583,6 +2805,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     });
 
     renderOrders();
+    void syncOrdersFromCloudflare();
     renderProducts();
     renderBlogs();
     renderCoupons();
@@ -2590,6 +2813,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     renderStackStudio();
     populateSettingsForm();
     renderClaims();
+    void syncClaimsFromCloudflare();
     renderReviews();
     renderWhatsappLeads();
     renderGrowthManager();
@@ -2604,6 +2828,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       hideSyncBanner();
     });
     syncCouponsFromCloudflare().then(() => renderCoupons());
+    syncCreatorsFromCloudflare().catch(() => {});
     syncReviewsFromCloudflare().then(() => renderReviews());
     initCloudinaryUploadButtons();
   }
@@ -2611,17 +2836,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   // ==========================================
   // 1. ORDERS LOGIC
   // ==========================================
-  function renderOrders(filterText = '') {
-    const orders = getAdminOrders();
-    drawOrders(orders, filterText);
+  let ordersSyncInFlight = false;
 
-    // 1. Edge Sync from Cloudflare D1 (Authoritative source)
-    fetchAllOrdersFromCloudflare().then((cfOrders) => {
+  async function syncOrdersFromCloudflare() {
+    if (ordersSyncInFlight) return;
+    ordersSyncInFlight = true;
+    try {
+      const cfOrders = await fetchAllOrdersFromCloudflare();
       if (cfOrders !== null) {
         saveAdminOrders(cfOrders);
-        drawOrders(cfOrders, filterText);
+      } else {
+        console.warn('Could not sync orders from Cloudflare D1 (/api/orders).');
       }
-    }).catch(() => {});
+    } catch (err) {
+      console.error('Order sync failed:', err);
+    } finally {
+      ordersSyncInFlight = false;
+    }
+  }
+
+  function renderOrders(filterText?: string) {
+    const activeFilter =
+      filterText !== undefined ? filterText : orderSearchInput?.value.trim() || '';
+    const orders = getAdminOrders();
+    drawOrders(orders, activeFilter);
   }
 
   function drawOrders(orders: AdminOrder[], filterText = '') {
@@ -2674,9 +2912,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             statusBadge = '<span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-bold">Delivered</span>';
           }
 
+          let orderDateLabel = '';
+          if (o.createdAt) {
+            const normalizedIso = o.createdAt.includes('T')
+              ? o.createdAt
+              : `${o.createdAt.replace(' ', 'T')}Z`;
+            const dt = new Date(normalizedIso);
+            if (!Number.isNaN(dt.getTime())) {
+              orderDateLabel = dt.toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+              });
+            }
+          }
+
+          const payBadge =
+            o.paymentStatus === 'PAID'
+              ? '<span class="inline-block mt-1 rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10px] font-bold">PAID</span>'
+              : o.paymentStatus === 'PENDING_ON_DELIVERY'
+                ? '<span class="inline-block mt-1 rounded-full bg-amber-50 text-amber-800 px-2 py-0.5 text-[10px] font-bold">COD</span>'
+                : '<span class="inline-block mt-1 rounded-full bg-gray-100 text-gray-700 px-2 py-0.5 text-[10px] font-bold">PENDING</span>';
+
+          const giftBadges = [
+            o.couponCode
+              ? `<p class="mt-1 inline-block rounded bg-[#efe6ff] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#5b21b6]">Code: ${escapeAdminHtml(o.couponCode)}</p>`
+              : '',
+            o.giftPackaging
+              ? '<p class="mt-1 inline-block rounded bg-[#f4efe7] px-1.5 py-0.5 text-[10px] font-semibold text-[#8d3f3d]">Gift Wrap (+₹25)</p>'
+              : '',
+            o.giftNote
+              ? `<p class="mt-0.5 max-w-[160px] truncate text-[10px] text-gray-500" title="${escapeAdminHtml(o.giftNote)}">Note: ${escapeAdminHtml(o.giftNote)}</p>`
+              : ''
+          ]
+            .filter(Boolean)
+            .join('');
+
           return `
           <tr class="hover:bg-gray-50/80 transition-colors">
-            <td class="py-3 px-3.5 font-bold text-gray-900">${escapeAdminHtml(o.orderNumber)}</td>
+            <td class="py-3 px-3.5">
+              <p class="font-bold text-gray-900">${escapeAdminHtml(o.orderNumber)}</p>
+              ${orderDateLabel ? `<p class="text-[10px] text-gray-400 mt-0.5">${escapeAdminHtml(orderDateLabel)}</p>` : ''}
+            </td>
             <td class="py-3 px-3.5">
               <p class="font-bold text-gray-900">${escapeAdminHtml(o.customerName)}</p>
               <p class="text-[11px] text-gray-500">${escapeAdminHtml(o.phone)}</p>
@@ -2687,8 +2966,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </td>
             <td class="py-3 px-3.5">
               ${o.items.map((i) => `<p class="truncate max-w-[150px] text-gray-800">${escapeAdminHtml(i.name)} (×${i.quantity})</p>`).join('')}
+              ${giftBadges}
             </td>
-            <td class="py-3 px-3.5 text-right font-bold text-[#8d3f3d]">${formatINR(o.totalPaise)}</td>
+            <td class="py-3 px-3.5 text-right">
+              <p class="font-bold text-[#8d3f3d]">${formatINR(o.totalPaise)}</p>
+              ${payBadge}
+            </td>
             <td class="py-3 px-3.5 text-center">${statusBadge}</td>
             <td class="py-3 px-3.5">
               <p class="font-semibold text-gray-800 text-[11px]">${escapeAdminHtml(o.courierPartner || 'Pending Assignment')}</p>
@@ -2706,6 +2989,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 data-order-num="${escapeAdminHtml(o.orderNumber)}"
               >
                 Fulfill
+              </button>
+              <button
+                class="review-wa-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer"
+                data-order-num="${escapeAdminHtml(o.orderNumber)}"
+                title="Send 1-click WhatsApp review invite"
+              >
+                Review WA
               </button>
               <button
                 class="delete-order-btn text-gray-400 hover:text-red-600 p-1 rounded cursor-pointer"
@@ -2728,6 +3018,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           if (order) {
             window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: order }));
           }
+        });
+      });
+
+      // Wire 1-Click Post-Delivery WhatsApp Review Invite (direct ?review=1 link + GBP link)
+      document.querySelectorAll('.review-wa-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const num = (e.currentTarget as HTMLElement).dataset.orderNum;
+          const order = orders.find((o) => o.orderNumber === num);
+          if (!order) return;
+          const rawDigits = String(order.phone || '').replace(/\D/g, '');
+          const waPhone = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
+          const firstName = String(order.customerName || 'there').trim().split(/\s+/)[0];
+          const firstItem = order.items?.[0];
+          const productSlug = firstItem?.slug || '';
+          const params = new URLSearchParams({
+            review: '1',
+            name: String(order.customerName || '').trim(),
+            city: String(order.city || '').trim()
+          });
+          const reviewUrl = productSlug
+            ? `https://www.satvastones.in/products/${encodeURIComponent(productSlug)}?${params.toString()}#reviews`
+            : `https://www.satvastones.in/shop`;
+          const itemLabel = firstItem?.name ? `your ${firstItem.name}` : 'your Satvastones order';
+          const msg =
+            `Hi ${firstName}! Hope you're loving ${itemLabel} from Satvastones ✨\n\n` +
+            `Could you spare 20 seconds to drop a quick rating & review on our site? It really helps a small Gujarat brand grow:\n${reviewUrl}\n\n` +
+            `If you'd like, you can also leave us a quick Google review here: https://share.google/5mu0zcTqwqz6VQZ3G\n\n` +
+            `Thank you so much for supporting Satvastones! 💛`;
+          const target = waPhone
+            ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(target, '_blank', 'noopener,noreferrer');
         });
       });
 
@@ -2769,7 +3091,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     fulfillTargetInput.value = order.orderNumber;
     if (fulfillNumText) fulfillNumText.textContent = `Order ${order.orderNumber} • ${order.customerName}`;
     fulfillStatusSelect.value = order.fulfillmentStatus || 'DISPATCHED';
-    fulfillCourierSelect.value = order.courierPartner || 'BlueDart Air Express';
+    const rawCourier = String(order.courierPartner || '').trim();
+    const hasCourierOption = Array.from(fulfillCourierSelect.options).some((opt) => opt.value === rawCourier);
+    fulfillCourierSelect.value = hasCourierOption ? rawCourier : 'BlueDart Air Express';
     fulfillTrackingInput.value = order.trackingNumber || `BLR-${Math.floor(100000000 + Math.random() * 900000000)}`;
     fulfillModal.classList.remove('hidden');
   }
@@ -2777,19 +3101,33 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   document.getElementById('close-fulfill-modal')?.addEventListener('click', () => fulfillModal?.classList.add('hidden'));
   document.getElementById('cancel-fulfill-modal')?.addEventListener('click', () => fulfillModal?.classList.add('hidden'));
 
-  fulfillForm?.addEventListener('submit', (e) => {
+  fulfillForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const orderNum = fulfillTargetInput.value;
     const newStatus = fulfillStatusSelect.value as any;
     const courier = fulfillCourierSelect.value;
     const tracking = fulfillTrackingInput.value.trim();
 
-    updateOrderStatus(orderNum, newStatus, courier, tracking);
-    updateOrderStatusInCloudflare(orderNum, newStatus, courier, tracking).catch((err) =>
-      console.warn('Cloudflare D1 status sync error:', err)
-    );
-    fulfillModal?.classList.add('hidden');
-    renderOrders();
+    const submitBtn = fulfillForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Updating…';
+    }
+
+    try {
+      const ok = await updateOrderStatusInCloudflare(orderNum, newStatus, courier, tracking);
+      updateOrderStatus(orderNum, newStatus, courier, tracking);
+      if (!ok) {
+        alert('Updated locally, but Cloudflare D1 update failed. Please check your session and retry.');
+      }
+      fulfillModal?.classList.add('hidden');
+      renderOrders();
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Update & Dispatch';
+      }
+    }
   });
 
   // ==========================================
@@ -3053,7 +3391,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   // Product Modal Handling
   const productModal = document.getElementById('product-modal');
-  const adminModalIds = ['product-modal', 'coupon-modal', 'fulfillment-modal', 'blog-modal'];
+  const adminModalIds = ['product-modal', 'coupon-modal', 'creator-modal', 'fulfillment-modal', 'blog-modal'];
   const syncAdminModalBodyLock = () => {
     const anyOpen = adminModalIds.some((mid) => {
       const el = document.getElementById(mid);
@@ -3373,11 +3711,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       prodGalleryInput.value = (product.gallery || []).join('\n');
       prodHeadlineInput.value = product.headline || '';
       prodDescriptionInput.value = product.description || '';
-      prodMaterialInput.value = product.material || '316L Surgical Stainless Steel';
-      prodFinishInput.value = product.finish || '18K Vacuum Gold PVD';
+      prodMaterialInput.value = product.material || 'Stainless Steel';
+      prodFinishInput.value = product.finish || '18K Gold Plated (Anti-Tarnish)';
       prodDimensionsInput.value = product.dimensions || '';
       prodWeightInput.value = product.weightGrams !== undefined ? String(product.weightGrams) : '';
-      prodWarrantyInput.value = product.warranty || '6 Months Anti-Tarnish Assurance';
+      prodWarrantyInput.value = product.warranty || 'Free Transit Replacement & 7-Day Size Exchange';
       prodCareInput.value = (product.careInstructions || []).join('\n');
       prodStockInput.checked = product.inStock;
       prodStockQtyInput.value = product.stockQuantity !== undefined ? String(product.stockQuantity) : '';
@@ -3416,9 +3754,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       slugManuallyEdited = false;
       prodSlugInput.value = '';
       prodCollectionInput.value = 'everyday-luxury';
-      prodMaterialInput.value = '316L Surgical Stainless Steel';
-      prodFinishInput.value = '18K Vacuum Gold PVD';
-      prodWarrantyInput.value = '6 Months Anti-Tarnish Assurance';
+      prodMaterialInput.value = 'Stainless Steel';
+      prodFinishInput.value = '18K Gold Plated (Anti-Tarnish)';
+      prodWarrantyInput.value = 'Free Transit Replacement & 7-Day Size Exchange';
       prodGstInput.value = '3';
       prodStockInput.checked = true;
       prodPublishedInput.checked = true;
@@ -3539,7 +3877,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       description: prodDescriptionInput.value.trim() || undefined,
       image,
       gallery: gallery.length ? gallery : undefined,
-      material: prodMaterialInput.value.trim() || '316L Surgical Stainless Steel + 18K Gold PVD',
+      material: prodMaterialInput.value.trim() || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
       finish: prodFinishInput.value.trim() || 'Mirror Polished',
       dimensions: prodDimensionsInput.value.trim() || undefined,
       weightGrams: prodWeightInput.value ? Number(prodWeightInput.value) : undefined,
@@ -3656,6 +3994,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <p class="text-[11px] text-gray-500">
               ${c.discountPercent ? `${c.discountPercent}% OFF` : `Flat ${formatINR(c.flatDiscountPaise || 0)} OFF`}
               ${c.minOrderPaise > 0 ? `• Min Order: ${formatINR(c.minOrderPaise)}` : '• No minimum order'}
+              ${Number(c.minPieces || 1) > 1 ? `• Min ${c.minPieces} pcs` : ''}
+              ${c.isCreatorCoupon ? '• Creator Partner' : ''}
             </p>
           </div>
 
@@ -3727,6 +4067,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const couponTypeSelect = document.getElementById('coupon-type') as HTMLSelectElement;
   const couponValInput = document.getElementById('coupon-value') as HTMLInputElement;
   const couponMinInput = document.getElementById('coupon-min-order') as HTMLInputElement;
+  const couponMinPiecesInput = document.getElementById('coupon-min-pieces') as HTMLInputElement;
+  const couponOverrideStackInput = document.getElementById('coupon-override-stack') as HTMLInputElement;
   const couponDescInput = document.getElementById('coupon-desc') as HTMLInputElement;
   const couponActiveInput = document.getElementById('coupon-active') as HTMLInputElement;
 
@@ -3744,12 +4086,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         couponValInput.value = String(Math.round((coupon.flatDiscountPaise || 0) / 100));
       }
       couponMinInput.value = String(Math.round(coupon.minOrderPaise / 100));
+      if (couponMinPiecesInput) couponMinPiecesInput.value = String(Math.max(1, Number(coupon.minPieces || 1)));
+      if (couponOverrideStackInput) couponOverrideStackInput.checked = Boolean(coupon.overrideStackDiscount);
       couponDescInput.value = coupon.description || '';
       couponActiveInput.checked = coupon.isActive;
     } else {
       if (couponModalTitle) couponModalTitle.textContent = 'Create New Coupon';
       couponIdInput.value = '';
       couponForm?.reset();
+      if (couponMinPiecesInput) couponMinPiecesInput.value = '1';
+      if (couponOverrideStackInput) couponOverrideStackInput.checked = false;
       couponActiveInput.checked = true;
     }
     couponModal.classList.remove('hidden');
@@ -3766,6 +4112,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const isPercent = couponTypeSelect.value === 'PERCENT';
     const val = Number(couponValInput.value);
     const minPaise = Math.round(Number(couponMinInput.value || 0) * 100);
+    const minPieces = Math.max(1, Math.round(Number(couponMinPiecesInput?.value || 1)));
+    const overrideStackDiscount = Boolean(couponOverrideStackInput?.checked);
 
     const couponData: AdminCoupon = {
       id,
@@ -3773,6 +4121,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       discountPercent: isPercent ? val : undefined,
       flatDiscountPaise: !isPercent ? Math.round(val * 100) : undefined,
       minOrderPaise: minPaise,
+      minPieces,
+      overrideStackDiscount,
       description: couponDescInput.value.trim(),
       isActive: couponActiveInput.checked
     };
@@ -4363,19 +4713,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   // ==========================================
   // 5. 360° VIDEO CLAIMS LOGIC
   // ==========================================
-  function renderClaims() {
-    // Edge sync from Cloudflare D1
-    fetchClaimsFromCloudflare().then((cfClaims) => {
+  async function syncClaimsFromCloudflare() {
+    try {
+      const cfClaims = await fetchClaimsFromCloudflare();
       if (cfClaims && cfClaims.length > 0) {
         const local = getDamageClaims();
         const existingIds = new Set(local.map((c) => c.id));
         const newFromCf = cfClaims.filter((c) => !existingIds.has(c.id));
         if (newFromCf.length > 0) {
           saveDamageClaims([...newFromCf, ...local]);
+          renderClaims();
         }
       }
-    }).catch(() => {});
+    } catch (err) {
+      console.warn('Claims sync error:', err);
+    }
+  }
 
+  function renderClaims() {
     const claims = getDamageClaims();
     const container = document.getElementById('claims-list-container');
     if (!container) return;
@@ -4527,17 +4882,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   // Refresh Desk
   document.getElementById('admin-refresh-btn')?.addEventListener('click', () => {
     renderOrders();
+    void syncOrdersFromCloudflare();
     renderProducts();
     renderBlogs();
     renderCoupons();
     populateSettingsForm();
     renderClaims();
+    void syncClaimsFromCloudflare();
     renderReviews();
     renderWhatsappLeads();
     renderGrowthManager();
     syncSiteSettingsFromCloudflare().then(() => populateSettingsForm());
     syncProductsFromCloudflare().then(() => renderProducts());
     syncCouponsFromCloudflare().then(() => renderCoupons());
+    syncCreatorsFromCloudflare().catch(() => {});
     syncReviewsFromCloudflare().then(() => renderReviews());
   });
 
@@ -5778,6 +6136,345 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       !data.success
     );
     await renderGrowthManager();
+  });
+
+  // ==========================================
+  // 3B. CREATORS & AFFILIATE LEDGER LOGIC
+  // ==========================================
+  let creatorsState: { defaultMarginPercent: number; creators: any[]; commissions: any[]; summary: any } = {
+    defaultMarginPercent: 50,
+    creators: [],
+    commissions: [],
+    summary: {}
+  };
+
+  function showCreatorsFeedback(message: string, isError = false) {
+    const el = document.getElementById('creators-admin-feedback');
+    if (!el) return;
+    el.textContent = message;
+    el.className = isError
+      ? 'rounded-lg px-4 py-2.5 text-xs font-semibold bg-red-50 text-red-700 border border-red-200'
+      : 'rounded-lg px-4 py-2.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+    el.classList.remove('hidden');
+  }
+
+  async function syncCreatorsFromCloudflare() {
+    const token = getSavedToken();
+    const headers: Record<string, string> = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    const res = await fetch('/api/creators?all=1', { headers, credentials: 'include' });
+    const data = await res.json();
+    if (res.ok && Array.isArray(data?.creators)) {
+      creatorsState = {
+        defaultMarginPercent: Number(data.defaultMarginPercent ?? 50),
+        creators: data.creators || [],
+        commissions: data.commissions || [],
+        summary: data.summary || {}
+      };
+      renderCreatorsPanel();
+    }
+  }
+
+  function renderCreatorsPanel() {
+    const countEl = document.getElementById('tab-creators-count');
+    if (countEl) countEl.textContent = String(creatorsState.creators.length);
+
+    const marginInput = document.getElementById('creator-default-margin-input') as HTMLInputElement | null;
+    if (marginInput) marginInput.value = String(creatorsState.defaultMarginPercent ?? 50);
+
+    const s = creatorsState.summary || {};
+    const setKpi = (id: string, val: number) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = formatINR(val || 0);
+    };
+    setKpi('creators-kpi-sales', s.totalFollowerSalesPaise);
+    setKpi('creators-kpi-profit', s.totalProfitPoolPaise);
+    setKpi('creators-kpi-due', s.balanceDuePaise);
+    setKpi('creators-kpi-pending', s.pendingEarningsPaise);
+
+    const tbody = document.getElementById('creators-table-body');
+    if (tbody) {
+      if (creatorsState.creators.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">No creator partners yet. Click "+ Add Creator Partner" to create one.</td></tr>';
+      } else {
+        tbody.innerHTML = creatorsState.creators
+          .map((c: any) => {
+            const st = c.stats || {};
+            const due = Number(st.balanceDuePaise || 0);
+            const shareUrl = `${window.location.origin}/creator?code=${encodeURIComponent(c.couponCode)}`;
+            return `
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3">
+                  <p class="font-bold text-gray-900">${escapeAdminHtml(c.name)} ${c.isActive ? '' : '<span class="ml-1 text-[10px] text-gray-400">(Paused)</span>'}</p>
+                  <p class="text-[11px] text-gray-500">${escapeAdminHtml(c.handle || c.phone || 'No handle')}${c.upiId ? ` · UPI: ${escapeAdminHtml(c.upiId)}` : ''}</p>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="font-mono font-bold text-[#8d3f3d] bg-[#f4efe7] px-2 py-0.5 rounded">${escapeAdminHtml(c.couponCode)}</span>
+                  <p class="text-[11px] text-gray-600 mt-1">${Number(c.discountPercent || 10)}% OFF · Min ${Number(c.minPieces || 2)} pcs · ${Number(c.commissionPercent || 20)}% profit share</p>
+                </td>
+                <td class="px-4 py-3 text-right">
+                  <span class="font-bold text-gray-900">${Number(st.totalOrders || 0)}</span>
+                  <span class="block text-[10px] text-gray-500">${Number(st.totalPieces || 0)} pcs</span>
+                </td>
+                <td class="px-4 py-3 text-right">
+                  <span class="font-bold text-emerald-700">${formatINR(st.confirmedEarningsPaise || 0)}</span>
+                  ${Number(st.pendingEarningsPaise || 0) > 0 ? `<span class="block text-[10px] text-amber-700">+${formatINR(st.pendingEarningsPaise)} pending</span>` : ''}
+                </td>
+                <td class="px-4 py-3 text-right">
+                  <span class="font-bold ${due > 0 ? 'text-[#8d3f3d]' : 'text-gray-500'}">${formatINR(due)}</span>
+                  <span class="block text-[10px] text-gray-500">Paid: ${formatINR(st.paidOutPaise || 0)}</span>
+                </td>
+                <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                  <button type="button" class="copy-creator-portal-btn px-2 py-1 text-[11px] font-semibold bg-gray-100 hover:bg-gray-200 rounded cursor-pointer" data-portal-url="${escapeAdminHtml(shareUrl)}">Copy Portal</button>
+                  <button type="button" class="edit-creator-btn px-2 py-1 text-[11px] font-semibold bg-gray-100 hover:bg-gray-200 rounded cursor-pointer" data-creator-id="${escapeAdminHtml(c.id)}">Edit / PIN</button>
+                  ${due > 0 ? `<button type="button" class="settle-creator-btn px-2 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded cursor-pointer" data-creator-id="${escapeAdminHtml(c.id)}">Mark Paid</button>` : ''}
+                  <button type="button" class="delete-creator-btn px-2 py-1 text-[11px] font-bold text-red-600 hover:bg-red-50 rounded cursor-pointer" data-creator-id="${escapeAdminHtml(c.id)}">Delete</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    const commBody = document.getElementById('creator-commissions-table-body');
+    if (commBody) {
+      if (creatorsState.commissions.length === 0) {
+        commBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-gray-500">No creator commissions recorded yet.</td></tr>';
+      } else {
+        commBody.innerHTML = creatorsState.commissions
+          .map((row: any) => {
+            const pStatus = String(row.payoutStatus || 'PENDING').toUpperCase();
+            const isPaid = pStatus === 'PAID';
+            const badgeCls =
+              row.earningState === 'CANCELLED'
+                ? 'bg-red-50 text-red-700'
+                : isPaid
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : row.earningState === 'CONFIRMED'
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'bg-amber-50 text-amber-800';
+            return `
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-mono font-bold text-gray-900">
+                  ${escapeAdminHtml(row.orderNumber)}
+                  <span class="block text-[10px] font-sans font-normal text-gray-500">${Number(row.itemCount || 0)} pcs · ${String(row.orderCreatedAt || '').slice(0, 10)}</span>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="font-mono font-bold text-[#8d3f3d]">${escapeAdminHtml(row.creatorCode)}</span>
+                  <span class="block text-[11px] text-gray-500">${escapeAdminHtml(row.customerCity || 'India')}</span>
+                </td>
+                <td class="px-4 py-3 text-right font-semibold">${formatINR(row.netOrderPaise)}</td>
+                <td class="px-4 py-3 text-right text-gray-700">
+                  ${formatINR(row.estimatedProfitPaise)}
+                  <span class="block text-[10px] text-gray-500">Cost ${formatINR(row.estimatedCostPaise)} ${row.isEstimated ? '(Approx.)' : '(Exact)'}</span>
+                </td>
+                <td class="px-4 py-3 text-right font-bold text-emerald-700">${formatINR(row.commissionPaise)}</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${badgeCls}">${escapeAdminHtml(row.orderPaymentStatus)} / ${escapeAdminHtml(row.orderFulfillmentStatus)}</span>
+                  <span class="block text-[10px] text-gray-500 mt-0.5">Payout: ${escapeAdminHtml(pStatus)}${row.payoutReference ? ` (${escapeAdminHtml(row.payoutReference)})` : ''}</span>
+                </td>
+                <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                  ${!isPaid && row.earningState !== 'CANCELLED' ? `<button type="button" class="mark-comm-paid-btn px-2.5 py-1 text-[11px] font-bold bg-emerald-600 text-white rounded hover:bg-emerald-700 cursor-pointer" data-comm-id="${escapeAdminHtml(row.id)}">Mark Paid</button>` : ''}
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    document.querySelectorAll('.copy-creator-portal-btn').forEach((b) => {
+      b.addEventListener('click', async (e) => {
+        const url = (e.currentTarget as HTMLElement).dataset.portalUrl || '';
+        try {
+          await navigator.clipboard.writeText(url);
+          showCreatorsFeedback(`Copied creator login URL: ${url}`);
+        } catch {}
+      });
+    });
+
+    document.querySelectorAll('.edit-creator-btn').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        const id = (e.currentTarget as HTMLElement).dataset.creatorId || '';
+        const found = creatorsState.creators.find((c: any) => c.id === id);
+        if (found) openCreatorModal(found);
+      });
+    });
+
+    document.querySelectorAll('.settle-creator-btn').forEach((b) => {
+      b.addEventListener('click', async (e) => {
+        const creatorId = (e.currentTarget as HTMLElement).dataset.creatorId || '';
+        const refInput = document.getElementById('creator-payout-ref-global') as HTMLInputElement | null;
+        const payoutReference = refInput?.value.trim() || `UPI-${Date.now().toString().slice(-6)}`;
+        const token = getSavedToken();
+        const res = await fetch('/api/creators', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          body: JSON.stringify({ action: 'mark_creator_paid', creatorId, payoutReference })
+        });
+        if (res.ok) {
+          showCreatorsFeedback(`Marked confirmed payouts as Paid (Ref: ${payoutReference}).`);
+          await syncCreatorsFromCloudflare();
+        }
+      });
+    });
+
+    document.querySelectorAll('.delete-creator-btn').forEach((b) => {
+      b.addEventListener('click', async (e) => {
+        const id = (e.currentTarget as HTMLElement).dataset.creatorId || '';
+        const token = getSavedToken();
+        const res = await fetch(`/api/creators?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include'
+        });
+        if (res.ok) {
+          showCreatorsFeedback('Creator and linked coupon removed.');
+          await syncCreatorsFromCloudflare();
+          await syncCouponsFromCloudflare();
+          renderCoupons();
+        }
+      });
+    });
+
+    document.querySelectorAll('.mark-comm-paid-btn').forEach((b) => {
+      b.addEventListener('click', async (e) => {
+        const id = (e.currentTarget as HTMLElement).dataset.commId || '';
+        const refInput = document.getElementById('creator-payout-ref-global') as HTMLInputElement | null;
+        const payoutReference = refInput?.value.trim() || `UPI-${Date.now().toString().slice(-6)}`;
+        const token = getSavedToken();
+        const res = await fetch('/api/creators', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          body: JSON.stringify({ id, payoutStatus: 'PAID', payoutReference })
+        });
+        if (res.ok) {
+          showCreatorsFeedback(`Commission settled (Ref: ${payoutReference}).`);
+          await syncCreatorsFromCloudflare();
+        }
+      });
+    });
+  }
+
+  const creatorModal = document.getElementById('creator-modal');
+  const creatorForm = document.getElementById('creator-form') as HTMLFormElement | null;
+  function openCreatorModal(creator?: any) {
+    const errEl = document.getElementById('creator-form-error');
+    errEl?.classList.add('hidden');
+    const setVal = (id: string, val: string) => {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el) el.value = val;
+    };
+    const titleEl = document.getElementById('creator-modal-title');
+    const pinHint = document.getElementById('creator-pin-hint');
+    const activeEl = document.getElementById('creator-active-input') as HTMLInputElement | null;
+
+    if (creator) {
+      if (titleEl) titleEl.textContent = `Edit Creator: ${creator.name}`;
+      if (pinHint) pinHint.textContent = '(leave blank to keep existing PIN)';
+      setVal('creator-id-input', creator.id);
+      setVal('creator-name-input', creator.name || '');
+      setVal('creator-handle-input', creator.handle || '');
+      setVal('creator-coupon-input', creator.couponCode || '');
+      setVal('creator-pin-input', '');
+      setVal('creator-discount-input', String(creator.discountPercent ?? 10));
+      setVal('creator-minpieces-input', String(creator.minPieces ?? 2));
+      setVal('creator-comm-input', String(creator.commissionPercent ?? 20));
+      setVal('creator-phone-input', creator.phone || '');
+      setVal('creator-upi-input', creator.upiId || '');
+      setVal('creator-notes-input', creator.notes || '');
+      if (activeEl) activeEl.checked = Boolean(creator.isActive);
+    } else {
+      if (titleEl) titleEl.textContent = 'Add Creator Partner';
+      if (pinHint) pinHint.textContent = '(min 4 chars required)';
+      creatorForm?.reset();
+      setVal('creator-id-input', '');
+      setVal('creator-discount-input', '10');
+      setVal('creator-minpieces-input', '2');
+      setVal('creator-comm-input', '20');
+      setVal('creator-pin-input', String(Math.floor(1000 + Math.random() * 9000)));
+      if (activeEl) activeEl.checked = true;
+    }
+    creatorModal?.classList.remove('hidden');
+  }
+
+  document.getElementById('open-creator-modal-btn')?.addEventListener('click', () => openCreatorModal());
+  document.getElementById('close-creator-modal')?.addEventListener('click', () => creatorModal?.classList.add('hidden'));
+  document.getElementById('cancel-creator-modal')?.addEventListener('click', () => creatorModal?.classList.add('hidden'));
+  document.getElementById('refresh-creators-btn')?.addEventListener('click', () => syncCreatorsFromCloudflare());
+  document.getElementById('tab-btn-creators')?.addEventListener('click', () => syncCreatorsFromCloudflare());
+
+  document.getElementById('gen-creator-pin-btn')?.addEventListener('click', () => {
+    const pinEl = document.getElementById('creator-pin-input') as HTMLInputElement | null;
+    if (pinEl) pinEl.value = String(Math.floor(1000 + Math.random() * 9000));
+  });
+
+  document.getElementById('save-creator-margin-btn')?.addEventListener('click', async () => {
+    const marginEl = document.getElementById('creator-default-margin-input') as HTMLInputElement | null;
+    const defaultMarginPercent = Number(marginEl?.value || 50);
+    const token = getSavedToken();
+    const res = await fetch('/api/creators', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      body: JSON.stringify({ action: 'update_settings', defaultMarginPercent })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      showCreatorsFeedback(`Saved default estimated margin as ${data.defaultMarginPercent}% for orders without product cost.`);
+      await syncCreatorsFromCloudflare();
+    } else {
+      showCreatorsFeedback(data?.error || 'Could not update default margin.', true);
+    }
+  });
+
+  creatorForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('creator-form-error');
+    errEl?.classList.add('hidden');
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value?.trim() || '';
+    const activeEl = document.getElementById('creator-active-input') as HTMLInputElement | null;
+
+    const payload = {
+      id: val('creator-id-input') || undefined,
+      name: val('creator-name-input'),
+      handle: val('creator-handle-input'),
+      couponCode: val('creator-coupon-input').toUpperCase(),
+      pin: val('creator-pin-input') || undefined,
+      discountPercent: Number(val('creator-discount-input') || 10),
+      minPieces: Number(val('creator-minpieces-input') || 2),
+      commissionPercent: Number(val('creator-comm-input') || 20),
+      phone: val('creator-phone-input'),
+      upiId: val('creator-upi-input'),
+      notes: val('creator-notes-input'),
+      isActive: activeEl ? activeEl.checked : true
+    };
+
+    const token = getSavedToken();
+    const res = await fetch('/api/creators', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.success) {
+      if (errEl) {
+        errEl.textContent = data?.error || 'Failed to save creator.';
+        errEl.classList.remove('hidden');
+      }
+      return;
+    }
+
+    creatorModal?.classList.add('hidden');
+    showCreatorsFeedback(`Saved creator ${data.creator.name} (${data.creator.couponCode}) and synced follower coupon.`);
+    await syncCreatorsFromCloudflare();
+    await syncCouponsFromCloudflare();
+    renderCoupons();
   });
 
   // Check auth and mount
