@@ -935,25 +935,78 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       </div>
     </div>
 
-    <!-- Sticky Mobile Filter & Sort Toolbar -->
+    <!-- Sticky Filter, Facets & Sort Toolbar -->
     <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
-      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:px-10">
-        <p id="collection-count-badge" class="text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#555555]">
-          {products.length > 0 ? `Showing ${products.length} pieces` : 'Live collection'}
-        </p>
-        <label for="collection-sort" class="flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
-          <span>Sort</span>
+      <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="collection-count-badge" class="text-[12px] font-medium uppercase tracking-[0.1em] text-[#4a4a4a]">
+            {products.length > 0 ? `Showing ${products.length} pieces` : 'Live collection'}
+          </p>
+          <label for="collection-sort" class="flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#4a4a4a]">
+            <span>Sort</span>
+            <select
+              id="collection-sort"
+              aria-label="Sort products"
+              class="h-11 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
+            >
+              <option value="curated">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="scrollbar-none flex items-center gap-2 overflow-x-auto pb-0.5" role="group" aria-label="Filter collection">
+          <label for="facet-price" class="sr-only">Filter by price</label>
           <select
-            id="collection-sort"
-            aria-label="Sort products"
-            class="min-h-[34px] cursor-pointer border border-[#d8d8d8] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#121212] focus:border-[#121212] focus:outline-none"
+            id="facet-price"
+            aria-label="Filter by price"
+            class="h-11 shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
           >
-            <option value="curated">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A–Z</option>
+            <option value="all">Price: All</option>
+            <option value="99">₹99 Picks</option>
+            <option value="under-200">Under ₹200</option>
+            <option value="200-plus">₹200+</option>
           </select>
-        </label>
+
+          <label for="facet-finish" class="sr-only">Filter by finish</label>
+          <select
+            id="facet-finish"
+            aria-label="Filter by finish"
+            class="h-11 shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
+          >
+            <option value="all">Finish: All</option>
+            <option value="gold">18K Gold</option>
+            <option value="silver">Silver / Oxidized</option>
+          </select>
+
+          <button
+            type="button"
+            id="facet-adjustable-btn"
+            aria-pressed="false"
+            class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+          >
+            Adjustable Fit
+          </button>
+
+          <button
+            type="button"
+            id="facet-style-korean-btn"
+            aria-pressed="false"
+            class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+          >
+            Korean / Minimal
+          </button>
+
+          <button
+            type="button"
+            id="facet-reset-btn"
+            class="hidden min-h-[44px] shrink-0 cursor-pointer px-3 text-[12px] font-semibold text-[#4a090c] underline underline-offset-4"
+          >
+            Reset
+          </button>
+        </div>
       </div>
     </div>
 
@@ -965,11 +1018,32 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         data-static-signature={staticSignature}
         class="grid grid-cols-2 gap-x-2.5 gap-y-8 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10"
       >
-        {products.map((product) => (
-          <div class="shop-item" data-price={product.pricePaise} data-name={product.name}>
-            <ProductCard product={product} />
-          </div>
-        ))}
+        {products.map((product) => {
+          const hay = `${product.name} ${product.slug} ${product.finish || ''} ${product.dimensions || ''} ${product.headline || ''}`.toLowerCase();
+          const finishGroup = /\b(silver|oxidized|oxidised)\b/.test(hay) && !/\bgold\b/.test(product.finish || '') ? 'silver' : 'gold';
+          const isAdj = /\b(adjustable|flexible|free size|open cuff|open)\b/.test(hay);
+          const isKorean = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(hay);
+          return (
+            <div
+              class="shop-item"
+              data-price={product.pricePaise}
+              data-name={product.name}
+              data-finish-group={finishGroup}
+              data-adjustable={isAdj ? 'true' : 'false'}
+              data-korean={isKorean ? 'true' : 'false'}
+            >
+              <ProductCard product={product} />
+            </div>
+          );
+        })}
+      </div>
+
+      <div id="collection-empty-filters" class="hidden rounded-xl bg-[#faf7f4] py-12 text-center mt-6">
+        <p class="font-display text-2xl text-[#121212]">No pieces match these filters.</p>
+        <p class="mt-1.5 text-[13px] text-[#555555]">Clear a filter to see all pieces in this collection.</p>
+        <button type="button" id="collection-empty-reset-btn" class="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-lg bg-[#121212] px-6 text-[13px] font-semibold text-white">
+          Reset Filters
+        </button>
       </div>
 
       <!-- High-AOV Stacking Nudge below grid -->
@@ -1185,17 +1259,95 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
   <script>
     import { getSiteSettings } from '../../stores/adminStore';
     import { getAllCatalogProducts, syncCatalogFromCloudflare } from '../../stores/catalogStore';
+    import { renderProductCard, bindProductCards } from '../../scripts/catalog-cards';
+    import type { Product } from '../../types/ecommerce';
 
     const grid = document.getElementById('collection-products-grid') as HTMLElement | null;
+    const countBadge = document.getElementById('collection-count-badge');
+    const emptyFiltersEl = document.getElementById('collection-empty-filters');
+    const sortSelect = document.getElementById('collection-sort') as HTMLSelectElement | null;
+    const priceSelect = document.getElementById('facet-price') as HTMLSelectElement | null;
+    const finishSelect = document.getElementById('facet-finish') as HTMLSelectElement | null;
+    const adjBtn = document.getElementById('facet-adjustable-btn');
+    const koreanBtn = document.getElementById('facet-style-korean-btn');
+    const resetBtn = document.getElementById('facet-reset-btn');
+    const emptyResetBtn = document.getElementById('collection-empty-reset-btn');
     const staticSignature = grid?.dataset.staticSignature || '';
     let lastSignature = '';
+    let catalogSynced = false;
 
     const buildSignature = (items: { id: string; pricePaise: number }[]) =>
       items.map((p) => `${p.id}:${p.pricePaise}`).join('|');
 
+    function getFacetAttrs(product: Product) {
+      const hay = `${product.name || ''} ${product.slug || ''} ${product.finish || ''} ${product.dimensions || ''} ${product.headline || ''}`.toLowerCase();
+      const finishGroup = /\b(silver|oxidized|oxidised)\b/.test(hay) && !/\bgold\b/.test(product.finish || '') ? 'silver' : 'gold';
+      const isAdj = /\b(adjustable|flexible|free size|open cuff|open)\b/.test(hay);
+      const isKorean = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(hay);
+      return { finishGroup, isAdj, isKorean };
+    }
+
+    function applyFacetsAndSort() {
+      if (!grid) return;
+      const items = Array.from(grid.querySelectorAll<HTMLElement>('.shop-item'));
+      const priceVal = priceSelect?.value || 'all';
+      const finishVal = finishSelect?.value || 'all';
+      const wantAdj = adjBtn?.getAttribute('aria-pressed') === 'true';
+      const wantKorean = koreanBtn?.getAttribute('aria-pressed') === 'true';
+      const sortMode = sortSelect?.value || 'curated';
+
+      const hasActiveFilter = priceVal !== 'all' || finishVal !== 'all' || wantAdj || wantKorean;
+      resetBtn?.classList.toggle('hidden', !hasActiveFilter);
+
+      let visibleCount = 0;
+      items.forEach((el) => {
+        const price = Number(el.dataset.price || 0);
+        const finish = el.dataset.finishGroup || 'gold';
+        const isAdj = el.dataset.adjustable === 'true';
+        const isKorean = el.dataset.korean === 'true';
+
+        let show = true;
+        if (priceVal === '99' && price > 9900) show = false;
+        if (priceVal === 'under-200' && price >= 20000) show = false;
+        if (priceVal === '200-plus' && price < 20000) show = false;
+        if (finishVal !== 'all' && finish !== finishVal) show = false;
+        if (wantAdj && !isAdj) show = false;
+        if (wantKorean && !isKorean) show = false;
+
+        el.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      if (sortMode !== 'curated') {
+        const priceOf = (el: HTMLElement) => Number(el.dataset.price || 0);
+        const nameOf = (el: HTMLElement) => (el.dataset.name || '').toLowerCase();
+        items.sort((a, b) => {
+          if (sortMode === 'price-asc') return priceOf(a) - priceOf(b);
+          if (sortMode === 'price-desc') return priceOf(b) - priceOf(a);
+          if (sortMode === 'name') return nameOf(a).localeCompare(nameOf(b));
+          return 0;
+        });
+        items.forEach((item) => grid.appendChild(item));
+      }
+
+      if (countBadge) {
+        countBadge.textContent = hasActiveFilter
+          ? `Showing ${visibleCount} of ${items.length} ${items.length === 1 ? 'piece' : 'pieces'}`
+          : `Showing ${items.length} ${items.length === 1 ? 'piece' : 'pieces'}`;
+      }
+      emptyFiltersEl?.classList.toggle('hidden', !(hasActiveFilter && visibleCount === 0 && items.length > 0));
+    }
+
     function renderCollectionProducts() {
       const slug = window.location.pathname.split('/').filter(Boolean).pop();
       if (!slug || !grid) return;
+
+      // Preserve Cloudflare Worker SSR live grid until D1 catalog finishes syncing client-side.
+      if (grid.dataset.ssrHydrated === 'true' && !catalogSynced) {
+        bindProductCards(grid);
+        applyFacetsAndSort();
+        return;
+      }
 
       const all = getAllCatalogProducts();
       let matched: typeof all = [];
@@ -1204,19 +1356,23 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       } else if (slug === 'anti-tarnish-jewellery-under-250') {
         matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'bestsellers') {
-        matched = all.filter((p) => p.isBestseller);
+        matched = all
+          .filter((p) => p.inStock !== false)
+          .sort((a, b) => (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0) || a.pricePaise - b.pricePaise);
       } else if (slug === 'new-arrivals') {
-        matched = all.filter((p) => p.isNewArrival);
+        matched = all
+          .filter((p) => p.inStock !== false)
+          .sort((a, b) => (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0) || a.pricePaise - b.pricePaise);
       } else if (slug === 'gifts-for-girlfriend-under-500') {
-        matched = all.filter((p) => p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
+        matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'rings-under-100') {
         const budgetRings = all
-          .filter((p) => p.category === 'rings' && p.pricePaise <= 29900)
+          .filter((p) => p.inStock !== false && p.category === 'rings' && p.pricePaise <= 10000)
           .sort((a, b) => a.pricePaise - b.pricePaise);
         matched = budgetRings.length
           ? budgetRings
-          : all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
-      } else if (slug === 'anti-tarnish-minimal-rings') {
+          : all.filter((p) => p.inStock !== false && p.category === 'rings' && p.pricePaise <= 14900).sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'rings' || slug === 'anti-tarnish-minimal-rings') {
         matched = all.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'bangles') {
         const banglePattern = /\b(bangle|cuff|kada|hinged)\b/i;
@@ -1253,7 +1409,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       } else if (slug === 'silver-rings-for-girls') {
         const silverPattern = /\b(silver|oxidized|oxidised|white pearl)\b/i;
         matched = all
-          .filter((p) => p.inStock !== false && silverPattern.test(`${p.name} ${p.slug} ${p.finish || ''} ${p.color || ''}`))
+          .filter((p) => p.inStock !== false && p.category === 'rings' && silverPattern.test(`${p.name} ${p.slug} ${p.finish || ''} ${p.color || ''}`))
           .sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'korean-jewellery') {
         const koreanPattern = /\b(korean|dainty|floral|flower|plumeria|heart|enamel|butterfly|olive|swan|crystal|star|tassel|open|adjustable)\b/i;
@@ -1264,15 +1420,17 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         matched = all.filter((p) => p.category === slug);
       }
 
-      const countBadge = document.getElementById('collection-count-badge');
-      if (countBadge) countBadge.textContent = `Showing ${matched.length} pieces`;
-
       const signature = buildSignature(matched);
-      if (signature === lastSignature) return;
+      if (signature === lastSignature) {
+        applyFacetsAndSort();
+        return;
+      }
       lastSignature = signature;
 
-      // Keep the server-rendered editorial cards when the catalogue is unchanged.
-      if (signature === staticSignature) return;
+      if (!grid.dataset.ssrHydrated && signature === staticSignature) {
+        applyFacetsAndSort();
+        return;
+      }
 
       if (matched.length === 0) {
         grid.innerHTML = `
@@ -1281,71 +1439,19 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             <p class="mt-2 text-[13px] text-[#555555]">Explore the full waterproof collection in our main shop.</p>
             <a href="/shop" class="mt-5 inline-flex h-11 items-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white">Shop All Pieces</a>
           </div>`;
+        if (countBadge) countBadge.textContent = 'Showing 0 pieces';
         return;
       }
 
       grid.innerHTML = matched
         .map((product) => {
-          const discountPercent = product.compareAtPricePaise
-            ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
-            : 0;
-          const primaryImage =
-            product.images?.[0]?.url ||
-            'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=450&q=80';
-          const priceRupees = Math.round(product.pricePaise / 100);
-          const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
-          const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
-          const isOxidized = /\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish || ''}`);
-          const goldLabel = /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`) ? '18K Gold PVD' : '18K Gold Plated';
-          const finishLabel = isOxidized ? 'Oxidized Silver, Stainless Steel' : isSilver ? 'Waterproof Silver, Stainless Steel' : `${goldLabel}, Stainless Steel`;
-          const badgeText = product.isBestseller
-            ? 'Best Seller'
-            : product.isNewArrival
-              ? 'New In'
-              : discountPercent >= 10
-                ? `${discountPercent}% Off`
-                : '';
-
-          return `
-            <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}">
-              <div class="product-card group relative flex h-full flex-col">
-                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f6f6f6]">
-                  ${badgeText ? `<span class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.06)]">${badgeText}</span>` : ''}
-                  <a href="/products/${product.slug}" class="block h-full w-full" aria-label="${product.name}">
-                    <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
-                  </a>
-                  <button
-                    type="button"
-                    data-add-to-bag="${product.id}"
-                    data-name="${product.name}"
-                    data-slug="${product.slug}"
-                    data-price="${product.pricePaise}"
-                    data-image="${primaryImage}"
-                    aria-label="Quick add ${product.name} to bag"
-                    class="custom-add-to-bag absolute bottom-2.5 left-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
-                  >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-                    </svg>
-                  </button>
-                </div>
-                <div class="flex flex-1 flex-col pt-3">
-                  <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
-                    <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
-                  </h3>
-                  <p class="mt-0.5 truncate text-[12px] text-[#666666]">${finishLabel}</p>
-                  <div class="mt-1 flex items-baseline gap-1.5">
-                    <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                    ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
-                  </div>
-                  <div class="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
-                    <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}"></span>
-                  </div>
-                </div>
-              </div>
-            </div>`;
+          const { finishGroup, isAdj, isKorean } = getFacetAttrs(product);
+          return `<div class="shop-item" data-price="${product.pricePaise}" data-name="${String(product.name).replace(/"/g, '&quot;')}" data-finish-group="${finishGroup}" data-adjustable="${isAdj}" data-korean="${isKorean}">${renderProductCard(product)}</div>`;
         })
         .join('');
+
+      bindProductCards(grid);
+      applyFacetsAndSort();
     }
 
     // Delegated Add-to-Bag works once per grid for both SSR-hydrated cards and dynamic client renders
@@ -1410,30 +1516,43 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       console.warn('Collection rehydration error:', e);
     }
 
+    const resetAllFacets = () => {
+      if (priceSelect) priceSelect.value = 'all';
+      if (finishSelect) finishSelect.value = 'all';
+      adjBtn?.setAttribute('aria-pressed', 'false');
+      koreanBtn?.setAttribute('aria-pressed', 'false');
+      applyFacetsAndSort();
+    };
+
     renderCollectionProducts();
-    syncCatalogFromCloudflare().then(() => renderCollectionProducts());
-    window.addEventListener('satvastones:products_updated', renderCollectionProducts);
+    syncCatalogFromCloudflare().then(() => {
+      catalogSynced = true;
+      renderCollectionProducts();
+    });
+    window.addEventListener('satvastones:products_updated', () => {
+      catalogSynced = true;
+      renderCollectionProducts();
+    });
     document.addEventListener('astro:page-load', () => {
       renderCollectionProducts();
-      syncCatalogFromCloudflare().then(() => renderCollectionProducts());
-    });
-
-    // Sorting
-    const sortSelect = document.getElementById('collection-sort') as HTMLSelectElement | null;
-    sortSelect?.addEventListener('change', () => {
-      if (!grid) return;
-      const items = Array.from(grid.querySelectorAll<HTMLElement>('.shop-item'));
-      const mode = sortSelect.value;
-      const priceOf = (el: HTMLElement) => Number(el.dataset.price || 0);
-      const nameOf = (el: HTMLElement) => (el.dataset.name || '').toLowerCase();
-
-      items.sort((a, b) => {
-        if (mode === 'price-asc') return priceOf(a) - priceOf(b);
-        if (mode === 'price-desc') return priceOf(b) - priceOf(a);
-        if (mode === 'name') return nameOf(a).localeCompare(nameOf(b));
-        return 0;
+      syncCatalogFromCloudflare().then(() => {
+        catalogSynced = true;
+        renderCollectionProducts();
       });
-      items.forEach((item) => grid.appendChild(item));
     });
+
+    sortSelect?.addEventListener('change', applyFacetsAndSort);
+    priceSelect?.addEventListener('change', applyFacetsAndSort);
+    finishSelect?.addEventListener('change', applyFacetsAndSort);
+    adjBtn?.addEventListener('click', () => {
+      adjBtn.setAttribute('aria-pressed', adjBtn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      applyFacetsAndSort();
+    });
+    koreanBtn?.addEventListener('click', () => {
+      koreanBtn.setAttribute('aria-pressed', koreanBtn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      applyFacetsAndSort();
+    });
+    resetBtn?.addEventListener('click', resetAllFacets);
+    emptyResetBtn?.addEventListener('click', resetAllFacets);
   </script>
 </BaseLayout>

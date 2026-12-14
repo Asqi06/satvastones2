@@ -16,6 +16,7 @@ import * as whatsappLeadsHandler from '../functions/api/whatsapp-leads';
 import * as funnelEventsHandler from '../functions/api/funnel-events';
 import * as growthAgentHandler from '../functions/api/growth-agent';
 import * as whatsappWebhookHandler from '../functions/api/whatsapp-webhook';
+import * as contactHandler from '../functions/api/contact';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
 import { buildMysteryJarVideoSchema, renderMysteryJarVideoHtml } from './data/socialVideo';
@@ -84,7 +85,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v33';
+const EDGE_CACHE_VERSION = 'v38';
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
@@ -254,7 +255,8 @@ async function withEdgeCache(
         const hitHeaders = new Headers(cached.headers);
         hitHeaders.set('X-Satva-Cache', 'HIT');
         if (cacheControl === HTML_CACHE_CONTROL) {
-          hitHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate');
+          hitHeaders.set('Cache-Control', 'no-cache, must-revalidate');
+          hitHeaders.set('CDN-Cache-Control', 'no-store');
           hitHeaders.set('Cloudflare-CDN-Cache-Control', 'no-store');
         }
         return new Response(cached.body, {
@@ -303,7 +305,8 @@ async function withEdgeCache(
   }
 
   if (cacheControl === HTML_CACHE_CONTROL) {
-    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    headers.set('Cache-Control', 'no-cache, must-revalidate');
+    headers.set('CDN-Cache-Control', 'no-store');
     headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
   }
 
@@ -684,6 +687,10 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
     if (request.method === 'POST') return whatsappWebhookHandler.onRequestPost(context as any);
   }
 
+  if (url.pathname === '/api/contact') {
+    return contactHandler.onRequest(context as any);
+  }
+
   return null;
 }
 
@@ -764,7 +771,7 @@ function isSilverOnlyProduct(p: FeedProduct): boolean {
   return haystack.includes('silver') && !haystack.includes('gold');
 }
 
-function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = false): string {
+function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd = false): string {
   const priceRupees = Math.round(p.pricePaise / 100);
   const compareRupees = p.compareAtPricePaise ? Math.round(p.compareAtPricePaise / 100) : null;
   const discountPercent =
@@ -773,7 +780,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
       : 0;
   const badgeLabel = discountPercent > 0 ? `Save ${discountPercent}%` : badgeText || (p.pricePaise <= 9900 ? '₹99 Pick' : '');
   const singleBadgeHtml = badgeLabel
-    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-[#121212] shadow-2xs">${escapeHtml(badgeLabel)}</span>`
+    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">${escapeHtml(badgeLabel)}</span>`
     : '';
   const cardMaterial = resolveProductMaterialSpec({
     name: p.name,
@@ -781,6 +788,8 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
     material: p.material,
     finish: p.finish
   });
+  const finishHaystack = `${p.name || ''} ${p.finish || ''} ${p.material || ''}`.toLowerCase();
+  const isRoseGold = finishHaystack.includes('rose gold') || finishHaystack.includes('rose-gold');
   const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(
     `${p.name || ''} ${p.dimensions || ''}`
   );
@@ -790,30 +799,29 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
       ? String(p.dimensions).split(';')[0].trim()
       : 'Zero Green Skin · Nickel-Free';
   const shortMaterial = `${cardMaterial.badgeLabel} · ${fitCue}`;
-  const swatchColor = cardMaterial.isSilverOnly ? '#cfd3d8' : '#e2cc8c';
+  const swatchColor = cardMaterial.isSilverOnly ? '#cfd3d8' : isRoseGold ? '#d9a594' : '#e2cc8c';
+  const finishGroup = cardMaterial.isSilverOnly ? 'silver' : 'gold';
+  const facetHaystack = `${p.name || ''} ${p.slug || ''} ${p.finish || ''} ${p.dimensions || ''} ${p.headline || ''}`.toLowerCase();
+  const isKoreanFacet = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(facetHaystack);
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
-  const quickAddHtml = includeQuickAdd
-    ? `<button type="button" data-add-to-bag="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}" data-slug="${escapeHtml(p.slug)}" data-price="${p.pricePaise}" data-image="${img360}" aria-label="Add ${escapeHtml(p.name)} to bag" class="custom-add-to-bag absolute bottom-2 left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-[#121212] hover:text-white active:scale-95"><svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg></button>`
-    : '';
   return `
-    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="">
+    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}">
       <div class="product-card group relative flex flex-col" data-product-card>
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
             ${singleBadgeHtml}
             <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </a>
-          ${quickAddHtml}
         </div>
         <div class="flex flex-1 flex-col gap-1 pt-2.5">
-          <h3 class="truncate text-[13px] font-semibold leading-snug text-[#121212]">
+          <h3 class="line-clamp-2 min-h-[2.65em] text-[13.5px] font-semibold leading-snug text-[#121212]">
             <a href="/products/${encodeURIComponent(p.slug)}" class="hover:underline hover:underline-offset-2">${escapeHtml(p.name)}</a>
           </h3>
           <p class="truncate text-[12px] leading-snug text-[#4a4a4a]">${escapeHtml(shortMaterial)}</p>
           <div class="mt-0.5 flex items-baseline gap-2">
-            <span class="text-[13px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
-            ${compareRupees && compareRupees > priceRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
+            <span class="text-[14px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
+            ${compareRupees && compareRupees > priceRupees ? `<span class="text-[12px] text-[#6b6b6b] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
           </div>
           <div class="mt-1 flex items-center justify-between gap-2">
             <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true">
@@ -824,7 +832,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
               data-quick-view-slug="${escapeHtml(p.slug)}"
               data-quick-view-id="${escapeHtml(p.id)}"
               aria-label="Quick view ${escapeHtml(p.name)}"
-              class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+              class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[12px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
             >
               Quick view
             </button>
@@ -836,7 +844,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', includeQuickAdd = 
             data-slug="${escapeHtml(p.slug)}"
             data-price="${p.pricePaise}"
             data-image="${img360}"
-            class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+            class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
           >
             + Add to Bag
           </button>
@@ -1568,21 +1576,62 @@ export default {
             () => `<meta property="twitter:image:alt" content="${title}">`
           );
 
-          // Product title & specs in the rendered DOM
+          // Product title, live price, matching discount math & shipping note in DOM
           html = html.replace(/Aura Herringbone Snake Chain/g, () => name);
           html = html.replace(/SAT-NK-001/g, () => sku);
-          html = html.replace(/₹1,699/g, () => `₹${priceRupees.toLocaleString('en-IN')}`);
-          if (compareRupees) {
-            html = html.replace(/₹2,499/g, () => `₹${compareRupees.toLocaleString('en-IN')}`);
+          html = html.replace(
+            /(<span[^>]*data-pdp-price[^>]*>)[\s\S]*?(<\/span>)/,
+            (_m, o: string, c: string) => `${o}₹${priceRupees.toLocaleString('en-IN')}${c}`
+          );
+          if (compareRupees && compareRupees > priceRupees) {
+            html = html.replace(
+              /(<span[^>]*data-pdp-compare[^>]*>)[\s\S]*?(<\/span>)/,
+              (_m, o: string, c: string) => `${o}₹${compareRupees.toLocaleString('en-IN')}${c}`
+            );
           } else {
-            html = html.replace(/<span class="text-xs sm:text-sm text-gray-400 line-through">₹2,499<\/span>/g, '');
+            html = html.replace(/<span[^>]*data-pdp-compare[^>]*>[\s\S]*?<\/span>/g, '');
           }
-
           if (discountPercent > 0) {
-            html = html.replace(/SAVE 32%/gi, () => `Save ${discountPercent}%`);
+            html = html.replace(
+              /(<span[^>]*data-pdp-discount[^>]*>)[\s\S]*?(<\/span>)/,
+              (_m, o: string, c: string) => `${o}Save ${discountPercent}%${c}`
+            );
+            html = html.replace(
+              /(<span[^>]*data-pdp-img-discount[^>]*>)[\s\S]*?(<\/span>)/,
+              (_m, o: string, c: string) => `${o}Save ${discountPercent}%${c}`
+            );
           } else {
-            html = html.replace(/<span[^>]*>\s*Save \d+%\s*<\/span>/gi, '');
+            html = html.replace(/<span[^>]*data-pdp-discount[^>]*>[\s\S]*?<\/span>/g, '');
+            html = html.replace(/<span[^>]*data-pdp-img-discount[^>]*>[\s\S]*?<\/span>/g, '');
           }
+          html = html.replace(
+            /(<p[^>]*data-pdp-sticky-price[^>]*>)[\s\S]*?(<\/p>)/,
+            (_m, o: string, c: string) => `${o}₹${priceRupees.toLocaleString('en-IN')}${c}`
+          );
+          const pdpShipMsg =
+            pricePaise >= 49900
+              ? 'Free express shipping included'
+              : `Free express shipping ₹499+ (add ₹${Math.round((49900 - pricePaise) / 100).toLocaleString('en-IN')})`;
+          html = html.replace(
+            /(<p[^>]*data-pdp-shipping-note[^>]*>)[\s\S]*?(<\/p>)/,
+            (_m, o: string, c: string) => `${o}${pdpShipMsg} · 7-day size exchange · Drawstring pouch included${c}`
+          );
+          const pdpSwatchHex = materialSpec.isSilverOnly
+            ? '#cfd3d8'
+            : /\brose[- ]?gold\b/i.test(`${rawName} ${finishRaw}`)
+              ? '#d9a594'
+              : '#e2cc8c';
+          const pdpFitText =
+            category === 'rings' && /\badjustable|open|wrap\b/i.test(`${rawName} ${dimensions}`)
+              ? 'Adjustable · Fits Indian sizes 6–12'
+              : dimensions
+                ? dimensions.split(';')[0].trim()
+                : 'Comfort Free Size';
+          html = replaceBalancedDiv(
+            html,
+            /<div[^>]*data-pdp-finish-fit[^>]*>/,
+            `<div class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true"><span class="h-full w-full rounded-full" style="background:${pdpSwatchHex}"></span></span><span><strong class="font-semibold">Finish:</strong> <span>${finish}</span></span></div><span class="rounded-full border border-[#dcdcdc] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#121212]">${pdpFitText}</span>`
+          );
 
           // Replace primary hero image & any template Unsplash URLs (matching both & and &amp;)
           const heroImgUrl = escapeHtml(gallery[0]?.url || effectiveRawImageUrl);
@@ -1626,8 +1675,20 @@ export default {
           html = html.replace(/data-product-price="[^"]*"/g, () => `data-product-price="${pricePaise}"`);
           html = html.replace(/data-product-image="[^"]*"/g, () => `data-product-image="${heroImgUrl}"`);
 
-          // Category breadcrumb & canonical URLs
-          html = html.replace(/\/collections\/necklaces/g, () => `/collections/${category}`);
+          // Category breadcrumb & View All link (without mutating header/footer navigation links)
+          const catDisplay = category
+            .split('-')
+            .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+            .join(' ');
+          html = html.replace(
+            /(<a[^>]*data-pdp-category-crumb[^>]*>)[\s\S]*?(<\/a>)/,
+            (_m, o: string, c: string) =>
+              `${o.replace(/\/collections\/[^"]+/, `/collections/${category}`)}${escapeHtml(catDisplay)}${c}`
+          );
+          html = html.replace(
+            /(<a[^>]*data-pdp-related-all[^>]*>)[\s\S]*?(<\/a>)/,
+            (_m, o: string, c: string) => `${o.replace(/\/collections\/[^"]+/, `/collections/${category}`)}${c}`
+          );
           html = html.replace(/\/products\/aura-herringbone-snake-chain/g, () => `/products/${safeSlug}`);
 
           // Material & craftsmanship
@@ -1658,7 +1719,7 @@ export default {
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Water &amp; Spray Care</th><td class="px-3.5 py-2.5 text-[#555555]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off plating)</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2.5 text-[#555555]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 49900 ? 'Free Express Shipping Included' : 'Free Express &gt; ₹499 (₹49 below)'} · COD</td></tr>`
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 49900 ? 'Free Express Shipping Included' : 'Free above ₹499 (₹49 flat fee under ₹499)'} · COD</td></tr>`
           ].join('');
           html = html.replace(
             /(<tbody[^>]*data-pdp-quick-specs[^>]*>)[\s\S]*?(<\/tbody>)/,
@@ -1880,7 +1941,7 @@ export default {
             .map((item, idx) => {
               const itemImg = escapeHtml(optimizeSsrImage(item.imageUrl, 200));
               const itemRupees = Math.round(item.pricePaise / 100).toLocaleString('en-IN');
-              return `<label class="group relative flex cursor-pointer items-center gap-4 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]"><input type="checkbox" checked ${idx === 0 ? 'disabled' : ''} class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]" data-item-id="${escapeHtml(item.id)}" data-item-name="${escapeHtml(item.name)}" data-item-slug="${escapeHtml(item.slug)}" data-item-price="${item.pricePaise}" data-item-image="${itemImg}" aria-label="Include ${escapeHtml(item.name)} in the set" /><img src="${itemImg}" alt="${escapeHtml(item.name)}" width="80" height="100" loading="lazy" class="h-[84px] w-[68px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover" /><div class="min-w-0 flex-1"><p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">${idx === 0 ? 'This piece' : 'Pairs with'}</p><p class="mt-0.5 line-clamp-2 text-[12px] font-medium leading-snug text-[#121212]">${escapeHtml(item.name)}</p><p class="mt-1 text-[12px] font-semibold text-[#121212]">₹${itemRupees}</p></div></label>`;
+              return `<label class="group relative flex cursor-pointer items-center gap-4 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]"><input type="checkbox" checked ${idx === 0 ? 'disabled' : ''} class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]" data-item-id="${escapeHtml(item.id)}" data-item-name="${escapeHtml(item.name)}" data-item-slug="${escapeHtml(item.slug)}" data-item-price="${item.pricePaise}" data-item-image="${itemImg}" aria-label="Include ${escapeHtml(item.name)} in the set" /><img src="${itemImg}" alt="${escapeHtml(item.name)}" width="80" height="100" decoding="async" class="h-[84px] w-[68px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover" /><div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">${idx === 0 ? 'This piece' : 'Pairs with'}</p><p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#121212]">${escapeHtml(item.name)}</p><p class="mt-1 text-[12.5px] font-semibold text-[#121212]">₹${itemRupees}</p></div></label>`;
             })
             .join('');
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-bundle-grid[^>]*>/, bundleGridMarkup);

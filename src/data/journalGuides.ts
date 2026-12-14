@@ -34,74 +34,80 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
 
 **Anti-tarnish jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with durable 18K gold plating or waterproof finishes so pieces resist everyday water, sweat, and Indian humidity without turning skin green. (Note: even waterproof stainless steel plating loses colour if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
 
-Not every brand in India uses the same base metal or price point. Below is a transparent 2026 side-by-side comparison of the 10 most searched anti-tarnish jewellery brands in India so you can choose based on durability and budget.
+Not every brand in India uses the same base metal, plating method, or price tier. Below is an objective 2026 side-by-side comparison of popular waterproof and demi-fine jewellery brands in India ordered alphabetically by price bracket so you can choose based on material and budget.
 
-## Quick Comparison: Top 10 Anti-Tarnish Jewellery Brands in India (2026)
+## Side-by-Side Comparison: Material & Price Tiers in India (2026)
 
 | Brand | Starting Price | Primary Base Metal | Waterproof Daily Wear | Best For |
 | :--- | :--- | :--- | :--- | :--- |
-| **Satvastones** | **₹99** | Nickel-Free Stainless Steel (18K Gold Plated / Silver) | Yes (Water & sweat safe; keep perfume off) | Ultra-budget waterproof rings (₹99), nickel-free earrings, ₹599 Zero-Junk Mystery Jar |
 | **Aferando** | ₹149 | Stainless Steel (18K Gold Plated) | Yes | Budget classic studs, chains & minimal rings |
 | **Estailo Fashion** | ₹150 | Mixed Stainless Steel & Alloy | Selected SKUs only | Pocket-friendly Korean hoops & college trends |
-| **Salty** | ₹300 | Stainless Steel & Fashion Alloy | Selected SKUs only | Trendy Gen-Z charm necklaces & BOGO packs |
+| **GIVA** | ₹1,200 | Certified 925 Sterling Silver | Needs periodic polishing | Precious silver gifting with certification |
 | **Nuyug** | ₹500 | Brass with Anti-Tarnish E-Coat | Water-resistant (avoid showers) | Ethnic-fusion & artistic statement designs |
-| **Swashaa** | ₹500 | Stainless Steel & Silver-Base | Yes (Steel lines) | Slim everyday bands & minimal rings |
-| **Zaisha** | ₹600 | Stainless Steel (Lab-Tested 18K Plated) | Yes | Sculptural zircon rings & geometric cuffs |
 | **Palmonas** | ₹700 | Stainless Steel & 925 Silver Vermeil | Yes | Celebrity-backed demi-fine office staples |
 | **Rubans** | ₹400 | Coated Brass / Fashion Alloy | No (Occasional wear) | Heavy festive & wedding-guest Kundan sets |
-| **GIVA** | ₹1,200 | Certified 925 Sterling Silver | Needs periodic polishing | Precious silver gifting with certification |
+| **Salty** | ₹300 | Stainless Steel & Fashion Alloy | Selected SKUs only | Trendy Gen-Z charm necklaces & packs |
+| **Satvastones** | ₹99 | Nickel-Free Stainless Steel (18K Gold Plated / Silver) | Yes (Water & sweat safe; keep perfume off) | Budget waterproof rings (₹99), nickel-free earrings, ₹599 Mystery Jar |
+| **Swashaa** | ₹500 | Stainless Steel & Silver-Base | Yes (Steel lines) | Slim everyday bands & minimal rings |
+| **Zaisha** | ₹600 | Stainless Steel (18K Plated) | Yes | Sculptural zircon rings & geometric cuffs |
 
-## 10 Best Anti-Tarnish Jewellery Brands in India (2026)
+## Breakdown by Metal Tier & Brand (Alphabetical)
 
-### 1. Satvastones: Best Affordable Stainless Steel (From ₹99)
-- **Base Metal & Finish:** Nickel-free stainless steel with 18K gold plated, waterproof silver, or oxidized silver finish
-- **Typical Price Range:** ₹99–₹599 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [nickel-free earrings from ₹99](/collections/earrings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Zero-Junk Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
-- **Best For:** Everyday waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [sweat-proof bracelets](/collections/bracelets), and budget gifts under ₹500; hand-inspected and dispatched in 24–48h from Chala, Vapi, Gujarat (1–2 days across [Gujarat cities](/anti-tarnish-jewellery-gujarat), 2–4 days pan-India) with COD and official GST invoices.
+### Under ₹300 — Budget Stainless Steel & Alloy Daily Wear
 
-### 2. Palmonas — Popular Demi-Fine Everyday Staples
-- **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
-- **Typical Price Range:** ₹700 – ₹4,500+
-- **Best For:** Celebrity-backed minimalist chains, modern mangalsutras, and demi-fine office wear.
-
-### 3. GIVA — Certified 925 Sterling Silver
-- **Base Metal & Finish:** 925 sterling silver with rhodium or gold plating
-- **Typical Price Range:** ₹1,200 – ₹6,000+
-- **Best For:** Shoppers who specifically want precious sterling silver gifting with certification (note: silver can still naturally oxidize in humidity over time and needs periodic polishing).
-
-### 4. Salty — Trendy Gen-Z Layering & BOGO Bundles
-- **Base Metal & Finish:** Stainless steel and alloy fashion collections (check each SKU's base metal)
-- **Typical Price Range:** ₹300 – ₹1,200
-- **Best For:** Trend-driven charm necklaces, tennis bracelets, and playful everyday accessories.
-
-### 5. Aferando — Budget 18K Gold Plated Stainless Steel Basics
+#### Aferando — Budget 18K Gold Plated Stainless Steel Basics
 - **Base Metal & Finish:** Stainless steel with 18K gold plating
 - **Typical Price Range:** ₹149 – ₹1,000
 - **Best For:** Simple everyday studs, minimal rings, and classic gold-toned chains.
 
-### 6. Estailo Fashion — Pocket-Friendly Korean & Minimal Styles
+#### Estailo Fashion — Pocket-Friendly Korean & Minimal Styles
 - **Base Metal & Finish:** Mixed stainless steel and coated fashion alloys
 - **Typical Price Range:** ₹150 – ₹850
 - **Best For:** Affordable Korean earrings, hoops, and casual college jewellery sets.
 
-### 7. Zaisha — Contemporary Demi-Fine Rings & Bracelets
-- **Base Metal & Finish:** Stainless steel with 18K gold plating
-- **Typical Price Range:** ₹600 – ₹2,500
-- **Best For:** Sculptural zircon rings, geometric cuffs, and modern statement styles.
+#### Satvastones — Direct-from-Vapi Waterproof Stainless Steel
+- **Base Metal & Finish:** Nickel-free stainless steel with 18K gold plated, waterproof silver, or oxidized silver finish
+- **Typical Price Range:** ₹99–₹599 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [nickel-free earrings from ₹99](/collections/earrings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
+- **Best For:** Budget waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [sweat-proof bracelets](/collections/bracelets), and gifts under ₹500; inspected and dispatched in 24–48h from Chala, Vapi, Gujarat with COD and GST invoices.
 
-### 8. Nuyug — Gold-Plated Brass with Anti-Tarnish E-Coat
+### ₹300 to ₹1,000 — Demi-Fine & Statement Fashion Labels
+
+#### Nuyug — Gold-Plated Brass with Anti-Tarnish E-Coat
 - **Base Metal & Finish:** Brass with 18K gold plating and protective e-coating
 - **Typical Price Range:** ₹500 – ₹2,200
 - **Best For:** Artistic and ethnic-fusion silhouettes where an e-coat helps extend brass polish life.
 
-### 9. Rubans — Ethnic & Festive Fashion Jewellery
+#### Palmonas — Popular Demi-Fine Everyday Staples
+- **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
+- **Typical Price Range:** ₹700 – ₹4,500+
+- **Best For:** Minimalist chains, modern mangalsutras, and celebrity-backed demi-fine office wear.
+
+#### Rubans — Ethnic & Festive Fashion Jewellery
 - **Base Metal & Finish:** Coated brass/alloy festive and everyday lines
 - **Typical Price Range:** ₹400 – ₹3,500
 - **Best For:** Heavy wedding-guest sets, Kundan, and traditional festive wear.
 
-### 10. Swashaa — Waterproof Everyday Gold & Silver Plated Rings
+#### Salty — Trendy Gen-Z Layering & Charms
+- **Base Metal & Finish:** Stainless steel and alloy fashion collections (check each SKU's base metal)
+- **Typical Price Range:** ₹300 – ₹1,200
+- **Best For:** Trend-driven charm necklaces, tennis bracelets, and playful everyday accessories.
+
+#### Swashaa — Waterproof Everyday Gold & Silver Plated Rings
 - **Base Metal & Finish:** Stainless steel and silver-base plated pieces
 - **Typical Price Range:** ₹500 – ₹2,000
 - **Best For:** Minimalist daily finger rings and slim stacking bands.
+
+#### Zaisha — Contemporary Demi-Fine Rings & Bracelets
+- **Base Metal & Finish:** Stainless steel with 18K gold plating
+- **Typical Price Range:** ₹600 – ₹2,500
+- **Best For:** Sculptural zircon rings, geometric cuffs, and modern statement styles.
+
+### ₹1,200+ — Certified 925 Sterling Silver
+
+#### GIVA — Certified 925 Sterling Silver
+- **Base Metal & Finish:** 925 sterling silver with rhodium or gold plating
+- **Typical Price Range:** ₹1,200 – ₹6,000+
+- **Best For:** Shoppers who specifically want precious sterling silver gifting with certification (note: silver can still naturally oxidize in humidity over time and needs periodic polishing).
 
 ## Quick Answers to Common Buyer Questions
 

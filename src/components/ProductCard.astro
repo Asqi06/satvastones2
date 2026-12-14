@@ -37,8 +37,9 @@ const discountPercent = product.compareAtPricePaise
 
 const finishMeta = `${product.name} ${product.finish || ''} ${product.material || ''}`.toLowerCase();
 const isOxidized = finishMeta.includes('oxidized') || finishMeta.includes('oxidised');
+const isRoseGold = finishMeta.includes('rose gold') || finishMeta.includes('rose-gold');
 const isSilverOnly = (finishMeta.includes('silver') || isOxidized) && !finishMeta.includes('gold');
-const goldLabel = finishMeta.includes('pvd') ? '18K Gold PVD' : '18K Gold Plated';
+const goldLabel = finishMeta.includes('pvd') ? '18K Gold PVD' : isRoseGold ? '18K Rose Gold' : '18K Gold Plated';
 const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(`${product.name} ${product.dimensions || ''}`);
 const fitCue = isAdjustable
   ? 'Adjustable Fit · Zero Green Skin'
@@ -50,7 +51,7 @@ const shortMaterialLabel = isOxidized
   : isSilverOnly
     ? `Waterproof Silver · ${fitCue}`
     : `${goldLabel} · ${fitCue}`;
-const swatchColor = isSilverOnly ? '#cfd3d8' : '#e2cc8c';
+const swatchColor = isSilverOnly ? '#cfd3d8' : isRoseGold ? '#d9a594' : '#e2cc8c';
 const badgeLabel =
   discountPercent > 0
     ? `Save ${discountPercent}%`
@@ -68,7 +69,7 @@ const badgeLabel =
   <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
     <a href={`/products/${product.slug}`} class="block h-full w-full" aria-label={product.name}>
       {badgeLabel && (
-        <span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-[#121212] shadow-2xs">
+        <span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">
           {badgeLabel}
         </span>
       )}
@@ -97,24 +98,7 @@ const badgeLabel =
       />
     </a>
 
-    <!-- Bottom-left Bag Quick-Add Icon (Missoma exact placement!) -->
-    <button
-      type="button"
-      data-product-id={product.id}
-      data-product-name={product.name}
-      data-product-slug={product.slug}
-      data-product-price={product.pricePaise}
-      data-product-image={primaryImage}
-      aria-label={`Add ${product.name} to bag`}
-      title="Quick add to bag"
-      class="quick-add-btn absolute bottom-2 left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-[#121212] hover:text-white active:scale-95"
-    >
-      <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-      </svg>
-    </button>
-
-    <!-- Bottom-right Wishlist Heart Icon (Missoma exact placement!) -->
+    <!-- Bottom-right Wishlist Heart Icon (44x44px touch target) -->
     <button
       type="button"
       data-wishlist-id={product.id}
@@ -122,7 +106,7 @@ const badgeLabel =
       data-wishlist-slug={product.slug}
       data-wishlist-price={product.pricePaise}
       data-wishlist-image={primaryImage}
-      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
+      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] bg-white/95 text-[#121212] shadow-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
       title="Save to wishlist"
       aria-label={`Save ${product.name} to wishlist`}
       aria-pressed="false"
@@ -145,7 +129,7 @@ const badgeLabel =
       </div>
     )}
 
-    <h3 class="truncate text-[13px] font-semibold leading-snug text-[#121212]">
+    <h3 class="line-clamp-2 min-h-[2.65em] text-[13.5px] font-semibold leading-snug text-[#121212]">
       <a href={`/products/${product.slug}`} class="hover:underline hover:underline-offset-2">{product.name}</a>
     </h3>
 
@@ -154,18 +138,18 @@ const badgeLabel =
     </p>
 
     <div class="mt-0.5 flex items-baseline gap-2">
-      <span class="text-[13px] font-medium text-[#121212]">
+      <span class="text-[14px] font-medium text-[#121212]">
         {formatPrice(product.pricePaise)}
       </span>
       {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-        <span class="text-[11.5px] text-[#8c8c8c] line-through">
+        <span class="text-[12px] text-[#6b6b6b] line-through">
           {formatPrice(product.compareAtPricePaise)}
         </span>
       )}
     </div>
 
     <!-- Finish swatch dot + Quick view & 1-tap Add to Bag -->
-    <div class="mt-1.5 flex items-center justify-between gap-2">
+    <div class="mt-1 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5" aria-hidden="true">
         <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
           <span class="h-full w-full rounded-full" style={`background:${swatchColor}`}></span>
@@ -176,7 +160,7 @@ const badgeLabel =
         data-quick-view-slug={product.slug}
         data-quick-view-id={product.id}
         aria-label={`Quick view ${product.name}`}
-        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[12px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
       >
         Quick view
       </button>

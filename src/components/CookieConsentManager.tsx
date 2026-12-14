@@ -54,18 +54,25 @@ export default function CookieConsentManager() {
     });
   }, []);
 
-  // Expose global reopen listener for footer link
+  // Hide non-blocking consent bar whenever CartDrawer or QuickView opens so CTAs are never overlapped
   useEffect(() => {
     const handleReopen = () => {
       setIsPreferencesOpen(true);
+    };
+    const handleDrawerOpen = () => {
+      setIsOpen(false);
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsPreferencesOpen(false);
     };
     window.addEventListener('satvastones:open_cookie_preferences', handleReopen);
+    window.addEventListener('satvastones:open_cart', handleDrawerOpen);
+    window.addEventListener('satvastones:quick_view', handleDrawerOpen);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('satvastones:open_cookie_preferences', handleReopen);
+      window.removeEventListener('satvastones:open_cart', handleDrawerOpen);
+      window.removeEventListener('satvastones:quick_view', handleDrawerOpen);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
@@ -154,63 +161,52 @@ export default function CookieConsentManager() {
 
   return (
     <>
-      {/* 1. MAIN BANNER: Ultra-compact on mobile above bottom nav & anchored right on desktop */}
+      {/* 1. MAIN BANNER: Non-blocking slim bottom bar (anchored bottom-left on desktop so Buy Box & Cart CTAs stay unobstructed) */}
       {isOpen && !isPreferencesOpen && (
         <div
           role="region"
           aria-label="Digital Personal Data Protection Consent Banner"
-          className="fixed bottom-[3.75rem] left-2 right-2 z-[9999] rounded-xl border border-[#e6e6e6] bg-white/98 p-3 shadow-[0_12px_36px_rgba(0,0,0,0.12)] sm:bottom-5 sm:left-auto sm:right-20 sm:max-w-[340px] sm:p-4"
+          className="fixed bottom-[62px] left-2 right-2 z-[35] rounded-xl border border-[#dcdcdc] bg-white/98 p-3 shadow-[0_10px_28px_rgba(0,0,0,0.1)] sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[360px] sm:p-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
-              Cookie preferences
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4a090c]">
+              Cookie Preferences
             </p>
-            <span className="text-[10px] text-[#666666] sm:hidden">
+            <div className="flex items-center gap-2 text-[12px] text-[#555555]">
               <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
                 Privacy
               </a>
-              {' · '}
+              <span aria-hidden="true">·</span>
               <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#121212]">
                 Support
               </a>
-            </span>
+            </div>
           </div>
-          <p className="mt-0.5 text-[11.5px] leading-[1.4] text-[#444444] sm:mt-1">
-            <span className="sm:hidden">Essential cookies keep bag &amp; checkout working.</span>
-            <span className="hidden sm:inline">
-              Essential cookies keep your bag and checkout working. Analytics stay off unless you allow them ({' '}
-              <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
-                Privacy policy
-              </a>
-              {' · '}
-              <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#121212]">
-                Support
-              </a>
-              ).
-            </span>
+          <p className="mt-1 text-[12px] leading-[1.45] text-[#444444]">
+            Essential cookies keep your bag and checkout working. Analytics stay off unless you allow them.
           </p>
 
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5 sm:mt-3">
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="h-8 cursor-pointer rounded-lg bg-[#000000] text-[10px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              className="min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
             >
-              Accept all
+              Accept
             </button>
             <button
               type="button"
               onClick={handleRejectAll}
-              className="h-8 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white text-[10px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+              className="min-h-[44px] cursor-pointer rounded-lg border border-[#b0b0b0] bg-white px-2 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
             >
-              Reject all
+              Essential
             </button>
             <button
               type="button"
               onClick={() => setIsPreferencesOpen(true)}
-              className="h-8 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white text-[10px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+              className="min-h-[44px] cursor-pointer rounded-lg border border-[#b0b0b0] bg-white px-2 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
             >
-              Preferences
+              Manage
             </button>
           </div>
         </div>
@@ -242,7 +238,7 @@ export default function CookieConsentManager() {
               <button
                 type="button"
                 onClick={() => setIsPreferencesOpen(false)}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#d4d4d4] text-[#121212] transition-colors hover:border-[#121212]"
                 aria-label="Close preferences modal"
               >
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>

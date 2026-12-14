@@ -45,6 +45,7 @@ function optimizedImage(url: string, width = 360): string {
 function formatCardMaterial(product: Product): { label: string; swatch: string } {
   const haystack = `${product.name || ''} ${product.finish || ''} ${product.material || ''}`.toLowerCase();
   const isOxidized = haystack.includes('oxidized') || haystack.includes('oxidised');
+  const isRoseGold = haystack.includes('rose gold') || haystack.includes('rose-gold');
   const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(
     `${product.name || ''} ${product.dimensions || ''}`
   );
@@ -59,8 +60,8 @@ function formatCardMaterial(product: Product): { label: string; swatch: string }
   if (haystack.includes('silver') && !haystack.includes('gold')) {
     return { label: `Waterproof Silver · ${fitCue}`, swatch: '#cfd3d8' };
   }
-  const goldLabel = haystack.includes('pvd') ? '18K Gold PVD' : '18K Gold Plated';
-  return { label: `${goldLabel} · ${fitCue}`, swatch: '#e2cc8c' };
+  const goldLabel = haystack.includes('pvd') ? '18K Gold PVD' : isRoseGold ? '18K Rose Gold' : '18K Gold Plated';
+  return { label: `${goldLabel} · ${fitCue}`, swatch: isRoseGold ? '#d9a594' : '#e2cc8c' };
 }
 
 export function renderProductCard(product: Product): string {
@@ -97,25 +98,10 @@ export function renderProductCard(product: Product): string {
 <div class="product-card group relative flex flex-col" data-product-card>
   <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
     <a href="/products/${esc(product.slug)}" class="block h-full w-full" aria-label="${esc(product.name)}">
-      ${badgeLabel ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-[#121212] shadow-2xs">${esc(badgeLabel)}</span>` : ''}
+      ${badgeLabel ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">${esc(badgeLabel)}</span>` : ''}
       <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
       <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
     </a>
-    <button
-      type="button"
-      data-product-id="${esc(product.id)}"
-      data-product-name="${esc(product.name)}"
-      data-product-slug="${esc(product.slug)}"
-      data-product-price="${esc(product.pricePaise)}"
-      data-product-image="${esc(primary)}"
-      aria-label="Add ${esc(product.name)} to bag"
-      title="Quick add to bag"
-      class="quick-add-btn absolute bottom-2 left-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-[#121212] hover:text-white active:scale-95"
-    >
-      <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-      </svg>
-    </button>
     <button
       type="button"
       data-wishlist-id="${esc(product.id)}"
@@ -123,7 +109,7 @@ export function renderProductCard(product: Product): string {
       data-wishlist-slug="${esc(product.slug)}"
       data-wishlist-price="${esc(product.pricePaise)}"
       data-wishlist-image="${esc(primary)}"
-      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#121212] backdrop-blur-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
+      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] bg-white/95 text-[#121212] shadow-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
       title="Save to wishlist"
       aria-label="Save ${esc(product.name)} to wishlist"
       aria-pressed="false"
@@ -136,15 +122,15 @@ export function renderProductCard(product: Product): string {
 
   <div class="flex flex-1 flex-col gap-1 pt-2.5">
     ${starsHtml}
-    <h3 class="truncate text-[13px] font-semibold leading-snug text-[#121212]">
+    <h3 class="line-clamp-2 min-h-[2.65em] text-[13.5px] font-semibold leading-snug text-[#121212]">
       <a href="/products/${esc(product.slug)}" class="hover:underline hover:underline-offset-2">${esc(product.name)}</a>
     </h3>
     <p class="truncate text-[12px] leading-snug text-[#4a4a4a]">${esc(mat.label)}</p>
     <div class="mt-0.5 flex items-baseline gap-2">
-      <span class="text-[13px] font-medium text-[#121212]">${formatPrice(product.pricePaise)}</span>
-      ${compare > product.pricePaise ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">${formatPrice(compare)}</span>` : ''}
+      <span class="text-[14px] font-medium text-[#121212]">${formatPrice(product.pricePaise)}</span>
+      ${compare > product.pricePaise ? `<span class="text-[12px] text-[#6b6b6b] line-through">${formatPrice(compare)}</span>` : ''}
     </div>
-    <div class="mt-1.5 flex items-center justify-between gap-2">
+    <div class="mt-1 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5" aria-hidden="true">
         <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]">
           <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
@@ -155,7 +141,7 @@ export function renderProductCard(product: Product): string {
         data-quick-view-slug="${esc(product.slug)}"
         data-quick-view-id="${esc(product.id)}"
         aria-label="Quick view ${esc(product.name)}"
-        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[12px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
       >
         Quick view
       </button>
@@ -167,7 +153,7 @@ export function renderProductCard(product: Product): string {
       data-product-slug="${esc(product.slug)}"
       data-product-price="${esc(product.pricePaise)}"
       data-product-image="${esc(primary)}"
-      class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+      class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
     >
       + Add to Bag
     </button>

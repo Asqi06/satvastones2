@@ -283,13 +283,18 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     finalTitle = `${bestCore}${priceSuffix}`;
   }
 
-  // Validate custom description strictly: exact live price, accurate steel grade, no typos/truncation
+  // Validate custom description strictly: exact live price, no stale old price (e.g. "at ₹299" when price is ₹349), accurate steel grade
   const rawCustomDesc = String(input.customSeoDescription || '').trim();
+  const explicitDescPrices = [...rawCustomDesc.matchAll(/(?:at|for|from)\s*₹([\d,]+)/gi)].map((m) =>
+    Number(m[1].replace(/,/g, ''))
+  );
+  const customDescHasStalePrice = explicitDescPrices.some((val) => val > 0 && val !== priceRupees);
   const customDescValid =
     Boolean(rawCustomDesc) &&
     rawCustomDesc.length >= 90 &&
     rawCustomDesc.length <= 155 &&
     rawCustomDesc.includes(priceText) &&
+    !customDescHasStalePrice &&
     !/^discover\b/i.test(rawCustomDesc) &&
     !/^buy\s+(?:satvastones|generic)\b/i.test(rawCustomDesc) &&
     !/\b(?:304|316l?)\b/i.test(rawCustomDesc) &&

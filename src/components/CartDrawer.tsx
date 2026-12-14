@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { CartItem, Product } from '../types/ecommerce';
 import {
   getCartItems,
@@ -32,6 +32,8 @@ export default function CartDrawer() {
   const [giftWrapEnabled, setGiftWrapEnabled] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinEstimate, setPinEstimate] = useState<{ ok: boolean; text: string } | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const syncPricingSettings = () => {
@@ -117,13 +119,46 @@ export default function CartDrawer() {
     };
   }, []);
 
-  // Lock the page behind the drawer without disturbing the scroll position.
+  // Lock scroll behind drawer, capture/restore focus, and trap Tab focus inside dialog (#50)
   useEffect(() => {
     if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const panel = drawerRef.current;
+    const focusTimer = window.setTimeout(() => {
+      const firstFocusable = panel?.querySelector<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      firstFocusable?.focus();
+    }, 30);
+
+    const handleTrap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', handleTrap);
+
     return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleTrap);
       document.body.style.overflow = previous;
+      previousFocusRef.current?.focus?.();
     };
   }, [isOpen]);
 
@@ -325,9 +360,15 @@ export default function CartDrawer() {
     items.map((i) => catalogProducts.find((p) => p.id === i.productId)?.category).filter(Boolean)
   );
   const inStockCandidates = catalogProducts.filter((p) => !cartIds.has(p.id) && p.inStock);
+  const under149Candidates = inStockCandidates
+    .filter((p) => p.pricePaise <= 14900)
+    .sort((a, b) => a.pricePaise - b.pricePaise);
   const sortedCandidates = [...inStockCandidates].sort((a, b) => {
     const aDiffCat = !cartCategories.has(a.category) ? 0 : 1;
     const bDiffCat = !cartCategories.has(b.category) ? 0 : 1;
+    if (itemCount === 0) {
+      return a.pricePaise - b.pricePaise;
+    }
     if (itemCount === 1) {
       if (aDiffCat !== bDiffCat) return aDiffCat - bDiffCat;
       return a.pricePaise - b.pricePaise;
@@ -341,8 +382,13 @@ export default function CartDrawer() {
     if (aDiffCat !== bDiffCat) return aDiffCat - bDiffCat;
     return Number(b.isBestseller) - Number(a.isBestseller);
   });
-  const availableUpsells = sortedCandidates.slice(0, 3);
+  const availableUpsells =
+    itemCount === 0 && under149Candidates.length > 0
+      ? under149Candidates.slice(0, 3)
+      : sortedCandidates.slice(0, 3);
   const hasUnder149Upsell = availableUpsells.some((p) => p.pricePaise <= 14900);
+  const emptyUpsellHeading =
+    under149Candidates.length > 0 ? 'Quick Start Under ₹149' : 'Popular Quick-Add Picks';
   const upsellHeadline =
     itemCount === 1 && hasUnder149Upsell
       ? 'Complete Your Bag Under ₹149 (Unlock 15% Off)'
@@ -365,6 +411,7 @@ export default function CartDrawer() {
 
       {/* Slide-over (Missoma crisp gallery-white bag drawer) */}
       <div
+        ref={drawerRef}
         className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-full transform flex-col border-l border-[#e6e6e6] bg-white text-[#121212] shadow-2xl transition-[transform,visibility] duration-300 ease-out sm:max-w-[430px] ${
           isOpen ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
@@ -385,7 +432,7 @@ export default function CartDrawer() {
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#e6e6e6] text-[#121212] transition-colors hover:border-[#121212]"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#dcdcdc] text-[#121212] transition-colors hover:border-[#121212]"
             aria-label="Close bag"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -423,9 +470,9 @@ export default function CartDrawer() {
         </div>
 
         {/* Items */}
-        <div className="flex-1 overflow-y-auto px-5 py-2" data-lenis-prevent>
+        <div className="flex-1 overflow-y-auto px-5 pb-6 pt-3" data-lenis-prevent>
           {items.length === 0 ? (
-            <div className="flex h-full flex-col justify-between py-6">
+            <div className="flex flex-col gap-6 py-4">
               <div className="flex flex-col items-center justify-center px-4 py-6 text-center">
                 <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
                 <p className="mt-2 max-w-[260px] text-[12px] leading-relaxed text-[#555555]">
@@ -451,8 +498,8 @@ export default function CartDrawer() {
 
               {availableUpsells.length > 0 && (
                 <div className="border-t border-[#e6e6e6] pt-4">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
-                    Quick Start Under ₹149
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4a090c]">
+                    {emptyUpsellHeading}
                   </p>
                   <div className="mt-2.5 space-y-2">
                     {availableUpsells.map((upsell) => (
@@ -522,7 +569,7 @@ export default function CartDrawer() {
                           </a>
                           <button
                             onClick={() => updateQuantity(item.productId, 0, item.variantId)}
-                            className="-mr-1 shrink-0 cursor-pointer p-1 text-[#8c8c8c] transition-colors hover:text-[#4a090c]"
+                            className="-mr-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#555555] transition-colors hover:text-[#4a090c]"
                             aria-label={`Remove ${item.name} from bag`}
                           >
                             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -536,16 +583,16 @@ export default function CartDrawer() {
                       </div>
 
                       <div className="mt-2 flex items-center justify-between">
-                        <div className="flex items-center border border-[#d8d0c4]">
+                        <div className="flex items-center rounded-lg border border-[#d8d0c4]">
                           <button
                             onClick={() => updateQuantity(item.productId, item.quantity - 1, item.variantId)}
-                            className="h-7 w-7 cursor-pointer text-sm text-[#14110f] transition-colors hover:bg-[#f1ece3]"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center text-sm text-[#14110f] transition-colors hover:bg-[#f1ece3]"
                             aria-label="Decrease quantity"
                           >−</button>
-                          <span className="w-6 text-center text-[11px] font-medium" aria-live="polite">{item.quantity}</span>
+                          <span className="w-7 text-center text-[12px] font-medium" aria-live="polite">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.productId, item.quantity + 1, item.variantId)}
-                            className="h-7 w-7 cursor-pointer text-sm text-[#14110f] transition-colors hover:bg-[#f1ece3]"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center text-sm text-[#14110f] transition-colors hover:bg-[#f1ece3]"
                             aria-label="Increase quantity"
                           >+</button>
                         </div>
@@ -599,10 +646,10 @@ export default function CartDrawer() {
                               quantity: 1
                             });
                           }}
-                          className="shrink-0 cursor-pointer rounded-lg border border-[#121212] px-3 py-1.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                          className="min-h-[44px] shrink-0 cursor-pointer rounded-lg border border-[#121212] px-3.5 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
                           aria-label={`Add ${upsell.name} to bag`}
                         >
-                          Add
+                          + Add
                         </button>
                       </div>
                     ))}
@@ -759,8 +806,8 @@ export default function CartDrawer() {
               Proceed to Secure Checkout
             </a>
 
-            <p className="text-center text-[10.5px] leading-relaxed text-[#4a4a4a]">
-              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ (No extra fee) · 7-Day Easy Exchange
+            <p className="text-center text-[12px] leading-relaxed text-[#4a4a4a]">
+              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ (No extra fee) · 7-Day Size Exchange
             </p>
           </div>
         )}

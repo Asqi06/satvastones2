@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import type { Product } from '../types/ecommerce';
 import { PRODUCTS, formatPrice } from '../data/products';
 import { ensureCatalog } from '../stores/catalogStore';
@@ -11,6 +11,8 @@ export default function QuickViewModal() {
   const [product, setProduct] = useState<Product | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [qty, setQty] = useState(1);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const openByLookup = async (slug?: string, productId?: string) => {
@@ -71,15 +73,47 @@ export default function QuickViewModal() {
 
   useEffect(() => {
     if (!isOpen) return;
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const panel = modalRef.current;
+    const focusTimer = window.setTimeout(() => {
+      const firstBtn = panel?.querySelector<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      firstBtn?.focus();
+    }, 30);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        return;
+      }
+      if (e.key === 'Tab' && panel) {
+        const focusables = Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      prevFocusRef.current?.focus?.();
     };
   }, [isOpen]);
 
@@ -102,6 +136,7 @@ export default function QuickViewModal() {
       onClick={() => setIsOpen(false)}
     >
       <div
+        ref={modalRef}
         className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white text-[#121212] shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >

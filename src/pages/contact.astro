@@ -200,8 +200,8 @@ const contactSchema = {
           <h2 id="contact-form-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
             Send the details.<br />We will take it from there.
           </h2>
-          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            The form opens your email app with everything filled in, so your message reaches a real inbox. Nothing is stored on this page.
+          <p class="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#4a4a4a]">
+            Send your enquiry directly from this page to our Vapi support desk, or message WhatsApp for an immediate reply.
           </p>
           <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Include if you can</p>
           <ul class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[#444444]">
@@ -270,13 +270,14 @@ const contactSchema = {
             </div>
 
             <button
+              id="contact-submit-btn"
               type="submit"
-              class="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-8 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] sm:w-auto"
+              class="mt-4 flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-8 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-60 sm:w-auto"
             >
-              Open Email Draft
+              Send Message
             </button>
 
-            <p id="contact-form-status" class="mt-3 hidden text-[12px] leading-relaxed text-[#18603e]"></p>
+            <p id="contact-form-status" class="mt-3 hidden rounded-lg border-l-2 border-[#18603e] bg-[#f0f7f2] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#18603e]" role="status"></p>
             <p class="mt-3 text-[12px] leading-relaxed text-[#666666]">
               Prefer not to use email? <a href="https://wa.me/919016703180" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4">WhatsApp</a> gets a reply fastest.
             </p>
@@ -337,8 +338,9 @@ const contactSchema = {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const errorEl = document.getElementById('contact-form-error');
   const statusEl = document.getElementById('contact-form-status');
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const name = (document.getElementById('contact-name') as HTMLInputElement)?.value.trim() || '';
@@ -359,26 +361,37 @@ const contactSchema = {
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return fail('Please add a valid email address for our reply.', 'contact-email');
     }
-    if (!message) return fail('Please write a short message so we can help.', 'contact-message');
+    if (message.length < 5) return fail('Please write a short message so we can help.', 'contact-message');
 
     errorEl?.classList.add('hidden');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
 
-    const subject = `Website enquiry${order ? ` · ${order}` : ''} · ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      order ? `Order reference: ${order}` : '',
-      '',
-      message
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    window.location.href = `mailto:support@satvastones.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    if (statusEl) {
-      statusEl.textContent = 'Your email app should open with the message ready to send. If it does not, write to support@satvastones.in directly.';
-      statusEl.classList.remove('hidden');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, order, message })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success) {
+        form.reset();
+        if (statusEl) {
+          statusEl.textContent = `Message received (${data.referenceId}). Our Vapi support team replies within 12-24 hours, or message +91 90167 03180 on WhatsApp for urgent order help.`;
+          statusEl.classList.remove('hidden');
+        }
+      } else {
+        fail(data?.error || 'Could not send message right now. Please message us on WhatsApp (+91 90167 03180).', 'contact-message');
+      }
+    } catch {
+      fail('Network issue sending message. Please message us on WhatsApp (+91 90167 03180).', 'contact-message');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
     }
   });
 </script>

@@ -176,18 +176,18 @@ const productPriceDisplay = formatPrice(product.pricePaise);
     <!-- Breadcrumb rail -->
     <div class="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
       <nav aria-label="Breadcrumb" class="overflow-x-auto scrollbar-none">
-        <ol class="flex items-center gap-2 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
+        <ol class="flex items-center gap-2 whitespace-nowrap text-[12px] font-medium text-[#555555]">
           <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/collections/anti-tarnish-jewellery" class="transition-colors hover:text-[#121212]">Anti-Tarnish</a></li>
+          <li><a href="/collections/anti-tarnish-jewellery" class="transition-colors hover:text-[#121212]">Anti-Tarnish Jewellery</a></li>
           <li aria-hidden="true">/</li>
           <li>
-            <a href={`/collections/${product.category}`} class="capitalize transition-colors hover:text-[#121212]">
+            <a data-pdp-category-crumb href={`/collections/${product.category}`} class="capitalize transition-colors hover:text-[#121212]">
               {product.category.replace(/-/g, ' ')}
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" class="max-w-[180px] truncate text-[#121212] sm:max-w-xs">{product.name}</li>
+          <li aria-current="page" class="max-w-[200px] truncate text-[#121212] sm:max-w-xs">{product.name}</li>
         </ol>
       </nav>
     </div>
@@ -216,7 +216,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             />
 
             {discountPercent > 0 && (
-              <span class="absolute left-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#121212] shadow-2xs">
+              <span data-pdp-img-discount class="absolute left-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#121212] shadow-2xs">
                 Save {discountPercent}%
               </span>
             )}
@@ -326,19 +326,46 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         </div>
 
         <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-[#e6e6e6] py-4">
-          <span class="text-[26px] font-semibold tracking-tight text-[#121212] sm:text-[30px]">
+          <span data-pdp-price class="text-[26px] font-semibold tracking-tight text-[#121212] sm:text-[30px]">
             {formatPrice(product.pricePaise)}
           </span>
           {product.compareAtPricePaise && (
-            <span class="text-[14px] text-[#8c8c8c] line-through">{formatPrice(product.compareAtPricePaise)}</span>
+            <span data-pdp-compare class="text-[14px] text-[#6b6b6b] line-through">{formatPrice(product.compareAtPricePaise)}</span>
           )}
           {discountPercent > 0 && (
-            <span class="rounded-full bg-[#faf7f4] px-2.5 py-0.5 text-[11px] font-semibold text-[#4a090c]">{discountPercent}% off</span>
+            <span data-pdp-discount class="rounded-full bg-[#faf7f4] px-2.5 py-0.5 text-[12px] font-semibold text-[#4a090c]">Save {discountPercent}%</span>
           )}
-          <span class="ml-auto text-[11px] text-[#666666]">Incl. all taxes</span>
+          <span class="ml-auto text-[12px] text-[#555555]">Incl. all taxes</span>
         </div>
 
         <p data-speakable class="mt-4 text-[14px] leading-relaxed text-[#444444]">{product.headline}</p>
+
+        <!-- Finish & Fit Selector Spec Box -->
+        <div
+          id="pdp-finish-fit-box"
+          data-pdp-finish-fit
+          class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[12px] text-[#121212]"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true">
+              <span
+                class="h-full w-full rounded-full"
+                style={`background:${/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '') ? '#cfd3d8' : '#e2cc8c'}`}
+              ></span>
+            </span>
+            <span>
+              <strong class="font-semibold">Finish:</strong>{' '}
+              <span>{product.finish || '18K Gold Plated (Anti-Tarnish)'}</span>
+            </span>
+          </div>
+          <span class="rounded-full border border-[#dcdcdc] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#121212]">
+            {product.category === 'rings' && /\badjustable|open|wrap\b/i.test(`${product.name} ${product.dimensions || ''}`)
+              ? 'Adjustable · Fits Indian sizes 6–12'
+              : product.dimensions
+                ? product.dimensions.split(';')[0].trim()
+                : 'Comfort Free Size'}
+          </span>
+        </div>
 
         <!-- Honest dispatch urgency -->
         <div class="mt-4 flex items-start gap-2.5 border-l-2 border-[#4a090c] pl-3.5 text-[12px] leading-relaxed text-[#444444]">
@@ -474,12 +501,12 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             </a>
           </div>
 
-          <p class="mt-3 text-center text-[11px] text-[#555555]">
+          <p data-pdp-shipping-note class="mt-3 text-center text-[12px] text-[#555555]">
             {freeShippingRemainingPaise === 0
               ? 'Free express shipping included'
-              : `Add ${formatPrice(freeShippingRemainingPaise)} for free express shipping`}
+              : `Free express shipping ₹499+ (add ${formatPrice(freeShippingRemainingPaise)})`}
             <span class="mx-1.5 text-[#cccccc]">·</span>
-            7-day exchange
+            7-day size exchange
             <span class="mx-1.5 text-[#cccccc]">·</span>
             Drawstring pouch included
           </p>
@@ -516,7 +543,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
             </svg>
-            <span><strong class="block font-semibold text-[#121212]">7-day returns</strong>Easy size exchanges</span>
+            <span><strong class="block font-semibold text-[#121212]">7-Day Size Exchange</strong>Easy exchange on rings &amp; cuffs</span>
           </li>
         </ul>
 
@@ -616,7 +643,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
                 alt={item.name}
                 width="80"
                 height="100"
-                loading="lazy"
+                decoding="async"
                 class="h-[80px] w-[66px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
               />
               <div class="min-w-0 flex-1">
@@ -683,7 +710,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         </div>
 
         <div class="border-t border-[#e6e6e6]">
-          <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details open class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
               <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Description &amp; styling</h3>
               <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
@@ -763,7 +790,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               <p><strong class="font-semibold text-[#121212]">Commodity:</strong> Anti-tarnish fashion jewellery</p>
               <p><strong class="font-semibold text-[#121212]">Net quantity:</strong> 1 unit (piece, velvet pouch &amp; authenticity card)</p>
               <p><strong class="font-semibold text-[#121212]">Shelf life:</strong> Not applicable</p>
-              <p class="sm:col-span-2"><strong class="font-semibold text-[#121212]">Manufactured, packed &amp; marketed by:</strong> Anirudh A Verma (SatvaStones Jewellery), Chala, Vapi, Gujarat – 396191, India</p>
+              <p class="sm:col-span-2"><strong class="font-semibold text-[#121212]">Manufactured, packed &amp; marketed by:</strong> Anirudh A Verma (Satvastones Jewellery), Chala, Vapi, Gujarat – 396191, India</p>
               <p><strong class="font-semibold text-[#121212]">GSTIN:</strong> 24DDAPV4074H1ZF</p>
               <p class="sm:col-span-2"><strong class="font-semibold text-[#121212]">Consumer care:</strong> Anirudh A Verma (Grievance Officer) · support@satvastones.in · grievance@satvastones.in · +91 90167 03180</p>
             </div>
@@ -807,7 +834,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
           <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">More to Love</p>
           <h2 id="related-title" class="font-display mt-1.5 text-[28px] leading-tight text-[#121212] sm:text-[34px]">You may also like.</h2>
         </div>
-        <a href={`/collections/${product.category}`} class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
+        <a data-pdp-related-all href={`/collections/${product.category}`} class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
           View All
         </a>
       </div>
@@ -833,13 +860,13 @@ const productPriceDisplay = formatPrice(product.pricePaise);
   <!-- Missoma Split Sticky Bottom Buy Bar -->
   <div
     id="pdp-sticky-bar"
-    class="fixed inset-x-0 bottom-[54px] z-40 border-t border-[#e6e6e6] bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:bottom-0"
+    class="fixed inset-x-0 bottom-[56px] z-40 border-t border-[#e6e6e6] bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:bottom-0"
     aria-hidden="true"
   >
     <div class="mx-auto max-w-[1440px]">
       <div class="mb-2 flex items-center justify-between gap-3 text-[13px]">
         <p class="truncate font-medium text-[#121212]">{product.name}</p>
-        <p class="shrink-0 font-semibold text-[#121212]">{formatPrice(product.pricePaise)}</p>
+        <p data-pdp-sticky-price class="shrink-0 font-semibold text-[#121212]">{formatPrice(product.pricePaise)}</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button
@@ -880,6 +907,17 @@ const productPriceDisplay = formatPrice(product.pricePaise);
 
   .pdp-wishlist[data-saved='true'] svg {
     fill: currentColor;
+  }
+</style>
+
+<style is:global>
+  body:has(#pdp-sticky-bar.is-shown) #movable-whatsapp-root {
+    bottom: 164px !important;
+  }
+  @media (min-width: 1024px) {
+    body:has(#pdp-sticky-bar.is-shown) #movable-whatsapp-root {
+      bottom: 108px !important;
+    }
   }
 </style>
 

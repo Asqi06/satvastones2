@@ -10,66 +10,49 @@ import { PROMO_IMAGES } from '../data/promoImages';
   <picture class="contents">
     <source
       type="image/avif"
-      srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 941w"
+      srcset="/images/promo/home-most-gifted-480w.avif 480w, /images/promo/home-most-gifted.avif 941w"
       sizes="100vw"
     />
     <source
       type="image/webp"
-      srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 941w"
+      srcset="/images/promo/home-most-gifted-480w.webp 480w, /images/promo/home-most-gifted.webp 941w"
       sizes="100vw"
     />
     <img
-      src={PROMO_IMAGES.heroPoster}
-      srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 941w"
+      src={PROMO_IMAGES.homeMostGifted}
+      srcset="/images/promo/home-most-gifted-480w.jpg 480w, /images/promo/home-most-gifted.jpg 941w"
       sizes="100vw"
-      alt="Satvastones waterproof anti-tarnish 18K gold plated jewellery India"
+      alt="Close-up worn waterproof 18K gold plated bracelets and floral ring by Satvastones"
       width="941"
-      height="1671"
+      height="1176"
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="hero-bg-img absolute inset-0 h-full w-full object-cover"
+      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center"
     />
   </picture>
 
-  <video
-    id="hero-video"
-    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
-    data-video-src="/videos/hero.mp4"
-    poster="/images/promo/hero-poster.webp"
-    width="1920"
-    height="1080"
-    muted
-    loop
-    playsinline
-    webkit-playsinline="true"
-    preload="none"
-    disablepictureinpicture
-    aria-hidden="true"
-    tabindex="-1"
-  ></video>
-
-  <!-- Subtle bottom vignette for readable hero typography -->
-  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true"></div>
+  <!-- Dark contrast gradient scrim so typography and CTAs pass WCAG AA over any part of the photo -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-7 sm:px-8 sm:pb-11 lg:px-12">
     <div class="max-w-xl">
       <h1 class="hero-fade font-display text-[30px] font-light leading-[1.08] tracking-[-0.01em] text-white sm:text-[44px] lg:text-[52px]">
         Waterproof Anti-Tarnish Everyday Gold
       </h1>
-      <p class="hero-fade hero-fade--delay mt-2 text-[13.5px] font-medium leading-snug text-white/95 sm:text-[15px]">
-        Anti-tarnish stainless steel &amp; 18K gold plated jewellery in India. Rings from ₹99, save 15% on any 2+ pieces.
+      <p class="hero-fade hero-fade--delay mt-2.5 text-[14px] font-medium leading-snug text-white/95 sm:text-[15.5px]">
+        Nickel-free stainless steel &amp; 18K gold plated jewellery in India. Rings from ₹99, save 15% on any 2+ pieces.
       </p>
-      <div class="hero-fade hero-fade--late mt-4 flex items-center gap-6">
+      <div class="hero-fade hero-fade--late mt-5 flex flex-wrap items-center gap-3">
         <a
           href="/collections/anti-tarnish-jewellery"
-          class="inline-block border-b border-white pb-0.5 text-[14px] font-medium text-white transition-opacity hover:opacity-75"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-6 text-[13.5px] font-semibold text-[#121212] shadow-sm transition-colors hover:bg-[#faf7f4]"
         >
           Shop Best Sellers
         </a>
         <a
           href="/collections/mystery-jewellery-jar"
-          class="inline-block border-b border-white/75 pb-0.5 text-[14px] font-medium text-white/90 transition-opacity hover:opacity-100"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/85 bg-black/70 px-5 text-[13.5px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-black/90"
         >
           Mystery Jar ₹599
         </a>

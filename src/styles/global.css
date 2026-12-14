@@ -50,8 +50,13 @@
     background-color: #ffffff;
     color: #121212;
     scroll-behavior: auto;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   ::selection {

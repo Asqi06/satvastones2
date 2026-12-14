@@ -17,15 +17,15 @@ const navLinks = [
 ];
 ---
 
-<header id="main-site-header" class="sticky top-0 z-40 w-full border-b border-[#ebebeb] bg-white text-[#121212]">
+<header id="main-site-header" class="sticky top-0 z-40 w-full overflow-x-clip border-b border-[#ebebeb] bg-white text-[#121212]">
   <!-- Row 1: Main Navigation Bar -->
-  <div class="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:h-[62px] lg:px-8">
+  <div class="mx-auto flex h-[54px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6 lg:h-[62px] lg:gap-3 lg:px-8">
     <!-- Left: Mobile Menu + Editorial Serif Wordmark (Missoma-exact left placement on mobile!) -->
-    <div class="flex items-center gap-2">
+    <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="-ml-1.5 flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:hidden"
+        class="-ml-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:hidden"
         aria-label="Open navigation menu"
       >
         <svg class="h-[22px] w-[22px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -35,7 +35,7 @@ const navLinks = [
 
       <a
         href="/"
-        class="font-display text-[21px] font-medium leading-none tracking-[0.06em] text-[#121212] uppercase sm:text-[24px]"
+        class="inline-flex min-h-[44px] items-center font-display text-[19px] font-medium leading-none tracking-[0.06em] text-[#121212] uppercase sm:text-[24px]"
         aria-label="Satvastones Jewellery Homepage"
       >
         SATVASTONES
@@ -43,14 +43,14 @@ const navLinks = [
     </div>
 
     <!-- Desktop Center Nav -->
-    <nav class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7" aria-label="Primary navigation">
+    <nav class="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5" aria-label="Primary navigation">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="group/nav relative py-2 text-[12px] font-medium tracking-[0.02em] text-[#121212] transition-opacity hover:opacity-70"
+          class="group/nav relative inline-flex min-h-[44px] items-center px-1.5 text-[12.5px] font-medium tracking-[0.02em] text-[#121212] transition-opacity hover:opacity-70"
         >
           <span>{link.name}</span>
-          <span class="absolute bottom-1 left-0 h-[1.5px] w-0 bg-[#121212] transition-all duration-300 group-hover/nav:w-full"></span>
+          <span class="absolute bottom-2 left-1.5 h-[1.5px] w-0 bg-[#121212] transition-all duration-300 group-hover/nav:w-[calc(100%-0.75rem)]"></span>
         </a>
       ))}
     </nav>
@@ -60,7 +60,7 @@ const navLinks = [
       <button
         id="desktop-search-btn"
         type="button"
-        class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="hidden h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:flex"
         aria-label="Search jewellery"
         title="Search"
       >
@@ -72,7 +72,7 @@ const navLinks = [
       <a
         href="/account"
         rel="nofollow"
-        class="flex h-10 w-10 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="flex h-11 w-11 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
         aria-label="Account"
         title="Account"
       >
@@ -84,7 +84,7 @@ const navLinks = [
       <a
         href="/wishlist"
         rel="nofollow"
-        class="relative flex h-10 w-10 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="relative flex h-11 w-11 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
         aria-label="Saved Wishlist"
         title="Wishlist"
       >
@@ -93,7 +93,7 @@ const navLinks = [
         </svg>
         <span
           id="header-wishlist-count"
-          class="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#4a090c] px-1 text-[9px] font-semibold leading-none text-white opacity-0 transition-opacity"
+          class="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#4a090c] px-1 text-[11px] font-semibold leading-none text-white opacity-0 transition-opacity"
         >
           0
         </span>
@@ -102,7 +102,7 @@ const navLinks = [
       <button
         id="header-cart-toggle"
         type="button"
-        class="relative flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="relative flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
         aria-label="Open Shopping Bag"
         title="Shopping Bag"
       >
@@ -111,7 +111,7 @@ const navLinks = [
         </svg>
         <span
           id="header-cart-count"
-          class="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#121212] px-1 text-[9px] font-semibold leading-none text-white opacity-0 transition-opacity"
+          class="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#121212] px-1 text-[11px] font-semibold leading-none text-white opacity-0 transition-opacity"
         >
           0
         </span>
@@ -152,7 +152,7 @@ const navLinks = [
     <button
       id="close-mobile-drawer"
       type="button"
-      class="flex h-10 w-10 cursor-pointer items-center justify-center text-[#121212]"
+      class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212]"
       aria-label="Close navigation menu"
     >
       <svg class="h-5 w-5 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

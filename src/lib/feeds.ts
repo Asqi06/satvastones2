@@ -152,7 +152,16 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
   if (colSlug === 'anti-tarnish-jewellery-under-250') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
   }
-  if (colSlug === 'bestsellers' || colSlug === 'new-arrivals') return allProducts;
+  if (colSlug === 'bestsellers') {
+    return allProducts
+      .filter((p) => p.inStock)
+      .sort((a, b) => (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0) || a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'new-arrivals') {
+    return allProducts
+      .filter((p) => p.inStock)
+      .sort((a, b) => (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0) || a.pricePaise - b.pricePaise);
+  }
   if (colSlug === 'gifts-for-girlfriend-under-500') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
   }

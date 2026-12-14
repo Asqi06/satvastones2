@@ -1,32 +1,22 @@
 ---
-// AnnouncementBar.astro — Exact Missoma double top utility stack:
-// Row 1: Crisp white free-delivery strip (dismissible)
-// Row 2: Deep burgundy (#4a090c) bold promo bar
+// Single streamlined announcement bar — readable 12px type & 44px dismiss touch target
 ---
 
-<div class="relative z-50 w-full" role="region" aria-label="Store announcements">
-  <!-- Row 1: White Free Delivery Bar -->
-  <div id="top-shipping-strip" class="flex h-8 items-center justify-center border-b border-[#ececec] bg-white px-9 text-center text-[#121212]">
-    <p class="truncate text-[10.5px] font-bold uppercase tracking-[0.06em]">
-      FREE EXPRESS DELIVERY ON ORDERS OVER ₹499
+<div id="top-shipping-strip" class="relative z-50 w-full bg-[#4a090c] text-white" role="region" aria-label="Store announcements">
+  <div class="mx-auto flex min-h-[44px] max-w-[1440px] items-center justify-center px-12 py-1.5 text-center">
+    <p id="announcement-active-msg" class="truncate text-[12px] font-semibold tracking-[0.04em] transition-opacity duration-300">
+      Free Express Delivery ₹499+ · Auto 15% Off on 2+ Pieces
     </p>
     <button
       id="dismiss-shipping-strip"
       type="button"
-      aria-label="Dismiss shipping announcement"
-      class="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center text-[#121212]/70 transition-opacity hover:opacity-100"
+      aria-label="Dismiss announcement"
+      class="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center text-white/85 transition-opacity hover:text-white"
     >
-      <svg class="h-3.5 w-3.5 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <svg class="h-4 w-4 stroke-[1.75]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
-  </div>
-
-  <!-- Row 2: Deep Burgundy Promo Bar (#4a090c — Missoma signature) -->
-  <div class="flex h-8 items-center justify-center bg-[#4a090c] px-4 text-center text-white">
-    <p id="announcement-active-msg" class="truncate text-[10.5px] font-bold uppercase tracking-[0.06em] transition-opacity duration-300">
-      SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES
-    </p>
   </div>
 </div>
 
@@ -46,9 +36,9 @@
   });
 
   const promos = [
-    'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES',
-    'THE ₹599 MYSTERY JEWELLERY JAR · FREE DELIVERY',
-    'WATERPROOF RINGS FROM ₹99 · CASH ON DELIVERY'
+    'Free Express Delivery ₹499+ · Auto 15% Off on 2+ Pieces',
+    'UPI Prepaid: Extra ₹25 Off (₹199+) · Cash on Delivery ₹349+',
+    'Waterproof Rings From ₹99 · ₹599 Mystery Jewellery Jar'
   ];
   let idx = 0;
   const msgEl = document.getElementById('announcement-active-msg');

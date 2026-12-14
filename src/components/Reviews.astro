@@ -10,15 +10,15 @@
   <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
     <div class="flex flex-col justify-between gap-4 border-b border-[#e6e6e6] pb-4 sm:flex-row sm:items-end">
       <div>
-        <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
           Real Customer Reviews
         </p>
         <h2 id="home-reviews-heading" class="font-display mt-1 text-[26px] font-light leading-tight text-[#121212] sm:text-[34px]">
           Worn Daily Across India
         </h2>
       </div>
-      <a href="/shop" class="min-h-[44px] inline-flex items-center text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-        Explore Bestsellers
+      <a href="/collections/anti-tarnish-jewellery" class="min-h-[44px] inline-flex items-center text-[12.5px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
+        Explore Best Sellers
       </a>
     </div>
 
@@ -51,6 +51,12 @@
     }
 
     const topReviews = reviews.slice(0, 3);
+    grid.className =
+      topReviews.length === 1
+        ? 'mt-6 grid grid-cols-1 gap-4 md:max-w-xl'
+        : topReviews.length === 2
+          ? 'mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5'
+          : 'mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5';
     grid.innerHTML = topReviews
       .map((r) => {
         const initials = (r.authorName || 'S')

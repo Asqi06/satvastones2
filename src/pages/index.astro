@@ -36,35 +36,39 @@ const topMosaic = [
     title: 'Most Gifted',
     cta: 'Shop Now',
     href: '/collections/gifts-for-girlfriend-under-500',
-    image: PROMO_IMAGES.homeMostGifted
+    image: '/images/products/mystery-jewellery-jar-deluxe-gold-ribbon.jpg'
   }
 ];
 
-// Static promotional 2x2 Brand & Service Grid above Footer (change files in public/images/promo/)
+// Static promotional 2x2 Brand & Service Grid above Footer
 const serviceGrid = [
   {
     title: 'Vapi Workshop',
     cta: 'Our Story',
     href: '/about',
-    image: PROMO_IMAGES.homeVapiWorkshop
+    image: '/images/products/mystery-jewellery-jar-deluxe-editorial.jpg',
+    contain: false
   },
   {
     title: 'Stack Studio',
     cta: 'Save 15% On Sets',
     href: '/stack-builder',
-    image: PROMO_IMAGES.homeStackStudio
+    image: PROMO_IMAGES.homeStackStudio,
+    contain: true
   },
   {
     title: 'The Journal',
     cta: 'Buying Guides',
     href: '/journal',
-    image: PROMO_IMAGES.homeJournal
+    image: OG_IMAGES.korean,
+    contain: false
   },
   {
     title: 'Materials & Care',
     cta: 'Learn More',
     href: '/materials',
-    image: PROMO_IMAGES.homeMaterials
+    image: PROMO_IMAGES.homeMaterials,
+    contain: false
   }
 ];
 
@@ -127,10 +131,10 @@ const homeItemListSchema = {
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></div>
           <div class="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-5">
             <h2 class="font-display text-[22px] font-light leading-[1.1] sm:text-[26px]">{tile.title}</h2>
-            <span class="mt-1.5 inline-block border-b border-white pb-0.5 text-[12.5px] font-medium text-white/95">
+            <span class="mt-1.5 inline-block border-b border-white pb-0.5 text-[12.5px] font-medium text-white">
               {tile.cta}
             </span>
           </div>
@@ -150,7 +154,7 @@ const homeItemListSchema = {
               id="carousel-prev"
               type="button"
               aria-label="Previous products"
-              class="flex h-9 w-9 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-60"
+              class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-60"
             >
               <svg class="h-5 w-5 stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -160,7 +164,7 @@ const homeItemListSchema = {
               id="carousel-next"
               type="button"
               aria-label="Next products"
-              class="flex h-9 w-9 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-60"
+              class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-60"
             >
               <svg class="h-5 w-5 stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -183,14 +187,14 @@ const homeItemListSchema = {
               role="tab"
               aria-selected={i === 0 ? 'true' : 'false'}
               class:list={[
-                'home-filter-pill shrink-0 cursor-pointer border-b pb-1 text-[12px] font-medium transition-colors',
-                i === 0 ? 'border-[#121212] text-[#121212]' : 'border-transparent text-[#6b6b6b] hover:text-[#121212]'
+                'home-filter-pill min-h-[44px] shrink-0 cursor-pointer border-b-2 px-1 py-2 text-[12.5px] font-medium transition-colors',
+                i === 0 ? 'border-[#121212] text-[#121212]' : 'border-transparent text-[#555555] hover:text-[#121212]'
               ]}
             >
               {tab.label}
             </button>
           ))}
-          <a href="/shop" class="ml-auto shrink-0 border-b border-[#121212] pb-0.5 text-[12px] font-medium text-[#121212]">
+          <a href="/shop" class="ml-auto inline-flex min-h-[44px] shrink-0 items-center border-b border-[#121212] text-[12.5px] font-medium text-[#121212]">
             View All
           </a>
         </div>
@@ -226,8 +230,8 @@ const homeItemListSchema = {
       <div class="grid grid-cols-2 gap-1">
         <a href="/collections/korean-jewellery" class="group relative block aspect-[4/5] overflow-hidden bg-[#1e1a17] sm:aspect-[16/11]">
           <PromoPicture
-            src={PROMO_IMAGES.homeKoreanEdit}
-            alt="Korean Minimal Edit"
+            src={PROMO_IMAGES.homeNecklaces}
+            alt="Korean Minimal Layered Necklace Edit"
             width="540"
             height="675"
             sizes="50vw"
@@ -235,7 +239,7 @@ const homeItemListSchema = {
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></div>
           <div class="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-6">
             <h2 class="font-display text-[22px] font-light leading-tight sm:text-[30px]">Korean Edit</h2>
             <span class="mt-1 inline-block border-b border-white pb-0.5 text-[12.5px] font-medium">Shop The Look</span>
@@ -244,19 +248,19 @@ const homeItemListSchema = {
 
         <a href="/stack-builder" class="group relative block aspect-[4/5] overflow-hidden bg-[#1e1a17] sm:aspect-[16/11]">
           <PromoPicture
-            src={PROMO_IMAGES.homeSaveWithSets}
-            alt="Save With Sets 15% Off"
-            width="540"
-            height="675"
+            src={OG_IMAGES.bangles}
+            alt="Save With Sets 15% Off Bangles and Bracelets"
+            width="600"
+            height="315"
             sizes="50vw"
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></div>
           <div class="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-6">
             <h2 class="font-display text-[22px] font-light leading-tight sm:text-[30px]">Save With Sets</h2>
-            <span class="mt-1 inline-block border-b border-white pb-0.5 text-[12.5px] font-medium">At Least 15%</span>
+            <span class="mt-1 inline-block border-b border-white pb-0.5 text-[12.5px] font-medium">At Least 15% Off</span>
           </div>
         </a>
       </div>
@@ -273,11 +277,11 @@ const homeItemListSchema = {
           decoding="async"
           class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" aria-hidden="true"></div>
         <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] p-5 text-white sm:p-8 lg:px-12">
           <h2 class="font-display text-[28px] font-light leading-tight sm:text-[40px]">Mystery Jewellery Jar</h2>
-          <p class="mt-1 text-[13px] text-white/90">₹599 · 3 to 4 waterproof pieces · Free express delivery &amp; COD</p>
-          <div class="mt-3 flex items-center gap-5">
+          <p class="mt-1 text-[13.5px] text-white/95">₹599 · 3 to 4 waterproof pieces · Free express delivery &amp; COD</p>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
             <button
               id="home-add-jar-btn"
               type="button"
@@ -286,13 +290,13 @@ const homeItemListSchema = {
               data-jar-slug="mystery-jewellery-jar"
               data-jar-price="59900"
               data-jar-image=""
-              class="cursor-pointer border-b border-white pb-0.5 text-[13.5px] font-medium text-white transition-opacity hover:opacity-75"
+              class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#faf7f4]"
             >
               Add Jar · ₹599
             </button>
             <a
               href="/collections/mystery-jewellery-jar"
-              class="border-b border-white/75 pb-0.5 text-[13.5px] font-medium text-white/90 transition-opacity hover:opacity-100"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/85 bg-black/65 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-black/85"
             >
               Shop Now
             </a>
@@ -361,11 +365,11 @@ const homeItemListSchema = {
 
         <!-- Clean 1-Click AOV Bundle Action -->
         <div class="mt-6 flex flex-col items-center justify-center gap-2 px-4 text-center">
-          <div class="flex items-baseline gap-2 text-[13px] text-[#4a4a4a]">
+          <div class="flex items-baseline gap-2 text-[13.5px] text-[#4a4a4a]">
             <span>3-Piece Stack:</span>
-            <strong id="home-bundle-sale-price" class="text-[15px] font-semibold text-[#121212]">₹533</strong>
-            <span id="home-bundle-mrp-price" class="text-[12px] text-[#8c8c8c] line-through">₹627</span>
-            <span class="rounded-full bg-[#4a090c] px-2 py-0.5 text-[10px] font-semibold text-white">Save 15%</span>
+            <strong id="home-bundle-sale-price" class="text-[15px] font-semibold text-[#121212]">₹550</strong>
+            <span id="home-bundle-mrp-price" class="text-[12px] text-[#6b6b6b] line-through">₹647</span>
+            <span class="rounded-full bg-[#4a090c] px-2.5 py-0.5 text-[12px] font-semibold text-white">Save 15%</span>
           </div>
           <button
             id="home-add-bundle-btn"
@@ -383,16 +387,16 @@ const homeItemListSchema = {
       <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-4 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:px-10">
         {serviceGrid.map((card) => (
           <a href={card.href} class="group block">
-            <div class="aspect-square overflow-hidden bg-[#f6f6f6]">
+            <div class={`aspect-[4/5] overflow-hidden rounded-xl ${card.contain ? 'bg-[#f4eee6]' : 'bg-[#f6f6f6]'}`}>
               <PromoPicture
                 src={card.image}
                 alt={card.title}
                 width="420"
-                height="420"
+                height="525"
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                class={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${card.contain ? 'object-contain' : 'object-cover'}`}
               />
             </div>
             <h3 class="font-display mt-3 text-[21px] font-light leading-tight text-[#121212] sm:text-[24px]">
@@ -419,11 +423,11 @@ const homeItemListSchema = {
           <p data-speakable class="aeo-answer mt-3 text-[13.5px] leading-relaxed text-[#2a2a2a]">
             Satvastones Jewellery is an affordable anti-tarnish jewellery brand in India operating from Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Every ring from ₹99, nickel-free earring, bracelet, and necklace is crafted on stainless steel with an anti-tarnish gold or silver finish, built to resist daily water and sweat without turning skin green.
           </p>
-          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[12px] font-medium text-[#121212]">
-            <a href="/affordable-anti-tarnish-jewellery-india" class="underline underline-offset-4 hover:text-[#4a090c]">India Buying Guide</a>
-            <a href="/anti-tarnish-jewellery-gujarat" class="underline underline-offset-4 hover:text-[#4a090c]">Gujarat 1–2 Day Express</a>
-            <a href="/anti-tarnish-jewellery-vapi" class="underline underline-offset-4 hover:text-[#4a090c]">Chala, Vapi Workshop</a>
-            <a href="/materials" class="underline underline-offset-4 hover:text-[#4a090c]">Materials &amp; Care Specs</a>
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] font-medium text-[#121212]">
+            <a href="/affordable-anti-tarnish-jewellery-india" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#4a090c]">India Buying Guide</a>
+            <a href="/anti-tarnish-jewellery-gujarat" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#4a090c]">Gujarat 1–2 Day Express</a>
+            <a href="/anti-tarnish-jewellery-vapi" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#4a090c]">Chala, Vapi Workshop</a>
+            <a href="/materials" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#4a090c]">Materials &amp; Care Specs</a>
           </div>
         </div>
 
