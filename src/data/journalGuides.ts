@@ -109,7 +109,7 @@ Not every brand in India uses the same base metal or price point. Below is a tra
 Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water and sweat far better than brass or unplated copper. Always spray perfume or deodorant before wearing plated pieces so chemical sprays do not fade the surface.
 
 ### Can we wear anti-tarnish jewellery daily?
-Yes. Stainless steel [daily-wear anti-tarnish jewellery](/collections/daily-wear-anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly without turning skin green. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
+Yes. Stainless steel [daily-wear anti-tarnish jewellery](/collections/anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly without turning skin green. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
 
 ### How do I start without overspending?
 Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250) — backed by free shipping above ₹499, Cash on Delivery, and a 7-day size exchange.`
@@ -391,7 +391,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
+    seoTitle: 'Jewellery Gifts Under ₹500 for Girlfriend (2026 Guide) | Satvastones',
     seoDescription:
       'Find thoughtful waterproof 18K gold plated jewellery gifts for your girlfriend under ₹500 in India. Nickel-free earrings, cuffs & rings with COD.',
     coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',

@@ -84,10 +84,10 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v32';
+const EDGE_CACHE_VERSION = 'v33';
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
-  'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': 'crescent-moon-rabbit-gold-pendant-necklace',
+  'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
   'satvastones-women-gold-tennis-bracelet-multi-color-rhinestone-stainless-steel-free-size': 'rainbow-crystal-gold-tennis-bracelet',
   'satvastones-women-gold-signet-ring-304-stainless-steel-adjustable': 'minimalist-gold-signet-adjustable-ring',
   'satvastones-women-botanical-resin-oval-stud-earrings-gold-304-stainless-steel': 'pressed-botanical-resin-oval-gold-stud-earrings',
@@ -121,14 +121,14 @@ const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-enamel-hinged-bangle-304-stainless-steel-gold-white-black': 'black-white-enamel-striped-gold-hinged-bangle',
   'satvastones-women-s-clover-cable-bangle-304-stainless-steel-gold-black-free-size': 'black-clover-cable-wire-gold-bangle',
   'satvastones-women-stethoscope-heart-bangle-304-stainless-steel-gold-crystal-bracelet-free-size': 'stethoscope-crystal-heart-gold-bangle-doctors',
-  'satvastones-unisex-rudraksha-bead-bracelet-304-stainless-steel-silver-finish-free-size': 'rudraksha-silver-stainless-steel-unisex-bracelet',
+  'satvastones-unisex-rudraksha-bead-bracelet-304-stainless-steel-silver-finish-free-size': '/collections/bracelets',
   'satvastones-women-heart-mosaic-pendant-304-stainless-steel-gold-finish-necklace': 'pink-purple-mosaic-heart-snake-chain-necklace',
   'satvastones-women-gold-medusa-emblem-304-stainless-steel-crystal-cuff-bracelet': 'medusa-greek-key-crystal-gold-cuff-bangle',
   'satvastones-women-s-bangle-watch-gold-finish-304-stainless-steel-square-crystal-face': 'gold-crystal-square-dial-cuff-bangle-watch',
   'satvastones-women-s-flower-teardrop-earrings-blue-enamel-stainless-steel': 'blue-enamel-flower-teardrop-crystal-gold-earrings',
   'satvastones-women-s-double-flower-drop-earrings-white-304-stainless-steel': 'korean-white-double-flower-drop-earrings',
   'satvastones-women-s-butterfly-stud-earrings-304-stainless-steel-diamond-finish': 'diamond-cut-gold-butterfly-stud-earrings',
-  'satvastones-women-s-turquoise-and-white-stone-drop-earrings-304-stainless-steel-blue': 'turquoise-white-stone-gold-drop-earrings',
+  'satvastones-women-s-turquoise-and-white-stone-drop-earrings-304-stainless-steel-blue': '/collections/earrings',
   'satvastones-women-pink-floral-cluster-stud-earrings-304-stainless-steel': 'pink-floral-cluster-gold-stud-earrings',
   'satvastones-women-yellow-double-flower-earrings-304-stainless-steel-matte-floral-studs': 'matte-yellow-double-flower-stud-earrings',
   'satvastones-women-s-cat-and-daisy-stud-earrings-304-stainless-steel-gold-finish': 'cute-cat-daisy-gold-stud-earrings',
@@ -141,7 +141,7 @@ const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-gold-geometric-hoop-earrings-stainless-steel-pvd-coated': 'v-shaped-gold-geometric-hoop-earrings',
   'satvastones-gold-crown-adjustable-ring-pvd-coated-stainless-steel': 'korean-gold-crown-crystal-adjustable-ring',
   'gold-ribbed-heart-stud-earrings-textured-croissant-style-heart-jewelry-for-women': 'ribbed-croissant-heart-gold-stud-earrings',
-  'silver-double-layer-heart-charm-bracelet-paperclip-and-curb-chain-jewelry-for-women': 'double-layer-silver-heart-paperclip-bracelet',
+  'silver-double-layer-heart-charm-bracelet-paperclip-and-curb-chain-jewelry-for-women': '/collections/bracelets',
   'gold-olive-branch-wrap-ring-adjustable-laurel-leaf-greek-goddess-jewelry-for-women': 'korean-gold-olive-leaf-adjustable-wrap-ring',
   'gold-heart-necklace-with-white-enamel-and-crystal-border-dainty-heart-pendant-for-women': 'korean-white-enamel-heart-gold-pendant-necklace',
   'silver-flower-band-ring-textured-plumeria-floral-wide-ring-for-women-nature-inspired-jewelry': 'silver-plumeria-flower-textured-band-ring',
@@ -150,10 +150,10 @@ const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'gold-triple-band-marquise-black-stone-ring-boho-statement-jewelry-for-women': 'triple-band-black-stone-gold-statement-ring',
   'gold-adjustable-heart-ring-with-white-marbled-enamel-dainty-open-band-jewelry-for-women': 'korean-white-marbled-enamel-heart-gold-ring',
   'mystery-jewellery-jar-gift-for-girlfriends-under-800': 'anti-tarnish-mystery-jewellery-jar-gift-set',
-  'light-blue-flower-drop-earrings-with-clear-teardrop-crystal-dangles-floral-enamel-jewelry-for-spring': 'korean-sky-blue-flower-crystal-silver-drop-earrings',
+  'light-blue-flower-drop-earrings-with-clear-teardrop-crystal-dangles-floral-enamel-jewelry-for-spring': '/collections/earrings',
   'gold-heart-sunburst-stud-earrings-with-green-stones-sacred-heart-inspired-celestial-jewelry': 'gold-sacred-heart-sunburst-green-stone-studs',
   'elegant-gold-toned-swan-stud-earrings-with-pave-crystals-and-purple-gemstone-pendants': 'korean-gold-pave-swan-amethyst-crystal-drop-earrings',
-  'aurelia-daisy-solitaire-cuff-bangle-bracelet': 'daisy-solitaire-crystal-gold-cuff-bracelet',
+  'aurelia-daisy-solitaire-cuff-bangle-bracelet': '/collections/bracelets',
   'celestial-pink-heart-star-tassel-drop-earrings': 'korean-celestial-pink-heart-star-crystal-drop-earrings'
 };
 
@@ -903,6 +903,11 @@ export default {
         lowerHost === 'www.satvastonesjewellery.in';
 
       const policyAliasMap: Record<string, string> = {
+        '/collections': '/shop',
+        '/collections/all': '/shop',
+        '/products': '/shop',
+        '/product': '/shop',
+        '/policies': '/terms-and-conditions',
         '/policies/privacy': '/privacy-policy',
         '/policies/returns': '/refund-policy',
         '/policies/shipping': '/shipping-policy',
@@ -949,7 +954,7 @@ export default {
         const candidateSlug = lowerCleanPath.replace(/^\/products?\//, '').trim();
         const mappedSlug = OLD_PRODUCT_SLUG_REDIRECTS[candidateSlug];
         if (mappedSlug) {
-          legacyTarget = `/products/${mappedSlug}`;
+          legacyTarget = mappedSlug.startsWith('/') ? mappedSlug : `/products/${mappedSlug}`;
           stripSearch = true;
         }
       }
@@ -1290,7 +1295,7 @@ export default {
 
       const isMongoObjectId = /^[a-f0-9]{24}$/.test(slug);
       const isJewellerySlug =
-        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|jar|hamper|gift|set|anti-tarnish|gold|silver|korean|minimalist|stainless|pearl|crystal|watch)\b/.test(
+        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|drop|drops|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|anklet|anklets|charm|band|link|jar|hamper|gift|set|anti-tarnish|tarnish|waterproof|hypoallergenic|gold|silver|rose|korean|minimalist|minimal|dainty|stainless|steel|pearl|crystal|zircon|rhinestone|enamel|floral|flower|daisy|clover|butterfly|snake|swan|fish|cat|bunny|heart|moon|star|sun|leaf|vine|olive|feather|plumeria|botanical|rudraksha|mosaic|medusa|solitaire|marquise|croissant|herringbone|huggie|oxidized|oxidised|marbled|teardrop|celestial|satvastones|jewellery|jewelry|watch|women|girls|unisex|combo|adjustable|free-size|304|316l|pvd|plated)\b/.test(
           slug.replace(/-/g, ' ')
         );
 
@@ -1691,6 +1696,33 @@ export default {
             (_m, open: string, close: string) =>
               `${open}01 / ${String(gallery.length).padStart(2, '0')}${close}`
           );
+          html = html.replace(
+            /(<span[^>]*id="pdp-lb-counter"[^>]*>)[\s\S]*?(<\/span>)/,
+            (_m, open: string, close: string) =>
+              `${open}01 / ${String(gallery.length).padStart(2, '0')}${close}`
+          );
+          html = html.replace(
+            /<img([^>]*id="pdp-lb-img"[^>]*)>/,
+            (_match, attrs: string) => {
+              const updated = attrs
+                .replace(/\bsrc="[^"]*"/, `src="${heroImgUrl}"`)
+                .replace(/\balt="[^"]*"/, `alt="${heroImgAlt}"`);
+              return `<img${updated}>`;
+            }
+          );
+          const lbThumbMarkup = gallery
+            .map(
+              (img, index) =>
+                `<button type="button" data-lb-thumb-idx="${index}" data-lb-src="${escapeHtml(
+                  img.url
+                )}" data-lb-alt="${escapeHtml(
+                  img.alt || rawName
+                )}" aria-label="View photo ${index + 1} of ${gallery.length}" class="lb-thumb h-14 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent opacity-65 transition-opacity hover:opacity-100"><img src="${escapeHtml(
+                  img.url
+                )}" alt="" width="80" height="100" class="h-full w-full object-cover" /></button>`
+            )
+            .join('');
+          html = replaceBalancedDiv(html, /<div[^>]*data-pdp-lb-thumbs[^>]*>/, lbThumbMarkup);
 
           // Structured data & live D1 reviews + related/bundle hydration: zero mock 404 links & zero fake reviews
           let liveProductReviews: Array<{
@@ -2591,6 +2623,13 @@ export default {
               );
             } else if (colSlug) {
               const isEmptyCollection = matching.length === 0;
+              if (isEmptyCollection && (colSlug === 'gift-sets' || colSlug === 'jewellery-set')) {
+                const emptyTarget =
+                  colSlug === 'gift-sets'
+                    ? `${SITE_URL}/collections/mystery-jewellery-jar`
+                    : `${SITE_URL}/collections/anti-tarnish-jewellery`;
+                return Response.redirect(emptyTarget, 301);
+              }
               // Empty category: keep visitors shopping with live in-stock picks instead of a dead-end page
               const fallbackPicks = isEmptyCollection
                 ? allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 8)

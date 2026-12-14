@@ -161,11 +161,11 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
   }
   if (colSlug === 'rings-under-100') {
     const budgetRings = allProducts
-      .filter((p) => p.category === 'rings' && p.pricePaise <= 29900)
+      .filter((p) => p.inStock && p.category === 'rings' && p.pricePaise <= 10000)
       .sort((a, b) => a.pricePaise - b.pricePaise);
     return budgetRings.length
       ? budgetRings
-      : allProducts.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise);
+      : allProducts.filter((p) => p.inStock && p.category === 'rings' && p.pricePaise <= 14900).sort((a, b) => a.pricePaise - b.pricePaise);
   }
   if (colSlug === 'bangles') {
     const banglePattern = /\b(bangle|cuff|kada|hinged)\b/i;
@@ -217,6 +217,7 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
       .filter(
         (p) =>
           p.inStock &&
+          p.category === 'rings' &&
           silverPattern.test(`${p.name} ${p.slug} ${p.finish || ''} ${p.color || ''}`)
       )
       .sort((a, b) => a.pricePaise - b.pricePaise);
@@ -307,6 +308,7 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { path: '/materials', changefreq: 'monthly', priority: '0.8' },
     { path: '/jewellery-care', changefreq: 'monthly', priority: '0.8' },
     { path: '/faqs', changefreq: 'weekly', priority: '0.8' },
+    { path: '/policies/warranty', changefreq: 'monthly', priority: '0.6' },
     { path: '/contact', changefreq: 'monthly', priority: '0.6' }
   ];
 
@@ -625,7 +627,7 @@ ${productLines}
 - [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹99-₹325).
 - [Mystery Jewellery Jar (₹599 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
 - [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹99), cuffs (₹179) & pendants (₹199).
-- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/daily-wear-anti-tarnish-jewellery): Water-safe, sweat-proof everyday stainless steel jewellery for Indian weather.
+- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/anti-tarnish-jewellery): Water-safe, sweat-proof everyday stainless steel jewellery for Indian weather.
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
 - [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
 - [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets from ₹179.
@@ -727,7 +729,7 @@ Apply perfume, deodorant, body mist, and sanitizer first and wait until dry befo
 - **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.
 - **Delivery Time:** 1-2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2-3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3-5 business days across 19,000+ pin codes.
 - **Shipping Fee:** Free express shipping on orders above ₹499; flat ₹49 below ₹499.
-- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay, plus Cash on Delivery (₹25 COD handling fee).
+- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (extra ₹25 off on ₹199+), plus Cash on Delivery on orders ₹349+.
 - **Returns & Transit Damage:** 7-day size exchange on rings, bracelets, bangles, and necklaces; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video (final sale on earrings for hygiene). Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
 
 ---

@@ -34,6 +34,8 @@ Disallow: /checkout
 Disallow: /checkout/
 Disallow: /account
 Disallow: /account/
+Disallow: /creator
+Disallow: /creator/
 Disallow: /wishlist
 Disallow: /wishlist/
 Disallow: /track-order
