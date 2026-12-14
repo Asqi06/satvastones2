@@ -1682,7 +1682,7 @@ export async function runAutonomousGrowthCycle(
 
         const prodName = String(b.product_name || b.product_slug);
         const prodUrl = `${SITE_URL}/products/${encodeURIComponent(String(b.product_slug))}`;
-        const msg = `Noticed you eyeing *${prodName}* at Satvastones ✨ Pair it with any second piece in Stack Studio for an automatic *15% OFF* + waterproof 18K gold PVD shine: ${prodUrl}`;
+        const msg = `Noticed you eyeing *${prodName}* at Satvastones ✨ Pair it with any second piece in Build a Set for an automatic *15% OFF* + waterproof 18K gold PVD shine: ${prodUrl}`;
 
         if (bPhone && waSentToday < config.maxDailyWhatsapp && (await hasWhatsappPromoConsent(db, bPhone))) {
           const waRes = await dispatchWhatsapp(db, config, {
@@ -1708,7 +1708,7 @@ export async function runAutonomousGrowthCycle(
             html: buildRecoveryEmailHtml({
               name: 'there',
               headline: `${prodName} caught your eye.`,
-              intro: `Crafted in nickel-free waterproof stainless steel. Use code <strong>SATVA10</strong> for 10% off or bundle 2+ pieces in Stack Studio for 15% off automatically.`,
+              intro: `Crafted in nickel-free waterproof stainless steel. Use code <strong>SATVA10</strong> for 10% off or bundle 2+ pieces in Build a Set for 15% off automatically.`,
               items: [{ name: prodName, pricePaise: Number(b.price_paise) || 0, quantity: 1 }],
               subtotalPaise: Number(b.price_paise) || 0,
               couponCode: 'SATVA10',

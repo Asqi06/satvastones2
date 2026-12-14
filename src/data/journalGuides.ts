@@ -169,7 +169,7 @@ Satvastones operates directly from our GST-registered atelier in **Chala, Vapi, 
 - **2–3 business days** delivery to Rajkot, Jamnagar, Bhavnagar, and Saurashtra
 - **Free express shipping above ₹499**, Cash on Delivery (COD), and an official GST tax invoice on every order
 
-Ready to build a lasting daily rotation? Explore our [full waterproof collection](/shop) or combine any 2+ pieces in [Stack Studio](/stack-builder) for an automatic 15% discount.`
+Ready to build a lasting daily rotation? Explore our [full waterproof collection](/shop) or combine any 2+ pieces in [Build a Set](/stack-builder) for an automatic 15% discount.`
   },
   {
     id: 'guide-gold-plated-rings-india',
@@ -258,7 +258,7 @@ Inspired by traditional Indian kadas, [anti-tarnish 18K gold plated bangles](/co
 - **Leave breathing room:** Keep 1–1.5 cm of play on chain bracelets so links drape naturally without pulling hair.
 - **Apply perfume first:** Wait 30 seconds after spraying perfume or mist on your wrists before putting on your bracelet, because direct chemical sprays fade gold plating.
 
-Explore our [18K Gold Plated Anti-Tarnish Bracelets](/collections/bracelets) and combine any 2+ pieces in [Stack Studio](/stack-builder) to save 15% automatically with free pan-India delivery above ₹499.`
+Explore our [18K Gold Plated Anti-Tarnish Bracelets](/collections/bracelets) and combine any 2+ pieces in [Build a Set](/stack-builder) to save 15% automatically with free pan-India delivery above ₹499.`
   },
   {
     id: 'guide-316l-pvd-vs-brass',
@@ -421,7 +421,7 @@ If you don't know her exact finger size, stick to foolproof size-free styles:
 
 ## Pro Tip: Save 15% + Unlock Free Express Shipping
 
-Add any **2 pieces under ₹500** together in [Stack Studio](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India express shipping above ₹499** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI and Cash on Delivery.
+Add any **2 pieces under ₹500** together in [Build a Set](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India express shipping above ₹499** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI and Cash on Delivery.
 
 Shop all curated budget picks directly on our [Gifts for Girlfriend Under ₹500 page](/collections/gifts-for-girlfriend-under-500).`
   },
@@ -467,7 +467,7 @@ Airy sarees shine brightest with fluid, luminous gold rather than heavy costume 
 - Layer a 40 cm choker-length chain with a 45 cm pendant so the two necklaces sit cleanly above the blouse neckline without tangling.
 - Because 18K vacuum PVD resists sweat and monsoon humidity, you won't come home from a wedding or Garba night with tarnished patches on your collarbone.
 
-Build your custom 3-piece combination in [Stack Studio](/stack-builder) and enjoy **15% off automatically** plus free shipping above ₹499.`
+Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy **15% off automatically** plus free shipping above ₹499.`
   },
   {
     id: 'guide-korean-aesthetic-anti-tarnish-india',

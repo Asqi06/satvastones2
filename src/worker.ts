@@ -85,7 +85,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v38';
+const EDGE_CACHE_VERSION = 'v41';
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
@@ -460,6 +460,8 @@ async function loadLivePublishedProducts(db: any): Promise<FeedProduct[]> {
         finish: String(r.finish || 'Mirror Polished'),
         dimensions: typeof meta.dimensions === 'string' ? meta.dimensions : undefined,
         inStock: Number(r.in_stock) !== 0,
+        isBestseller: Boolean(r.is_bestseller),
+        isNewArrival: Boolean(meta.isNewArrival),
         isPublished: true,
         weightGrams: Number(meta.weightGrams) > 0 ? Number(meta.weightGrams) : undefined,
         seoTitle: typeof meta.seoTitle === 'string' ? meta.seoTitle : undefined,
@@ -474,6 +476,7 @@ async function loadLivePublishedProducts(db: any): Promise<FeedProduct[]> {
         condition: typeof meta.condition === 'string' ? (meta.condition as any) : undefined,
         merchantTitle: typeof meta.merchantTitle === 'string' ? meta.merchantTitle : undefined,
         productHighlights: Array.isArray(meta.productHighlights) ? meta.productHighlights : undefined,
+        createdAt: r.created_at ? String(r.created_at) : undefined,
         updatedAt: r.updated_at || r.created_at
       });
     }
@@ -778,9 +781,14 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
     p.compareAtPricePaise && p.compareAtPricePaise > p.pricePaise
       ? Math.round(((p.compareAtPricePaise - p.pricePaise) / p.compareAtPricePaise) * 100)
       : 0;
-  const badgeLabel = discountPercent > 0 ? `Save ${discountPercent}%` : badgeText || (p.pricePaise <= 9900 ? '₹99 Pick' : '');
+  const isOutOfStock = p.inStock === false;
+  const badgeLabel = isOutOfStock
+    ? 'Sold Out'
+    : discountPercent > 0
+      ? `Save ${discountPercent}%`
+      : badgeText || (p.pricePaise <= 9900 ? '₹99 Pick' : '');
   const singleBadgeHtml = badgeLabel
-    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">${escapeHtml(badgeLabel)}</span>`
+    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full ${isOutOfStock ? 'bg-[#121212] text-white' : 'bg-white/95 text-[#121212]'} px-2.5 py-0.5 text-[12px] font-medium shadow-2xs">${escapeHtml(badgeLabel)}</span>`
     : '';
   const cardMaterial = resolveProductMaterialSpec({
     name: p.name,
@@ -803,10 +811,11 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
   const finishGroup = cardMaterial.isSilverOnly ? 'silver' : 'gold';
   const facetHaystack = `${p.name || ''} ${p.slug || ''} ${p.finish || ''} ${p.dimensions || ''} ${p.headline || ''}`.toLowerCase();
   const isKoreanFacet = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(facetHaystack);
+  const createdMs = Date.parse(String(p.createdAt || p.updatedAt || '')) || 0;
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
   return `
-    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}">
+    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}" data-bestseller="${p.isBestseller ? 'true' : 'false'}" data-new-arrival="${p.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${isOutOfStock ? 'false' : 'true'}">
       <div class="product-card group relative flex flex-col" data-product-card>
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
@@ -837,7 +846,10 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
               Quick view
             </button>
           </div>
-          <button
+          ${
+            isOutOfStock
+              ? `<button type="button" disabled aria-label="${escapeHtml(p.name)} is out of stock" class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12.5px] font-semibold text-[#6b6b6b]">Out of Stock</button>`
+              : `<button
             type="button"
             data-add-to-bag="${escapeHtml(p.id)}"
             data-name="${escapeHtml(p.name)}"
@@ -847,7 +859,8 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
             class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
           >
             + Add to Bag
-          </button>
+          </button>`
+          }
         </div>
       </div>
     </div>`;
@@ -1674,6 +1687,24 @@ export default {
           html = html.replace(/data-product-slug="[^"]*"/g, () => `data-product-slug="${slugValue}"`);
           html = html.replace(/data-product-price="[^"]*"/g, () => `data-product-price="${pricePaise}"`);
           html = html.replace(/data-product-image="[^"]*"/g, () => `data-product-image="${heroImgUrl}"`);
+          if (Number(row.in_stock) === 0) {
+            html = html.replace(
+              /<button[^>]*id="pdp-add-to-cart"[^>]*>[\s\S]*?<\/button>/,
+              `<button id="pdp-add-to-cart" type="button" data-product-id="${idValue}" data-product-name="${name}" data-product-slug="${slugValue}" data-product-price="${pricePaise}" data-product-image="${heroImgUrl}" data-in-stock="false" disabled class="flex h-12 flex-1 cursor-not-allowed items-center justify-center rounded-lg border border-[#d8d8d8] bg-[#e6e6e6] px-5 text-[14px] font-semibold text-[#3a3a3a]">Out of Stock</button>`
+            );
+            html = html.replace(
+              /<a[^>]*id="pdp-buy-now"[^>]*>[\s\S]*?<\/a>/,
+              '<button id="pdp-buy-now" type="button" disabled class="mt-2.5 flex h-12 w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#d8d8d8] bg-[#f4f4f4] px-5 text-[14px] font-semibold text-[#4a4a4a]">Currently Out of Stock</button>'
+            );
+            html = html.replace(
+              /<button[^>]*id="sticky-add-btn"[^>]*>[\s\S]*?<\/button>/,
+              '<button id="sticky-add-btn" type="button" disabled class="flex h-11 cursor-not-allowed items-center justify-center rounded-lg border border-[#d8d8d8] bg-[#e6e6e6] text-[13px] font-semibold text-[#3a3a3a]">Out of Stock</button>'
+            );
+            html = html.replace(
+              /<a[^>]*id="pdp-sticky-buy-btn"[^>]*>[\s\S]*?<\/a>/,
+              '<button id="pdp-sticky-buy-btn" type="button" disabled class="flex h-11 cursor-not-allowed items-center justify-center rounded-lg border border-[#d8d8d8] bg-[#f4f4f4] text-[13px] font-semibold text-[#4a4a4a]">Unavailable</button>'
+            );
+          }
 
           // Category breadcrumb & View All link (without mutating header/footer navigation links)
           const catDisplay = category
@@ -2093,7 +2124,7 @@ export default {
                 name: 'How do I unlock 15% off and free shipping?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Stack Studio) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
+                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Build a Set) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
                 }
               }
             ];
@@ -2731,8 +2762,6 @@ export default {
                 // is 100% identical (prevents "Duplicate, Google chose different canonical" & "Crawled - not indexed").
                 const mirrorParentMap: Record<string, string> = {
                   'daily-wear-anti-tarnish-jewellery': 'anti-tarnish-jewellery',
-                  bestsellers: 'anti-tarnish-jewellery',
-                  'new-arrivals': 'anti-tarnish-jewellery',
                   'anti-tarnish-minimal-rings': 'rings'
                 };
                 const parentSlug = mirrorParentMap[colSlug];

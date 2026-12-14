@@ -10,15 +10,15 @@ const bracelets = PRODUCTS.filter((p) => p.category === 'bracelets' || p.categor
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Stack Studio', url: '/stack-builder' }
+  { name: 'Build a Set', url: '/stack-builder' }
 ];
 
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Stack Studio: Build a 15% Off Jewellery Set',
+  name: 'Build a Set: 15% Off Custom Jewellery Set',
   description:
-    'Build a three-piece anti-tarnish jewellery stack and save 15%. Waterproof 18K gold plated stainless steel, dispatched from Vapi, Gujarat.',
+    'Build a three-piece anti-tarnish jewellery set and save 15%. Waterproof 18K gold plated stainless steel, dispatched from Vapi, Gujarat.',
   url: 'https://www.satvastones.in/stack-builder',
   isPartOf: { '@type': 'WebSite', name: 'Satvastones Jewellery', url: 'https://www.satvastones.in' }
 };
@@ -31,8 +31,8 @@ const steps = [
 ---
 
 <BaseLayout
-  title="Stack Studio: Build a 15% Off Jewellery Set | Satvastones"
-  description="Build your own anti-tarnish jewellery stack: pick a necklace, ring & earrings to save 15% instantly. Waterproof stainless steel, free delivery > ₹499."
+  title="Build a Set: 15% Off Custom Jewellery Set | Satvastones"
+  description="Build your own anti-tarnish jewellery set: pick a necklace, ring & earrings to save 15% instantly. Waterproof stainless steel, free delivery > ₹499."
   schema={pageSchema}
   breadcrumbs={breadcrumbs}
 >
@@ -44,7 +44,7 @@ const steps = [
           <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
             <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" class="text-[#121212]">Stack Studio</li>
+            <li aria-current="page" class="text-[#121212]">Build a Set</li>
           </ol>
         </nav>
 
@@ -52,7 +52,7 @@ const steps = [
           <div class="lg:col-span-8">
             <p class="eyebrow text-[#6b6b6b]">Save With Sets</p>
             <h1 class="font-display mt-2 text-[2.35rem] font-light leading-[1.04] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4.25rem]">
-              Build Your Stack. Save 15%.
+              Build a Set. Save 15%.
             </h1>
           </div>
           <div class="lg:col-span-4 lg:pb-1">

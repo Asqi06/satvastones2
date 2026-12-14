@@ -84,6 +84,8 @@ const totalPieces = PRODUCTS.length;
           <a href="/shop" aria-current="page" class="whitespace-nowrap border-b-2 border-[#121212] pb-1 text-[#121212]">
             All Pieces
           </a>
+          <a href="/collections/new-arrivals" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">New In</a>
+          <a href="/collections/bestsellers" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Best Sellers</a>
           <a href="/collections/rings" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Rings ₹99</a>
           <a href="/collections/earrings" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Earrings</a>
           <a href="/collections/necklaces" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Necklaces</a>
@@ -97,30 +99,32 @@ const totalPieces = PRODUCTS.length;
     </div>
 
     <!-- Sticky Mobile Filter & Sort Toolbar -->
-    <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
+    <div class="sticky top-[104px] z-30 border-b border-[#e6e6e6] bg-white lg:top-[62px]">
       <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
         <div class="scrollbar-none flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filter by finish, vibe, or price">
-          <button type="button" data-plp-filter="all" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#121212] bg-[#121212] px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-white">All</button>
-          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹150</button>
-          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
-          <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Daily &amp; Office</button>
-          <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gifts &lt; ₹500</button>
-          <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Korean Edit</button>
-          <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Mystery Jars</button>
-          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Gold</button>
-          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212] hover:border-[#121212]">Silver</button>
+          <button type="button" data-plp-filter="all" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#121212] bg-[#121212] px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-white">All</button>
+          <button type="button" data-plp-filter="new-in" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">New In</button>
+          <button type="button" data-plp-filter="bestsellers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Best Sellers</button>
+          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Under ₹150</button>
+          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
+          <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Daily &amp; Office</button>
+          <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Gifts &lt; ₹500</button>
+          <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Korean Edit</button>
+          <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Mystery Jars</button>
+          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Gold</button>
+          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Silver</button>
         </div>
 
         <div class="flex items-center gap-3">
-          <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#6b6b6b]">
+          <p class="text-[11px] font-medium uppercase tracking-[0.1em] text-[#4a4a4a]">
             <span id="shop-all-count">{totalPieces}</span> pieces
           </p>
-          <label for="shop-sort" class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#555555]">
+          <label for="shop-sort" class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-[#4a4a4a]">
             <span class="sr-only">Sort products</span>
             <select
               id="shop-sort"
               aria-label="Sort products"
-              class="min-h-[34px] cursor-pointer border border-[#d8d8d8] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#121212] focus:border-[#121212] focus:outline-none"
+              class="cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
             >
               <option value="curated">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -157,6 +161,7 @@ const totalPieces = PRODUCTS.length;
       <!-- Dynamic catalog sync (Cloudflare D1 admin edits) -->
       <script>
         import { getAllCatalogProducts, syncCatalogFromCloudflare } from '../stores/catalogStore';
+        import { renderProductCard, bindProductCards } from '../scripts/catalog-cards';
 
         const grid = document.getElementById('shop-products-grid') as HTMLElement | null;
         const staticSignature = grid?.dataset.staticSignature || '';
@@ -194,94 +199,12 @@ const totalPieces = PRODUCTS.length;
 
           grid.innerHTML = allProducts
             .map((product) => {
-              const discountPercent = product.compareAtPricePaise
-                ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
-                : 0;
-              const primaryImage =
-                product.images?.[0]?.url ||
-                'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=450&q=80';
-              const priceRupees = Math.round(product.pricePaise / 100);
-              const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
-              const isSilver = /\bsilver\b/i.test(`${product.name} ${product.finish || ''}`) && !/\bgold\b/i.test(product.finish || '');
-              const isOxidized = /\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish || ''}`);
-              const goldLabel = /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`) ? '18K Gold PVD' : '18K Gold Plated';
-              const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(`${product.name} ${product.dimensions || ''}`);
-              const fitCue = isAdjustable
-                ? 'Adjustable Fit · Zero Green Skin'
-                : product.dimensions
-                  ? String(product.dimensions).split(';')[0].trim()
-                  : 'Zero Green Skin · Nickel-Free';
-              const finishLabel = isOxidized ? `Oxidized Silver · ${fitCue}` : isSilver ? `Waterproof Silver · ${fitCue}` : `${goldLabel} · ${fitCue}`;
-              const badgeText = product.isBestseller
-                ? 'Best Seller'
-                : product.isNewArrival
-                  ? 'New In'
-                  : discountPercent >= 10
-                    ? `${discountPercent}% Off`
-                    : '';
-
-              return `
-                <div class="shop-item" data-price="${product.pricePaise}" data-name="${product.name}" data-category="${product.category || ''}" data-collection="${product.collection || ''}">
-                  <div class="product-card group relative flex h-full flex-col">
-                    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f6f6f6]">
-                      ${badgeText ? `<span class="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.06)]">${badgeText}</span>` : ''}
-                      <a href="/products/${product.slug}" class="block h-full w-full" aria-label="${product.name}">
-                        <img src="${primaryImage}" alt="${product.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
-                      </a>
-                      <button
-                        type="button"
-                        data-add-to-bag="${product.id}"
-                        data-name="${product.name}"
-                        data-slug="${product.slug}"
-                        data-price="${product.pricePaise}"
-                        data-image="${primaryImage}"
-                        aria-label="Quick add ${product.name} to bag"
-                        class="custom-add-to-bag absolute bottom-2.5 left-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
-                      >
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-                        </svg>
-                      </button>
-                    </div>
-                    <div class="flex flex-1 flex-col pt-3">
-                      <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212]">
-                        <a href="/products/${product.slug}" class="hover:underline">${product.name}</a>
-                      </h3>
-                      <p class="mt-0.5 truncate text-[12px] text-[#666666]">${finishLabel}</p>
-                      <div class="mt-1 flex items-baseline gap-1.5">
-                        <span class="text-[13.5px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
-                        ${compareRupees ? `<span class="text-[11.5px] text-[#8c8c8c] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
-                      </div>
-                      <div class="mt-1 flex items-center justify-between gap-2">
-                        <span class="h-3.5 w-3.5 rounded-full border border-[#d6d0c7]" style="background:${isSilver ? '#cfd3d8' : '#e2cc8c'}" aria-hidden="true"></span>
-                        <button
-                          type="button"
-                          data-quick-view-slug="${product.slug}"
-                          data-quick-view-id="${product.id}"
-                          aria-label="Quick view ${product.name}"
-                          class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
-                        >
-                          Quick view
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        data-add-to-bag="${product.id}"
-                        data-name="${product.name}"
-                        data-slug="${product.slug}"
-                        data-price="${product.pricePaise}"
-                        data-image="${primaryImage}"
-                        class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
-                      >
-                        + Add to Bag
-                      </button>
-                    </div>
-                  </div>
-                </div>`;
+              const createdMs = Date.parse(String((product as any).createdAt || '')) || 0;
+              return `<div class="shop-item" data-price="${product.pricePaise}" data-name="${String(product.name).replace(/"/g, '&quot;')}" data-category="${String(product.category || '').replace(/"/g, '&quot;')}" data-collection="${String(product.collection || '').replace(/"/g, '&quot;')}" data-bestseller="${product.isBestseller ? 'true' : 'false'}" data-new-arrival="${product.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${product.inStock !== false ? 'true' : 'false'}">${renderProductCard(product)}</div>`;
             })
             .join('');
 
-          wireDynamicAddButtons();
+          bindProductCards(grid);
           updateCounts(allProducts.length);
         }
 
@@ -358,6 +281,15 @@ const totalPieces = PRODUCTS.length;
             items.forEach((item) => sortGrid.appendChild(item));
           }
 
+          let newestCutSet: Set<HTMLElement> | null = null;
+          if (activeFilter === 'new-in') {
+            newestCutSet = new Set(
+              [...items]
+                .sort((a, b) => Number(b.dataset.created || 0) - Number(a.dataset.created || 0))
+                .slice(0, 24)
+            );
+          }
+
           let visible = 0;
           items.forEach((item) => {
             const price = priceOf(item);
@@ -365,7 +297,11 @@ const totalPieces = PRODUCTS.length;
             const cat = (item.dataset.category || '').toLowerCase();
             const col = (item.dataset.collection || '').toLowerCase();
             let show = true;
-            if (activeFilter === 'under-150') show = price <= 15000;
+            if (activeFilter === 'new-in') {
+              show = item.dataset.inStock !== 'false' && Boolean(newestCutSet?.has(item));
+            } else if (activeFilter === 'bestsellers') {
+              show = item.dataset.inStock !== 'false' && item.dataset.bestseller === 'true';
+            } else if (activeFilter === 'under-150') show = price <= 15000;
             else if (activeFilter === 'under-300') show = price <= 30000;
             else if (activeFilter === 'daily-office') show = price <= 35000 && !cat.includes('mystery') && !name.includes('heavy');
             else if (activeFilter === 'gifting') show = (price <= 50000 && price >= 14900) || cat.includes('gift') || cat.includes('set');

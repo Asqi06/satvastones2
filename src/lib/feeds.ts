@@ -53,6 +53,9 @@ export interface FeedProduct {
   seoTitle?: string;
   seoDescription?: string;
   updatedAt?: string;
+  createdAt?: string;
+  isBestseller?: boolean;
+  isNewArrival?: boolean;
   brand?: string;
   productType?: string;
   color?: string;
@@ -153,14 +156,21 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
   }
   if (colSlug === 'bestsellers') {
-    return allProducts
-      .filter((p) => p.inStock)
-      .sort((a, b) => (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0) || a.pricePaise - b.pricePaise);
+    const flagged = allProducts.filter((p) => p.inStock && p.isBestseller);
+    if (flagged.length > 0) {
+      return flagged.sort((a, b) => a.pricePaise - b.pricePaise);
+    }
+    return allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
   }
   if (colSlug === 'new-arrivals') {
     return allProducts
       .filter((p) => p.inStock)
-      .sort((a, b) => (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0) || a.pricePaise - b.pricePaise);
+      .sort((a, b) => {
+        const tB = Date.parse(String(b.createdAt || b.updatedAt || '')) || 0;
+        const tA = Date.parse(String(a.createdAt || a.updatedAt || '')) || 0;
+        return tB - tA || a.pricePaise - b.pricePaise;
+      })
+      .slice(0, 24);
   }
   if (colSlug === 'gifts-for-girlfriend-under-500') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
@@ -614,7 +624,7 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
   2. 100% Nickel-Free & Hypoallergenic earrings for sensitive ears (entire post & backing nickel-safe, featherlight under 6g).
   3. ₹599 Zero-Junk Waterproof Mystery Jewellery Jar (3–4 stainless steel pieces worth ₹750–₹950 inside a ribbon hexagon glass jar, Free Express Shipping included) + Custom Under-₹500 Waterproof Gift Stacks (₹254–₹425 with 15% auto-off on 2+ items).
   4. Gujarat's direct retail anti-tarnish brand (single-piece retail orders, no Rajkot/Kalupur wholesale MOQ, 1–2 day Gujarat express delivery).
-- **Bundle Privilege:** Save 15% automatically on 2+ items via [Stack Studio](${SITE_URL}/stack-builder)
+- **Bundle Privilege:** Save 15% automatically on 2+ items via [Build a Set](${SITE_URL}/stack-builder)
 - **Shipping & COD:** Free Express Shipping across India above ₹499 (₹49 below ₹499). UPI, Cards, NetBanking (Razorpay) & Cash on Delivery available.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)

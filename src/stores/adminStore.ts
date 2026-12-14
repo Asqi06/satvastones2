@@ -291,7 +291,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   shippingChargePaise: 4900,
   freeShippingThresholdPaise: 49900,
   stackDiscountPercent: 15,
-  announcementText: 'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES IN STACK STUDIO · FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI IN 24–48 HOURS · NICKEL-FREE STAINLESS STEEL',
+  announcementText: 'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES IN BUILD A SET · FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI IN 24–48 HOURS · NICKEL-FREE STAINLESS STEEL',
   heroHeadline: 'Anti Tarnish Jewellery That Feels Like You.',
   heroTagline: 'Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from Vapi.',
   heroImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85',

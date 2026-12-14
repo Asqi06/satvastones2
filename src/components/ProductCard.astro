@@ -68,11 +68,15 @@ const badgeLabel =
   <!-- Missoma Rounded-XL Light Studio Frame -->
   <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
     <a href={`/products/${product.slug}`} class="block h-full w-full" aria-label={product.name}>
-      {badgeLabel && (
+      {product.inStock === false ? (
+        <span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-[#121212] px-2.5 py-0.5 text-[12px] font-medium text-white shadow-2xs">
+          Sold Out
+        </span>
+      ) : badgeLabel ? (
         <span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">
           {badgeLabel}
         </span>
-      )}
+      ) : null}
 
       <img
         src={primaryImage}
@@ -166,17 +170,28 @@ const badgeLabel =
       </button>
     </div>
 
-    <button
-      type="button"
-      data-product-id={product.id}
-      data-product-name={product.name}
-      data-product-slug={product.slug}
-      data-product-price={product.pricePaise}
-      data-product-image={primaryImage}
-      class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
-    >
-      + Add to Bag
-    </button>
+    {product.inStock === false ? (
+      <button
+        type="button"
+        disabled
+        aria-label={`${product.name} is out of stock`}
+        class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12px] font-semibold text-[#6b6b6b]"
+      >
+        Out of Stock
+      </button>
+    ) : (
+      <button
+        type="button"
+        data-product-id={product.id}
+        data-product-name={product.name}
+        data-product-slug={product.slug}
+        data-product-price={product.pricePaise}
+        data-product-image={primaryImage}
+        class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+      >
+        + Add to Bag
+      </button>
+    )}
   </div>
 </div>
 

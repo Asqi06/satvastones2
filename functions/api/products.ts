@@ -137,6 +137,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         finish: r.finish || 'Mirror Polished',
         inStock: Boolean(r.in_stock),
         isBestseller: Boolean(r.is_bestseller),
+        createdAt: r.created_at || undefined,
         reviewCount: 0
       };
       return { ...base, ...(metaMap.get(String(r.id)) || {}) };

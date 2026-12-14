@@ -936,15 +936,26 @@ import DPDPNotice from '../components/DPDPNotice';
         if (completeBtn) completeBtn.disabled = true;
         return;
       }
-      if (completeBtn) completeBtn.disabled = false;
+      const catalogById = new Map(catalogCache.map((p) => [p.id, p]));
+      const hasSoldOut = items.some((it) => {
+        const live = catalogById.get(it.productId);
+        return live && live.inStock === false;
+      });
+      if (completeBtn) completeBtn.disabled = hasSoldOut;
+      if (hasSoldOut) {
+        setFormError('One or more items in your bag are out of stock. Remove unavailable items below to continue.');
+      }
       cartList.innerHTML = items
         .map((item, idx) => {
           const unitPrice = resolveCartItemDisplayPricePaise(item, stackPct, disableStack);
+          const liveItem = catalogById.get(item.productId);
+          const itemSoldOut = Boolean(liveItem && liveItem.inStock === false);
           return `
           <div class="flex items-center gap-3 py-3">
             <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" width="48" height="56" class="h-14 w-12 shrink-0 rounded-lg bg-white object-cover" />
             <div class="min-w-0 flex-1">
               <p class="truncate text-[12.5px] font-medium leading-snug text-[#121212]">${escHtml(item.name)}</p>
+              ${itemSoldOut ? `<p class="mt-1 inline-block rounded bg-[#f8eeee] px-2 py-0.5 text-[11px] font-semibold text-[#8c1d1d]">Out of stock · Remove to checkout</p>` : ''}
               <div class="mt-1.5 flex items-center gap-2">
                 <div class="inline-flex items-center rounded-md border border-[#d8d0c4] bg-white">
                   <button type="button" data-checkout-qty-dec="${idx}" class="flex h-8 w-8 cursor-pointer items-center justify-center text-[13px] text-[#121212] hover:bg-[#f4efe7]" aria-label="Decrease quantity of ${escHtml(item.name)}">−</button>
@@ -1203,6 +1214,7 @@ import DPDPNotice from '../components/DPDPNotice';
     ensureCatalog()
       .then((prods) => {
         catalogCache = Array.isArray(prods) ? prods : [];
+        recomputeCheckoutTotals();
         renderThresholdBridge();
       })
       .catch(() => {});
@@ -1763,6 +1775,16 @@ import DPDPNotice from '../components/DPDPNotice';
 
     completeBtn?.addEventListener('click', async () => {
       clearFormError();
+
+      const liveById = new Map(catalogCache.map((p) => [p.id, p]));
+      const soldOutInBag = items.find((it) => {
+        const live = liveById.get(it.productId);
+        return live && live.inStock === false;
+      });
+      if (soldOutInBag) {
+        setFormError(`${soldOutInBag.name} is currently out of stock. Decrease its quantity to remove it before checking out.`);
+        return;
+      }
 
       const nameInput = document.getElementById('checkout-name') as HTMLInputElement;
       const emailInput = document.getElementById('checkout-email') as HTMLInputElement;

@@ -73,6 +73,7 @@ export function renderProductCard(product: Product): string {
   const discount = compare > product.pricePaise ? Math.round(((compare - product.pricePaise) / compare) * 100) : 0;
   const mat = formatCardMaterial(product);
 
+  const outOfStock = product.inStock === false;
   const badgeLabel =
     discount > 0
       ? `Save ${discount}%`
@@ -83,6 +84,11 @@ export function renderProductCard(product: Product): string {
           : product.pricePaise <= 9900
             ? '₹99 Pick'
             : '';
+  const badgeHtml = outOfStock
+    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-[#121212] px-2.5 py-0.5 text-[12px] font-medium text-white shadow-2xs">Sold Out</span>`
+    : badgeLabel
+      ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">${esc(badgeLabel)}</span>`
+      : '';
 
   const starsHtml =
     Number(product.reviewCount) > 0 && Number(product.rating) > 0
@@ -98,7 +104,7 @@ export function renderProductCard(product: Product): string {
 <div class="product-card group relative flex flex-col" data-product-card>
   <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
     <a href="/products/${esc(product.slug)}" class="block h-full w-full" aria-label="${esc(product.name)}">
-      ${badgeLabel ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[12px] font-medium text-[#121212] shadow-2xs">${esc(badgeLabel)}</span>` : ''}
+      ${badgeHtml}
       <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
       <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
     </a>
@@ -146,7 +152,10 @@ export function renderProductCard(product: Product): string {
         Quick view
       </button>
     </div>
-    <button
+    ${
+      outOfStock
+        ? `<button type="button" disabled aria-label="${esc(product.name)} is out of stock" class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12.5px] font-semibold text-[#6b6b6b]">Out of Stock</button>`
+        : `<button
       type="button"
       data-product-id="${esc(product.id)}"
       data-product-name="${esc(product.name)}"
@@ -156,7 +165,8 @@ export function renderProductCard(product: Product): string {
       class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
     >
       + Add to Bag
-    </button>
+    </button>`
+    }
   </div>
 </div>`;
 }

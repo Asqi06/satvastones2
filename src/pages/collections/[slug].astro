@@ -361,7 +361,7 @@ const itemListSchema = {
 
 const collectionBuyingGuides: Record<string, string[]> = {
   'anti-tarnish-jewellery': [
-    'Shop everyday waterproof anti-tarnish jewellery starting from ₹99 across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Stack Studio bundle savings on 2+ pieces, free pan-India express delivery over ₹499, Cash on Delivery, and 7-day size exchanges.',
+    'Shop everyday waterproof anti-tarnish jewellery starting from ₹99 across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Build a Set bundle savings on 2+ pieces, free pan-India express delivery over ₹499, Cash on Delivery, and 7-day size exchanges.',
     'Every Satvastones piece is crafted on nickel-free stainless steel with an 18K gold plated, waterproof silver, or oxidized silver finish. Unlike cheap brass or copper fashion alloys that darken and leave green skin marks within days, stainless steel resists water splashes, gym sweat, and monsoon humidity cleanly. Always spray perfume, deodorant, or sanitizer before wearing since chemical sprays fade plated colour.',
     'Every order is checked by hand at our Chala, Vapi workshop in Gujarat, dispatched within 24–48 hours across 19,000+ Indian pin codes, and delivered with a keepsake pouch, care card, and official GST invoice.'
   ],
@@ -848,6 +848,20 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         <div class="scrollbar-none flex items-center gap-5 overflow-x-auto py-3 text-[11px] font-medium uppercase tracking-[0.12em]">
           <a href="/shop" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">All Pieces</a>
           <a
+            href="/collections/new-arrivals"
+            aria-current={category.slug === 'new-arrivals' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'new-arrivals' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            New In
+          </a>
+          <a
+            href="/collections/bestsellers"
+            aria-current={category.slug === 'bestsellers' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'bestsellers' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Best Sellers
+          </a>
+          <a
             href="/collections/rings"
             aria-current={category.slug === 'rings' ? 'page' : undefined}
             class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'rings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
@@ -936,7 +950,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     </div>
 
     <!-- Sticky Filter, Facets & Sort Toolbar -->
-    <div class="sticky top-14 z-30 border-b border-[#e6e6e6] bg-white/96 backdrop-blur-md lg:top-16">
+    <div class="sticky top-[104px] z-30 border-b border-[#e6e6e6] bg-white lg:top-[62px]">
       <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <p id="collection-count-badge" class="text-[12px] font-medium uppercase tracking-[0.1em] text-[#4a4a4a]">
@@ -947,7 +961,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             <select
               id="collection-sort"
               aria-label="Sort products"
-              class="h-11 cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
+              class="cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
             >
               <option value="curated">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -962,7 +976,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           <select
             id="facet-price"
             aria-label="Filter by price"
-            class="h-11 shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
+            class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
           >
             <option value="all">Price: All</option>
             <option value="99">₹99 Picks</option>
@@ -974,7 +988,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           <select
             id="facet-finish"
             aria-label="Filter by finish"
-            class="h-11 shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-0 text-[12px] font-medium leading-normal text-[#121212] focus:border-[#121212] focus:outline-none"
+            class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
           >
             <option value="all">Finish: All</option>
             <option value="gold">18K Gold</option>
@@ -1356,13 +1370,19 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       } else if (slug === 'anti-tarnish-jewellery-under-250') {
         matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 25000).sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'bestsellers') {
-        matched = all
-          .filter((p) => p.inStock !== false)
-          .sort((a, b) => (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0) || a.pricePaise - b.pricePaise);
+        const flagged = all.filter((p) => p.inStock !== false && p.isBestseller);
+        matched = flagged.length
+          ? flagged.sort((a, b) => a.pricePaise - b.pricePaise)
+          : all.filter((p) => p.inStock !== false).sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
       } else if (slug === 'new-arrivals') {
         matched = all
           .filter((p) => p.inStock !== false)
-          .sort((a, b) => (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0) || a.pricePaise - b.pricePaise);
+          .sort((a, b) => {
+            const tB = Date.parse(String((b as any).createdAt || '')) || 0;
+            const tA = Date.parse(String((a as any).createdAt || '')) || 0;
+            return tB - tA || a.pricePaise - b.pricePaise;
+          })
+          .slice(0, 24);
       } else if (slug === 'gifts-for-girlfriend-under-500') {
         matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'rings-under-100') {

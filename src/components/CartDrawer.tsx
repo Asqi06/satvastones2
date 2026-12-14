@@ -355,6 +355,24 @@ export default function CartDrawer() {
   // 1) If 1 piece in bag: prioritize affordable pairings (₹99–₹199) so customer triggers 15% off easily.
   // 2) If 2+ pieces & short of ₹499 free shipping: prioritize pieces close to bridging the shipping gap.
   // 3) Otherwise: show complementary cross-category bestsellers.
+  const catalogById = new Map(catalogProducts.map((p) => [p.id, p]));
+  const soldOutItemIds = new Set(
+    items
+      .filter((i) => {
+        const live = catalogById.get(i.productId);
+        return live && live.inStock === false;
+      })
+      .map((i) => i.productId)
+  );
+  const hasSoldOutItems = soldOutItemIds.size > 0;
+  const handleRemoveSoldOutItems = () => {
+    items.forEach((i) => {
+      if (soldOutItemIds.has(i.productId)) {
+        updateQuantity(i.productId, 0, i.variantId);
+      }
+    });
+  };
+
   const cartIds = new Set(items.map((i) => i.productId));
   const cartCategories = new Set(
     items.map((i) => catalogProducts.find((p) => p.id === i.productId)?.category).filter(Boolean)
@@ -421,12 +439,12 @@ export default function CartDrawer() {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#e6e6e6] px-5 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#e6e6e6] px-5 py-3">
           <div className="flex items-baseline gap-2.5">
-            <h2 id="cart-title" className="font-display text-[1.7rem] font-light leading-none">
+            <h2 id="cart-title" className="font-display text-[1.55rem] font-light leading-none">
               Your Bag
             </h2>
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#6b6b6b]">
+            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b6b6b]">
               {itemCount} {itemCount === 1 ? 'piece' : 'pieces'}
             </span>
           </div>
@@ -441,36 +459,26 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Dual-Milestone Progress Bar: Step 1 (2+ items = 15% OFF) + Step 2 (₹499+ = Free Express Delivery) */}
-        <div className="border-b border-[#e6e6e6] bg-[#faf7f4] px-5 py-3.5">
-          <div className="grid grid-cols-2 gap-2 text-[11px] leading-snug">
-            <div className={`rounded-lg border px-2.5 py-2 ${stackUnlocked ? 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]' : 'border-[#e2ddd6] bg-white text-[#121212]'}`}>
-              <p className="font-semibold">
-                {stackUnlocked ? '✓ 15% Stack Unlocked' : `Step 1: Add ${Math.max(1, 2 - itemCount)} more`}
-              </p>
-              <p className="mt-0.5 text-[10.5px] opacity-90">2+ pieces = 15% OFF</p>
-            </div>
-            <div className={`rounded-lg border px-2.5 py-2 ${freeShipUnlocked ? 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]' : 'border-[#e2ddd6] bg-white text-[#121212]'}`}>
-              <p className="font-semibold">
-                {freeShipUnlocked ? '✓ Free Express Active' : `Step 2: Add ${formatINR(freeShippingRemaining)}`}
-              </p>
-              <p className="mt-0.5 text-[10.5px] opacity-90">₹499+ = Free Delivery</p>
-            </div>
+        {/* Compact Single-Strip Dual Milestone Bar (gives generous viewport space to bag items) */}
+        <div className="shrink-0 border-b border-[#e6e6e6] bg-[#faf7f4] px-5 py-2">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-medium">
+            <span className={stackUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#121212]'}>
+              {stackUnlocked ? '✓ 15% Stack Unlocked' : `Add ${Math.max(1, 2 - itemCount)} more for 15% OFF`}
+            </span>
+            <span className={freeShipUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#555555]'}>
+              {freeShipUnlocked ? '✓ Free Express Active' : `Free Delivery ₹499+ (${formatINR(freeShippingRemaining)} left)`}
+            </span>
           </div>
-          <div className="mt-2.5 h-[4px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
+          <div className="mt-1.5 h-[4px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
             <div
               className="h-full rounded-full bg-[#4a090c] transition-all duration-500"
               style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(8, shippingProgress)}%` }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[10px] font-medium text-[#555555]">
-            <span>{Math.min(itemCount, 2)}/2 pieces (15% off)</span>
-            <span>{freeShipUnlocked ? '₹499+ Unlocked' : `${formatINR(postStackSubtotalPaise)} / ₹499`}</span>
-          </div>
         </div>
 
-        {/* Items */}
-        <div className="flex-1 overflow-y-auto px-5 pb-6 pt-3" data-lenis-prevent>
+        {/* Scrollable Body (Items + Pairings + Gift Wrap + PIN + Promo Breakdown) */}
+        <div className="flex-1 min-h-[200px] overflow-y-auto px-5 pb-5 pt-2" data-lenis-prevent>
           {items.length === 0 ? (
             <div className="flex flex-col gap-6 py-4">
               <div className="flex flex-col items-center justify-center px-4 py-6 text-center">
@@ -578,8 +586,13 @@ export default function CartDrawer() {
                           </button>
                         </div>
                         <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#5c554e]">
-                          {(/\bsteel\b/i.test(item.name) ? 'stainless steel' : 'stainless steel')} · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold plated'}
+                          stainless steel · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold plated'}
                         </p>
+                        {soldOutItemIds.has(item.productId) && (
+                          <p className="mt-1 inline-block rounded bg-[#f8eeee] px-2 py-0.5 text-[11px] font-semibold text-[#8c1d1d]">
+                            Out of stock — remove to checkout
+                          </p>
+                        )}
                       </div>
 
                       <div className="mt-2 flex items-center justify-between">
@@ -716,98 +729,124 @@ export default function CartDrawer() {
                   </p>
                 )}
               </div>
+              {/* Promo & Cost Breakdown inside Scrollable Area */}
+              <div className="mt-4 space-y-2.5 border-t border-[#e6e6e6] pt-3">
+                {!couponApplied ? (
+                  <form onSubmit={handleApplyCoupon} className="flex gap-2">
+                    <input
+                      type="text"
+                      placeholder="Promo code (e.g. SATVA10)"
+                      value={couponCode}
+                      onChange={(e) => setCouponCode(e.target.value)}
+                      aria-label="Promo code"
+                      className="h-10 flex-1 border border-[#d8d8d8] bg-white px-3 text-[11px] uppercase tracking-[0.08em] text-[#121212] placeholder:normal-case placeholder:text-[#6b6b6b] focus:border-[#121212] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="h-10 cursor-pointer border border-[#121212] bg-white px-4 text-[10px] font-medium uppercase tracking-[0.14em] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                    >
+                      Apply
+                    </button>
+                  </form>
+                ) : couponDiscountPaise > 0 || couponFreeShipping ? (
+                  <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
+                    <span>
+                      <strong className="font-semibold">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
+                      {couponFreeShipping ? ' + Free delivery' : ''})
+                    </span>
+                    <button onClick={handleRemoveCoupon} className="cursor-pointer underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 border border-[#e3d4c2] bg-[#faf7f4] px-3 py-2 text-[11px] text-[#5c3d28]">
+                    <span>
+                      <strong className="font-semibold">{couponCode}</strong> saved. {couponPendingNote || 'Add 2+ pieces to unlock savings.'}
+                    </span>
+                    <button onClick={handleRemoveCoupon} className="shrink-0 cursor-pointer underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
+                )}
+                {couponError && <p className="text-[11px] font-medium text-[#a32626]">{couponError}</p>}
+
+                <div className="space-y-1 text-[12px] text-[#555555]">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span className="font-medium text-[#121212]">{formatINR(subtotalPaise)}</span>
+                  </div>
+                  {effectiveDiscountPaise > 0 && (
+                    <div className="flex justify-between font-medium text-[#18603e]">
+                      <span>
+                        {disableAutoStack
+                          ? `Creator privilege (${couponCode})`
+                          : autoStackDiscountPaise >= couponDiscountPaise
+                            ? `2+ pieces stack discount (${stackPercent}% off)`
+                            : `Promo discount (${couponCode})`}
+                      </span>
+                      <span>− {formatINR(effectiveDiscountPaise)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span>Shipping</span>
+                    <span className={shippingPaise === 0 ? 'font-medium text-[#18603e]' : ''}>
+                      {shippingPaise === 0 ? 'Free express' : formatINR(shippingPaise)}
+                    </span>
+                  </div>
+                  {giftWrapPaise > 0 && (
+                    <div className="flex justify-between">
+                      <span>Gift presentation wrap</span>
+                      <span className="font-medium text-[#121212]">+₹25</span>
+                    </div>
+                  )}
+                </div>
+              </div>
             </>
           )}
         </div>
 
-        {/* Footer */}
+        {/* Compact Pinned Checkout Footer */}
         {items.length > 0 && (
-          <div className="space-y-3 border-t border-[#e6e6e6] bg-white px-5 pb-5 pt-4">
-            {!couponApplied ? (
-              <form onSubmit={handleApplyCoupon} className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Promo code (e.g. SATVA10)"
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value)}
-                  aria-label="Promo code"
-                  className="h-10 flex-1 border border-[#d8d8d8] bg-white px-3 text-[11px] uppercase tracking-[0.08em] text-[#121212] placeholder:normal-case placeholder:text-[#6b6b6b] focus:border-[#121212] focus:outline-none"
-                />
+          <div className="shrink-0 space-y-2.5 border-t border-[#e6e6e6] bg-white px-5 pb-4 pt-3">
+            {hasSoldOutItems && (
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-[#f0c7c7] bg-[#fdf4f4] px-3 py-2 text-[11.5px] text-[#8c1d1d]">
+                <span>Out-of-stock item in bag.</span>
                 <button
-                  type="submit"
-                  className="h-10 cursor-pointer border border-[#121212] bg-white px-4 text-[10px] font-medium uppercase tracking-[0.14em] text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                  type="button"
+                  onClick={handleRemoveSoldOutItems}
+                  className="shrink-0 cursor-pointer font-semibold underline underline-offset-2"
                 >
-                  Apply
-                </button>
-              </form>
-            ) : couponDiscountPaise > 0 || couponFreeShipping ? (
-              <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
-                <span>
-                  <strong className="font-semibold">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
-                  {couponFreeShipping ? ' + Free delivery' : ''})
-                </span>
-                <button onClick={handleRemoveCoupon} className="cursor-pointer underline underline-offset-2">
-                  Remove
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between gap-2 border border-[#e3d4c2] bg-[#faf7f4] px-3 py-2 text-[11px] text-[#5c3d28]">
-                <span>
-                  <strong className="font-semibold">{couponCode}</strong> saved. {couponPendingNote || 'Add 2+ pieces to unlock savings.'}
-                </span>
-                <button onClick={handleRemoveCoupon} className="shrink-0 cursor-pointer underline underline-offset-2">
-                  Remove
+                  Remove Sold Out
                 </button>
               </div>
             )}
-            {couponError && <p className="text-[11px] font-medium text-[#a32626]">{couponError}</p>}
 
-            <div className="space-y-1.5 text-[11.5px] text-[#555555]">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span className="font-medium text-[#121212]">{formatINR(subtotalPaise)}</span>
-              </div>
-              {effectiveDiscountPaise > 0 && (
-                <div className="flex justify-between font-medium text-[#18603e]">
-                  <span>
-                    {disableAutoStack
-                      ? `Creator privilege (${couponCode})`
-                      : autoStackDiscountPaise >= couponDiscountPaise
-                        ? `2+ pieces stack discount (${stackPercent}% off)`
-                        : `Promo discount (${couponCode})`}
-                  </span>
-                  <span>− {formatINR(effectiveDiscountPaise)}</span>
-                </div>
-              )}
-              <div className="flex justify-between">
-                <span>Shipping</span>
-                <span className={shippingPaise === 0 ? 'font-medium text-[#18603e]' : ''}>
-                  {shippingPaise === 0 ? 'Free express' : formatINR(shippingPaise)}
-                </span>
-              </div>
-              {giftWrapPaise > 0 && (
-                <div className="flex justify-between">
-                  <span>Gift presentation wrap</span>
-                  <span className="font-medium text-[#121212]">+₹25</span>
-                </div>
-              )}
-              <div className="flex items-baseline justify-between border-t border-[#e6e6e6] pt-2 text-[#121212]">
-                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em]">
-                  Total {prepaidEligible ? '(or −₹25 on UPI)' : ''}
-                </span>
-                <span className="font-display text-[1.6rem] leading-none">{formatINR(grandTotalPaise)}</span>
-              </div>
+            <div className="flex items-baseline justify-between text-[#121212]">
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em]">
+                Total {prepaidEligible ? '(or −₹25 on UPI)' : ''}
+              </span>
+              <span className="font-display text-[1.5rem] leading-none">{formatINR(grandTotalPaise)}</span>
             </div>
 
-            <a
-              href="/checkout"
-              className="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
-            >
-              Proceed to Secure Checkout
-            </a>
+            {hasSoldOutItems ? (
+              <button
+                type="button"
+                disabled
+                className="flex min-h-[46px] w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#d8d8d8] text-[13px] font-semibold text-[#555555]"
+              >
+                Remove Sold-Out Items to Checkout
+              </button>
+            ) : (
+              <a
+                href="/checkout"
+                className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              >
+                Proceed to Secure Checkout
+              </a>
+            )}
 
-            <p className="text-center text-[12px] leading-relaxed text-[#4a4a4a]">
-              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ (No extra fee) · 7-Day Size Exchange
+            <p className="text-center text-[11.5px] leading-snug text-[#4a4a4a]">
+              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ · 7-Day Size Exchange
             </p>
           </div>
         )}

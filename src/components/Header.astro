@@ -5,15 +5,15 @@ export interface Props {
 }
 
 const navLinks = [
-  { name: 'New In', href: '/shop' },
-  { name: 'Best Sellers', href: '/collections/anti-tarnish-jewellery' },
+  { name: 'New In', href: '/collections/new-arrivals' },
+  { name: 'Best Sellers', href: '/collections/bestsellers' },
   { name: 'Rings', href: '/collections/rings' },
   { name: 'Earrings', href: '/collections/earrings' },
   { name: 'Necklaces', href: '/collections/necklaces' },
   { name: 'Bracelets', href: '/collections/bracelets' },
   { name: 'Mystery Jar', href: '/collections/mystery-jewellery-jar' },
   { name: 'Gifts', href: '/collections/gifts-for-girlfriend-under-500' },
-  { name: 'Sets', href: '/stack-builder' }
+  { name: 'Build a Set', href: '/stack-builder' }
 ];
 ---
 
@@ -119,8 +119,8 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Row 2 (Mobile-Only): Missoma Rounded Pill Search Bar (hides cleanly on scroll) -->
-  <div id="mobile-pill-search-wrap" class="overflow-hidden px-3.5 pb-2.5 transition-all duration-200 lg:hidden">
+  <!-- Row 2 (Mobile-Only): Static height search pill bar (zero scroll-triggered layout jitter) -->
+  <div id="mobile-pill-search-wrap" class="px-3.5 pb-2.5 lg:hidden">
     <button
       id="mobile-search-btn"
       type="button"
@@ -164,14 +164,14 @@ const navLinks = [
   <div data-lenis-prevent class="flex-1 overflow-y-auto overscroll-contain bg-white px-4 py-4">
     <div class="divide-y divide-[#efefef]">
       {[
-        { name: 'Best Sellers', href: '/collections/anti-tarnish-jewellery' },
-        { name: 'New In', href: '/shop' },
+        { name: 'Best Sellers', href: '/collections/bestsellers' },
+        { name: 'New In', href: '/collections/new-arrivals' },
         { name: 'Rings', href: '/collections/rings' },
         { name: 'Earrings', href: '/collections/earrings' },
         { name: 'Necklaces', href: '/collections/necklaces' },
         { name: 'Bracelets', href: '/collections/bracelets' },
         { name: 'Mystery Jewellery Jar', href: '/collections/mystery-jewellery-jar' },
-        { name: 'Save With Sets (15% Off)', href: '/stack-builder' },
+        { name: 'Build a Set (Save 15%)', href: '/stack-builder' },
         { name: 'Korean Edit', href: '/collections/korean-jewellery' },
         { name: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
         { name: 'Shop All', href: '/shop' }
@@ -218,17 +218,6 @@ const navLinks = [
 <script>
   import { getCartItems } from '../stores/cartStore';
   import { getWishlistItems } from '../stores/wishlistStore';
-
-  const pillWrap = document.getElementById('mobile-pill-search-wrap');
-  const syncMobileSearch = () => {
-    if (!pillWrap) return;
-    const hide = window.scrollY > 120;
-    pillWrap.style.maxHeight = hide ? '0px' : '56px';
-    pillWrap.style.paddingBottom = hide ? '0px' : '10px';
-    pillWrap.style.opacity = hide ? '0' : '1';
-  };
-  syncMobileSearch();
-  window.addEventListener('scroll', syncMobileSearch, { passive: true });
 
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const closeBtn = document.getElementById('close-mobile-drawer');
