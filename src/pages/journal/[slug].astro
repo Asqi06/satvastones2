@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MysteryJarVideoShowcase from '../../components/MysteryJarVideoShowcase.astro';
 import { STATIC_JOURNAL_GUIDES, getJournalGuideFaqs } from '../../data/journalGuides';
-import { buildMysteryJarVideoSchema } from '../../data/socialVideo';
 import { renderEditorialMarkdown } from '../../lib/markdown';
 import type { BlogPost } from '../../stores/blogStore';
 
@@ -77,9 +76,6 @@ const guideFaqs = getJournalGuideFaqs(
 
 const isMysteryJarGuide = guide?.slug === 'mystery-jewellery-jar-india-whats-inside-guide';
 const journalSchemas: Record<string, any>[] = [articleSchema];
-if (isMysteryJarGuide && canonicalUrl) {
-  journalSchemas.push(buildMysteryJarVideoSchema(canonicalUrl));
-}
 
 ---
 
@@ -153,24 +149,56 @@ if (isMysteryJarGuide && canonicalUrl) {
         </div>
       </div>
 
-      <!-- High-intent AI visitor quick-shop bar -->
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[12px] text-[#121212]">
+      <!-- High-intent visitor quick-shop bar (hydrated topic-specifically by Worker SSR) -->
+      <div id="journal-quick-bar" data-journal-quick-bar class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[12px] text-[#121212]">
         <p class="leading-snug">
-          <strong class="font-semibold text-[#4a090c]">Quick shop:</strong> Waterproof stainless steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
+          {isMysteryJarGuide ? (
+            <>
+              <strong class="font-semibold text-[#4a090c]">Mystery Jar ₹599:</strong> 3–4 waterproof pieces + Free Express Delivery. Use <strong>WELCOME15FREE</strong> + UPI for <strong>₹484</strong> on your first order.
+            </>
+          ) : (
+            <>
+              <strong class="font-semibold text-[#4a090c]">Quick shop:</strong> Waterproof stainless steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
+            </>
+          )}
         </p>
         <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="#shop-this-guide"
-            class="rounded-lg bg-[#000000] px-3.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
-          >
-            Shop Pieces
-          </a>
-          <a
-            href="/stack-builder"
-            class="rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
-          >
-            Stack &amp; Save 15%
-          </a>
+          {isMysteryJarGuide ? (
+            <>
+              <button
+                type="button"
+                data-add-to-bag="prod-1795778558126"
+                data-name="Anti-Tarnish Mystery Jewellery Jar, 3-4 Waterproof Steel Pieces"
+                data-slug="anti-tarnish-mystery-jewellery-jar-gift-set"
+                data-price="59900"
+                data-image="https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_400,c_limit/v1797164499/satvastones_catalog/nruiq1m2lulupi18qb0e.png"
+                class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              >
+                + Add Classic Jar · ₹599
+              </button>
+              <a
+                href="/collections/gifts-for-girlfriend-under-500"
+                class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+              >
+                Sets Under ₹500
+              </a>
+            </>
+          ) : (
+            <>
+              <a
+                href="#shop-this-guide"
+                class="inline-flex min-h-[44px] items-center rounded-lg bg-[#000000] px-3.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              >
+                Shop Pieces
+              </a>
+              <a
+                href="/stack-builder"
+                class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+              >
+                Stack &amp; Save 15%
+              </a>
+            </>
+          )}
         </div>
       </div>
     </header>
@@ -216,8 +244,8 @@ if (isMysteryJarGuide && canonicalUrl) {
               Waterproof pieces from ₹99, ready to ship today.
             </h2>
           </div>
-          <a href="/collections/rings" class="text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-            View All Rings
+          <a data-journal-shop-cta href={isMysteryJarGuide ? '/collections/mystery-jewellery-jar' : '/collections/rings'} class="text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
+            {isMysteryJarGuide ? 'Shop Mystery Jars' : 'View All Rings'}
           </a>
         </div>
         <div
@@ -367,11 +395,13 @@ if (isMysteryJarGuide && canonicalUrl) {
     });
   }
 
-  // Wire 1-click Add to Bag on SSR-injected shoppable guide cards
-  const shoppableGrid = document.getElementById('journal-shoppable-grid');
-  shoppableGrid?.addEventListener('click', (e) => {
+  // Wire 1-click Add to Bag & wishlist across quick-buy bar, showcase & SSR-injected shoppable cards
+  import('../../scripts/catalog-cards').then(({ bindProductCards }) => {
+    bindProductCards();
+  });
+  document.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
-    if (!btn) return;
+    if (!btn || btn.closest('.product-card[data-product-card]')) return;
     e.preventDefault();
     e.stopPropagation();
     import('../../stores/cartStore').then(({ addToCart }) => {

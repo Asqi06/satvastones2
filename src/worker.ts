@@ -20,7 +20,7 @@ import * as contactHandler from '../functions/api/contact';
 import * as newsletterHandler from '../functions/api/newsletter';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
-import { buildMysteryJarVideoSchema, renderMysteryJarVideoHtml } from './data/socialVideo';
+import { MYSTERY_JAR_SOCIAL_VIDEO, renderMysteryJarVideoHtml } from './data/socialVideo';
 import {
   computeLatestContentDate,
   filterCollectionProducts,
@@ -86,7 +86,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v43';
+const EDGE_CACHE_VERSION = 'v44';
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
@@ -156,7 +156,16 @@ const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'gold-heart-sunburst-stud-earrings-with-green-stones-sacred-heart-inspired-celestial-jewelry': 'gold-sacred-heart-sunburst-green-stone-studs',
   'elegant-gold-toned-swan-stud-earrings-with-pave-crystals-and-purple-gemstone-pendants': 'korean-gold-pave-swan-amethyst-crystal-drop-earrings',
   'aurelia-daisy-solitaire-cuff-bangle-bracelet': '/collections/bracelets',
-  'celestial-pink-heart-star-tassel-drop-earrings': 'korean-celestial-pink-heart-star-crystal-drop-earrings'
+  'celestial-pink-heart-star-tassel-drop-earrings': 'korean-celestial-pink-heart-star-crystal-drop-earrings',
+  'gold-swan-stud-earrings-with-purple-crystal-drop-crystal-pave-bird-jewelry-for-weddings-and-formal-events':
+    'korean-gold-pave-swan-amethyst-crystal-drop-earrings',
+  'elegant-gold-toned-swan-stud-earrings-with-purple-crystal-drops':
+    'korean-gold-pave-swan-amethyst-crystal-drop-earrings',
+  'satvastones-floral-stud-earrings-pink-enamel-gold-trim-drop-waterproof':
+    'pink-floral-cluster-gold-stud-earrings',
+  'minimalist-gold-signet-adjustable-ring-crater-textured-open-ring': 'minimalist-gold-signet-adjustable-ring',
+  'vintage-textured-gold-heart-ring-with-pave-crystals-adjustable-open-band':
+    'textured-gold-heart-adjustable-ring'
 };
 
 function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request {
@@ -951,6 +960,7 @@ export default {
       const lowerHost = url.hostname.toLowerCase();
       const isNonCanonicalHost =
         lowerHost === 'satvastones.in' ||
+        lowerHost === 'app.satvastones.in' ||
         lowerHost === 'satvastonesjewellery.in' ||
         lowerHost === 'www.satvastonesjewellery.in';
 
@@ -1386,9 +1396,9 @@ export default {
       if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
       else if (/(hamper|gift|mothers|combo)/.test(slug)) candidateCol = 'gifts-for-girlfriend-under-500';
       else if (/(earring|hoop|stud|jhumka|bali)/.test(slug)) candidateCol = 'earrings';
-      else if (/(necklace|pendant|chain|choker|amulet)/.test(slug)) candidateCol = 'necklaces';
-      else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';
       else if (/(bangle|kada)/.test(slug)) candidateCol = 'bangles';
+      else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';
+      else if (/(necklace|pendant|chain|choker|amulet)/.test(slug)) candidateCol = 'necklaces';
       else if (/(ring|band|solitaire)/.test(slug)) candidateCol = 'rings';
 
       const targetItems = filterCollectionProducts(liveProducts, candidateCol);
@@ -2235,10 +2245,10 @@ export default {
 
           const rawTitle = String(row.title || 'Satvastones Journal');
           const rawExcerpt = String(row.excerpt || '').trim() || rawTitle;
-          const customBlogTitle = String(row.seo_title || '').trim();
-          const rawSeoTitle = customBlogTitle
-            ? clampMetaText(customBlogTitle, 60)
-            : buildBrandedTitle(rawTitle, ' | Satvastones', 60);
+          const customBlogTitle = String(row.seo_title || '')
+            .replace(/\s*\|\s*satvastones.*$/i, '')
+            .trim();
+          const rawSeoTitle = buildBrandedTitle(customBlogTitle || rawTitle, ' | Satvastones', 60);
           const customBlogDesc = String(row.seo_description || '').trim();
           const baseBlogDesc = customBlogDesc || rawExcerpt;
           const rawSeoDesc = clampMetaText(
@@ -2354,40 +2364,85 @@ export default {
             (_m, open: string, close: string) => `${open}${tagsMarkup}${close}`
           );
 
-          // SSR-inject live topic-matched shoppable product cards into the journal guide
+          // SSR-inject live topic-matched shoppable product cards & quick-buy bars into the journal guide
           const liveJournalProducts = (await loadLivePublishedProducts(env.DB)).filter((p) => p.inStock);
           const slugLower = slug.toLowerCase();
           if (slugLower.includes('mystery') && slugLower.includes('jar')) {
             html = replaceBalancedDiv(html, /<div[^>]*data-journal-video-slot[^>]*>/, renderMysteryJarVideoHtml());
-            const videoJsonLd = `<script type="application/ld+json">${JSON.stringify(buildMysteryJarVideoSchema(canonical))}</script>`;
-            html = html.replace('</head>', `${videoJsonLd}</head>`);
           }
+          let guideCtaHref = '/collections/rings';
+          let guideCtaLabel = 'View All Rings';
+          let guideSectionHeading = 'Waterproof pieces from ₹99, ready to ship today.';
           let matchedGuideProducts: FeedProduct[] = [];
           if (slugLower.includes('mystery') || slugLower.includes('jar')) {
             const jarItems = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
             const giftAddons = liveJournalProducts.filter((p) => p.category !== 'mystery-jewellery-jar' && p.pricePaise <= 29900);
             matchedGuideProducts = [...jarItems, ...giftAddons].slice(0, 4);
+            guideCtaHref = '/collections/mystery-jewellery-jar';
+            guideCtaLabel = 'Shop Mystery Jars';
+            guideSectionHeading = 'Mystery Jewellery Jars (₹599 & ₹799) + Under-₹500 Add-Ons.';
+
+            const liveClassicJar =
+              jarItems.find((p) => p.pricePaise <= 65000) ||
+              jarItems[0];
+            const jarId = escapeHtml(liveClassicJar?.id || MYSTERY_JAR_SOCIAL_VIDEO.classicJarId);
+            const jarName = escapeHtml(liveClassicJar?.name || MYSTERY_JAR_SOCIAL_VIDEO.classicJarName);
+            const jarSlug = escapeHtml(liveClassicJar?.slug || MYSTERY_JAR_SOCIAL_VIDEO.classicJarSlug);
+            const jarPricePaise = liveClassicJar?.pricePaise || 59900;
+            const jarPriceRupees = Math.round(jarPricePaise / 100);
+            const jarFirstOrderUpiRupees = Math.max(0, Math.round(jarPriceRupees * 0.85) - 25);
+            const jarImg = escapeHtml(optimizeSsrImage(liveClassicJar?.imageUrl || MYSTERY_JAR_SOCIAL_VIDEO.classicJarImage, 400));
+
+            const quickBarHtml = `<p class="leading-snug"><strong class="font-semibold text-[#4a090c]">Mystery Jar ₹${jarPriceRupees}:</strong> 3–4 waterproof pieces + Free Express Delivery. Use <strong>WELCOME15FREE</strong> + UPI for <strong>₹${jarFirstOrderUpiRupees}</strong> on your first order.</p><div class="flex flex-wrap items-center gap-2"><button type="button" data-add-to-bag="${jarId}" data-name="${jarName}" data-slug="${jarSlug}" data-price="${jarPricePaise}" data-image="${jarImg}" class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">+ Add Classic Jar · ₹${jarPriceRupees}</button><a href="/collections/gifts-for-girlfriend-under-500" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">Sets Under ₹500</a></div>`;
+            html = replaceBalancedDiv(html, /<div[^>]*data-journal-quick-bar[^>]*>/, quickBarHtml);
           } else if (slugLower.includes('korean')) {
             matchedGuideProducts = filterCollectionProducts(liveJournalProducts, 'korean-jewellery').slice(0, 4);
+            guideCtaHref = '/collections/korean-jewellery';
+            guideCtaLabel = 'Shop Korean Edit';
+            guideSectionHeading = 'Waterproof Korean aesthetic pieces from ₹99.';
           } else if (slugLower.includes('ring')) {
             matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 4);
+            guideCtaHref = '/collections/rings-under-100';
+            guideCtaLabel = 'Shop Rings Under ₹100';
+            guideSectionHeading = 'Waterproof stainless steel rings from ₹99.';
           } else if (slugLower.includes('earring')) {
             matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'earrings').slice(0, 4);
+            guideCtaHref = '/collections/earrings';
+            guideCtaLabel = 'Shop Nickel-Free Earrings';
+            guideSectionHeading = 'Nickel-free earrings for sensitive ears from ₹99.';
           } else if (slugLower.includes('bracelet')) {
             const br = liveJournalProducts.filter((p) => p.category === 'bracelets' || p.category === 'bangles');
             const extra = liveJournalProducts.filter((p) => p.category === 'rings');
             matchedGuideProducts = [...br, ...extra].slice(0, 4);
+            guideCtaHref = '/collections/bracelets-for-women-under-300';
+            guideCtaLabel = 'Shop Bracelets Under ₹300';
+            guideSectionHeading = 'Sweat-proof bracelets & cuffs from ₹179.';
           } else if (slugLower.includes('gift')) {
             const under500 = liveJournalProducts.filter((p) => p.pricePaise <= 49900);
             const jar = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
             matchedGuideProducts = [...under500.slice(0, 3), ...jar].slice(0, 4);
+            guideCtaHref = '/collections/gifts-for-girlfriend-under-500';
+            guideCtaLabel = 'Shop Gifts Under ₹500';
+            guideSectionHeading = 'Giftable waterproof pieces under ₹500.';
           } else {
             // Mix best rings, earrings, bracelet, mystery jar for broad comparison/brand guides
             const rings = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 2);
             const earrings = liveJournalProducts.filter((p) => p.category === 'earrings').slice(0, 1);
             const jarOrOther = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar' || p.category === 'bracelets').slice(0, 1);
             matchedGuideProducts = [...rings, ...earrings, ...jarOrOther].slice(0, 4);
+            guideCtaHref = '/collections/bestsellers';
+            guideCtaLabel = 'Shop Best Sellers';
+            guideSectionHeading = 'Waterproof bestsellers from ₹99, ready to ship.';
           }
+          html = html.replace(
+            /(<h2[^>]*id="journal-shop-heading"[^>]*>)[\s\S]*?(<\/h2>)/,
+            (_m, o: string, c: string) => `${o}${escapeHtml(guideSectionHeading)}${c}`
+          );
+          html = html.replace(
+            /<a([^>]*data-journal-shop-cta[^>]*)>[\s\S]*?<\/a>/,
+            (_m, attrs: string) =>
+              `<a${attrs.replace(/\bhref="[^"]*"/, `href="${escapeHtml(guideCtaHref)}"`)}>${escapeHtml(guideCtaLabel)}</a>`
+          );
           if (matchedGuideProducts.length < 4) {
             const seen = new Set(matchedGuideProducts.map((p) => p.id));
             for (const p of liveJournalProducts) {

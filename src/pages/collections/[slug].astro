@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromoPicture from '../../components/PromoPicture.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import MysteryJarVideoShowcase from '../../components/MysteryJarVideoShowcase.astro';
-import { buildMysteryJarVideoSchema } from '../../data/socialVideo';
 import { PRODUCTS } from '../../data/products';
 import { CATEGORIES } from '../../data/categories';
 import { PROMO_IMAGES, OG_IMAGES } from '../../data/promoImages';
@@ -275,52 +274,52 @@ const { category, products } = Astro.props;
 // Combines normal buyer search intent (rings, earrings, bracelets, gifts, jar) with waterproof/anti-tarnish USP.
 const seoTitles: Record<string, string> = {
   'anti-tarnish-jewellery': 'Anti-Tarnish Waterproof Jewellery From ₹99 | Satvastones',
-  'anti-tarnish-jewellery-under-250': 'Anti-Tarnish Jewellery Under ₹250 (From ₹99) | Satvastones',
+  'anti-tarnish-jewellery-under-250': 'Jewellery Under ₹250 · Waterproof Steel ₹99+ | Satvastones',
   'daily-wear-anti-tarnish-jewellery': 'Daily Wear Anti-Tarnish Jewellery From ₹99 | Satvastones',
-  'rings-under-100': 'Anti-Tarnish Rings Under ₹100 for Girls ₹99 | Satvastones',
+  'rings-under-100': 'Rings Under ₹100 (₹99 Waterproof Steel) | Satvastones',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Minimal Anti-Tarnish Gold Rings From ₹99 | Satvastones',
   'korean-jewellery': 'Korean Anti-Tarnish Rings & Earrings ₹99+ | Satvastones',
-  'mystery-jewellery-jar': 'Anti-Tarnish Mystery Jewellery Jars ₹599 & ₹799 | Satvastones',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 (+Under ₹500) | Satvastones',
   'bracelets': 'Anti-Tarnish Gold Bracelets & Cuffs ₹179+ | Satvastones',
   'jewellery-set': 'Anti-Tarnish Gold Plated Jewellery Sets | Satvastones',
   'necklaces': 'Anti-Tarnish Gold Necklaces & Pendants ₹199+ | Satvastones',
   'rings': 'Anti-Tarnish Gold & Silver Rings From ₹99 | Satvastones',
-  'earrings': 'Nickel-Free Anti-Tarnish Earrings From ₹99 | Satvastones',
+  'earrings': 'Nickel-Free Hypoallergenic Earrings ₹99+ | Satvastones',
   'bangles': 'Anti-Tarnish Gold Bangles & Cuffs From ₹179 | Satvastones',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets & Jar India | Satvastones',
-  'bestsellers': 'Bestselling Anti-Tarnish Jewellery From ₹99 | Satvastones',
-  'new-arrivals': 'New Anti-Tarnish Jewellery Drops From ₹99 | Satvastones',
+  'bestsellers': 'Bestselling Anti-Tarnish Jewellery ₹99+ | Satvastones',
+  'new-arrivals': 'New Anti-Tarnish Jewellery From ₹99 (2026) | Satvastones',
   'adjustable-rings-for-women': 'Adjustable Anti-Tarnish Rings for Women ₹99+ | Satvastones',
   'signet-and-statement-rings': 'Gold Signet, Snake & Stackable Rings ₹99+ | Satvastones',
-  'earrings-under-200': 'Anti-Tarnish Earrings Under ₹200 (From ₹99) | Satvastones',
-  'bracelets-for-women-under-300': 'Anti-Tarnish Bracelets Under ₹300 for Women | Satvastones',
+  'earrings-under-200': 'Nickel-Free Earrings Under ₹200 (₹99+) | Satvastones',
+  'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+) | Satvastones',
   'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹99+ | Satvastones',
   'silver-rings-for-girls': 'Anti-Tarnish Silver Rings for Girls From ₹99 | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
   'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish rings (₹99), nickel-free earrings & bracelets on stainless steel. Zero green skin. 15% off 2+, free shipping ₹499+ & COD.',
-  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & pearl studs, ₹149 floral earrings & ₹179 cuffs. 15% off 2+, free delivery ₹499+ & COD.',
+  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. Zero green skin, 15% off 2+ & COD India.',
   'daily-wear-anti-tarnish-jewellery': 'Shower-safe daily wear anti-tarnish jewellery from ₹99 for office, college & Indian humidity. Zero green marks. 15% off 2+, free ship ₹499+ & COD.',
-  'rings-under-100': 'Shop waterproof gold & silver rings under ₹100 (₹99 each) on stainless steel. Adjustable, stackable & zero green fingers. Save 15% on 2+ & COD India.',
+  'rings-under-100': 'Shop waterproof gold & silver rings under ₹100 (₹99 each) on nickel-free steel. Adjustable, zero green skin. 15% off 2+ pieces & COD India.',
   'gifts-for-girlfriend-under-500': 'Waterproof anti-tarnish jewellery gifts for girlfriend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 pendants & cuffs. 15% off 2+ & COD.',
-  'anti-tarnish-minimal-rings': 'Simple waterproof gold & silver minimal rings for women from ₹99. Adjustable bands that never turn fingers green. Save 15% on 2+ & COD across India.',
-  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), floral enamel drops, swan studs & heart pendants. Nickel-free steel, 15% off 2+ & COD across India.',
-  'mystery-jewellery-jar': 'Order Waterproof Mystery Jewellery Jars (₹599 Classic & ₹799 Deluxe): curated anti-tarnish steel jewellery in a ribbon glass jar with Free Delivery & COD.',
+  'anti-tarnish-minimal-rings': 'Simple waterproof gold & silver minimal rings for women from ₹99. Adjustable bands that never turn fingers green. Save 15% on 2+ & COD India.',
+  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), floral enamel drops, swan studs & heart pendants. Nickel-free steel, 15% off 2+ & COD India.',
+  'mystery-jewellery-jar': 'Order Waterproof Mystery Jewellery Jars (₹599 Classic & ₹799 Deluxe) with Free Delivery & COD, or ₹484* on 1st UPI order w/ WELCOME15FREE.',
   'bracelets': 'Shop waterproof gold tennis bracelets, clover bangles & daisy cuffs from ₹179. Sweat-proof stainless steel, zero green wrists. 15% off 2+ & COD India.',
   'jewellery-set': 'Shop coordinated waterproof anti-tarnish jewellery sets on nickel-free stainless steel for office, sarees & gifting. Free delivery ₹499+ & COD India.',
   'necklaces': 'Shop dainty waterproof gold necklaces, clover & heart pendants from ₹199. Sweat-proof stainless steel that never dulls. Save 15% on 2+ & COD India.',
   'rings': 'Shop waterproof anti-tarnish rings for women from ₹99: adjustable signet, snake, heart & floral bands. Zero green fingers. 15% off 2+ & COD India.',
-  'earrings': 'Shop hypoallergenic, nickel-free anti-tarnish earrings for sensitive ears from ₹99: pearl studs, floral drops, hoops & jhumkas. 15% off 2+ & COD.',
-  'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Sweat-proof stainless steel for daily wear. 15% off 2+ & COD.',
-  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Automatic 15% off 2+, free shipping ₹499+ & COD.',
-  'bestsellers': 'Shop customer-favorite waterproof rings (₹99), nickel-free earrings, daisy cuffs & the ₹599 Mystery Jar. Save 15% on 2+, free delivery ₹499+ & COD.',
-  'new-arrivals': 'Fresh waterproof gold & silver drops from ₹99: adjustable signet rings, floral studs, clover bangles & pendants. 24–48h dispatch, 15% off 2+ & COD.',
-  'adjustable-rings-for-women': 'Shop free-size adjustable waterproof rings for women from ₹99: heart, signet, snake & floral bands in stainless steel. Zero green skin. 15% off 2+ & COD.',
-  'signet-and-statement-rings': 'Shop waterproof gold signet, snake, multi-band & sculptural statement rings from ₹99 on anti-tarnish stainless steel. Save 15% on 2+ & COD India.',
-  'earrings-under-200': 'Shop daily wear nickel-free earrings under ₹200: ₹99 pearl studs, floral drops, gold hoops & jhumkas. Waterproof for sensitive ears. 15% off 2+ & COD.',
-  'bracelets-for-women-under-300': 'Shop waterproof gold bracelets, daisy cuffs, clover bangles & charm chains under ₹300. Sweat-proof stainless steel daily wear. 15% off 2+ & COD India.',
+  'earrings': 'Shop nickel-free, hypoallergenic earrings for sensitive ears from ₹99: pearl studs, hoops & jhumkas. Waterproof steel, 15% off 2+ & COD.',
+  'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Sweat-proof stainless steel daily wear. 15% off 2+ & COD.',
+  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, free shipping ₹499+ & COD.',
+  'bestsellers': 'Most-loved waterproof rings (₹99), nickel-free earrings, cuffs & ₹599 Mystery Jar. Zero green marks, 15% off 2+, free ship ₹499+ & COD.',
+  'new-arrivals': 'New waterproof gold & silver drops from ₹99: signet rings, floral studs & clover bangles. Dispatched in 24h from Vapi, 15% off 2+ & COD.',
+  'adjustable-rings-for-women': 'Shop free-size adjustable waterproof rings for women from ₹99: heart, signet, snake & floral bands in steel. Zero green skin. 15% off 2+ & COD.',
+  'signet-and-statement-rings': 'Shop waterproof gold signet, snake, multi-band & sculptural statement rings from ₹99 on stainless steel. Save 15% on 2+ & COD India.',
+  'earrings-under-200': 'Shop nickel-free earrings under ₹200 in India: ₹99 pearl studs, floral drops & jhumkas. Safe for sensitive ears, 15% off 2+ & COD.',
+  'bracelets-for-women-under-300': 'Shop waterproof gold bracelets for women under ₹300: daisy cuffs, clover bangles & charm chains. Sweat-proof steel, 15% off 2+ & COD.',
   'floral-and-heart-jewellery': 'Shop waterproof heart rings, daisy cuffs, clover pendants & floral earrings from ₹99. Anti-tarnish everyday & gifting picks. 15% off 2+ & COD India.',
   'silver-rings-for-girls': 'Shop waterproof silver rings for girls from ₹99, oxidized silver jhumkas & heart charm bracelets. Skin-safe steel that never darkens. 15% off 2+ & COD.'
 };
@@ -719,7 +718,9 @@ const collectionH1s: Record<string, string> = {
   'earrings-under-200': 'Earrings for Women Under ₹200 (From ₹99)',
   'bracelets-for-women-under-300': 'Gold Bracelets & Cuffs for Women Under ₹300',
   'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery for Women',
-  'silver-rings-for-girls': 'Silver Rings & Jewellery for Girls From ₹99'
+  'silver-rings-for-girls': 'Silver Rings & Jewellery for Girls From ₹99',
+  'bestsellers': 'Bestselling Anti-Tarnish Jewellery (From ₹99)',
+  'new-arrivals': 'New Arrivals: Waterproof Jewellery From ₹99'
 };
 
 const collectionHighlightPills: Record<string, string[]> = {
@@ -746,9 +747,6 @@ const isEarringCluster = category.slug === 'earrings';
 const isKoreanCluster = category.slug === 'korean-jewellery';
 const isMysteryJar = category.slug === 'mystery-jewellery-jar';
 const collectionSchemas: Record<string, any>[] = [collectionPageSchema, itemListSchema];
-if (isMysteryJar) {
-  collectionSchemas.push(buildMysteryJarVideoSchema(`${siteUrl}/collections/mystery-jewellery-jar`));
-}
 
 const staticSignature = products.map((p) => `${p.id}:${p.pricePaise}`).join('|');
 const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug).slice(0, 4);
@@ -867,6 +865,13 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'rings' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
           >
             Rings ₹99
+          </a>
+          <a
+            href="/collections/rings-under-100"
+            aria-current={category.slug === 'rings-under-100' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'rings-under-100' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Rings &lt; ₹100
           </a>
           <a
             href="/collections/adjustable-rings-for-women"
@@ -1474,31 +1479,28 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       applyFacetsAndSort();
     }
 
-    // Delegated Add-to-Bag works once per grid for both SSR-hydrated cards and dynamic client renders
-    if (grid && grid.dataset.bagBound !== 'true') {
-      grid.dataset.bagBound = 'true';
-      grid.addEventListener('click', (e) => {
-        const target = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
-        if (!target) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (target.dataset.adding === 'true') return;
-        target.dataset.adding = 'true';
-        setTimeout(() => {
-          delete target.dataset.adding;
-        }, 250);
-        import('../../stores/cartStore').then(({ addToCart }) => {
-          addToCart({
-            productId: target.dataset.addToBag || '',
-            name: target.dataset.name || '',
-            slug: target.dataset.slug || '',
-            pricePaise: Number(target.dataset.price || 0),
-            image: target.dataset.image || '',
-            quantity: 1
-          });
+    // Delegated Add-to-Bag works once per grid & showcase for both SSR-hydrated cards and dynamic client renders
+    document.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest('.custom-add-to-bag') as HTMLElement | null;
+      if (!target) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (target.dataset.adding === 'true') return;
+      target.dataset.adding = 'true';
+      setTimeout(() => {
+        delete target.dataset.adding;
+      }, 250);
+      import('../../stores/cartStore').then(({ addToCart }) => {
+        addToCart({
+          productId: target.dataset.addToBag || '',
+          name: target.dataset.name || '',
+          slug: target.dataset.slug || '',
+          pricePaise: Number(target.dataset.price || 0),
+          image: target.dataset.image || '',
+          quantity: 1
         });
       });
-    }
+    });
 
     try {
       const slug = window.location.pathname.split('/').filter(Boolean).pop();

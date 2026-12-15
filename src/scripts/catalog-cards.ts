@@ -207,7 +207,7 @@ export function bindProductCards(root: ParentNode = document): void {
 
     const wishlistBtn = card.querySelector<HTMLElement>('.card-wishlist-btn');
     const addBtn = card.querySelector<HTMLElement>('.quick-add-btn');
-    const cardAddBtn = card.querySelector<HTMLElement>('.card-add-bag-btn');
+    const cardAddBtn = card.querySelector<HTMLElement>('.card-add-bag-btn, .custom-add-to-bag');
 
     if (wishlistBtn) {
       const id = wishlistBtn.dataset.wishlistId || '';
@@ -264,11 +264,11 @@ export function bindProductCards(root: ParentNode = document): void {
         event.preventDefault();
         event.stopPropagation();
         addToCart({
-          productId: cardAddBtn.dataset.productId || '',
-          name: cardAddBtn.dataset.productName || '',
-          slug: cardAddBtn.dataset.productSlug || '',
-          pricePaise: parseInt(cardAddBtn.dataset.productPrice || '0', 10),
-          image: cardAddBtn.dataset.productImage || '',
+          productId: cardAddBtn.dataset.productId || cardAddBtn.dataset.addToBag || '',
+          name: cardAddBtn.dataset.productName || cardAddBtn.dataset.name || '',
+          slug: cardAddBtn.dataset.productSlug || cardAddBtn.dataset.slug || '',
+          pricePaise: parseInt(cardAddBtn.dataset.productPrice || cardAddBtn.dataset.price || '0', 10),
+          image: cardAddBtn.dataset.productImage || cardAddBtn.dataset.image || '',
           quantity: 1
         });
         const prev = cardAddBtn.textContent;

@@ -530,9 +530,9 @@ Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty 
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
-    seoTitle: 'Mystery Jewellery Jar India (₹599): What’s Inside | Satvastones',
+    seoTitle: 'Mystery Jewellery Jar India ₹599 & Under ₹500 | Satvastones',
     seoDescription:
-      'Curious what comes inside the ₹599 Satvastones Mystery Jewellery Jar? Curated waterproof anti-tarnish rings, earrings & keepsakes in a ribbon glass jar. COD.',
+      'Inside the ₹599 Satvastones Mystery Jewellery Jar: 3-4 waterproof steel pieces + Free Delivery. Just ₹484* on 1st UPI order w/ WELCOME15FREE or COD.',
     coverImage: 'https://www.satvastones.in/images/og/og-mystery-jar.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-12-02T09:00:00.000Z',

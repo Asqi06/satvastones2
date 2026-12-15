@@ -194,9 +194,14 @@ const homeItemListSchema = {
               {tab.label}
             </button>
           ))}
-          <a href="/shop" class="ml-auto inline-flex min-h-[44px] shrink-0 items-center border-b border-[#121212] text-[12.5px] font-medium text-[#121212]">
-            View All
-          </a>
+          <div class="ml-auto flex shrink-0 items-center gap-4">
+            <a href="/collections/rings-under-100" class="inline-flex min-h-[44px] shrink-0 items-center border-b border-transparent text-[12.5px] font-medium text-[#4a090c] transition-colors hover:border-[#4a090c]">
+              Rings &lt; ₹100
+            </a>
+            <a href="/shop" class="inline-flex min-h-[44px] shrink-0 items-center border-b border-[#121212] text-[12.5px] font-medium text-[#121212]">
+              View All
+            </a>
+          </div>
         </div>
 
         <!-- Horizontal Snap Carousel on Mobile -> Clean 4-col Carousel on Desktop -->
