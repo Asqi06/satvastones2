@@ -47,6 +47,7 @@ export interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   DB: any;
   R2_BUCKET?: any;
+  CF_VERSION_METADATA?: { id?: string; tag?: string };
   ENVIRONMENT?: string;
   INDEXNOW_KEY?: string;
   BRAND_NAME?: string;
@@ -86,7 +87,8 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v44';
+const EDGE_CACHE_VERSION = 'v45';
+let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
@@ -173,8 +175,8 @@ function buildEdgeCacheKey(requestUrl: string, preserveSearch = false): Request 
   const canonicalPath = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname;
   const sep = preserveSearch && u.search ? '&' : '?';
   const keyUrl = preserveSearch
-    ? `${u.origin}${canonicalPath}${u.search}${sep}__cv=${EDGE_CACHE_VERSION}`
-    : `${u.origin}${canonicalPath}?__cv=${EDGE_CACHE_VERSION}`;
+    ? `${u.origin}${canonicalPath}${u.search}${sep}__cv=${activeEdgeCacheVersion}`
+    : `${u.origin}${canonicalPath}?__cv=${activeEdgeCacheVersion}`;
   return new Request(keyUrl, { method: 'GET' });
 }
 
@@ -953,6 +955,9 @@ export default {
   },
 
   async handleRequest(request: Request, env: Env, ctx: any): Promise<Response> {
+    if (env.CF_VERSION_METADATA?.id) {
+      activeEdgeCacheVersion = `${EDGE_CACHE_VERSION}_${String(env.CF_VERSION_METADATA.id).slice(0, 12)}`;
+    }
     const url = new URL(request.url);
 
     // 0. Canonical SEO & Legacy Migration Single-Hop 301 Redirects
