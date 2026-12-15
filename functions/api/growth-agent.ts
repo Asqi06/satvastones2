@@ -1,7 +1,9 @@
 // Cloudflare Worker / Pages Function: /api/growth-agent
 // Admin-only dashboard API for Conversion Funnel Analytics, Autonomous Manager Controls,
 // WAHA/Webhook/Email transport config, manual agent runs, and nightly owner report previews.
+import { buildBagSavedStep1Email } from '../../src/lib/email-templates';
 import { verifyAdminAuth } from '../../src/lib/server-auth';
+import { buildBagSavedStep1Email } from '../../src/lib/email-templates';
 import {
   type AisensyAutomationKey,
   buildAnalyticsSnapshot,
@@ -16,6 +18,7 @@ import {
   saveGrowthConfig,
   sendNightlyOwnerReport
 } from '../../src/lib/growth-agent';
+import { buildBagSavedStep1Email } from '../../src/lib/email-templates';
 import { readJsonBody } from '../../src/lib/http';
 
 const corsHeaders = {
@@ -446,12 +449,18 @@ export async function onRequestPost(context: { request: Request; env: any }) {
         });
       }
       if (cart.email) {
+        const nudgeEmail = buildBagSavedStep1Email({
+          name,
+          items,
+          subtotalPaise: Number(cart.subtotal_paise) || 0,
+          couponCode
+        });
         results.email = await dispatchEmail(db, config, {
           to: String(cart.email),
           recipientName: name,
-          subject: `10% OFF (${couponCode}) waiting on your Satvastones bag`,
-          html: `<p>Hi ${name},</p><p>Your <strong>${leadItem}</strong> (${formatRupees(cart.subtotal_paise)}) is still reserved. Use code <strong>${couponCode}</strong> at <a href="https://www.satvastones.in/checkout">checkout</a> for 10% OFF.</p>`,
-          text: waMsg,
+          subject: nudgeEmail.subject,
+          html: nudgeEmail.html,
+          text: nudgeEmail.text,
           channel: 'email',
           triggerType: 'manual_admin_nudge',
           couponCode

@@ -3,6 +3,12 @@
 // Supports native AiSensy BSP, Meta Cloud API, WAHA HTTP API, Custom Webhooks, Resend/Brevo Email, and Co-Pilot Mode.
 
 const SITE_URL = 'https://www.satvastones.in';
+import {
+  buildBagSavedStep1Email,
+  buildBrowseNoteEmail,
+  buildFitAndCareStep2Email,
+  buildRespectfulCloseStep3Email
+} from './email-templates';
 
 export interface AisensyCampaignRule {
   enabled: boolean;
@@ -1046,49 +1052,6 @@ async function hasOrderSince(db: any, email: string, phone10: string, sinceIso: 
   }
 }
 
-function buildRecoveryEmailHtml(opts: {
-  name: string;
-  headline: string;
-  intro: string;
-  items: Array<{ name: string; pricePaise: number; quantity: number }>;
-  subtotalPaise: number;
-  couponCode?: string | null;
-  ctaLabel: string;
-}): string {
-  const itemList = opts.items
-    .slice(0, 5)
-    .map(
-      (i) =>
-        `<tr><td style="padding:8px 10px;border-bottom:1px solid #eee8df;font-size:12.5px;color:#14110f;">${i.name} × ${i.quantity || 1}</td><td style="padding:8px 10px;border-bottom:1px solid #eee8df;text-align:right;font-size:12.5px;font-weight:600;color:#14110f;">${formatRupees((i.pricePaise || 0) * (i.quantity || 1))}</td></tr>`
-    )
-    .join('');
-
-  const couponBlock = opts.couponCode
-    ? `<div style="margin:16px 0;padding:14px 16px;background:#f4efe7;border:1px solid #c5a059;">
-         <p style="margin:0;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#8d3f3d;">Exclusive Privilege Code</p>
-         <p style="margin:4px 0 0;font-size:18px;font-family:monospace;font-weight:700;letter-spacing:2px;color:#14110f;">${opts.couponCode}</p>
-       </div>`
-    : '';
-
-  return `
-    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;background:#fbf9f5;border:1px solid #e5ded3;color:#14110f;">
-      <div style="background:#14110f;padding:22px;color:#f6f1e8;">
-        <p style="margin:0;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#e3c98d;">Satvastones Jewellery · Vapi Atelier</p>
-        <h2 style="margin:8px 0 0;font-size:22px;font-weight:400;">${opts.headline}</h2>
-      </div>
-      <div style="padding:22px;">
-        <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#4a443f;">Hi ${opts.name || 'there'},<br/><br/>${opts.intro}</p>
-        ${itemList ? `<table style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e5ded3;">${itemList}</table>` : ''}
-        ${couponBlock}
-        <p style="margin:20px 0 0;">
-          <a href="${SITE_URL}/checkout" style="display:inline-block;background:#14110f;color:#f6f1e8;text-decoration:none;padding:12px 22px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;">${opts.ctaLabel} →</a>
-        </p>
-        <p style="margin:18px 0 0;font-size:11px;color:#8a8279;">18K Gold Plated · Waterproof Stainless Steel · Free Shipping > ₹499 · Cash on Delivery Available</p>
-      </div>
-    </div>
-  `;
-}
-
 /** Build live analytics snapshot for both the Admin Dashboard and Nightly Owner Digest */
 export async function buildAnalyticsSnapshot(db: any, days = 7) {
   await ensureGrowthTables(db);
@@ -1541,9 +1504,7 @@ export async function runAutonomousGrowthCycle(
     let triggerType = '';
     let couponCode: string | null = null;
     let waText = '';
-    let emailSubject = '';
-    let emailHeadline = '';
-    let emailIntro = '';
+    let emailPayload: { subject: string; html: string; text: string } | null = null;
 
     if (step === 0 && ageMins >= delayStep1) {
       nextStep = 1;
@@ -1552,25 +1513,19 @@ export async function runAutonomousGrowthCycle(
       waText = isCheckout
         ? `Hi ${name} ✨ You left *${leadItemName}${extraCount}* (${formatRupees(subtotalPaise)}) in your Satvastones checkout! Use code *${couponCode}* for an instant *10% OFF* and finish in 30 seconds: ${SITE_URL}/checkout`
         : `Hi ${name} ✨ Your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Use *${couponCode}* for *10% OFF* waterproof 18K gold PVD jewellery: ${SITE_URL}/checkout`;
-      emailSubject = `Still thinking about ${leadItemName}? Take 10% OFF (${couponCode})`;
-      emailHeadline = 'Your pieces are still reserved.';
-      emailIntro = `We noticed you left <strong>${leadItemName}${extraCount}</strong> in your bag. Complete your order now with code <strong>${couponCode}</strong> for an instant 10% privilege discount.`;
+      emailPayload = buildBagSavedStep1Email({ name, items, subtotalPaise, couponCode });
     } else if (step === 1 && ageMins >= 360 && minsSinceReminder >= 300) {
       nextStep = 2;
       triggerType = 'cart_abandon_6h';
       couponCode = config.exitOfferCouponCode || 'STAY10';
       waText = `Hi ${name}, quick reminder from Satvastones Vapi 💛 Your *${leadItemName}${extraCount}* is waterproof, nickel-free stainless steel & dispatches in 24-48h. Code *${couponCode}* (10% OFF) is still active: ${SITE_URL}/checkout`;
-      emailSubject = `10% OFF on your Satvastones bag (${couponCode}) | 24-48h dispatch`;
-      emailHeadline = 'Hand-inspected & ready to ship.';
-      emailIntro = `Every piece in your bag is crafted in nickel-free waterproof stainless steel. Apply <strong>${couponCode}</strong> at checkout for 10% off (COD & free shipping above ₹499 available).`;
+      emailPayload = buildFitAndCareStep2Email({ name, items, subtotalPaise, couponCode });
     } else if (step === 2 && ageMins >= 1440 && minsSinceReminder >= 720) {
       nextStep = 3;
       triggerType = 'cart_abandon_24h';
       couponCode = config.exitOfferCouponCode || 'STAY10';
       waText = `Last gentle reminder, ${name} ✨ We’ll release your reserved bag (*${leadItemName}${extraCount}*) soon. Grab *10% OFF* with *${couponCode}* before it goes: ${SITE_URL}/checkout`;
-      emailSubject = `Final reminder: 10% OFF (${couponCode}) on ${leadItemName}`;
-      emailHeadline = 'Last call for your saved bag.';
-      emailIntro = `Before we release your saved items, here is one final reminder that code <strong>${couponCode}</strong> takes 10% off your order today.`;
+      emailPayload = buildRespectfulCloseStep3Email({ name, items, subtotalPaise, couponCode });
     }
 
     if (nextStep === 0) continue;
@@ -1604,22 +1559,13 @@ export async function runAutonomousGrowthCycle(
     }
 
     // 2. Email outreach
-    if (email) {
-      const emailHtml = buildRecoveryEmailHtml({
-        name,
-        headline: emailHeadline,
-        intro: emailIntro,
-        items,
-        subtotalPaise,
-        couponCode,
-        ctaLabel: 'Resume Checkout'
-      });
+    if (email && emailPayload) {
       await dispatchEmail(db, config, {
         to: email,
         recipientName: name,
-        subject: emailSubject,
-        html: emailHtml,
-        text: `${emailHeadline}\n\n${waText}`,
+        subject: emailPayload.subject,
+        html: emailPayload.html,
+        text: emailPayload.text,
         channel: 'email',
         triggerType,
         couponCode
@@ -1702,19 +1648,17 @@ export async function runAutonomousGrowthCycle(
           if (waRes.status === 'SENT') waSentToday++;
           summary.browseNudges++;
         } else if (bEmail) {
+          const browseEmail = buildBrowseNoteEmail({
+            productName: prodName,
+            productSlug: String(b.product_slug),
+            pricePaise: Number(b.price_paise) || 0,
+            couponCode: 'SATVA10'
+          });
           await dispatchEmail(db, config, {
             to: bEmail,
-            subject: `Still eyeing ${prodName}? Pair & save 15%`,
-            html: buildRecoveryEmailHtml({
-              name: 'there',
-              headline: `${prodName} caught your eye.`,
-              intro: `Crafted in nickel-free waterproof stainless steel. Use code <strong>SATVA10</strong> for 10% off or bundle 2+ pieces in Build a Set for 15% off automatically.`,
-              items: [{ name: prodName, pricePaise: Number(b.price_paise) || 0, quantity: 1 }],
-              subtotalPaise: Number(b.price_paise) || 0,
-              couponCode: 'SATVA10',
-              ctaLabel: 'View Piece'
-            }),
-            text: msg,
+            subject: browseEmail.subject,
+            html: browseEmail.html,
+            text: browseEmail.text,
             channel: 'email',
             triggerType: 'browse_intent',
             couponCode: 'SATVA10'
