@@ -47,7 +47,11 @@ const META_FIELDS = [
   'productHighlights'
 ] as const;
 
+const ensuredMetaDbs = new WeakSet<object>();
+
 async function ensureMetaTable(db: any): Promise<void> {
+  if (!db) return;
+  if (typeof db === 'object' && ensuredMetaDbs.has(db)) return;
   await db
     .prepare(
       `CREATE TABLE IF NOT EXISTS product_meta (
@@ -57,12 +61,12 @@ async function ensureMetaTable(db: any): Promise<void> {
       )`
     )
     .run();
+  if (typeof db === 'object') ensuredMetaDbs.add(db);
 }
 
 async function loadProductMeta(db: any): Promise<Map<string, Record<string, any>>> {
   const map = new Map<string, Record<string, any>>();
   try {
-    await ensureMetaTable(db);
     const { results } = await db.prepare('SELECT product_id, meta_json FROM product_meta').all();
     for (const row of results || []) {
       try {
@@ -107,15 +111,24 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
 
   try {
     let rows: any[] = [];
+    const metaPromise = loadProductMeta(db);
     if (slug) {
-      const row = await db.prepare('SELECT * FROM products WHERE slug = ? LIMIT 1').bind(slug).first();
+      const [row, metaMap] = await Promise.all([
+        db.prepare('SELECT * FROM products WHERE slug = ? LIMIT 1').bind(slug).first(),
+        metaPromise
+      ]);
       if (row) rows = [row];
+      var resolvedMetaMap = metaMap;
     } else {
-      const result = await db.prepare('SELECT * FROM products ORDER BY sort_order ASC, created_at DESC').all();
+      const [result, metaMap] = await Promise.all([
+        db.prepare('SELECT * FROM products ORDER BY sort_order ASC, created_at DESC').all(),
+        metaPromise
+      ]);
       rows = result.results || [];
+      var resolvedMetaMap = metaMap;
     }
 
-    const metaMap = await loadProductMeta(db);
+    const metaMap = resolvedMetaMap;
 
     // When D1 is operational, return D1 rows as the single authoritative source of truth
     const d1Products = rows.map((r: any) => {

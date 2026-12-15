@@ -33,9 +33,11 @@ export interface CreatorCouponSyncInput {
 }
 
 const DEFAULT_MARGIN_PERCENT = 50;
+const ensuredCreatorDbs = new WeakSet<object>();
 
 export async function ensureCreatorTables(db: any): Promise<void> {
   if (!db) return;
+  if (typeof db === 'object' && ensuredCreatorDbs.has(db)) return;
 
   await db.prepare(`
     CREATE TABLE IF NOT EXISTS coupon_meta (
@@ -114,6 +116,7 @@ export async function ensureCreatorTables(db: any): Promise<void> {
   } catch {
     // Non-fatal if PRAGMA is restricted or orders table is yet uncreated
   }
+  if (typeof db === 'object') ensuredCreatorDbs.add(db);
 }
 
 export function clampMarginPercent(value: unknown, fallback = DEFAULT_MARGIN_PERCENT): number {

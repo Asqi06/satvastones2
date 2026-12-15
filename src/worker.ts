@@ -343,7 +343,7 @@ async function purgeEdgePaths(origin: string, paths: string[]): Promise<void> {
       const fullUrl = `${origin}${normalized}`;
       return [
         cache.delete(new Request(fullUrl, { method: 'GET' })).catch(() => false),
-        cache.delete(buildEdgeCacheKey(fullUrl, false)).catch(() => false)
+        cache.delete(buildEdgeCacheKey(fullUrl, normalized.includes('?'))).catch(() => false)
       ];
     })
   );
@@ -1096,6 +1096,9 @@ export default {
           request.method === 'GET' &&
           !request.headers.get('Authorization') &&
           (url.pathname === '/api/products' ||
+            url.pathname === '/api/coupons' ||
+            url.pathname === '/api/reviews' ||
+            (url.pathname === '/api/settings' && url.searchParams.get('scope') === 'categories') ||
             (url.pathname === '/api/blogs' &&
               url.searchParams.get('all') !== '1' &&
               url.searchParams.get('all') !== 'true'));
@@ -1239,22 +1242,51 @@ export default {
               ]);
               if (ctx?.waitUntil) ctx.waitUntil(backgroundJob);
             } else if (url.pathname === '/api/reviews' || url.pathname.startsWith('/api/reviews/')) {
-              const reviewPurgeTargets: string[] = ['/api/products'];
+              const reviewPurgeTargets: string[] = ['/api/products', '/api/reviews'];
               try {
                 const cloned = apiResponse.clone();
                 const data: any = await cloned.json().catch(() => null);
                 if (typeof data?.productSlug === 'string' && data.productSlug.trim()) {
                   reviewPurgeTargets.push(`/products/${data.productSlug.trim()}`);
                 }
+                if (typeof data?.productId === 'string' && data.productId.trim()) {
+                  reviewPurgeTargets.push(`/api/reviews?productId=${encodeURIComponent(data.productId.trim())}`);
+                }
               } catch {
                 /* ignore */
               }
               const purgeJob = purgeEdgePaths(url.origin, reviewPurgeTargets);
               if (ctx?.waitUntil) ctx.waitUntil(purgeJob);
+            } else if (url.pathname === '/api/coupons' || url.pathname === '/api/creators') {
+              const couponPurgeTargets: string[] = [
+                '/api/coupons',
+                '/api/coupons?code=SATVA10',
+                '/api/coupons?code=STAY10',
+                '/api/coupons?code=WELCOME15FREE',
+                '/api/coupons?code=FIRSTBUY',
+                '/api/coupons?code=FESTIVE15',
+                '/api/coupons?code=KHUSH10'
+              ];
+              try {
+                const cloned = apiResponse.clone();
+                const data: any = await cloned.json().catch(() => null);
+                const cCode = String(data?.code || data?.creator?.couponCode || '').trim();
+                if (cCode) {
+                  couponPurgeTargets.push(
+                    `/api/coupons?code=${encodeURIComponent(cCode.toUpperCase())}`,
+                    `/api/coupons?code=${encodeURIComponent(cCode.toLowerCase())}`
+                  );
+                }
+              } catch {
+                /* ignore */
+              }
+              const purgeJob = purgeEdgePaths(url.origin, couponPurgeTargets);
+              if (ctx?.waitUntil) ctx.waitUntil(purgeJob);
             } else if (url.pathname === '/api/settings') {
               const settingsPurgeTargets = [
                 '/',
                 '/shop',
+                '/api/settings?scope=categories',
                 '/collections/anti-tarnish-jewellery',
                 '/collections/anti-tarnish-jewellery-under-250',
                 '/collections/daily-wear-anti-tarnish-jewellery',

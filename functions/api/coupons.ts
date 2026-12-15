@@ -79,9 +79,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
-    await ensureCreatorTables(db);
-    if (codeParam) {
-      const row = await db.prepare(`
+    const querySingleCoupon = (withMeta: boolean) =>
+      withMeta
+        ? db
+            .prepare(`
         SELECT
           c.*,
           COALESCE(m.min_pieces, 1) AS min_pieces,
@@ -92,7 +93,21 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         LEFT JOIN coupon_meta m ON c.id = m.coupon_id
         WHERE UPPER(c.code) = ? AND c.is_active = 1
         LIMIT 1
-      `).bind(codeParam.toUpperCase()).first();
+      `)
+            .bind(codeParam!.toUpperCase())
+            .first()
+        : db
+            .prepare(`SELECT * FROM coupons WHERE UPPER(code) = ? AND is_active = 1 LIMIT 1`)
+            .bind(codeParam!.toUpperCase())
+            .first();
+
+    if (codeParam) {
+      let row: any = null;
+      try {
+        row = await querySingleCoupon(true);
+      } catch {
+        row = await querySingleCoupon(false);
+      }
 
       if (!row) {
         // Fallback check against default coupons
@@ -118,31 +133,45 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       return new Response(JSON.stringify({ success: true, coupon }), { status: 200, headers: corsHeaders });
     }
 
-    const isAdmin = await verifyAdminAuth(request, env);
-    const result = isAdmin
-      ? await db.prepare(`
-          SELECT
-            c.*,
-            COALESCE(m.min_pieces, 1) AS min_pieces,
-            COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
-            m.creator_id AS meta_creator_id,
-            COALESCE(m.override_stack_discount, 0) AS override_stack_discount
-          FROM coupons c
-          LEFT JOIN coupon_meta m ON c.id = m.coupon_id
-          ORDER BY c.created_at DESC
-        `).all()
-      : await db.prepare(`
-          SELECT
-            c.*,
-            COALESCE(m.min_pieces, 1) AS min_pieces,
-            COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
-            m.creator_id AS meta_creator_id,
-            COALESCE(m.override_stack_discount, 0) AS override_stack_discount
-          FROM coupons c
-          LEFT JOIN coupon_meta m ON c.id = m.coupon_id
-          WHERE c.is_active = 1
-          ORDER BY c.created_at DESC
-        `).all();
+    const isAdmin = request.headers.has('Authorization') ? await verifyAdminAuth(request, env) : false;
+    const listQuery = (withMeta: boolean) => {
+      if (withMeta) {
+        return isAdmin
+          ? db.prepare(`
+              SELECT
+                c.*,
+                COALESCE(m.min_pieces, 1) AS min_pieces,
+                COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+                m.creator_id AS meta_creator_id,
+                COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+              FROM coupons c
+              LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+              ORDER BY c.created_at DESC
+            `).all()
+          : db.prepare(`
+              SELECT
+                c.*,
+                COALESCE(m.min_pieces, 1) AS min_pieces,
+                COALESCE(m.is_creator_coupon, 0) AS is_creator_coupon,
+                m.creator_id AS meta_creator_id,
+                COALESCE(m.override_stack_discount, 0) AS override_stack_discount
+              FROM coupons c
+              LEFT JOIN coupon_meta m ON c.id = m.coupon_id
+              WHERE c.is_active = 1
+              ORDER BY c.created_at DESC
+            `).all();
+      }
+      return isAdmin
+        ? db.prepare(`SELECT * FROM coupons ORDER BY created_at DESC`).all()
+        : db.prepare(`SELECT * FROM coupons WHERE is_active = 1 ORDER BY created_at DESC`).all();
+    };
+
+    let result: any;
+    try {
+      result = await listQuery(true);
+    } catch {
+      result = await listQuery(false);
+    }
     const rows = result.results || [];
 
     // A fresh deployment with no coupon rows still advertises the launch offers.
@@ -290,12 +319,16 @@ export async function onRequestDelete(context: { request: Request; env: Env }) {
     }
 
     await ensureCreatorTables(db);
+    const existing: any = await db.prepare('SELECT code FROM coupons WHERE id = ? LIMIT 1').bind(id).first();
     await db.prepare('DELETE FROM coupons WHERE id = ?').bind(id).run();
     await db.prepare('DELETE FROM coupon_meta WHERE coupon_id = ?').bind(id).run();
-    return new Response(JSON.stringify({ success: true, message: 'Coupon deleted.' }), {
-      status: 200,
-      headers: corsHeaders
-    });
+    return new Response(
+      JSON.stringify({ success: true, message: 'Coupon deleted.', code: existing?.code || undefined }),
+      {
+        status: 200,
+        headers: corsHeaders
+      }
+    );
   } catch (err: any) {
     console.error('[api/coupons POST]', err);
     return new Response(JSON.stringify({ success: false, error: 'Unable to save coupon.' }), { status: 500, headers: corsHeaders });

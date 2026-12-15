@@ -46,8 +46,11 @@ function cleanPhotoUrl(value: unknown): string {
   return '';
 }
 
+const ensuredReviewPhotoDbs = new WeakSet<object>();
+
 async function ensureReviewPhotosTable(db: any): Promise<void> {
   if (!db) return;
+  if (typeof db === 'object' && ensuredReviewPhotoDbs.has(db)) return;
   try {
     await db
       .prepare(
@@ -58,6 +61,7 @@ async function ensureReviewPhotosTable(db: any): Promise<void> {
         )`
       )
       .run();
+    if (typeof db === 'object') ensuredReviewPhotoDbs.add(db);
   } catch {
     /* ignore if schema creation is restricted */
   }
@@ -128,24 +132,52 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
-    await ensureReviewPhotosTable(db);
-    let result;
-    if (productId) {
-      result = await db.prepare(`
-        SELECT r.*, rp.photo_url AS photo_url
-        FROM reviews r
-        LEFT JOIN review_photos rp ON r.id = rp.review_id
-        WHERE (r.product_id = ? OR r.product_id = '') AND r.status = 'APPROVED'
-        ORDER BY r.created_at DESC
-      `).bind(productId).all();
-    } else {
-      result = await db.prepare(`
-        SELECT r.*, rp.photo_url AS photo_url
-        FROM reviews r
-        LEFT JOIN review_photos rp ON r.id = rp.review_id
-        WHERE r.status = 'APPROVED'
-        ORDER BY r.created_at DESC
-      `).all();
+    const queryReviews = (withPhotos: boolean) => {
+      if (withPhotos) {
+        return productId
+          ? db
+              .prepare(`
+                SELECT r.*, rp.photo_url AS photo_url
+                FROM reviews r
+                LEFT JOIN review_photos rp ON r.id = rp.review_id
+                WHERE (r.product_id = ? OR r.product_id = '') AND r.status = 'APPROVED'
+                ORDER BY r.created_at DESC
+              `)
+              .bind(productId)
+              .all()
+          : db
+              .prepare(`
+                SELECT r.*, rp.photo_url AS photo_url
+                FROM reviews r
+                LEFT JOIN review_photos rp ON r.id = rp.review_id
+                WHERE r.status = 'APPROVED'
+                ORDER BY r.created_at DESC
+              `)
+              .all();
+      }
+      return productId
+        ? db
+            .prepare(`
+              SELECT * FROM reviews
+              WHERE (product_id = ? OR product_id = '') AND status = 'APPROVED'
+              ORDER BY created_at DESC
+            `)
+            .bind(productId)
+            .all()
+        : db
+            .prepare(`
+              SELECT * FROM reviews
+              WHERE status = 'APPROVED'
+              ORDER BY created_at DESC
+            `)
+            .all();
+    };
+
+    let result: any;
+    try {
+      result = await queryReviews(true);
+    } catch {
+      result = await queryReviews(false);
     }
 
     const rows = result.results || [];
@@ -268,7 +300,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const productSlug = await syncProductReviewSummary(db, productId);
 
     return new Response(
-      JSON.stringify({ success: true, message: 'Review successfully recorded.', id, productSlug }),
+      JSON.stringify({ success: true, message: 'Review successfully recorded.', id, productId, productSlug }),
       {
         status: 200,
         headers: corsHeaders
@@ -323,10 +355,18 @@ export async function onRequestDelete(context: { request: Request; env: Env }) {
     const productSlug = existing?.product_id
       ? await syncProductReviewSummary(db, String(existing.product_id))
       : null;
-    return new Response(JSON.stringify({ success: true, message: 'Review deleted.', productSlug }), {
-      status: 200,
-      headers: corsHeaders
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        message: 'Review deleted.',
+        productId: existing?.product_id ? String(existing.product_id) : undefined,
+        productSlug
+      }),
+      {
+        status: 200,
+        headers: corsHeaders
+      }
+    );
   } catch (err: any) {
     return new Response(JSON.stringify({ success: false, error: err.message }), { status: 500, headers: corsHeaders });
   }
