@@ -71,7 +71,7 @@ const guideSchema = {
     'Complete buyer guide to affordable, waterproof anti-tarnish 18K gold plated jewellery for women in India on nickel-free stainless steel.',
   image: ['https://www.satvastones.in/images/og/og-home.jpg'],
   datePublished: '2026-01-15',
-  dateModified: '2026-11-25',
+  dateModified: '2026-12-15',
   author: {
     '@type': 'Person',
     '@id': 'https://www.satvastones.in/about#founder',
@@ -88,13 +88,26 @@ const guideSchema = {
   },
   mainEntityOfPage: 'https://www.satvastones.in/affordable-anti-tarnish-jewellery-india'
 };
+const indiaFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.satvastones.in/affordable-anti-tarnish-jewellery-india#faq',
+  mainEntity: indiaFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 ---
 
 <BaseLayout
   title="Affordable Anti-Tarnish Jewellery India ₹99+ | Satvastones"
   description="Complete 2026 guide to affordable waterproof anti-tarnish jewellery in India from ₹99. Compare stainless steel vs brass, 15% off 2+ & COD."
   ogImage="/images/og/og-home.jpg"
-  schema={[guideSchema]}
+  schema={[guideSchema, indiaFaqSchema]}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-white text-[#121212]">
@@ -185,7 +198,7 @@ const guideSchema = {
               <td class="px-5 py-4 font-semibold text-[#121212]">Finish Method</td>
               <td class="px-5 py-4">Thin flash electroplating</td>
               <td class="bg-[#faf7f4] px-5 py-4 font-semibold text-[#121212]">18K Gold Plated (Anti-Tarnish) / Silver</td>
-              <td class="px-5 py-4">Gold plating / PVD</td>
+              <td class="px-5 py-4">18K gold plating / vermeil</td>
             </tr>
             <tr>
               <td class="px-5 py-4 font-semibold text-[#121212]">Water &amp; Spray Care</td>

@@ -137,7 +137,7 @@ export function getStaticPaths() {
           id: 'anti-tarnish-minimal-rings',
           name: 'Anti-Tarnish Minimal Rings',
           slug: 'anti-tarnish-minimal-rings',
-          tagline: 'Starting at ₹99 · 18K Gold PVD & Silver · Waterproof & Nickel-Free',
+          tagline: 'Starting at ₹99 · 18K Gold Plated & Silver · Waterproof & Nickel-Free',
           description:
             'Minimalist gold and silver rings from ₹99 crafted in nickel-free stainless steel. Waterproof daily rings for women that resist water and sweat without turning fingers green.',
           image: PROMO_IMAGES.homeRings,
@@ -746,7 +746,20 @@ const isBraceletCluster = ['bracelets', 'bangles'].includes(category.slug);
 const isEarringCluster = category.slug === 'earrings';
 const isKoreanCluster = category.slug === 'korean-jewellery';
 const isMysteryJar = category.slug === 'mystery-jewellery-jar';
-const collectionSchemas: Record<string, any>[] = [collectionPageSchema, itemListSchema];
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: categoryFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
+
+const collectionSchemas: Record<string, any>[] = [collectionPageSchema, itemListSchema, faqPageSchema];
 
 const staticSignature = products.map((p) => `${p.id}:${p.pricePaise}`).join('|');
 const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug).slice(0, 4);

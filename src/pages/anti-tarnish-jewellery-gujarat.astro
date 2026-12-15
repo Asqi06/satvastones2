@@ -106,7 +106,7 @@ const gujaratStoreSchema = {
   image: 'https://www.satvastones.in/images/og/og-gifts.jpg',
   telephone: '+91 90167 03180',
   email: 'support@satvastones.in',
-  priceRange: '₹99 – ₹599',
+  priceRange: '₹99 – ₹799',
   description:
     'Gujarat-based anti-tarnish and waterproof 18K gold plated jewellery brand offering stainless steel rings, bracelets, necklaces, and nickel-free earrings with 1–2 day express delivery across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and Vapi.',
   address: {
@@ -150,13 +150,26 @@ const gujaratStoreSchema = {
     { '@type': 'City', name: 'Bhavnagar' }
   ]
 };
+const gujaratFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat#faq',
+  mainEntity: gujaratFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 ---
 
 <BaseLayout
   title="Anti-Tarnish Jewellery in Gujarat From ₹99 | Satvastones"
   description="Shop direct retail waterproof anti-tarnish rings (₹99), earrings & cuffs in Gujarat. 1–2 day delivery to Ahmedabad, Surat, Vadodara, Rajkot & Vapi."
   ogImage="/images/og/og-gifts.jpg"
-  schema={[gujaratStoreSchema]}
+  schema={[gujaratStoreSchema, gujaratFaqSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Gujarat, India"
 >

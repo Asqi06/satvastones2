@@ -129,6 +129,24 @@ Disallow: /api/
 Disallow: /checkout
 Disallow: /account
 
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Claude-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /account
+
 User-agent: Claude-Web
 Allow: /
 Allow: /llms.txt

@@ -126,16 +126,28 @@ const faqCategories = [
 
 const allFaqItems = faqCategories.flatMap((cat) => cat.items);
 
-// FAQPage markup is limited to government/health sites by Google, so the visible Q&A
-// is described with a plain WebPage + about relation instead.
-const faqPageSchema = {
+const faqWebPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   '@id': 'https://www.satvastones.in/faqs#webpage',
   url: 'https://www.satvastones.in/faqs',
   name: 'Anti-Tarnish Jewellery FAQs and Care Guide',
   about: { '@id': 'https://www.satvastones.in/#store' },
-  dateModified: '2026-11-25'
+  dateModified: '2026-12-15'
+};
+
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.satvastones.in/faqs#faq',
+  mainEntity: allFaqItems.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
 };
 
 const breadcrumbs = [
@@ -147,7 +159,7 @@ const breadcrumbs = [
 <BaseLayout
   title="Anti-Tarnish Jewellery FAQs & Care Guide | Satvastones"
   description="Answers on anti-tarnish stainless steel jewellery, saree styling, home cleaning, 24-48h Vapi dispatch, COD, size exchange, and spray care tips."
-  schema={faqPageSchema}
+  schema={[faqWebPageSchema, faqPageSchema]}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-white text-[#121212]">

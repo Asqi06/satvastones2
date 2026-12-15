@@ -49,7 +49,7 @@ const localStoreSchema = {
   image: 'https://www.satvastones.in/images/og/og-home.jpg',
   telephone: '+91 90167 03180',
   email: 'support@satvastones.in',
-  priceRange: '₹99 – ₹599',
+  priceRange: '₹99 – ₹799',
   description:
     'Affordable anti-tarnish and waterproof jewellery shop in Chala, Vapi, Gujarat (396191). 18K gold plated rings, bracelets, necklaces, earrings and gift sets on stainless steel with fast delivery across Vapi, Daman, Silvassa, Valsad, Surat and India.',
   address: {
@@ -91,13 +91,26 @@ const localStoreSchema = {
     }
   ]
 };
+const vapiFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-vapi#faq',
+  mainEntity: vapiFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 ---
 
 <BaseLayout
   title="Anti-Tarnish Jewellery Shop in Vapi From ₹99 | Satvastones"
   description="Shop waterproof anti-tarnish rings (₹99), nickel-free earrings & cuffs at Satvastones, Chala, Vapi 396191. Fast Vapi, Daman, Silvassa & Surat delivery."
   ogImage="/images/og/og-home.jpg"
-  schema={[localStoreSchema]}
+  schema={[localStoreSchema, vapiFaqSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Chala, Vapi, Gujarat, India"
 >

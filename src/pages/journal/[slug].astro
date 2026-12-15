@@ -26,7 +26,7 @@ const title = guide?.seoTitle || (guide ? `${guide.title} | Satvastones` : 'Satv
 const description =
   guide?.seoDescription ||
   guide?.excerpt ||
-  'Read styling guides, care advice, and craft notes on waterproof 18K gold PVD jewellery from Satvastones India.';
+  'Read styling guides, care advice, and craft notes on waterproof 18K gold plated stainless steel jewellery from Satvastones India.';
 const canonicalUrl = guide ? `${siteUrl}/journal/${guide.slug}` : undefined;
 const ogImage = guide?.coverImage || `${siteUrl}/satvastones-logo.png`;
 const renderedBody = guide ? renderEditorialMarkdown(guide.content) : '';
@@ -75,7 +75,19 @@ const guideFaqs = getJournalGuideFaqs(
 );
 
 const isMysteryJarGuide = guide?.slug === 'mystery-jewellery-jar-india-whats-inside-guide';
-const journalSchemas: Record<string, any>[] = [articleSchema];
+const guideFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guideFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
+const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
 
 ---
 

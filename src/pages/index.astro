@@ -105,13 +105,26 @@ const homeItemListSchema = {
     image: product.images[0]?.url
   }))
 };
+const homeFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.satvastones.in/#faq',
+  mainEntity: FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 ---
 
 <BaseLayout
   title="Anti-Tarnish Waterproof Jewellery India ₹99+ | Satvastones"
   description="Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, cuffs & ₹599 Mystery Jar. Stainless steel, zero green marks. 15% off 2+ & COD."
   ogImage={OG_IMAGES.home}
-  schema={[homeItemListSchema]}
+  schema={[homeItemListSchema, homeFaqSchema]}
 >
   <div class="bg-white text-[#121212]">
     <!-- 1. Full-Bleed Campaign Hero -->

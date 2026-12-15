@@ -600,7 +600,7 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
           return `- [${p.name}](${SITE_URL}/products/${encodeURIComponent(p.slug)}): ₹${inr} INR (${status}), ${describeMaterial(p)} | Category: ${formatCategoryLabel(p.category)} | SKU: ${p.sku}`;
         })
         .join('\n')
-    : `- [Shop Live Catalogue](${SITE_URL}/shop): Browse all published waterproof 18K gold PVD pieces.`;
+    : `- [Shop Live Catalogue](${SITE_URL}/shop): Browse all published waterproof 18K gold plated stainless steel pieces.`;
 
   const blogLines = blogs.length
     ? blogs
@@ -629,8 +629,11 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
-## Live Published Products (Real-Time Cloudflare D1 Catalogue)
-${productLines}
+## Quick Answers (AEO Citation Reference)
+- **What is Satvastones jewellery made of?** Nickel-free, lead-free stainless steel with 18K gold plated, waterproof silver, or antique oxidized silver finishes (zero brass or copper core so skin never turns green).
+- **Is Satvastones jewellery waterproof?** Everyday gold, silver, and hoop pieces are waterproof and sweat-proof for daily wear, gym, and monsoon rain. Keep perfume, deodorant, and alcohol sanitizer off plated finishes (apply sprays first, wear jewellery last).
+- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces via Build a Set or cart to unlock an automatic 15% discount. Express shipping across India is FREE above ₹499 (flat ₹49 below ₹499), dispatched in 24–48 hours from Chala, Vapi, Gujarat.
+- **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections
 - [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
@@ -644,7 +647,7 @@ ${productLines}
 - [Heart, Floral & Butterfly Jewellery](${SITE_URL}/collections/floral-and-heart-jewellery): Romantic heart rings, daisy cuffs, clover pendants & floral earrings from ₹99.
 - [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof stainless steel rings at ₹99, zero green skin marks, 15% off 2+ stack.
 - [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹99-₹325).
-- [Mystery Jewellery Jar (₹599 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
+- [Mystery Jewellery Jar (₹599 & ₹799 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
 - [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹99), cuffs (₹179) & pendants (₹199).
 - [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/anti-tarnish-jewellery): Water-safe, sweat-proof everyday stainless steel jewellery for Indian weather.
 - [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
@@ -665,6 +668,9 @@ ${blogLines}
 - [Full AI Knowledge Graph (llms-full.txt)](${SITE_URL}/llms-full.txt)
 - [Live Google Merchant Product Feed (XML)](${SITE_URL}/feeds/google-merchant.xml)
 - [Live XML Sitemap](${SITE_URL}/sitemap.xml)
+
+## Live Published Products (Real-Time Cloudflare D1 Catalogue)
+${productLines}
 `;
 }
 

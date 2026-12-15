@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Page Not Found | Satvastones Anti-Tarnish Jewellery"
-  description="That page could not be found. Browse anti-tarnish 18K gold PVD jewellery, or track an existing order."
+  description="That page could not be found. Browse anti-tarnish 18K gold plated jewellery, or track an existing order."
   noindex={true}
 >
   <!-- Prevent 404 flash on /products/* while client fallback resolves (e.g. in local dev) -->
@@ -70,7 +70,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             {[
               { href: '/track-order', label: 'Track an order or download a GST invoice' },
               { href: '/stack-builder', label: 'Build a three-piece set and save 15%' },
-              { href: '/materials', label: 'Read the metallurgy behind 18K PVD' },
+              { href: '/materials', label: 'Read the metallurgy behind stainless steel' },
               { href: '/contact', label: 'Talk to a real person in Vapi' }
             ].map((link) => (
               <li>
@@ -196,7 +196,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     if (!dynamicView) return;
 
     // Update document title & SEO
-    document.title = `${product.name} – 18K Gold PVD | Buy Online at Satvastones India`;
+    document.title = `${product.name} – 18K Gold Plated | Buy Online at Satvastones India`;
 
     const priceRupees = Math.round(product.pricePaise / 100);
     const compareRupees = product.compareAtPricePaise ? Math.round(product.compareAtPricePaise / 100) : null;
@@ -531,7 +531,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <svg class="w-4 h-4 text-[#8d3f3d] mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
                 </svg>
-                <span class="text-[10px] font-bold text-gray-800">18K PVD Gold</span>
+                <span class="text-[10px] font-bold text-gray-800">18K Gold Plated</span>
                 <p class="text-[9px] text-gray-500">Waterproof Daily</p>
               </div>
               <div class="p-2 bg-gray-50 rounded-xl flex flex-col items-center">

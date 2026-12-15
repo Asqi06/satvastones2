@@ -163,13 +163,43 @@ const formatSeoDesc = (name: string, pricePaise: number) => {
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
 const productPriceDisplay = formatPrice(product.pricePaise);
+const pdpFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `Is ${product.name} waterproof, anti-tarnish, and how should I care for it?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes. ${product.name} is crafted on ${product.material} with ${product.finish}, built to resist water splashes and sweat without turning skin green. Always apply perfume, deodorant, or chemical sprays before wearing so the finish stays bright.`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: `Will ${product.name} turn skin green or irritate sensitive skin?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Satvastones stainless steel pieces are nickel-free and lead-free with zero copper or brass base alloy, built for comfortable everyday wear without green skin marks.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: `How fast is dispatch and shipping for ${product.name}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every piece is hand-inspected and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free above ₹499 (₹49 below ₹499), with 7-day size exchange on rings, bracelets, bangles, and necklaces plus free transit damage replacement with a 48h unboxing video.'
+      }
+    }
+  ]
+};
 ---
 
 <BaseLayout
   title={productMetaTitle}
   description={productMetaDescription}
   ogImage={product.images[0]?.url}
-  schema={[productSchema]}
+  schema={[productSchema, pdpFaqSchema]}
   breadcrumbs={productBreadcrumbs}
 >
   <div class="bg-white text-[#121212]">
@@ -292,7 +322,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               : /\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
                 ? 'Waterproof Silver · Stainless Steel'
                 : /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`)
-                  ? '18K Gold PVD · Stainless Steel'
+                  ? '18K Gold Plated · Stainless Steel'
                   : '18K Gold Plated · Anti-Tarnish'}
           </span>
         </div>
