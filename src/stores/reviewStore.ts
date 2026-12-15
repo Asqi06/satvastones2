@@ -74,18 +74,39 @@ export function submitCustomerReview(newReview: Omit<CustomerReview, 'id' | 'cre
   return fullReview;
 }
 
+const inflightReviewFetches = new Map<string, Promise<CustomerReview[]>>();
+
 export async function syncReviewsFromCloudflare(productId?: string): Promise<CustomerReview[]> {
+  const key = productId || '__all__';
+  const existing = inflightReviewFetches.get(key);
+  if (existing) return existing;
+
+  const task = (async () => {
+    try {
+      const url = productId ? `/api/reviews?productId=${encodeURIComponent(productId)}` : '/api/reviews';
+      const res = await fetch(url);
+      if (!res.ok) return getStoredReviews();
+      const data = await res.json();
+      if (data?.success && Array.isArray(data.reviews)) {
+        let nextList: CustomerReview[] = data.reviews;
+        if (productId) {
+          const others = getStoredReviews().filter((r) => r.productId !== productId);
+          nextList = [...data.reviews, ...others];
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextList));
+        window.dispatchEvent(new CustomEvent('satvastones:reviews_synced', { detail: nextList }));
+        return data.reviews;
+      }
+    } catch (_) {}
+    return productId ? getReviewsForProduct(productId) : getStoredReviews();
+  })();
+
+  inflightReviewFetches.set(key, task);
   try {
-    const url = productId ? `/api/reviews?productId=${encodeURIComponent(productId)}` : '/api/reviews';
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data?.success && Array.isArray(data.reviews)) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data.reviews));
-      window.dispatchEvent(new CustomEvent('satvastones:reviews_synced', { detail: data.reviews }));
-      return data.reviews;
-    }
-  } catch (_) {}
-  return getStoredReviews();
+    return await task;
+  } finally {
+    inflightReviewFetches.delete(key);
+  }
 }
 
 export async function deleteCustomerReview(id: string): Promise<boolean> {

@@ -17,23 +17,22 @@ export interface CartDiscountBreakdown {
 export function resolveCartItemDisplayPricePaise(
   item: CartItem,
   stackDiscountPercent = 15,
-  disableAutoStack = false
+  _disableAutoStack = false
 ): number {
   const price = Number(item.pricePaise) || 0;
   const pct = Math.max(0, Math.min(80, stackDiscountPercent));
   const isBundled = BUNDLED_VARIANT_RE.test(String(item.variantId || ''));
-  if (!disableAutoStack) return price;
   if (item.basePricePaise && item.basePricePaise > 0) return Number(item.basePricePaise);
   if (isBundled && pct > 0 && pct < 100) {
-    return Math.round(price / (1 - pct / 100));
+    return Math.round(price / (1 - pct / 100) / 100) * 100;
   }
   return price;
 }
 
 /**
  * Computes both total quantity and automatic 15% stack savings on any 2+ pieces.
- * When `disableAutoStack` is true (e.g. an exclusive Creator coupon is active),
- * stack/bundle reductions are bypassed so the creator discount applies cleanly once.
+ * All percentage savings are rounded to whole rupees (multiples of 100 paise) so
+ * Cart Drawer, Checkout, and Server Order API always match to the exact rupee.
  */
 export function calculateCartPricing(
   items: CartItem[],
@@ -44,31 +43,22 @@ export function calculateCartPricing(
   const pct = Math.max(0, Math.min(80, stackDiscountPercent));
   const eligible = !disableAutoStack && totalQty >= 2 && pct > 0;
 
-  let rawSubtotalPaise = 0;
   let baseSubtotalPaise = 0;
-  let autoStackDiscountPaise = 0;
   let hasPreBundledItems = false;
 
   for (const item of items) {
     const qty = Number(item.quantity) || 1;
-    const price = Number(item.pricePaise) || 0;
     const isBundled = BUNDLED_VARIANT_RE.test(String(item.variantId || ''));
     if (isBundled) hasPreBundledItems = true;
 
-    const unitBase =
-      item.basePricePaise && item.basePricePaise > 0
-        ? Number(item.basePricePaise)
-        : isBundled && pct > 0 && pct < 100
-          ? Math.round(price / (1 - pct / 100))
-          : price;
-
+    const unitBase = resolveCartItemDisplayPricePaise(item, pct, disableAutoStack);
     baseSubtotalPaise += unitBase * qty;
-    rawSubtotalPaise += (disableAutoStack ? unitBase : price) * qty;
-
-    if (eligible && !isBundled) {
-      autoStackDiscountPaise += Math.round(price * (pct / 100)) * qty;
-    }
   }
+
+  const rawSubtotalPaise = baseSubtotalPaise;
+  const autoStackDiscountPaise = eligible
+    ? Math.round((baseSubtotalPaise * (pct / 100)) / 100) * 100
+    : 0;
 
   return {
     totalQty,

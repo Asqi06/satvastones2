@@ -246,27 +246,73 @@ const footerGroups = [
 
   const signupForm = document.getElementById('footer-signup-form') as HTMLFormElement | null;
   const signupStatus = document.getElementById('footer-signup-status');
-  signupForm?.addEventListener('submit', (e) => {
+  signupForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = (document.getElementById('footer-signup-email') as HTMLInputElement | null)?.value.trim();
+    const emailInput = document.getElementById('footer-signup-email') as HTMLInputElement | null;
+    const consentInput = document.getElementById('footer-signup-consent') as HTMLInputElement | null;
+    const submitBtn = signupForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const email = emailInput?.value.trim() || '';
     if (!email) return;
-    try {
-      localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
-      localStorage.setItem(
-        'satvastones_applied_coupon',
-        JSON.stringify({
-          code: 'SATVA10',
-          discountPaise: 0,
-          discountPercent: 10,
-          freeShipping: false,
-          description: '10% OFF welcome code'
-        })
-      );
-      window.dispatchEvent(new CustomEvent('satvastones:coupon_applied'));
-    } catch {}
-    if (signupStatus) {
-      signupStatus.textContent = 'Unlocked! Code SATVA10 (10% off) is applied to your bag automatically.';
+
+    const prevLabel = submitBtn?.textContent || 'Unlock 10% Off';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
     }
-    signupForm.reset();
+    if (signupStatus) {
+      signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#555555]';
+      signupStatus.textContent = 'Saving your offer...';
+    }
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          consent: Boolean(consentInput ? consentInput.checked : true),
+          source: 'footer'
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        if (signupStatus) {
+          signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#a32626]';
+          signupStatus.textContent = data?.error || 'Could not save signup. Please try again.';
+        }
+        return;
+      }
+
+      try {
+        localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
+        localStorage.setItem(
+          'satvastones_applied_coupon',
+          JSON.stringify({
+            code: 'SATVA10',
+            discountPaise: 0,
+            discountPercent: 10,
+            freeShipping: false,
+            description: '10% OFF on orders ₹199+'
+          })
+        );
+        window.dispatchEvent(new CustomEvent('satvastones:coupon_applied'));
+      } catch {}
+
+      if (signupStatus) {
+        signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#18603e]';
+        signupStatus.textContent = 'Unlocked! Code SATVA10 (10% off orders ₹199+) is saved to your bag.';
+      }
+      signupForm.reset();
+    } catch {
+      if (signupStatus) {
+        signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#a32626]';
+        signupStatus.textContent = 'Network error. Please try again in a moment.';
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      }
+    }
   });
 </script>

@@ -13,11 +13,23 @@ function normalizeSearchQuery(raw: string): string {
     .trim();
 }
 
+function optimizeSearchThumb(url?: string): string {
+  if (!url) return '';
+  if (url.includes('res.cloudinary.com') && url.includes('/image/upload/')) {
+    const parts = url.split('/image/upload/');
+    if (parts.length === 2) {
+      const rest = parts[1].replace(/^(?:(?:[a-z]{1,3}_[^/]+)(?:\/|$))+/i, '');
+      return `${parts[0]}/image/upload/f_auto,q_auto,w_160,c_limit/${rest}`;
+    }
+  }
+  return url;
+}
+
 function matchesSearchQuery(p: Product, q: string): boolean {
   const norm = normalizeSearchQuery(q);
   if (!norm) return false;
   if (norm === '99' || norm === '99 rings' || norm.includes('under 100') || norm.includes('below 100')) {
-    if (norm.includes('ring') && p.category !== 'rings') return false;
+    if (/\brings?\b/.test(norm) && p.category !== 'rings') return false;
     return p.pricePaise <= 10000;
   }
   if (norm.includes('under 200') || norm.includes('below 200')) {
@@ -33,9 +45,11 @@ function matchesSearchQuery(p: Product, q: string): boolean {
   const hay = `${p.name} ${p.category} ${p.sku} ${p.material} ${p.headline || ''} ${p.slug}`
     .toLowerCase()
     .replace(/jewelry/g, 'jewellery')
-    .replace(/cuff/g, 'cuff bangle bracelet');
-  const tokens = norm.split(/\s+/).filter(Boolean);
-  return tokens.every((tok) => hay.includes(tok));
+    .replace(/\bcuff\b/g, 'cuff bangle bracelet');
+  const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+  const tokens = norm.split(/[^a-z0-9]+/).filter(Boolean);
+  if (tokens.length === 0) return false;
+  return tokens.every((tok) => words.some((w) => w.startsWith(tok)));
 }
 
 export default function SearchModal() {
@@ -128,7 +142,20 @@ export default function SearchModal() {
       return;
     }
 
-    const filtered = catalog.filter((p) => matchesSearchQuery(p, q));
+    const norm = normalizeSearchQuery(q);
+    const filtered = catalog
+      .filter((p) => matchesSearchQuery(p, q))
+      .sort((a, b) => {
+        const aStock = a.inStock !== false ? 1 : 0;
+        const bStock = b.inStock !== false ? 1 : 0;
+        if (aStock !== bStock) return bStock - aStock;
+        const aCat = a.category.toLowerCase().startsWith(norm) ? 1 : 0;
+        const bCat = b.category.toLowerCase().startsWith(norm) ? 1 : 0;
+        if (aCat !== bCat) return bCat - aCat;
+        const aBest = a.isBestseller ? 1 : 0;
+        const bBest = b.isBestseller ? 1 : 0;
+        return bBest - aBest;
+      });
     setResults(filtered.slice(0, 8));
   }, [query, catalog]);
 
@@ -230,9 +257,11 @@ export default function SearchModal() {
                     className="group flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[#faf7f4] sm:px-5"
                   >
                     <img
-                      src={product.images[0]?.url}
+                      src={optimizeSearchThumb(product.images[0]?.url)}
                       alt=""
-                      loading="lazy"
+                      width={52}
+                      height={64}
+                      loading="eager"
                       decoding="async"
                       className="h-16 w-[3.25rem] shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
                     />

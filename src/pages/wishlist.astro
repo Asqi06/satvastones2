@@ -39,7 +39,7 @@ const breadcrumbs = [
             <a href="/shop" class="flex h-11 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
               Shop All Pieces
             </a>
-            <a href="/collections/anti-tarnish-jewellery" class="flex h-11 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+            <a href="/collections/bestsellers" class="flex h-11 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
               Shop Best Sellers
             </a>
           </div>
@@ -84,6 +84,10 @@ const breadcrumbs = [
 <script>
   import { getWishlistItems, saveWishlistItems } from '../stores/wishlistStore';
   import { addToCart, addMultipleToCart } from '../stores/cartStore';
+  import { ensureCatalog } from '../stores/catalogStore';
+  import type { Product } from '../types/ecommerce';
+
+  let liveCatalogById = new Map<string, Product>();
 
   function formatINR(paise: number) {
     return new Intl.NumberFormat('en-IN', {
@@ -93,13 +97,28 @@ const breadcrumbs = [
     }).format(Math.round(paise / 100));
   }
 
+  function resolveLiveItem(p: Product) {
+    const live = liveCatalogById.get(p.id);
+    if (!live) return p;
+    return {
+      ...p,
+      name: live.name || p.name,
+      slug: live.slug || p.slug,
+      pricePaise: live.pricePaise || p.pricePaise,
+      images: live.images?.length ? live.images : p.images,
+      inStock: live.inStock !== false
+    };
+  }
+
   function renderWishlist() {
-    const items = getWishlistItems();
+    const rawItems = getWishlistItems();
+    const items = rawItems.map(resolveLiveItem);
+    const inStockItems = items.filter((p) => p.inStock !== false);
     const emptyEl = document.getElementById('wishlist-empty');
     const gridEl = document.getElementById('wishlist-grid');
     const bulkBar = document.getElementById('wishlist-bulk-bar');
     const bulkSummary = document.getElementById('wishlist-bulk-summary');
-    const moveAllBtn = document.getElementById('wishlist-move-all-btn');
+    const moveAllBtn = document.getElementById('wishlist-move-all-btn') as HTMLButtonElement | null;
 
     if (!items || items.length === 0) {
       emptyEl?.classList.remove('hidden');
@@ -118,26 +137,38 @@ const breadcrumbs = [
       bulkBar.classList.add('flex');
     }
     if (bulkSummary) {
-      bulkSummary.textContent =
-        items.length >= 2
-          ? `${items.length} saved pieces · Move all to bag for automatic 15% stack discount`
-          : '1 saved piece · Add 1 more piece to unlock 15% stack discount';
+      if (inStockItems.length === 0) {
+        bulkSummary.textContent = `${items.length} saved ${items.length === 1 ? 'piece is' : 'pieces are'} currently out of stock`;
+      } else if (inStockItems.length >= 2) {
+        bulkSummary.textContent = `${inStockItems.length} in-stock pieces ready · Move all to bag for automatic 15% stack discount`;
+      } else {
+        bulkSummary.textContent = '1 in-stock saved piece · Add 1 more piece to unlock 15% stack discount';
+      }
     }
     if (moveAllBtn) {
-      moveAllBtn.textContent =
-        items.length >= 2 ? `Move All ${items.length} to Bag (15% Off)` : 'Move Saved Piece to Bag';
-      moveAllBtn.onclick = () => {
-        addMultipleToCart(
-          items.map((p) => ({
-            productId: p.id,
-            name: p.name,
-            slug: p.slug,
-            pricePaise: p.pricePaise,
-            image: p.images[0]?.url || '',
-            quantity: 1
-          }))
-        );
-      };
+      if (inStockItems.length === 0) {
+        moveAllBtn.disabled = true;
+        moveAllBtn.textContent = 'Saved Pieces Out of Stock';
+        moveAllBtn.classList.add('opacity-55', 'cursor-not-allowed');
+        moveAllBtn.onclick = null;
+      } else {
+        moveAllBtn.disabled = false;
+        moveAllBtn.classList.remove('opacity-55', 'cursor-not-allowed');
+        moveAllBtn.textContent =
+          inStockItems.length >= 2 ? `Move All ${inStockItems.length} to Bag (15% Off)` : 'Move Saved Piece to Bag';
+        moveAllBtn.onclick = () => {
+          addMultipleToCart(
+            inStockItems.map((p) => ({
+              productId: p.id,
+              name: p.name,
+              slug: p.slug,
+              pricePaise: p.pricePaise,
+              image: p.images[0]?.url || '',
+              quantity: 1
+            }))
+          );
+        };
+      }
     }
 
     if (gridEl) {
@@ -145,14 +176,16 @@ const breadcrumbs = [
       gridEl.classList.add('grid');
       gridEl.innerHTML = items
         .map(
-          (p) => `
+          (p) => {
+            const soldOut = p.inStock === false;
+            return `
         <article class="group flex flex-col">
           <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
             <a href="/products/${p.slug}" class="block h-full w-full" tabindex="-1" aria-hidden="true">
-              <img src="${p.images[0]?.url}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              <img src="${p.images[0]?.url}" alt="" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             </a>
-            <span class="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-medium text-[#121212]">
-              Waterproof
+            <span class="absolute left-2.5 top-2.5 rounded-full ${soldOut ? 'bg-[#121212] text-white' : 'bg-white/95 text-[#121212]'} px-2.5 py-1 text-[11px] font-medium">
+              ${soldOut ? 'Sold Out' : 'Waterproof'}
             </span>
             <button
               class="remove-wishlist-btn absolute right-2 top-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
@@ -169,12 +202,15 @@ const breadcrumbs = [
           <div class="flex flex-1 flex-col justify-between gap-2.5 pt-3">
             <div>
               <a href="/products/${p.slug}" class="block">
-                <h3 class="truncate text-[13.5px] font-semibold leading-snug text-[#121212] transition-colors hover:underline">${p.name}</h3>
+                <h3 class="line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#121212] transition-colors hover:underline">${p.name}</h3>
               </a>
               <p class="mt-1 text-[13px] font-medium text-[#121212]">${formatINR(p.pricePaise)}</p>
             </div>
 
-            <button
+            ${
+              soldOut
+                ? `<button type="button" disabled class="flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12.5px] font-semibold text-[#6b6b6b]">Out of Stock</button>`
+                : `<button
               class="move-to-bag-btn flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
               data-id="${p.id}"
               data-name="${p.name}"
@@ -183,10 +219,12 @@ const breadcrumbs = [
               data-image="${p.images[0]?.url}"
             >
               Add to Bag
-            </button>
+            </button>`
+            }
           </div>
         </article>
-      `
+      `;
+          }
         )
         .join('');
 
@@ -201,9 +239,15 @@ const breadcrumbs = [
 
       gridEl.querySelectorAll('.move-to-bag-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          const el = e.currentTarget as HTMLElement;
+          const el = e.currentTarget as HTMLButtonElement;
+          const id = el.dataset.id || '';
+          const live = liveCatalogById.get(id);
+          if (live && live.inStock === false) {
+            renderWishlist();
+            return;
+          }
           addToCart({
-            productId: el.dataset.id || '',
+            productId: id,
             name: el.dataset.name || '',
             slug: el.dataset.slug || '',
             pricePaise: parseInt(el.dataset.price || '0', 10),
@@ -212,7 +256,7 @@ const breadcrumbs = [
           });
           el.textContent = 'Added to bag';
           setTimeout(() => {
-            el.textContent = 'Add to bag';
+            el.textContent = 'Add to Bag';
           }, 1500);
         });
       });
@@ -220,5 +264,13 @@ const breadcrumbs = [
   }
 
   renderWishlist();
+  ensureCatalog()
+    .then((prods) => {
+      if (Array.isArray(prods)) {
+        liveCatalogById = new Map(prods.map((p) => [p.id, p]));
+        renderWishlist();
+      }
+    })
+    .catch(() => {});
   window.addEventListener('satvastones:wishlist_updated', renderWishlist);
 </script>

@@ -989,7 +989,7 @@ export function validateCouponCode(
 
   let discount = 0;
   if (match.discountPercent) {
-    discount = Math.round(subtotalPaise * (match.discountPercent / 100));
+    discount = Math.round((subtotalPaise * (match.discountPercent / 100)) / 100) * 100;
   } else if (match.flatDiscountPaise) {
     discount = Math.min(subtotalPaise, match.flatDiscountPaise);
   }

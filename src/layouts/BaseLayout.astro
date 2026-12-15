@@ -102,7 +102,7 @@ const isSensitiveRoute =
     </main>
 
     <!-- WhatsApp Floating Concierge Widget -->
-    <WhatsAppButton />
+    {!isSensitiveRoute && <WhatsAppButton />}
 
     <!-- Footer -->
     <Footer />

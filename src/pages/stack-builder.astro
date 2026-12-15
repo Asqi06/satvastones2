@@ -95,6 +95,14 @@ const steps = [
                       data-price={item.pricePaise}
                       data-image={item.images[0]?.url}
                       data-slug={item.slug}
+                      data-metal={
+                        /oxidized/i.test(`${item.name} ${item.material} ${item.finish}`)
+                          ? 'Oxidized Silver'
+                          : /silver/i.test(`${item.name} ${item.material} ${item.finish}`) &&
+                              !/gold/i.test(`${item.name} ${item.material} ${item.finish}`)
+                            ? 'Waterproof Silver'
+                            : '18K Gold Plated'
+                      }
                       class="sr-only stack-radio"
                       aria-label={`${item.name}, ${formatPrice(item.pricePaise)}`}
                     />
@@ -272,7 +280,16 @@ const steps = [
     earring: 'earrings'
   };
 
+  function inferStackMetalLabel(item: any): string {
+    const hay = `${item?.name || ''} ${item?.material || ''} ${item?.finish || ''}`.toLowerCase();
+    if (hay.includes('oxidized')) return 'Oxidized Silver';
+    if (hay.includes('silver') && !hay.includes('gold')) return 'Waterproof Silver';
+    if (hay.includes('rose gold') || hay.includes('rose-gold')) return '18K Rose Gold Plated';
+    return '18K Gold Plated';
+  }
+
   function stackOptionMarkup(item: any, checked: boolean, eager: boolean, groupName: string) {
+    const metalLabel = inferStackMetalLabel(item);
     return `
       <label class="stack-option-card group relative flex cursor-pointer flex-col rounded-xl border border-[#e6e6e6] bg-white p-2 transition-colors hover:border-[#121212] has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]">
         <input
@@ -284,6 +301,7 @@ const steps = [
           data-price="${Number(item.pricePaise) || 0}"
           data-image="${escHtml(item.images?.[0]?.url || '')}"
           data-slug="${escHtml(item.slug)}"
+          data-metal="${escHtml(metalLabel)}"
           class="sr-only stack-radio"
           aria-label="${escHtml(item.name)}, ${formatINR(Number(item.pricePaise) || 0)}"
         />
@@ -349,6 +367,7 @@ const steps = [
       pricePaise: parseInt(r.dataset.price || '0', 10),
       image: r.dataset.image || '',
       slug: r.dataset.slug || '',
+      metal: r.dataset.metal || '18K Gold Plated',
       quantity: 1
     }));
   }
@@ -361,7 +380,7 @@ const steps = [
     const finalPriceEl = document.getElementById('stack-final-price');
 
     const rawTotal = items.reduce((acc, cur) => acc + cur.pricePaise, 0);
-    const savings = Math.round(rawTotal * (discountPercent / 100));
+    const savings = Math.round((rawTotal * (discountPercent / 100)) / 100) * 100;
     const finalTotal = rawTotal - savings;
 
     if (listEl) {
@@ -372,7 +391,7 @@ const steps = [
           <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" class="h-14 w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover" />
           <div class="min-w-0 flex-1">
             <p class="truncate text-[12.5px] font-medium leading-snug text-[#121212]">${escHtml(item.name)}</p>
-            <p class="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#666666]">18K gold PVD</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#666666]">${escHtml(item.metal)}</p>
           </div>
           <span class="shrink-0 text-[12.5px] font-medium text-[#121212]">${formatINR(item.pricePaise)}</span>
         </div>
@@ -409,18 +428,19 @@ const steps = [
     const items = getSelectedStack();
     if (items.length === 0) return;
 
-    const multiplier = 1 - discountPercent / 100;
-    const discountedItems = items.map((item) => ({
-      ...item,
-      variantId: `stack-${discountPercent}off`,
-      name: `${item.name} (Stack ${discountPercent}% off)`,
+    const setItems = items.map((item) => ({
+      productId: item.productId,
+      name: item.name,
+      slug: item.slug,
+      image: item.image,
+      pricePaise: item.pricePaise,
       basePricePaise: item.pricePaise,
-      pricePaise: Math.round(item.pricePaise * multiplier)
+      quantity: 1
     }));
 
-    addMultipleToCart(discountedItems);
+    addMultipleToCart(setItems);
 
-    if (addBtnText) addBtnText.textContent = 'Stack added to bag';
+    if (addBtnText) addBtnText.textContent = 'Set added to bag';
     if (addBtn) addBtn.disabled = true;
 
     setTimeout(() => {

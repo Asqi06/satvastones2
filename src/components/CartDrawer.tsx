@@ -748,7 +748,7 @@ export default function CartDrawer() {
                       Apply
                     </button>
                   </form>
-                ) : couponDiscountPaise > 0 || couponFreeShipping ? (
+                ) : disableAutoStack || couponDiscountPaise > autoStackDiscountPaise ? (
                   <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
                     <span>
                       <strong className="font-semibold">{couponCode}</strong> applied (−{formatINR(couponDiscountPaise)}
@@ -758,10 +758,28 @@ export default function CartDrawer() {
                       Remove
                     </button>
                   </div>
+                ) : couponFreeShipping ? (
+                  <div className="flex items-center justify-between border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-2 text-[11px] text-[#18603e]">
+                    <span>
+                      <strong className="font-semibold">{couponCode}</strong> applied (Free delivery + {stackPercent}% stack off)
+                    </span>
+                    <button onClick={handleRemoveCoupon} className="cursor-pointer underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
+                ) : couponDiscountPaise > 0 && autoStackDiscountPaise >= couponDiscountPaise ? (
+                  <div className="flex items-center justify-between gap-2 border border-[#e3d4c2] bg-[#faf7f4] px-3 py-2 text-[11px] text-[#5c3d28]">
+                    <span>
+                      <strong className="font-semibold">{couponCode}</strong> saved. Your {stackPercent}% 2+ pieces discount already saves more (−{formatINR(autoStackDiscountPaise)}).
+                    </span>
+                    <button onClick={handleRemoveCoupon} className="shrink-0 cursor-pointer underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2 border border-[#e3d4c2] bg-[#faf7f4] px-3 py-2 text-[11px] text-[#5c3d28]">
                     <span>
-                      <strong className="font-semibold">{couponCode}</strong> saved. {couponPendingNote || 'Add 2+ pieces to unlock savings.'}
+                      <strong className="font-semibold">{couponCode}</strong> saved. {couponPendingNote || 'Add more to unlock savings.'}
                     </span>
                     <button onClick={handleRemoveCoupon} className="shrink-0 cursor-pointer underline underline-offset-2">
                       Remove

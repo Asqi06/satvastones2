@@ -171,9 +171,36 @@ export function renderProductCard(product: Product): string {
 </div>`;
 }
 
-const SAVED_CLASSES = ['text-[#8d3f3d]', 'bg-[#f4efe7]', 'border-[#8d3f3d]'];
+const SAVED_CLASSES = ['text-[#4a090c]', 'bg-[#faf7f4]', 'border-[#4a090c]'];
+
+function setCardWishlistVisual(wishlistBtn: HTMLElement, isSaved: boolean): void {
+  const name = wishlistBtn.dataset.wishlistName || 'piece';
+  for (const cls of SAVED_CLASSES) {
+    wishlistBtn.classList.toggle(cls, isSaved);
+  }
+  wishlistBtn.setAttribute('aria-pressed', String(isSaved));
+  wishlistBtn.setAttribute('aria-label', isSaved ? `Remove ${name} from wishlist` : `Save ${name} to wishlist`);
+  wishlistBtn.setAttribute('title', isSaved ? 'Remove from wishlist' : 'Save to wishlist');
+  const svg = wishlistBtn.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+    svg.classList.toggle('fill-current', isSaved);
+  }
+}
+
+let wishlistSyncListenerAttached = false;
 
 export function bindProductCards(root: ParentNode = document): void {
+  if (!wishlistSyncListenerAttached && typeof window !== 'undefined') {
+    wishlistSyncListenerAttached = true;
+    window.addEventListener('satvastones:wishlist_updated', () => {
+      document.querySelectorAll<HTMLElement>('.card-wishlist-btn').forEach((btn) => {
+        const id = btn.dataset.wishlistId || '';
+        if (id) setCardWishlistVisual(btn, isInWishlist(id));
+      });
+    });
+  }
+
   root.querySelectorAll<HTMLElement>('.product-card[data-product-card]').forEach((card) => {
     if (card.dataset.bound === 'true') return;
     card.dataset.bound = 'true';
@@ -184,9 +211,8 @@ export function bindProductCards(root: ParentNode = document): void {
 
     if (wishlistBtn) {
       const id = wishlistBtn.dataset.wishlistId || '';
-      if (id && isInWishlist(id)) {
-        wishlistBtn.classList.add(...SAVED_CLASSES);
-        wishlistBtn.setAttribute('aria-pressed', 'true');
+      if (id) {
+        setCardWishlistVisual(wishlistBtn, isInWishlist(id));
       }
 
       wishlistBtn.addEventListener('click', (event) => {
@@ -210,10 +236,7 @@ export function bindProductCards(root: ParentNode = document): void {
           images: [{ url: wishlistBtn.dataset.wishlistImage || '', alt: wishlistBtn.dataset.wishlistName || '' }],
           inStock: true
         });
-        wishlistBtn.classList.toggle('text-[#8d3f3d]', isSaved);
-        wishlistBtn.classList.toggle('bg-[#f4efe7]', isSaved);
-        wishlistBtn.classList.toggle('border-[#8d3f3d]', isSaved);
-        wishlistBtn.setAttribute('aria-pressed', String(isSaved));
+        setCardWishlistVisual(wishlistBtn, isSaved);
       });
     }
 

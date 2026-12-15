@@ -320,13 +320,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
 
       const basePricePaise = Number(product.price_paise);
-      let pricePaise = basePricePaise;
-      const isPreBundled = /^(stack|bundle)-\d+off$/i.test(variantId);
-      if (eligibleForStack && isPreBundled) {
-        pricePaise = Math.round(pricePaise * (1 - stackDiscountPercent / 100));
-      } else if (eligibleForStack && stackDiscountPercent > 0) {
-        autoStackDiscountPaise += Math.round(pricePaise * (stackDiscountPercent / 100)) * quantity;
-      }
+      const pricePaise = basePricePaise;
 
       subtotalPaise += pricePaise * quantity;
       rawBaseSubtotalPaise += basePricePaise * quantity;
@@ -341,6 +335,10 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         quantity,
         variantId: variantId || undefined
       });
+    }
+
+    if (eligibleForStack && stackDiscountPercent > 0) {
+      autoStackDiscountPaise = Math.round((rawBaseSubtotalPaise * (stackDiscountPercent / 100)) / 100) * 100;
     }
 
     // Shipping follows the owner's settings, with env override for one-off deployments.
@@ -364,7 +362,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
     if (couponCode) {
       const coupon = await lookupCoupon(db, couponCode);
-      const effectiveSubtotalForCheck = coupon?.overrideStackDiscount ? rawBaseSubtotalPaise : subtotalPaise;
+      const effectiveSubtotalForCheck = rawBaseSubtotalPaise;
       const minPieces = Math.max(1, Number(coupon?.minPieces || 1));
 
       if (coupon && totalQuantity >= minPieces && effectiveSubtotalForCheck >= coupon.minOrderPaise) {
@@ -398,7 +396,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           }
 
           couponDiscountPaise = coupon.discountPercent
-            ? Math.round((subtotalPaise * Math.min(100, Math.max(0, coupon.discountPercent))) / 100)
+            ? Math.round(((subtotalPaise * Math.min(100, Math.max(0, coupon.discountPercent))) / 100) / 100) * 100
             : Math.min(subtotalPaise, Math.max(0, coupon.flatDiscountPaise || 0));
 
           if (coupon.overrideStackDiscount || couponDiscountPaise >= autoStackDiscountPaise || coupon.freeShipping) {

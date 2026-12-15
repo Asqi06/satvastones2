@@ -453,27 +453,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 <button
                   id="pdp-add-to-cart"
+                  ${product.inStock === false ? 'disabled' : ''}
                   data-product-id="${esc(product.id)}"
                   data-product-name="${safeName}"
                   data-product-slug="${esc(product.slug)}"
                   data-product-price="${product.pricePaise}"
                   data-product-image="${esc(primaryImage)}"
-                  class="flex-1 bg-[#171513] hover:bg-[#8d3f3d] text-white py-3.5 sm:py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.1em] rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  class="flex-1 ${product.inStock === false ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-[#171513] hover:bg-[#8d3f3d] text-white cursor-pointer'} py-3.5 sm:py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.1em] rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
                 >
-                  <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                  </svg>
-                  <span>Add to Shopping Bag</span>
+                  <span>${product.inStock === false ? 'Out of Stock' : 'Add to Shopping Bag'}</span>
                 </button>
               </div>
 
-              <a
+              ${
+                product.inStock === false
+                  ? `<button type="button" disabled class="block w-full text-center bg-gray-200 text-gray-500 py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.1em] rounded-xl cursor-not-allowed">Currently Unavailable</button>`
+                  : `<a
                 id="pdp-buy-now"
                 href="/checkout"
                 class="block w-full text-center bg-[#faf8f5] hover:bg-[#171513] text-[#171513] hover:text-white border-2 border-[#171513] py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.1em] rounded-xl shadow-xs transition-all cursor-pointer"
               >
-                Instant 1-Click Checkout →
-              </a>
+                Instant 1-Click Checkout
+              </a>`
+              }
             </div>
 
             <!-- Mandatory Consumer Protection Badges -->
@@ -577,14 +579,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="bg-white border border-[#eae4dc] p-3 rounded-[16px] flex items-center gap-3 w-full sm:w-56 shadow-2xs">
                   <input
                     type="checkbox"
-                    checked
-                    ${idx === 0 ? 'disabled' : ''}
+                    ${item.inStock === false ? '' : 'checked'}
+                    ${idx === 0 || item.inStock === false ? 'disabled' : ''}
                     class="bundle-item-check accent-[#171513] w-4 h-4 rounded cursor-pointer"
                     data-item-id="${item.id}"
                     data-item-name="${item.name}"
                     data-item-slug="${item.slug}"
                     data-item-price="${item.pricePaise}"
                     data-item-image="${item.images[0]?.url}"
+                    data-item-in-stock="${item.inStock === false ? 'false' : 'true'}"
                   />
                   <img
                     src="${item.images[0]?.url}"
@@ -780,9 +783,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <button
             id="sticky-add-btn"
             type="button"
-            class="bg-[#171513] hover:bg-[#8d3f3d] text-white px-5 sm:px-7 py-2.5 text-xs font-bold uppercase tracking-[0.08em] rounded-xl shadow-md transition-all cursor-pointer whitespace-nowrap"
+            ${product.inStock === false ? 'disabled' : ''}
+            class="${product.inStock === false ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-[#171513] hover:bg-[#8d3f3d] text-white cursor-pointer'} px-5 sm:px-7 py-2.5 text-xs font-bold uppercase tracking-[0.08em] rounded-xl shadow-md transition-all whitespace-nowrap"
           >
-            Add to Bag
+            ${product.inStock === false ? 'Out of Stock' : 'Add to Bag'}
           </button>
         </div>
       </div>
@@ -831,6 +835,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     // 3. Add to Bag & Buy Now
     const handleAddToCartAction = () => {
+      if (product!.inStock === false) return;
       addToCart({
         productId: product!.id,
         name: product!.name,
@@ -845,7 +850,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     document.getElementById('pdp-add-to-cart')?.addEventListener('click', handleAddToCartAction);
     document.getElementById('sticky-add-btn')?.addEventListener('click', handleAddToCartAction);
 
-    document.getElementById('pdp-buy-now')?.addEventListener('click', () => {
+    document.getElementById('pdp-buy-now')?.addEventListener('click', (ev) => {
+      if (product!.inStock === false) {
+        ev.preventDefault();
+        return;
+      }
       addToCart({
         productId: product!.id,
         name: product!.name,
@@ -945,21 +954,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     };
 
     bundleCheckboxes.forEach((cb) => cb.addEventListener('change', updateBundleCalc));
+    updateBundleCalc();
 
     bundleAddBtn?.addEventListener('click', () => {
-      const checked = Array.from(document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>);
+      const checked = Array.from(
+        document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>
+      ).filter((cb) => cb.dataset.itemInStock !== 'false');
       if (checked.length === 0) return;
-      const isBundle = checked.length >= 2;
-      const discountMult = isBundle ? 0.85 : 1;
 
       const itemsToAdd = checked.map((cb) => {
         const origPrice = parseInt(cb.dataset.itemPrice || '0', 10);
         return {
           productId: cb.dataset.itemId || '',
-          variantId: isBundle ? 'bundle-15off' : undefined,
-          name: isBundle ? `${cb.dataset.itemName} (Bundle 15% OFF)` : (cb.dataset.itemName || ''),
+          name: cb.dataset.itemName || '',
           slug: cb.dataset.itemSlug || '',
-          pricePaise: Math.round(origPrice * discountMult),
+          pricePaise: origPrice,
           basePricePaise: origPrice,
           image: cb.dataset.itemImage || '',
           quantity: 1

@@ -17,6 +17,7 @@ import * as funnelEventsHandler from '../functions/api/funnel-events';
 import * as growthAgentHandler from '../functions/api/growth-agent';
 import * as whatsappWebhookHandler from '../functions/api/whatsapp-webhook';
 import * as contactHandler from '../functions/api/contact';
+import * as newsletterHandler from '../functions/api/newsletter';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
 import { buildMysteryJarVideoSchema, renderMysteryJarVideoHtml } from './data/socialVideo';
@@ -85,7 +86,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v41';
+const EDGE_CACHE_VERSION = 'v43';
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
@@ -694,6 +695,10 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
     return contactHandler.onRequest(context as any);
   }
 
+  if (url.pathname === '/api/newsletter') {
+    return newsletterHandler.onRequest(context as any);
+  }
+
   return null;
 }
 
@@ -729,7 +734,7 @@ function formatReadableDate(value?: string): string {
 }
 
 const HTML_CSP =
-  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://cdn.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://cdn.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.googletagmanager.com https://www.merchant-center-analytics.goog https://accounts.google.com https://apis.google.com https://www.google.com https://www.google.co.in https://*.google.co.in https://cloudflareinsights.com; child-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
+  "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://cdn.razorpay.com https://widget.cloudinary.com https://upload-widget.cloudinary.com https://*.cloudinary.com https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.cloudinary.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://*.cloudinary.com https://res.cloudinary.com; media-src 'self' blob: https: https://*.cloudinary.com https://res.cloudinary.com; connect-src 'self' https://api.postalpincode.in https://api.razorpay.com https://lumberjack.razorpay.com https://cdn.razorpay.com https://api.cloudinary.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://res.cloudinary.com https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.googletagmanager.com https://www.merchant-center-analytics.goog https://accounts.google.com https://apis.google.com https://www.google.com https://www.google.co.in https://*.google.co.in https://cloudflareinsights.com; child-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://upload-widget.cloudinary.com https://widget.cloudinary.com https://*.cloudinary.com https://apis.google.com https://www.google.com;";
 
 function optimizeSsrImage(url: string, width = 450): string {
   if (!url) return url;
@@ -814,14 +819,40 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
   const createdMs = Date.parse(String(p.createdAt || p.updatedAt || '')) || 0;
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
+  const rawSecondaryUrl =
+    p.gallery?.find((g) => g?.url && g.url !== p.imageUrl)?.url || p.imageUrl;
+  const sec360 = escapeHtml(optimizeSsrImage(rawSecondaryUrl, 360));
+  const secSrcset = `${escapeHtml(optimizeSsrImage(rawSecondaryUrl, 240))} 240w, ${sec360} 360w, ${escapeHtml(optimizeSsrImage(rawSecondaryUrl, 540))} 540w`;
+  const hasDistinctSecondary = rawSecondaryUrl !== p.imageUrl;
   return `
     <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}" data-bestseller="${p.isBestseller ? 'true' : 'false'}" data-new-arrival="${p.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${isOutOfStock ? 'false' : 'true'}">
       <div class="product-card group relative flex flex-col" data-product-card>
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
             ${singleBadgeHtml}
-            <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hasDistinctSecondary ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" />
+            ${
+              hasDistinctSecondary
+                ? `<img src="${sec360}" srcset="${secSrcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)} worn view" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />`
+                : ''
+            }
           </a>
+          <button
+            type="button"
+            data-wishlist-id="${escapeHtml(p.id)}"
+            data-wishlist-name="${escapeHtml(p.name)}"
+            data-wishlist-slug="${escapeHtml(p.slug)}"
+            data-wishlist-price="${p.pricePaise}"
+            data-wishlist-image="${img360}"
+            class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] bg-white/95 text-[#121212] shadow-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
+            title="Save to wishlist"
+            aria-label="Save ${escapeHtml(p.name)} to wishlist"
+            aria-pressed="false"
+          >
+            <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </button>
         </div>
         <div class="flex flex-1 flex-col gap-1 pt-2.5">
           <h3 class="line-clamp-2 min-h-[2.65em] text-[13.5px] font-semibold leading-snug text-[#121212]">
@@ -924,6 +955,8 @@ export default {
         lowerHost === 'www.satvastonesjewellery.in';
 
       const policyAliasMap: Record<string, string> = {
+        '/saved': '/wishlist',
+        '/saved-items': '/wishlist',
         '/collections': '/shop',
         '/collections/all': '/shop',
         '/products': '/shop',
@@ -1972,13 +2005,15 @@ export default {
             .map((item, idx) => {
               const itemImg = escapeHtml(optimizeSsrImage(item.imageUrl, 200));
               const itemRupees = Math.round(item.pricePaise / 100).toLocaleString('en-IN');
-              return `<label class="group relative flex cursor-pointer items-center gap-4 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]"><input type="checkbox" checked ${idx === 0 ? 'disabled' : ''} class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]" data-item-id="${escapeHtml(item.id)}" data-item-name="${escapeHtml(item.name)}" data-item-slug="${escapeHtml(item.slug)}" data-item-price="${item.pricePaise}" data-item-image="${itemImg}" aria-label="Include ${escapeHtml(item.name)} in the set" /><img src="${itemImg}" alt="${escapeHtml(item.name)}" width="80" height="100" decoding="async" class="h-[84px] w-[68px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover" /><div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">${idx === 0 ? 'This piece' : 'Pairs with'}</p><p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#121212]">${escapeHtml(item.name)}</p><p class="mt-1 text-[12.5px] font-semibold text-[#121212]">₹${itemRupees}</p></div></label>`;
+              const soldOut = item.inStock === false;
+              return `<label class="group relative flex ${soldOut ? 'cursor-not-allowed opacity-65' : 'cursor-pointer'} items-center gap-4 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]"><input type="checkbox" ${soldOut ? '' : 'checked'} ${idx === 0 || soldOut ? 'disabled' : ''} class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]" data-item-id="${escapeHtml(item.id)}" data-item-name="${escapeHtml(item.name)}" data-item-slug="${escapeHtml(item.slug)}" data-item-price="${item.pricePaise}" data-item-image="${itemImg}" data-item-in-stock="${soldOut ? 'false' : 'true'}" aria-label="Include ${escapeHtml(item.name)} in the set" /><img src="${itemImg}" alt="${escapeHtml(item.name)}" width="80" height="100" decoding="async" class="h-[84px] w-[68px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover" /><div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">${soldOut ? 'Out of stock' : idx === 0 ? 'This piece' : 'Pairs with'}</p><p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#121212]">${escapeHtml(item.name)}</p><p class="mt-1 text-[12.5px] font-semibold text-[#121212]">₹${itemRupees}</p></div></label>`;
             })
             .join('');
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-bundle-grid[^>]*>/, bundleGridMarkup);
 
-          const rawBundleSum = liveBundleItems.reduce((sum, it) => sum + it.pricePaise, 0);
-          const bundleDisc = liveBundleItems.length >= 2 ? Math.round(rawBundleSum * 0.15) : 0;
+          const inStockBundleItems = liveBundleItems.filter((it) => it.inStock !== false);
+          const rawBundleSum = inStockBundleItems.reduce((sum, it) => sum + it.pricePaise, 0);
+          const bundleDisc = inStockBundleItems.length >= 2 ? Math.round((rawBundleSum * 0.15) / 100) * 100 : 0;
           const bundleFinal = rawBundleSum - bundleDisc;
           html = html.replace(
             /(<span[^>]*id="bundle-raw-val"[^>]*>)[\s\S]*?(<\/span>)/,
@@ -2659,7 +2694,14 @@ export default {
               }
             }
 
-            if (isLiveLandingPage || normalizedPath === '/') {
+            if (normalizedPath === '/') {
+              const inStock = allProducts.filter((p) => p.inStock);
+              const bestFirst = [
+                ...inStock.filter((p) => p.isBestseller),
+                ...inStock.filter((p) => !p.isBestseller)
+              ];
+              matching = bestFirst.slice(0, 8);
+            } else if (isLiveLandingPage) {
               matching = allProducts.filter((p) => p.inStock).slice(0, 8);
             }
 

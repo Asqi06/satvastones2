@@ -642,17 +642,18 @@ const productPriceDisplay = formatPrice(product.pricePaise);
 
         <div data-pdp-bundle-grid class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {bundleItems.map((item, idx) => (
-            <label class="group relative flex cursor-pointer items-center gap-3.5 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212]">
+            <label class={`group relative flex items-center gap-3.5 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] ${item.inStock === false ? 'cursor-not-allowed opacity-65' : 'cursor-pointer'}`}>
               <input
                 type="checkbox"
-                checked
-                disabled={idx === 0}
+                checked={item.inStock !== false}
+                disabled={idx === 0 || item.inStock === false}
                 class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]"
                 data-item-id={item.id}
                 data-item-name={item.name}
                 data-item-slug={item.slug}
                 data-item-price={item.pricePaise}
                 data-item-image={item.images[0]?.url}
+                data-item-in-stock={item.inStock === false ? 'false' : 'true'}
                 aria-label={`Include ${item.name} in the bundle`}
               />
               <img
@@ -665,7 +666,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               />
               <div class="min-w-0 flex-1">
                 <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
-                  {idx === 0 ? 'This piece' : 'Pairs with'}
+                  {item.inStock === false ? 'Out of stock' : idx === 0 ? 'This piece' : 'Pairs with'}
                 </p>
                 <p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#121212]">{item.name}</p>
                 <p class="mt-1 text-[12.5px] font-semibold text-[#121212]">{formatPrice(item.pricePaise)}</p>
@@ -874,10 +875,10 @@ const productPriceDisplay = formatPrice(product.pricePaise);
 
   <ProductZoomLightbox productName={product.name} images={product.images} />
 
-  <!-- Missoma Split Sticky Bottom Buy Bar -->
+  <!-- Missoma Split Sticky Bottom Buy Bar (mobile/tablet only) -->
   <div
     id="pdp-sticky-bar"
-    class="fixed inset-x-0 bottom-[56px] z-40 border-t border-[#e6e6e6] bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:bottom-0"
+    class="fixed inset-x-0 bottom-[56px] z-40 border-t border-[#e6e6e6] bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden"
     aria-hidden="true"
   >
     <div class="mx-auto max-w-[1440px]">
@@ -1052,9 +1053,11 @@ const productPriceDisplay = formatPrice(product.pricePaise);
   addBtn?.addEventListener('click', handleAddCurrent);
   stickyAddBtn?.addEventListener('click', handleAddCurrent);
 
-  // Buy now
+  // Buy now (main button + mobile sticky bar button)
   const buyBtn = document.getElementById('pdp-buy-now');
+  const stickyBuyBtn = document.getElementById('pdp-sticky-buy-btn');
   buyBtn?.addEventListener('click', handleAddCurrent);
+  stickyBuyBtn?.addEventListener('click', handleAddCurrent);
 
   // Bundle engine
   const bundleCheckboxes = document.querySelectorAll('.bundle-item-check') as NodeListOf<HTMLInputElement>;
@@ -1085,14 +1088,16 @@ const productPriceDisplay = formatPrice(product.pricePaise);
   };
 
   function updateBundleCalculation() {
-    const checked = Array.from(document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>);
+    const checked = Array.from(
+      document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>
+    ).filter((cb) => cb.dataset.itemInStock !== 'false');
     const count = checked.length;
     const settingsDiscount = getActiveBundleDiscount();
     const discountRate = settingsDiscount / 100;
     const rawSumPaise = checked.reduce((acc, cb) => acc + parseInt(cb.dataset.itemPrice || '0', 10), 0);
 
     if (count >= 2) {
-      const discountPaise = Math.round(rawSumPaise * discountRate);
+      const discountPaise = Math.round((rawSumPaise * discountRate) / 100) * 100;
       const finalPaise = rawSumPaise - discountPaise;
 
       if (bundleRawRow) bundleRawRow.classList.remove('hidden');
@@ -1122,10 +1127,12 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         bundleAddBtn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
     } else {
+      if (bundleRawRow) bundleRawRow.classList.add('hidden');
+      if (bundleSavingsRow) bundleSavingsRow.classList.add('hidden');
       if (bundleFinalVal) bundleFinalVal.textContent = '₹0';
       if (bundleAddBtn) {
         bundleAddBtn.disabled = true;
-        bundleAddBtn.textContent = 'Select a piece to add';
+        bundleAddBtn.textContent = 'Select an in-stock piece';
         bundleAddBtn.classList.add('opacity-50', 'cursor-not-allowed');
       }
     }
@@ -1134,26 +1141,21 @@ const productPriceDisplay = formatPrice(product.pricePaise);
   bundleCheckboxes.forEach((cb) => {
     cb.addEventListener('change', updateBundleCalculation);
   });
+  updateBundleCalculation();
 
   bundleAddBtn?.addEventListener('click', () => {
-    const checked = Array.from(document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>);
+    const checked = Array.from(
+      document.querySelectorAll('.bundle-item-check:checked') as NodeListOf<HTMLInputElement>
+    ).filter((cb) => cb.dataset.itemInStock !== 'false');
     if (checked.length === 0) return;
-
-    const settingsDiscount = getActiveBundleDiscount();
-    const isBundle = checked.length >= 2;
-    const discountMultiplier = isBundle ? 1 - settingsDiscount / 100 : 1;
 
     const itemsToAdd = checked.map((cb) => {
       const originalPrice = parseInt(cb.dataset.itemPrice || '0', 10);
-      const discountedPrice = Math.round(originalPrice * discountMultiplier);
-      const originalName = cb.dataset.itemName || '';
-
       return {
         productId: cb.dataset.itemId || '',
-        variantId: isBundle ? `bundle-${settingsDiscount}off` : undefined,
-        name: isBundle ? `${originalName} (Bundle ${settingsDiscount}% OFF)` : originalName,
+        name: cb.dataset.itemName || '',
         slug: cb.dataset.itemSlug || '',
-        pricePaise: discountedPrice,
+        pricePaise: originalPrice,
         basePricePaise: originalPrice,
         image: cb.dataset.itemImage || '',
         quantity: 1

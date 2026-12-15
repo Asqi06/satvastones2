@@ -168,8 +168,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       isActive: Boolean(r.is_active),
       description: r.description || ''
     }));
-    if (!coupons.some((c: any) => String(c.code || '').toUpperCase() === 'WELCOME15FREE')) {
-      coupons.push(DEFAULT_COUPONS[DEFAULT_COUPONS.length - 1]);
+    for (const def of DEFAULT_COUPONS) {
+      if (!coupons.some((c: any) => String(c.code || '').toUpperCase() === def.code)) {
+        coupons.push(def);
+      }
     }
 
     return new Response(JSON.stringify({ success: true, coupons }), { status: 200, headers: corsHeaders });

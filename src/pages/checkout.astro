@@ -154,50 +154,62 @@ import DPDPNotice from '../components/DPDPNotice';
                 </div>
                 <div>
                   <label for="checkout-state" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">State *</label>
-                  <select
-                    required
-                    autocomplete="address-level1"
-                    id="checkout-state"
-                    class="checkout-input bg-white"
-                  >
-                    <option value="">Select state</option>
-                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                    <option value="Assam">Assam</option>
-                    <option value="Bihar">Bihar</option>
-                    <option value="Chhattisgarh">Chhattisgarh</option>
-                    <option value="Goa">Goa</option>
-                    <option value="Gujarat">Gujarat</option>
-                    <option value="Haryana">Haryana</option>
-                    <option value="Himachal Pradesh">Himachal Pradesh</option>
-                    <option value="Jharkhand">Jharkhand</option>
-                    <option value="Karnataka">Karnataka</option>
-                    <option value="Kerala">Kerala</option>
-                    <option value="Madhya Pradesh">Madhya Pradesh</option>
-                    <option value="Maharashtra">Maharashtra</option>
-                    <option value="Manipur">Manipur</option>
-                    <option value="Meghalaya">Meghalaya</option>
-                    <option value="Mizoram">Mizoram</option>
-                    <option value="Nagaland">Nagaland</option>
-                    <option value="Odisha">Odisha</option>
-                    <option value="Punjab">Punjab</option>
-                    <option value="Rajasthan">Rajasthan</option>
-                    <option value="Sikkim">Sikkim</option>
-                    <option value="Tamil Nadu">Tamil Nadu</option>
-                    <option value="Telangana">Telangana</option>
-                    <option value="Tripura">Tripura</option>
-                    <option value="Uttar Pradesh">Uttar Pradesh</option>
-                    <option value="Uttarakhand">Uttarakhand</option>
-                    <option value="West Bengal">West Bengal</option>
-                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                    <option value="Chandigarh">Chandigarh</option>
-                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
-                    <option value="Delhi">Delhi</option>
-                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                    <option value="Ladakh">Ladakh</option>
-                    <option value="Lakshadweep">Lakshadweep</option>
-                    <option value="Puducherry">Puducherry</option>
-                  </select>
+                  <div class="relative">
+                    <select
+                      required
+                      autocomplete="address-level1"
+                      id="checkout-state"
+                      class="checkout-input appearance-none bg-white pr-9"
+                    >
+                      <option value="">Select state</option>
+                      <option value="Andhra Pradesh">Andhra Pradesh</option>
+                      <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                      <option value="Assam">Assam</option>
+                      <option value="Bihar">Bihar</option>
+                      <option value="Chhattisgarh">Chhattisgarh</option>
+                      <option value="Goa">Goa</option>
+                      <option value="Gujarat">Gujarat</option>
+                      <option value="Haryana">Haryana</option>
+                      <option value="Himachal Pradesh">Himachal Pradesh</option>
+                      <option value="Jharkhand">Jharkhand</option>
+                      <option value="Karnataka">Karnataka</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Madhya Pradesh">Madhya Pradesh</option>
+                      <option value="Maharashtra">Maharashtra</option>
+                      <option value="Manipur">Manipur</option>
+                      <option value="Meghalaya">Meghalaya</option>
+                      <option value="Mizoram">Mizoram</option>
+                      <option value="Nagaland">Nagaland</option>
+                      <option value="Odisha">Odisha</option>
+                      <option value="Punjab">Punjab</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="Sikkim">Sikkim</option>
+                      <option value="Tamil Nadu">Tamil Nadu</option>
+                      <option value="Telangana">Telangana</option>
+                      <option value="Tripura">Tripura</option>
+                      <option value="Uttar Pradesh">Uttar Pradesh</option>
+                      <option value="Uttarakhand">Uttarakhand</option>
+                      <option value="West Bengal">West Bengal</option>
+                      <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                      <option value="Chandigarh">Chandigarh</option>
+                      <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                      <option value="Ladakh">Ladakh</option>
+                      <option value="Lakshadweep">Lakshadweep</option>
+                      <option value="Puducherry">Puducherry</option>
+                    </select>
+                    <svg
+                      class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555]"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>
@@ -227,7 +239,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 type="text"
                 id="gift-note-input"
                 maxlength="240"
-                placeholder="Write a personal message to include inside the parcel (e.g. 'Happy Birthday Rhea!')"
+                placeholder="Add a personal gift note (e.g. Happy Birthday Rhea!)"
                 class="checkout-input bg-white"
               />
             </div>
@@ -658,6 +670,21 @@ import DPDPNotice from '../components/DPDPNotice';
     background-color: #ffffff;
   }
 
+  select.checkout-input {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.25rem;
+    line-height: normal;
+  }
+
+  select.checkout-input::picker-icon {
+    display: none;
+  }
+
   .pay-card {
     border: 1px solid #e6e6e6;
     background-color: #ffffff;
@@ -812,17 +839,90 @@ import DPDPNotice from '../components/DPDPNotice';
     return '';
   };
 
+  // Instant deterministic India Post Postal Circle PIN prefix -> State (& major city) fallback
+  const inferIndianPinLocation = (pin: string): { state: string; city?: string } => {
+    if (!/^[1-9]\d{5}$/.test(pin)) return { state: '' };
+    const p2 = parseInt(pin.slice(0, 2), 10);
+    const p3 = parseInt(pin.slice(0, 3), 10);
+    const p6 = parseInt(pin, 10);
+
+    if (p6 === 396191 || p6 === 396195) return { state: 'Gujarat', city: 'Vapi' };
+    if (p6 >= 396210 && p6 <= 396240) return { state: 'Dadra and Nagar Haveli and Daman and Diu' };
+    if (p3 === 110) return { state: 'Delhi', city: 'New Delhi' };
+    if (p2 >= 12 && p2 <= 13) return { state: 'Haryana' };
+    if (p3 === 160) return { state: 'Chandigarh', city: 'Chandigarh' };
+    if (p2 >= 14 && p2 <= 15) return { state: 'Punjab' };
+    if (p2 === 17) return { state: 'Himachal Pradesh' };
+    if (p3 === 194) return { state: 'Ladakh' };
+    if (p2 >= 18 && p2 <= 19) return { state: 'Jammu and Kashmir' };
+    if ((p3 >= 246 && p3 <= 249) || p3 === 262 || p3 === 263) return { state: 'Uttarakhand' };
+    if (p2 >= 20 && p2 <= 28) return { state: 'Uttar Pradesh' };
+    if (p2 >= 30 && p2 <= 34) return { state: p3 === 302 ? 'Rajasthan' : 'Rajasthan', city: p3 === 302 ? 'Jaipur' : undefined };
+    if (p2 >= 36 && p2 <= 39) return { state: 'Gujarat', city: p3 === 380 ? 'Ahmedabad' : p3 === 395 ? 'Surat' : undefined };
+    if (p3 === 403) return { state: 'Goa' };
+    if (p2 >= 40 && p2 <= 44) return { state: 'Maharashtra', city: p3 === 400 ? 'Mumbai' : p3 === 411 ? 'Pune' : undefined };
+    if (p2 === 49) return { state: 'Chhattisgarh' };
+    if (p2 >= 45 && p2 <= 48) return { state: 'Madhya Pradesh' };
+    if (p2 === 50) return { state: 'Telangana', city: p3 === 500 ? 'Hyderabad' : undefined };
+    if (p2 >= 51 && p2 <= 53) return { state: 'Andhra Pradesh' };
+    if (p2 >= 56 && p2 <= 59) return { state: 'Karnataka', city: p3 === 560 ? 'Bengaluru' : undefined };
+    if (p6 >= 605001 && p6 <= 605110) return { state: 'Puducherry', city: 'Puducherry' };
+    if (p2 >= 60 && p2 <= 64) return { state: 'Tamil Nadu', city: p3 === 600 ? 'Chennai' : undefined };
+    if (p6 >= 682551 && p6 <= 682559) return { state: 'Lakshadweep' };
+    if (p2 >= 67 && p2 <= 69) return { state: 'Kerala' };
+    if (p3 === 737) return { state: 'Sikkim' };
+    if (p3 === 744) return { state: 'Andaman and Nicobar Islands' };
+    if (p2 >= 70 && p2 <= 74) return { state: 'West Bengal', city: p3 === 700 ? 'Kolkata' : undefined };
+    if (p2 >= 75 && p2 <= 77) return { state: 'Odisha' };
+    if (p3 >= 790 && p3 <= 792) return { state: 'Arunachal Pradesh' };
+    if (p3 === 793 || p3 === 794) return { state: 'Meghalaya' };
+    if (p3 === 795) return { state: 'Manipur' };
+    if (p3 === 796) return { state: 'Mizoram' };
+    if (p3 === 797 || p3 === 798) return { state: 'Nagaland' };
+    if (p3 === 799) return { state: 'Tripura' };
+    if (p2 === 78) return { state: 'Assam' };
+    if (p3 >= 814 && p3 <= 835) return { state: 'Jharkhand' };
+    if (p2 >= 80 && p2 <= 85) return { state: 'Bihar' };
+    return { state: '' };
+  };
+
   let pinAbort: AbortController | null = null;
   let lastLookedUpPin = '';
+  let lastAutoFilledCity = '';
+  const applyAutoCity = (nextCity: string) => {
+    if (!cityInputEl || !nextCity) return;
+    const current = cityInputEl.value.trim();
+    if (!current || current === lastAutoFilledCity) {
+      cityInputEl.value = nextCity;
+      lastAutoFilledCity = nextCity;
+    }
+  };
   const lookupPinCode = async (pin: string) => {
     if (pin.length !== 6 || pin === lastLookedUpPin) return;
     lastLookedUpPin = pin;
     pinAbort?.abort();
     pinAbort = new AbortController();
 
+    try {
+      localStorage.setItem('satvastones_last_pincode', pin);
+    } catch {}
+
+    // Apply instant 0ms Postal Circle State/City inference immediately
+    const inferred = inferIndianPinLocation(pin);
+    if (stateSelectEl && inferred.state) {
+      stateSelectEl.value = inferred.state;
+    }
+    if (inferred.city) {
+      applyAutoCity(inferred.city);
+    }
+
     if (pinStatusEl) {
-      pinStatusEl.textContent = 'Checking PIN code…';
-      pinStatusEl.className = 'mt-1 block text-[11px] text-[#6b6b6b]';
+      pinStatusEl.textContent = inferred.state
+        ? `✓ ${inferred.city ? `${inferred.city}, ` : ''}${inferred.state}`
+        : 'Checking PIN code…';
+      pinStatusEl.className = inferred.state
+        ? 'mt-1 block text-[11px] font-medium text-[#18603e]'
+        : 'mt-1 block text-[11px] text-[#6b6b6b]';
     }
 
     try {
@@ -833,7 +933,7 @@ import DPDPNotice from '../components/DPDPNotice';
       const data = await res.json();
       const postOffice = Array.isArray(data) && data[0]?.Status === 'Success' ? data[0]?.PostOffice?.[0] : null;
       if (!postOffice) {
-        if (pinStatusEl) {
+        if (!inferred.state && pinStatusEl) {
           pinStatusEl.textContent = 'Please enter city & state manually.';
           pinStatusEl.className = 'mt-1 block text-[11px] text-[#6b6b6b]';
         }
@@ -843,16 +943,20 @@ import DPDPNotice from '../components/DPDPNotice';
       const detectedCity = String(postOffice.District || postOffice.Block || postOffice.Name || '').trim();
       const detectedState = matchIndianState(String(postOffice.State || ''));
 
-      if (cityInputEl && detectedCity) cityInputEl.value = detectedCity;
+      if (detectedCity) applyAutoCity(detectedCity);
       if (stateSelectEl && detectedState) stateSelectEl.value = detectedState;
 
       if (pinStatusEl) {
-        pinStatusEl.textContent = detectedCity && detectedState ? `✓ ${detectedCity}, ${detectedState}` : '✓ PIN code found';
+        const finalState = detectedState || inferred.state;
+        const finalCity = detectedCity || inferred.city || '';
+        pinStatusEl.textContent = finalCity && finalState ? `✓ ${finalCity}, ${finalState}` : '✓ PIN code verified';
         pinStatusEl.className = 'mt-1 block text-[11px] font-medium text-[#18603e]';
       }
     } catch (err: any) {
       if (err?.name === 'AbortError') return;
-      if (pinStatusEl) pinStatusEl.className = 'mt-1 hidden text-[11px] text-[#555555]';
+      if (!inferred.state && pinStatusEl) {
+        pinStatusEl.className = 'mt-1 hidden text-[11px] text-[#555555]';
+      }
     }
   };
 
@@ -867,13 +971,23 @@ import DPDPNotice from '../components/DPDPNotice';
     }
   });
 
+  try {
+    const savedPin = (localStorage.getItem('satvastones_last_pincode') || '').replace(/\D/g, '').slice(0, 6);
+    if (savedPin.length === 6 && pinInputEl && !pinInputEl.value.trim()) {
+      pinInputEl.value = savedPin;
+      void lookupPinCode(savedPin);
+    } else if (pinInputEl && pinInputEl.value.trim().length === 6) {
+      void lookupPinCode(pinInputEl.value.trim());
+    }
+  } catch {}
+
   if (items.length === 0) {
     if (cartList) {
       cartList.innerHTML = `
         <div class="py-8 text-center">
           <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
           <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the waterproof everyday pieces customers reorder most.</p>
-          <a href="/collections/anti-tarnish-jewellery" class="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
+          <a href="/collections/bestsellers" class="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
         </div>
       `;
     }
@@ -930,7 +1044,7 @@ import DPDPNotice from '../components/DPDPNotice';
           <div class="py-8 text-center">
             <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
             <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the waterproof everyday pieces customers reorder most.</p>
-            <a href="/collections/anti-tarnish-jewellery" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
+            <a href="/collections/bestsellers" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
           </div>
         `;
         if (completeBtn) completeBtn.disabled = true;
