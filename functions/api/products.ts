@@ -208,8 +208,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const description = p.description || `${name} - Anti-tarnish waterproof fine jewellery.`;
     const pricePaise = Number(p.pricePaise) || (Number(p.price) ? Math.round(Number(p.price) * 100) : 0);
     const compareAtPricePaise = p.compareAtPricePaise ? Number(p.compareAtPricePaise) : (p.compareAtPrice ? Math.round(Number(p.compareAtPrice) * 100) : null);
-    const DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80';
-    const isMockFallback = (url: string) => url.includes('photo-1599643478518-a784e5dc4c8f');
+    const DEFAULT_FALLBACK_IMAGE = '/images/promo/home-most-gifted.jpg';
+    const isMockFallback = (url: string) => /images\.unsplash\.com|unsplash\.com/i.test(url);
     const rawGalleryUrls = Array.isArray(p.gallery)
       ? p.gallery.filter((url: unknown): url is string => typeof url === 'string' && url.trim().length > 0).map((u: string) => u.trim())
       : [];

@@ -554,9 +554,10 @@ async function loadLiveCategoryImageMap(db: any): Promise<Record<string, string>
       .first();
     if (!row?.value_json) return map;
     const settings = JSON.parse(row.value_json);
+    const isMockUnsplash = (u: string) => /images\.unsplash\.com|unsplash\.com/i.test(u);
     if (settings?.categoryImages && typeof settings.categoryImages === 'object') {
       for (const [slug, url] of Object.entries(settings.categoryImages)) {
-        if (typeof url === 'string' && url.trim()) {
+        if (typeof url === 'string' && url.trim() && !isMockUnsplash(url)) {
           const safe = safeHttpUrl(url.trim());
           if (safe) map[slug] = safe;
         }
@@ -564,7 +565,7 @@ async function loadLiveCategoryImageMap(db: any): Promise<Record<string, string>
     }
     if (Array.isArray(settings?.categories)) {
       for (const cat of settings.categories) {
-        if (cat?.slug && typeof cat.image === 'string' && cat.image.trim()) {
+        if (cat?.slug && typeof cat.image === 'string' && cat.image.trim() && !isMockUnsplash(cat.image)) {
           const safe = safeHttpUrl(cat.image.trim());
           if (safe) map[String(cat.slug)] = safe;
         }

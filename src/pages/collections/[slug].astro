@@ -665,7 +665,7 @@ const collectionHeroImages: Record<string, string> = {
   'earrings-under-200': OG_IMAGES.earrings,
   'bracelets': OG_IMAGES.bracelets,
   'bracelets-for-women-under-300': OG_IMAGES.bracelets,
-  'bangles': OG_IMAGES.bangles,
+  'bangles': OG_IMAGES.bracelets,
   'necklaces': OG_IMAGES.necklaces,
   'korean-jewellery': OG_IMAGES.korean,
   'mystery-jewellery-jar': OG_IMAGES.mysteryJar,
@@ -1530,7 +1530,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           if (taglineEl && customCat?.tagline) taglineEl.textContent = customCat.tagline;
           if (descEl && customCat?.description) descEl.textContent = customCat.description;
           const liveImg = (customCat?.image || categoryImagesMap?.[slug] || '').trim();
-          if (heroImgEl && liveImg && heroImgEl.src !== liveImg) {
+          const isMockUnsplash = /images\.unsplash\.com|unsplash\.com/i.test(liveImg);
+          if (heroImgEl && liveImg && !isMockUnsplash && heroImgEl.src !== liveImg) {
             heroImgEl.src = liveImg;
           }
         };

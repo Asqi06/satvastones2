@@ -155,7 +155,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Rings',
     tagline: 'Minimalist bands & statement signets',
     description: 'Anti-tarnish rings crafted in durable nickel-free stainless steel with rich 18K gold plated or silver finish.',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-rings.jpg'
   },
   {
     id: 'bracelets',
@@ -163,7 +163,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Bracelets',
     tagline: 'Delicate chains & structured cuffs',
     description: 'Built for daily wear, easy stacking, and water resistance. Anti tarnish jewellery bracelet collection for women.',
-    image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-bracelets.jpg'
   },
   {
     id: 'necklaces',
@@ -171,7 +171,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Necklaces',
     tagline: 'Refined pendants & herringbone chains',
     description: 'Graceful silhouettes that retain their luminous shine through workouts and showers. Waterproof jewellery India.',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-necklaces.jpg'
   },
   {
     id: 'earrings',
@@ -179,7 +179,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Earrings',
     tagline: 'Sculptural huggies & understated studs',
     description: 'Featherlight, hypoallergenic studs and hoops that never irritate sensitive ears. 100% nickel-free.',
-    image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-earrings.jpg'
   },
   {
     id: 'bangles',
@@ -187,7 +187,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Bangles',
     tagline: 'Modern minimal Kada & hinged bangles',
     description: 'Contemporary interpretations of classic Indian wrists, engineered to never discolor.',
-    image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-bracelets.jpg'
   },
   {
     id: 'gift-sets',
@@ -195,7 +195,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Gift Sets',
     tagline: 'Curated pairings in ribbon gift boxes',
     description: 'Thoughtfully paired jewellery ensembles ready for birthdays, anniversaries and self-love.',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-most-gifted.jpg'
   },
   {
     id: 'jewellery-set',
@@ -203,7 +203,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Jewellery Sets',
     tagline: 'Coordinated Anti-Tarnish Suites',
     description: 'Complete anti tarnish jewellery set matching necklaces, bracelets, and huggies. Ideal for daily use, festive styling, and pairing with sarees.',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-stack-studio.jpg'
   },
   {
     id: 'mystery-jewellery-jar',
@@ -211,7 +211,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Mystery Jewellery Jar',
     tagline: 'Surprise Anti-Tarnish Capsule (₹599 · Free Delivery)',
     description: 'The viral Satvastones Mystery Jewellery Jar experience. Unbox 3 to 4 handcrafted waterproof pieces packed in a reusable glass jar dispatched from Vapi.',
-    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-mystery-jar.jpg'
   },
   {
     id: 'gifts-for-girlfriend-under-500',
@@ -219,7 +219,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
     tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
     description: 'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free delivery over ₹499 & COD.',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-most-gifted.jpg'
   },
   {
     id: 'rings-under-100',
@@ -227,7 +227,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Rings Under ₹100',
     tagline: 'All Rings ₹99 · Waterproof Stainless Steel · Adjustable Fit',
     description: 'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe nickel-free stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-rings.jpg'
   },
   {
     id: 'korean-jewellery',
@@ -235,7 +235,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Korean Aesthetic Anti-Tarnish Jewellery',
     tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99 · Waterproof',
     description: 'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic stainless steel with COD & 15% stack savings.',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-korean-edit.jpg'
   },
   {
     id: 'anti-tarnish-jewellery',
@@ -243,7 +243,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Anti-Tarnish Jewellery',
     tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
     description: 'Buy waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on stainless steel, with free delivery over ₹499, COD & 7-day size exchanges.',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/hero-poster.jpg'
   },
   {
     id: 'anti-tarnish-jewellery-under-250',
@@ -251,7 +251,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Anti-Tarnish Jewellery Under ₹250',
     tagline: 'Starting at ₹99 · Waterproof & Nickel-Free Budget Edit',
     description: 'Explore affordable anti-tarnish jewellery under ₹250 in India: waterproof rings (₹99), earrings (₹99-₹199), cuffs, and daily wear stainless steel pieces with COD and 24–48h dispatch.',
-    image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-earrings.jpg'
   },
   {
     id: 'daily-wear-anti-tarnish-jewellery',
@@ -259,7 +259,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Daily Wear Anti-Tarnish Jewellery',
     tagline: 'Water, Sweat & Office Safe · Stainless Steel',
     description: 'Waterproof anti-tarnish jewellery for daily use in India, built on nickel-free stainless steel to handle handwashing, gym sweat, and monsoon humidity without turning skin green (apply perfume before wearing).',
-    image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-materials.jpg'
   },
   {
     id: 'anti-tarnish-minimal-rings',
@@ -267,7 +267,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Anti-Tarnish Minimal Rings',
     tagline: 'Starting at ₹99 · 18K Gold Plated & Silver · Waterproof & Nickel-Free',
     description: 'Minimalist anti-tarnish rings from ₹99 crafted in nickel-free stainless steel with 18K gold plated or silver finish. Daily rings for women that never turn fingers green.',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/home-rings.jpg'
   },
   {
     id: 'bestsellers',
@@ -275,7 +275,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'Bestsellers',
     tagline: 'Most Loved Pieces',
     description: 'Our most coveted anti-tarnish jewellery, adored across thousands of Indian homes for daily wear.',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/hero-poster.jpg'
   },
   {
     id: 'new-arrivals',
@@ -283,7 +283,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     name: 'New Arrivals',
     tagline: 'Fresh Drops from Atelier',
     description: 'Discover the newest additions to our permanent anti-tarnish collection, hand-inspected in Vapi.',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+    image: '/images/promo/hero-poster.jpg'
   }
 ];
 
@@ -294,14 +294,17 @@ const DEFAULT_SETTINGS: SiteSettings = {
   announcementText: 'SAVE 15% AUTOMATICALLY ON ANY 2+ PIECES IN BUILD A SET · FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹499 · HAND-INSPECTED & DISPATCHED FROM VAPI IN 24–48 HOURS · NICKEL-FREE STAINLESS STEEL',
   heroHeadline: 'Anti Tarnish Jewellery That Feels Like You.',
   heroTagline: 'Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from Vapi.',
-  heroImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=85',
+  heroImage: '/images/promo/hero-poster.jpg',
   categoryImages: {
-    rings: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80',
-    bracelets: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=600&q=80',
-    necklaces: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
-    earrings: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80',
-    bangles: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=600&q=80',
-    'gift-sets': 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80'
+    rings: '/images/promo/home-rings.jpg',
+    bracelets: '/images/promo/home-bracelets.jpg',
+    necklaces: '/images/promo/home-necklaces.jpg',
+    earrings: '/images/promo/home-earrings.jpg',
+    bangles: '/images/promo/home-bracelets.jpg',
+    'gift-sets': '/images/promo/home-most-gifted.jpg',
+    bestsellers: '/images/promo/hero-poster.jpg',
+    'new-arrivals': '/images/promo/hero-poster.jpg',
+    'mystery-jewellery-jar': '/images/promo/home-mystery-jar.jpg'
   },
   cloudinaryCloudName: '',
   cloudinaryUploadPreset: '',
@@ -384,7 +387,7 @@ const DEFAULT_ORDERS: AdminOrder[] = [
         name: 'Aura Herringbone Snake Chain',
         quantity: 1,
         pricePaise: 169900,
-        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=200&q=80'
+        image: '/images/promo/home-necklaces.jpg'
       }
     ],
     subtotalPaise: 169900,
@@ -413,13 +416,13 @@ const DEFAULT_ORDERS: AdminOrder[] = [
         name: 'Elysian Croissant Dome Ring',
         quantity: 1,
         pricePaise: 129900,
-        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=200&q=80'
+        image: '/images/promo/home-rings.jpg'
       },
       {
         name: 'Chloe Sculptural Ribbed Huggies',
         quantity: 1,
         pricePaise: 89900,
-        image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=200&q=80'
+        image: '/images/promo/home-earrings.jpg'
       }
     ],
     subtotalPaise: 219800,
@@ -448,7 +451,7 @@ const DEFAULT_ORDERS: AdminOrder[] = [
         name: 'The Golden Hour Gifting Capsule',
         quantity: 1,
         pricePaise: 349900,
-        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=200&q=80'
+        image: '/images/promo/home-most-gifted.jpg'
       }
     ],
     subtotalPaise: 349900,
@@ -1010,29 +1013,48 @@ export function validateCouponCode(
 // ==========================================
 // 4. SITE SETTINGS & PRICING CONFIG
 // ==========================================
+const isMockUnsplashUrl = (url: unknown): boolean =>
+  typeof url === 'string' && /images\.unsplash\.com|unsplash\.com/i.test(url);
+
+function defaultCategoryImageForSlug(slug: string): string {
+  const fromDef = DEFAULT_CATEGORIES_DATA.find((c) => c.slug === slug)?.image;
+  return fromDef || DEFAULT_SETTINGS.categoryImages[slug] || '/images/promo/hero-poster.jpg';
+}
+
 function mergeCategoriesWithDefaults(savedCategories: unknown, savedImages?: Record<string, string>): CategoryDetail[] {
   const savedList = Array.isArray(savedCategories) ? (savedCategories as CategoryDetail[]) : [];
-  const bySlug = new Map<string, CategoryDetail>();
-  for (const cat of savedList) {
-    if (cat?.slug) bySlug.set(String(cat.slug), cat);
-  }
-
   const merged: CategoryDetail[] = [];
   const seen = new Set<string>();
 
   for (const cat of savedList) {
     if (!cat?.slug || seen.has(cat.slug)) continue;
     seen.add(cat.slug);
-    const imgOverride = savedImages?.[cat.slug];
-    merged.push(imgOverride && !cat.image ? { ...cat, image: imgOverride } : cat);
+    const rawOverride = savedImages?.[cat.slug];
+    const cleanOverride = rawOverride && !isMockUnsplashUrl(rawOverride) ? rawOverride : '';
+    const cleanCatImg = cat.image && !isMockUnsplashUrl(cat.image) ? cat.image : '';
+    const finalImg = cleanCatImg || cleanOverride || defaultCategoryImageForSlug(cat.slug);
+    merged.push({ ...cat, image: finalImg });
   }
   for (const def of DEFAULT_CATEGORIES_DATA) {
     if (seen.has(def.slug)) continue;
     seen.add(def.slug);
-    const imgOverride = savedImages?.[def.slug];
-    merged.push(imgOverride ? { ...def, image: imgOverride } : { ...def });
+    const rawOverride = savedImages?.[def.slug];
+    const cleanOverride = rawOverride && !isMockUnsplashUrl(rawOverride) ? rawOverride : '';
+    merged.push(cleanOverride ? { ...def, image: cleanOverride } : { ...def });
   }
   return merged;
+}
+
+function sanitizeCategoryImagesMap(rawMap: unknown): Record<string, string> {
+  const result: Record<string, string> = { ...DEFAULT_SETTINGS.categoryImages };
+  if (rawMap && typeof rawMap === 'object') {
+    for (const [slug, url] of Object.entries(rawMap as Record<string, unknown>)) {
+      if (typeof url === 'string' && url.trim() && !isMockUnsplashUrl(url)) {
+        result[slug] = url.trim();
+      }
+    }
+  }
+  return result;
 }
 
 export function getSiteSettings(): SiteSettings {
@@ -1046,25 +1068,23 @@ export function getSiteSettings(): SiteSettings {
     const parsed = JSON.parse(stored);
     let changed = false;
 
-    // Migrate/sanitize outdated green brooch hero image
-    if (!parsed.heroImage || parsed.heroImage.includes('photo-1535632066927-ab7c9ab60908')) {
+    // Strip any legacy mock Unsplash URLs cached in localStorage
+    if (!parsed.heroImage || isMockUnsplashUrl(parsed.heroImage)) {
       parsed.heroImage = DEFAULT_SETTINGS.heroImage;
       changed = true;
     }
 
-    // Migrate/sanitize broken 404 bracelet image
-    if (parsed.categoryImages) {
-      if (parsed.categoryImages.bracelets && parsed.categoryImages.bracelets.includes('photo-1611591475152')) {
-        parsed.categoryImages.bracelets = DEFAULT_SETTINGS.categoryImages.bracelets;
-        changed = true;
-      }
+    const sanitizedImages = sanitizeCategoryImagesMap(parsed.categoryImages);
+    if (JSON.stringify(sanitizedImages) !== JSON.stringify(parsed.categoryImages || {})) {
+      parsed.categoryImages = sanitizedImages;
+      changed = true;
     }
 
     if (parsed.categories && Array.isArray(parsed.categories)) {
       parsed.categories = parsed.categories.map((c: any) => {
-        if (c.slug === 'bracelets' && c.image && c.image.includes('photo-1611591475152')) {
+        if (c?.image && isMockUnsplashUrl(c.image)) {
           changed = true;
-          return { ...c, image: DEFAULT_SETTINGS.categoryImages.bracelets };
+          return { ...c, image: defaultCategoryImageForSlug(c.slug) };
         }
         return c;
       });
@@ -1075,7 +1095,7 @@ export function getSiteSettings(): SiteSettings {
       changed = true;
     }
 
-    const merged = { ...DEFAULT_SETTINGS, ...parsed, categories: mergedCategories };
+    const merged = { ...DEFAULT_SETTINGS, ...parsed, categoryImages: sanitizedImages, categories: mergedCategories };
     if (changed) {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
     }
@@ -1118,11 +1138,22 @@ export async function syncSiteSettingsFromCloudflare(): Promise<SiteSettings> {
     const res = await fetch('/api/settings');
     const data = await res.json();
     if (data?.success && data.settings) {
+      const sanitizedHero =
+        data.settings.heroImage && !isMockUnsplashUrl(data.settings.heroImage)
+          ? data.settings.heroImage
+          : DEFAULT_SETTINGS.heroImage;
+      const sanitizedImages = sanitizeCategoryImagesMap(data.settings.categoryImages);
       const mergedCategories = mergeCategoriesWithDefaults(
         data.settings.categories,
-        data.settings.categoryImages
+        sanitizedImages
       );
-      const merged = { ...getSiteSettings(), ...data.settings, categories: mergedCategories };
+      const merged = {
+        ...getSiteSettings(),
+        ...data.settings,
+        heroImage: sanitizedHero,
+        categoryImages: sanitizedImages,
+        categories: mergedCategories
+      };
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
       window.dispatchEvent(new CustomEvent('satvastones:settings_updated', { detail: merged }));
       return merged;

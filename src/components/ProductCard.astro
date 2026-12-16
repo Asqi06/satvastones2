@@ -25,7 +25,7 @@ function getOptimizedImageUrl(url: string, width = 450): string {
   return url;
 }
 
-const rawPrimaryImage = product.images[0]?.url || 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=450&q=80&fm=webp';
+const rawPrimaryImage = product.images[0]?.url || '/images/promo/home-most-gifted.jpg';
 const rawSecondaryImage = product.images[1]?.url || rawPrimaryImage;
 
 const primaryImage = getOptimizedImageUrl(rawPrimaryImage, 450);

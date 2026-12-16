@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import PromoPicture from '../components/PromoPicture.astro';
+import { PROMO_IMAGES } from '../data/promoImages';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -86,15 +88,16 @@ const rules = [
 
     <!-- Full-bleed image -->
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f6f6] sm:aspect-[21/9]">
-      <img
-        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80&fm=webp"
-        alt="Gold jewellery being cleaned and cared for at home"
-        width="1800"
-        height="900"
+      <PromoPicture
+        src={PROMO_IMAGES.homeMaterials}
+        alt="Waterproof 18K gold plated chain, cuff, and rings with water droplets on travertine stone"
+        width="768"
+        height="1024"
+        sizes="100vw"
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="h-full w-full object-cover"
+        class="h-full w-full object-cover object-center"
       />
     </div>
 

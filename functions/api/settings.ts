@@ -37,6 +37,26 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       settings = JSON.parse((row as any).value_json);
     }
 
+    // Never serve legacy mock Unsplash URLs from D1 settings
+    const isMockUnsplash = (u: unknown) => typeof u === 'string' && /images\.unsplash\.com|unsplash\.com/i.test(u);
+    if (isMockUnsplash(settings.heroImage)) {
+      settings.heroImage = '/images/promo/hero-poster.jpg';
+    }
+    if (settings.categoryImages && typeof settings.categoryImages === 'object') {
+      const cleanMap: Record<string, string> = {};
+      for (const [k, v] of Object.entries(settings.categoryImages)) {
+        if (typeof v === 'string' && v.trim() && !isMockUnsplash(v)) {
+          cleanMap[k] = v.trim();
+        }
+      }
+      settings.categoryImages = cleanMap;
+    }
+    if (Array.isArray(settings.categories)) {
+      settings.categories = settings.categories.map((cat: any) =>
+        cat && isMockUnsplash(cat.image) ? { ...cat, image: '' } : cat
+      );
+    }
+
     const url = new URL(request.url);
     if (url.searchParams.get('scope') === 'categories') {
       return new Response(

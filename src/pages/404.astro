@@ -174,7 +174,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             inStock: raw.inStock !== false,
             images: raw.images && raw.images.length > 0
               ? raw.images
-              : [{ url: raw.image_url || raw.image || 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80', alt: raw.name, isPrimary: true }]
+              : [{ url: raw.image_url || raw.image || '/images/promo/home-most-gifted.jpg', alt: raw.name, isPrimary: true }]
           };
         }
       } catch (_) {}
@@ -204,7 +204,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
       : 0;
 
-    const primaryImage = product.images?.[0]?.url || 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80';
+    const primaryImage = product.images?.[0]?.url || '/images/promo/home-most-gifted.jpg';
     const allImages = product.images && product.images.length > 0 ? product.images : [{ url: primaryImage, alt: product.name }];
 
     // Admin-entered catalogue data is interpolated into innerHTML below, so every

@@ -38,12 +38,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-necklaces.jpg',
         alt: 'Aura Herringbone Snake Chain in warm 18K gold on minimalist background',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-materials.jpg',
         alt: 'Aura Herringbone Chain macro clasp and link details'
       }
     ]
@@ -75,12 +75,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-rings.jpg',
         alt: 'Elysian Croissant Dome Ring in golden sunlight',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-materials.jpg',
         alt: 'Elysian Croissant Ring side view'
       }
     ]
@@ -112,12 +112,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-necklaces.jpg',
         alt: 'Serene Molten Pearl Pendant hanging elegantly',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-most-gifted.jpg',
         alt: 'Close-up of pearl surface and molten gold frame'
       }
     ]
@@ -149,12 +149,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-bracelets.jpg',
         alt: 'Solace Chunky Link Chain Bracelet lying on warm stone',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-stack-studio.jpg',
         alt: 'Solace Bracelet clasp detail'
       }
     ]
@@ -186,12 +186,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-earrings.jpg',
         alt: 'Chloe Sculptural Ribbed Huggie Earrings pair',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-journal.jpg',
         alt: 'Chloe Huggies hinge mechanism macro'
       }
     ]
@@ -223,12 +223,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-bracelets.jpg',
         alt: 'Vesta Twisted Cable Kada Bangle styled on cream marble',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1708222170725-a7bf4149acea?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-stack-studio.jpg',
         alt: 'Vesta Kada finial end detail'
       }
     ]
@@ -260,12 +260,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-rings.jpg',
         alt: 'Mira Dual Bezel Solitaire Ring on soft linen',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-materials.jpg',
         alt: 'Mira Ring facet reflection'
       }
     ]
@@ -297,12 +297,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-most-gifted.jpg',
         alt: 'The Golden Hour Gifting Capsule in luxury presentation box',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-mystery-jar.jpg',
         alt: 'Contents of the gifting capsule displayed'
       }
     ]
@@ -335,12 +335,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-mystery-jar.jpg',
         alt: 'The Mystery Jewellery Jar by SatvaStones with surprise anti-tarnish waterproof pieces',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-most-gifted.jpg',
         alt: 'Mystery Jewellery Jar unpackaged velvet pouches and 18K gold PVD jewellery'
       }
     ]
@@ -373,12 +373,12 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-stack-studio.jpg',
         alt: 'Royal Heirloom Anti-Tarnish Jewellery Set laid out on fine silk saree',
         isPrimary: true
       },
       {
-        url: 'https://images.unsplash.com/photo-1620656798579-1984d9e87df7?auto=format&fit=crop&w=1000&q=80',
+        url: '/images/promo/home-materials.jpg',
         alt: 'Matching necklace and bracelet details of anti-tarnish jewellery set'
       }
     ]
