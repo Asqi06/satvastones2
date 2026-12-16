@@ -14,7 +14,8 @@ export const PROMO_IMAGES = {
   homeVapiWorkshop: '/images/promo/home-vapi-workshop.jpg',
   homeStackStudio: '/images/promo/home-stack-studio.jpg',
   homeJournal: '/images/promo/home-journal.jpg',
-  homeMaterials: '/images/promo/home-materials.jpg'
+  homeMaterials: '/images/promo/home-materials.jpg',
+  homeGiftHampers: '/images/promo/home-gift-hampers.jpg'
 } as const;
 
 // Dedicated 1200x630 (1.91:1 landscape, center-safe for 1:1 Google Mobile SERP thumbnails)
@@ -28,5 +29,6 @@ export const OG_IMAGES = {
   necklaces: '/images/og/og-necklaces.jpg',
   korean: '/images/og/og-korean.jpg',
   mysteryJar: '/images/og/og-mystery-jar.jpg',
-  gifts: '/images/og/og-gifts.jpg'
+  gifts: '/images/og/og-gifts.jpg',
+  giftHampers: '/images/og/og-gift-hampers.jpg'
 } as const;

@@ -172,6 +172,48 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
       })
       .slice(0, 24);
   }
+  if (colSlug === 'gifts') {
+    const giftCats = new Set(['gift-hampers', 'gift-sets', 'mystery-jewellery-jar']);
+    const giftPrimary = allProducts.filter(
+      (p) => p.inStock && (giftCats.has(p.category) || /\b(hamper|gift|jar)\b/i.test(`${p.name} ${p.slug}`))
+    );
+    if (giftPrimary.length > 0) {
+      return giftPrimary.sort((a, b) => {
+        const rank = (c: string) => (c === 'gift-hampers' ? 0 : c === 'mystery-jewellery-jar' ? 1 : 2);
+        return rank(a.category) - rank(b.category) || a.pricePaise - b.pricePaise;
+      });
+    }
+    return allProducts.filter((p) => p.inStock && p.pricePaise <= 59900).sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'gift-hampers') {
+    return allProducts
+      .filter((p) => p.inStock && (p.category === 'gift-hampers' || /\bhamper\b/i.test(`${p.name} ${p.slug}`)))
+      .sort((a, b) => a.pricePaise - b.pricePaise);
+  }
+  if (colSlug === 'birthday-gift-hampers') {
+    const bday = allProducts.filter(
+      (p) =>
+        p.inStock &&
+        (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
+        /\b(birthday|fairy|teddy|luxury|lavender|perfume|jar|hamper)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+    );
+    return bday.sort((a, b) => {
+      const rank = (p: FeedProduct) => (/\bbirthday\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+      return rank(a) - rank(b) || a.pricePaise - b.pricePaise;
+    });
+  }
+  if (colSlug === 'best-friend-gift-hampers') {
+    const bff = allProducts.filter(
+      (p) =>
+        p.inStock &&
+        (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
+        /\b(best friend|bestie|aesthetic|jhumka|scrunchie|claw|hamper|jar)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+    );
+    return bff.sort((a, b) => {
+      const rank = (p: FeedProduct) => (/\bbest friend\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+      return rank(a) - rank(b) || a.pricePaise - b.pricePaise;
+    });
+  }
   if (colSlug === 'gifts-for-girlfriend-under-500') {
     return allProducts.filter((p) => p.inStock && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
   }
@@ -301,6 +343,10 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     'necklaces': { url: `${SITE_URL}/images/og/og-necklaces.jpg`, title: 'Satvastones Anti-Tarnish Gold Necklaces & Pendants' },
     'korean-jewellery': { url: `${SITE_URL}/images/og/og-korean.jpg`, title: 'Satvastones Korean Anti-Tarnish Rings & Earrings India' },
     'mystery-jewellery-jar': { url: `${SITE_URL}/images/og/og-mystery-jar.jpg`, title: 'Satvastones Anti-Tarnish Mystery Jewellery Jar ₹599 India' },
+    'gifts': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Gift Hampers, Mystery Jars & Jewellery Gifts India' },
+    'gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Curated Gift Hampers for Girls & Women India' },
+    'birthday-gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Birthday Gift Hampers for Girls & Girlfriend India' },
+    'best-friend-gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Best Friend Gift Hampers & Aesthetic Gift Boxes' },
     'gifts-for-girlfriend-under-500': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Jewellery Gifts for Girlfriend Under ₹500' },
     'floral-and-heart-jewellery': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Heart, Floral & Butterfly Jewellery' },
     'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Anti-Tarnish Jewellery Under ₹250' },
@@ -346,6 +392,10 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { slug: 'bracelets-for-women-under-300', priority: '0.9' },
     { slug: 'floral-and-heart-jewellery', priority: '0.82', isMirror: true },
     { slug: 'silver-rings-for-girls', priority: '0.9' },
+    { slug: 'gift-hampers', priority: '0.92' },
+    { slug: 'gifts', priority: '0.92' },
+    { slug: 'birthday-gift-hampers', priority: '0.88' },
+    { slug: 'best-friend-gift-hampers', priority: '0.88' },
     { slug: 'gift-sets', priority: '0.85' },
     { slug: 'jewellery-set', priority: '0.85' },
     { slug: 'mystery-jewellery-jar', priority: '0.9' },

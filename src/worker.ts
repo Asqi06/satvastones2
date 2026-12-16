@@ -826,8 +826,15 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
   const shortMaterial = `${cardMaterial.badgeLabel} · ${fitCue}`;
   const swatchColor = cardMaterial.isSilverOnly ? '#cfd3d8' : isRoseGold ? '#d9a594' : '#e2cc8c';
   const finishGroup = cardMaterial.isSilverOnly ? 'silver' : 'gold';
-  const facetHaystack = `${p.name || ''} ${p.slug || ''} ${p.finish || ''} ${p.dimensions || ''} ${p.headline || ''}`.toLowerCase();
+  const facetHaystack = `${p.name || ''} ${p.slug || ''} ${p.category || ''} ${p.finish || ''} ${p.dimensions || ''} ${p.headline || ''}`.toLowerCase();
   const isKoreanFacet = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(facetHaystack);
+  const giftOccasionsList: string[] = [];
+  if (/\b(birthday|teddy|fairy|light|kitkat|bunting)\b/.test(facetHaystack)) giftOccasionsList.push('birthday');
+  if (/\b(best friend|bestie|friendship|bff)\b/.test(facetHaystack)) giftOccasionsList.push('best-friend');
+  if (/\b(luxury|lavender|perfume|bella vita|parfum|date woman)\b/.test(facetHaystack)) giftOccasionsList.push('luxury');
+  if (/\b(jhumka|scrunchie|claw|aesthetic|hair|bow|hamper)\b/.test(facetHaystack)) giftOccasionsList.push('aesthetic');
+  if (p.category === 'mystery-jewellery-jar' || /\b(mystery|jar)\b/.test(facetHaystack)) giftOccasionsList.push('jar');
+  const giftOccasionsAttr = giftOccasionsList.join(',');
   const createdMs = Date.parse(String(p.createdAt || p.updatedAt || '')) || 0;
   const img360 = escapeHtml(optimizeSsrImage(p.imageUrl, 360));
   const srcset = `${escapeHtml(optimizeSsrImage(p.imageUrl, 240))} 240w, ${img360} 360w, ${escapeHtml(optimizeSsrImage(p.imageUrl, 540))} 540w`;
@@ -837,7 +844,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
   const secSrcset = `${escapeHtml(optimizeSsrImage(rawSecondaryUrl, 240))} 240w, ${sec360} 360w, ${escapeHtml(optimizeSsrImage(rawSecondaryUrl, 540))} 540w`;
   const hasDistinctSecondary = rawSecondaryUrl !== p.imageUrl;
   return `
-    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}" data-bestseller="${p.isBestseller ? 'true' : 'false'}" data-new-arrival="${p.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${isOutOfStock ? 'false' : 'true'}">
+    <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}" data-gift-occasions="${giftOccasionsAttr}" data-bestseller="${p.isBestseller ? 'true' : 'false'}" data-new-arrival="${p.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${isOutOfStock ? 'false' : 'true'}">
       <div class="product-card group relative flex flex-col" data-product-card>
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
@@ -1037,7 +1044,8 @@ export default {
         if (key.includes('ring')) return '/collections/rings';
         if (key.includes('bracelet') || key.includes('cuff')) return '/collections/bracelets';
         if (key.includes('bangle') || key.includes('kada')) return '/collections/anti-tarnish-jewellery';
-        if (key.includes('gift') || key.includes('hamper')) return '/collections/gifts-for-girlfriend-under-500';
+        if (key.includes('hamper')) return '/collections/gift-hampers';
+  if (key.includes('gift')) return '/collections/gifts';
         if (key.includes('jar') || key.includes('mystery')) return '/collections/mystery-jewellery-jar';
         return '/collections/anti-tarnish-jewellery';
       };
@@ -1148,7 +1156,11 @@ export default {
                 '/collections/mystery-jewellery-jar',
                 '/collections/korean-jewellery',
                 '/collections/rings-under-100',
-                '/collections/gifts-for-girlfriend-under-500',
+                '/collections/gifts',
+              '/collections/gift-hampers',
+              '/collections/birthday-gift-hampers',
+              '/collections/best-friend-gift-hampers',
+              '/collections/gifts-for-girlfriend-under-500',
                 '/collections/anti-tarnish-minimal-rings',
                 '/collections/bestsellers',
                 '/collections/new-arrivals',
@@ -1301,7 +1313,11 @@ export default {
                 '/collections/mystery-jewellery-jar',
                 '/collections/korean-jewellery',
                 '/collections/rings-under-100',
-                '/collections/gifts-for-girlfriend-under-500',
+                '/collections/gifts',
+              '/collections/gift-hampers',
+              '/collections/birthday-gift-hampers',
+              '/collections/best-friend-gift-hampers',
+              '/collections/gifts-for-girlfriend-under-500',
                 '/collections/anti-tarnish-minimal-rings',
                 '/collections/bestsellers',
                 '/collections/new-arrivals'
@@ -1432,7 +1448,8 @@ export default {
       // Infer closest collection and ensure it has live in-stock items (otherwise fall back to flagship pillar)
       let candidateCol = 'anti-tarnish-jewellery';
       if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
-      else if (/(hamper|gift|mothers|combo)/.test(slug)) candidateCol = 'gifts-for-girlfriend-under-500';
+      else if (/hamper/.test(slug)) candidateCol = 'gift-hampers';
+      else if (/(gift|mothers|combo)/.test(slug)) candidateCol = 'gifts';
       else if (/(earring|hoop|stud|jhumka|bali)/.test(slug)) candidateCol = 'earrings';
       else if (/(bangle|kada)/.test(slug)) candidateCol = 'bangles';
       else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';

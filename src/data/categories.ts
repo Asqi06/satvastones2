@@ -49,6 +49,16 @@ export const CATEGORIES: Category[] = [
     itemCount: 9
   },
   {
+    id: 'gift-hampers',
+    name: 'Gift Hampers',
+    slug: 'gift-hampers',
+    tagline: 'Curated Birthday, Best Friend & Luxury Gift Boxes India · Ready to Gift',
+    description:
+      'Shop curated gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, best friend jhumka & scrunchie hampers, and luxury perfume + anti-tarnish jewellery gift boxes with free express delivery & COD.',
+    image: '/images/promo/home-gift-hampers.jpg',
+    itemCount: 4
+  },
+  {
     id: 'gift-sets',
     name: 'Gift Sets',
     slug: 'gift-sets',

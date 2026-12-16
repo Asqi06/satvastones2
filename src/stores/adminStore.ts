@@ -190,6 +190,38 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     image: '/images/promo/home-bracelets.jpg'
   },
   {
+    id: 'gift-hampers',
+    slug: 'gift-hampers',
+    name: 'Gift Hampers',
+    tagline: 'Birthday, Best Friend & Luxury Gift Boxes · Ready to Gift',
+    description: 'Curated gift hampers for girls, best friends, and girlfriends in India packed with anti-tarnish jewellery, jhumkas, hair accessories, perfumes, and chocolates.',
+    image: '/images/promo/home-gift-hampers.jpg'
+  },
+  {
+    id: 'gifts',
+    slug: 'gifts',
+    name: 'Gifts & Hampers',
+    tagline: 'Curated Gift Hampers, Mystery Jewellery Jars & Gift Sets India',
+    description: 'Shop ready-to-gift hampers, ribbon-tied Mystery Jewellery Jars, and waterproof jewellery gifts for birthdays, best friends, and girlfriends across India with COD.',
+    image: '/images/promo/home-most-gifted.jpg'
+  },
+  {
+    id: 'birthday-gift-hampers',
+    slug: 'birthday-gift-hampers',
+    name: 'Birthday Gift Hampers',
+    tagline: 'Fairy-Light Pink Boxes, Teddy, Jewellery & Chocolates · Pan-India Delivery',
+    description: 'Curated birthday gift hampers for girlfriend, best friend, and sister in India packed with fairy lights, bangles, necklaces, accessories, and treats.',
+    image: '/images/promo/home-gift-hampers.jpg'
+  },
+  {
+    id: 'best-friend-gift-hampers',
+    slug: 'best-friend-gift-hampers',
+    name: 'Best Friend Gift Hampers',
+    tagline: 'Aesthetic Jhumka, Hair Claw, Scrunchie & Jewellery Gift Boxes',
+    description: 'Aesthetic gift hampers for your best friend in India featuring jhumkas, claw clips, satin scrunchies, bracelets, and everyday waterproof jewellery.',
+    image: '/images/promo/home-gift-hampers.jpg'
+  },
+  {
     id: 'gift-sets',
     slug: 'gift-sets',
     name: 'Gift Sets',
@@ -301,6 +333,10 @@ const DEFAULT_SETTINGS: SiteSettings = {
     necklaces: '/images/promo/home-necklaces.jpg',
     earrings: '/images/promo/home-earrings.jpg',
     bangles: '/images/promo/home-bracelets.jpg',
+    'gift-hampers': '/images/promo/home-gift-hampers.jpg',
+    gifts: '/images/promo/home-most-gifted.jpg',
+    'birthday-gift-hampers': '/images/promo/home-gift-hampers.jpg',
+    'best-friend-gift-hampers': '/images/promo/home-gift-hampers.jpg',
     'gift-sets': '/images/promo/home-most-gifted.jpg',
     bestsellers: '/images/promo/hero-poster.jpg',
     'new-arrivals': '/images/promo/hero-poster.jpg',

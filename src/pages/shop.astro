@@ -91,6 +91,8 @@ const totalPieces = PRODUCTS.length;
           <a href="/collections/necklaces" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Necklaces</a>
           <a href="/collections/bracelets" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Bracelets</a>
           <a href="/collections/korean-jewellery" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Korean Edit</a>
+          <a href="/collections/gifts" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Gifts &amp; Hampers</a>
+          <a href="/collections/gift-hampers" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Gift Hampers</a>
           <a href="/collections/gifts-for-girlfriend-under-500" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Gifts &lt; ₹500</a>
           <a href="/collections/mystery-jewellery-jar" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Mystery Jar ₹599</a>
           <a href="/collections/anti-tarnish-jewellery" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">Anti-Tarnish</a>
@@ -109,6 +111,7 @@ const totalPieces = PRODUCTS.length;
           <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Under ₹300</button>
           <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Daily &amp; Office</button>
           <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Gifts &lt; ₹500</button>
+          <button type="button" data-plp-filter="hampers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Gift Hampers</button>
           <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Korean Edit</button>
           <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Mystery Jars</button>
           <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer border border-[#d8d8d8] bg-white px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[#121212] hover:border-[#121212]">Gold</button>
@@ -305,6 +308,7 @@ const totalPieces = PRODUCTS.length;
             else if (activeFilter === 'under-300') show = price <= 30000;
             else if (activeFilter === 'daily-office') show = price <= 35000 && !cat.includes('mystery') && !name.includes('heavy');
             else if (activeFilter === 'gifting') show = (price <= 50000 && price >= 14900) || cat.includes('gift') || cat.includes('set');
+            else if (activeFilter === 'hampers') show = cat === 'gift-hampers' || name.includes('hamper');
             else if (activeFilter === 'korean') show = name.includes('korean') || col.includes('korean');
             else if (activeFilter === 'mystery') show = cat.includes('mystery') || name.includes('mystery');
             else if (activeFilter === 'silver') show = name.includes('silver') && !name.includes('gold');

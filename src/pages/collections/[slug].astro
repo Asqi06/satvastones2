@@ -257,6 +257,54 @@ export function getStaticPaths() {
         },
         products: []
       }
+    },
+    {
+      params: { slug: 'gifts' },
+      props: {
+        category: {
+          id: 'gifts',
+          name: 'Gifts & Hampers',
+          slug: 'gifts',
+          tagline: 'Curated Gift Hampers, Mystery Jewellery Jars & Waterproof Gift Sets India',
+          description:
+            'Shop ready-to-gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, aesthetic jhumka & scrunchie hampers, luxury perfume + jewellery gift boxes, and our ₹599 Mystery Jewellery Jar with free express delivery over ₹499 & COD.',
+          image: PROMO_IMAGES.homeMostGifted,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'birthday-gift-hampers' },
+      props: {
+        category: {
+          id: 'birthday-gift-hampers',
+          name: 'Birthday Gift Hampers',
+          slug: 'birthday-gift-hampers',
+          tagline: 'Fairy-Light Pink Boxes, Teddy, Jewellery, Bangles & Chocolates · Pan-India Delivery',
+          description:
+            'Order ready-to-gift birthday gift hampers for girlfriend, best friend, and sister in India. Packed with LED fairy lights, jewellery, bangles, hair accessories, plush keepsakes, and chocolates with 24–48h dispatch & COD.',
+          image: PROMO_IMAGES.homeGiftHampers,
+          itemCount: 0
+        },
+        products: []
+      }
+    },
+    {
+      params: { slug: 'best-friend-gift-hampers' },
+      props: {
+        category: {
+          id: 'best-friend-gift-hampers',
+          name: 'Best Friend Gift Hampers',
+          slug: 'best-friend-gift-hampers',
+          tagline: 'Aesthetic Jhumka, Claw Clip, Scrunchie & Jewellery Gift Boxes India',
+          description:
+            'Shop aesthetic best friend gift hampers in India curated with jhumkas, floral claw clips, satin scrunchies, charm bracelets, and everyday waterproof jewellery — gift-boxed with ribbons and ready to unbox.',
+          image: PROMO_IMAGES.homeGiftHampers,
+          itemCount: 0
+        },
+        products: []
+      }
     }
   ];
 
@@ -287,6 +335,10 @@ const seoTitles: Record<string, string> = {
   'rings': 'Anti-Tarnish Gold & Silver Rings From ₹99 | Satvastones',
   'earrings': 'Nickel-Free Hypoallergenic Earrings ₹99+ | Satvastones',
   'bangles': 'Anti-Tarnish Gold Bangles & Cuffs From ₹179 | Satvastones',
+  'gift-hampers': 'Curated Gift Hampers for Girls & Women India | Satvastones',
+  'gifts': 'Gift Hampers, Mystery Jar & Jewellery Gifts India | Satvastones',
+  'birthday-gift-hampers': 'Birthday Gift Hampers for Girlfriend & Girls India | Satvastones',
+  'best-friend-gift-hampers': 'Best Friend Gift Hampers & Aesthetic Gift Boxes | Satvastones',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets & Jar India | Satvastones',
   'bestsellers': 'Bestselling Anti-Tarnish Jewellery ₹99+ | Satvastones',
   'new-arrivals': 'New Anti-Tarnish Jewellery From ₹99 (2026) | Satvastones',
@@ -313,6 +365,10 @@ const seoDescriptions: Record<string, string> = {
   'rings': 'Shop waterproof anti-tarnish rings for women from ₹99: adjustable signet, snake, heart & floral bands. Zero green fingers. 15% off 2+ & COD India.',
   'earrings': 'Shop nickel-free, hypoallergenic earrings for sensitive ears from ₹99: pearl studs, hoops & jhumkas. Waterproof steel, 15% off 2+ & COD.',
   'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Sweat-proof stainless steel daily wear. 15% off 2+ & COD.',
+  'gift-hampers': 'Shop curated gift hampers for girls, best friends & girlfriends in India: birthday fairy-light boxes, jhumka & claw clip hampers & luxury perfume gift sets. COD.',
+  'gifts': 'Shop ready-to-gift hampers, ₹599 Mystery Jewellery Jars & waterproof jewellery gifts for birthdays & best friends across India. Free delivery ₹499+ & COD.',
+  'birthday-gift-hampers': 'Order ready-to-gift birthday gift hampers for girls & girlfriends in India with LED fairy lights, teddy, jewellery, accessories & chocolates. Fast dispatch & COD.',
+  'best-friend-gift-hampers': 'Shop aesthetic best friend gift hampers in India packed with jhumkas, floral claw clips, satin scrunchies, bracelets & ribbons. Pan-India delivery & COD.',
   'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, free shipping ₹499+ & COD.',
   'bestsellers': 'Most-loved waterproof rings (₹99), nickel-free earrings, cuffs & ₹599 Mystery Jar. Zero green marks, 15% off 2+, free ship ₹499+ & COD.',
   'new-arrivals': 'New waterproof gold & silver drops from ₹99: signet rings, floral studs & clover bangles. Dispatched in 24h from Vapi, 15% off 2+ & COD.',
@@ -451,6 +507,24 @@ const collectionBuyingGuides: Record<string, string[]> = {
     'Love cool-toned silver jewellery in humid weather? Shop waterproof silver-finish stainless steel rings from ₹99, oxidized silver crystal jhumka earrings, and silver heart paperclip bracelets.',
     'Stainless steel does not turn wrists or fingers green like brass alloys. Keep oxidized silver items dry and avoid chemical dips to maintain their vintage contrast, while polished silver steel handles everyday handwashing cleanly.',
     'Mix any 2 silver or gold pieces to save 15% automatically in your bag, with Cash on Delivery and free delivery over ₹499.'
+  ],
+  'gifts': [
+    'Welcome to the Satvastones Gifts & Hampers Hub — curated gift hampers, ribbon-tied Mystery Jewellery Jars, and waterproof everyday jewellery gift sets built for birthdays, best friends, anniversaries, and festive surprises across India.',
+    'Every gift box and hamper is hand-packed at our Vapi, Gujarat studio with ribbons, shredded filler, protective pouches, and presentation boxes so it arrives completely ready to hand over or ship directly to your recipient.',
+    'Filter by occasion (Birthday, Best Friend, Luxury & Perfume, Aesthetic & Jhumka, or Mystery Jar) or budget bucket, with Free Express Pan-India Delivery on orders over ₹499 and Cash on Delivery across 19,000+ pin codes.'
+  ],
+  'gift-hampers': [
+    'Our curated Gift Hampers combine everyday wearable jewellery (jhumkas, waterproof necklaces, pearl studs, bangles, and charm bracelets) with aesthetic hair accessories (floral claw clips, satin scrunchies, pearl bows), perfumes, and sweet treats inside presentation gift boxes.',
+    'Unlike generic marketplace gift boxes packed with low-grade fillers, every Satvastones hamper is hand-inspected and cushioned in Vapi, Gujarat so glass bottles, bangles, and fairy lights arrive intact.',
+    'Orders above ₹499 ship free across India with UPI and Cash on Delivery available — ideal for last-minute birthdays, best friend surprises, and sister gifts.'
+  ],
+  'birthday-gift-hampers': [
+    'Make her birthday unboxing unforgettable with our curated Birthday Gift Hampers featuring warm LED fairy lights, birthday bunting, ribbon keepsake boxes, jewellery, bangles, plush keepsakes, hair accessories, and chocolates.',
+    'Each birthday hamper is packed securely at our Vapi workshop and dispatched within 24–48 hours with pan-India express delivery and Cash on Delivery.'
+  ],
+  'best-friend-gift-hampers': [
+    'Celebrate your best friend with aesthetic, ready-to-gift hampers packed with traditional & trendy jhumkas, floral claw clips, satin scrunchies, beaded bracelets, lip gloss/oil, and keepsake cards.',
+    'Every hamper arrives neatly arranged in a gift box with satin bow detailing — zero extra gift-wrapping needed, with Free Express Shipping over ₹499 and COD.'
   ]
 };
 
@@ -603,6 +677,38 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
       a: 'Waterproof stainless steel earrings, daisy cuff bracelets, minimal rings, and pendants starting from ₹99–₹325 make thoughtful gifts under ₹500 that resist everyday water without turning skin green. You can also explore our Gifts Under ₹500 page or bundle 2+ items for 15% off.'
     }
   ],
+  'gifts': [
+    {
+      q: 'What types of gift hampers and jewellery gifts are available at Satvastones?',
+      a: 'Satvastones offers curated Birthday Gift Hampers (with fairy lights, teddy, bangles & chocolates), Best Friend Gift Hampers (jhumkas, claw clips, scrunchies & earrings), Luxury Lavender Perfume & Jewellery Hampers, and our ₹599 Waterproof Mystery Jewellery Jar.'
+    },
+    {
+      q: 'Do Satvastones gift hampers arrive ready to gift with pan-India COD?',
+      a: 'Yes. Every hamper is packed inside a presentation ribbon or kraft gift box with protective cushioning at our Vapi, Gujarat studio, dispatched in 24–48 hours with Free Express Delivery over ₹499 and Cash on Delivery across 19,000+ Indian pin codes.'
+    }
+  ],
+  'gift-hampers': [
+    {
+      q: 'What is included inside Satvastones curated gift hampers for girls and women?',
+      a: 'Depending on the hamper you pick, each gift box combines wearable jewellery (jhumkas, anti-tarnish necklaces, pearl studs, bangles, or charm bracelets) with aesthetic hair claw clips, satin scrunchies, beauty essentials or perfume, and chocolates in a ready-to-gift box.'
+    },
+    {
+      q: 'Can I ship a gift hamper directly to my best friend or girlfriend in another city?',
+      a: 'Yes! Simply enter her delivery address and phone number at checkout. Every hamper ships safely cushioned in a presentation box from Vapi, Gujarat within 24–48 hours with Free Express Shipping on orders over ₹499.'
+    }
+  ],
+  'birthday-gift-hampers': [
+    {
+      q: 'Are fairy lights and gift box presentation included in the Birthday Gift Hamper?',
+      a: 'Yes. Our Happy Birthday Fairy-Light Pink Hamper includes warm LED fairy lights, birthday bunting, ribbon keepsake box, plush mini teddy, bangles, necklace, bracelets, hair accessories, nail polish, and KitKat ready for instant unboxing.'
+    }
+  ],
+  'best-friend-gift-hampers': [
+    {
+      q: 'Which Satvastones gift hamper is best for a best friend?',
+      a: 'Our "You Are My Best Friend" Gift Hamper and Aesthetic Jhumka & Hair Accessories Hamper are curated specifically for best friends — packed with jhumkas, satin scrunchies, floral claw clips, earrings, bracelets, and a satin bow.'
+    }
+  ],
   'mystery-jewellery-jar': [
     {
       q: 'What is inside the ₹599 Satvastones Zero-Junk Waterproof Mystery Jewellery Jar?',
@@ -669,6 +775,10 @@ const collectionHeroImages: Record<string, string> = {
   'necklaces': OG_IMAGES.necklaces,
   'korean-jewellery': OG_IMAGES.korean,
   'mystery-jewellery-jar': OG_IMAGES.mysteryJar,
+  'gifts': OG_IMAGES.gifts,
+  'gift-hampers': OG_IMAGES.giftHampers,
+  'birthday-gift-hampers': OG_IMAGES.giftHampers,
+  'best-friend-gift-hampers': OG_IMAGES.giftHampers,
   'gifts-for-girlfriend-under-500': OG_IMAGES.gifts,
   'floral-and-heart-jewellery': OG_IMAGES.gifts,
   'gift-sets': OG_IMAGES.gifts,
@@ -707,6 +817,10 @@ const collectionH1s: Record<string, string> = {
   'necklaces': 'Dainty Gold Necklaces & Pendants for Women',
   'bangles': 'Gold Plated Bangles & Hinged Cuffs',
   'jewellery-set': 'Gold Plated Everyday Jewellery Sets',
+  'gifts': 'Gifts, Curated Hampers & Mystery Jewellery Jars India',
+  'gift-hampers': 'Curated Gift Hampers for Girls, Best Friends & Girlfriend',
+  'birthday-gift-hampers': 'Birthday Gift Hampers for Girls & Girlfriend India',
+  'best-friend-gift-hampers': 'Best Friend Gift Hampers & Aesthetic Gift Boxes India',
   'gift-sets': 'Waterproof Jewellery Gift Sets & Boxes',
   'anti-tarnish-minimal-rings': 'Minimal Gold & Silver Everyday Rings From ₹99',
   'rings-under-100': 'Rings Under ₹100 for Girls & Women (₹99 Steel)',
@@ -741,6 +855,14 @@ const collectionHighlightPills: Record<string, string[]> = {
 
 const displayH1 = collectionH1s[category.slug] || category.name;
 const highlightPills = collectionHighlightPills[category.slug] || [];
+const isGiftCluster = [
+  'gifts',
+  'gift-hampers',
+  'birthday-gift-hampers',
+  'best-friend-gift-hampers',
+  'gift-sets',
+  'gifts-for-girlfriend-under-500'
+].includes(category.slug);
 const isRingCluster = ['rings', 'anti-tarnish-minimal-rings', 'rings-under-100'].includes(category.slug);
 const isBraceletCluster = ['bracelets', 'bangles'].includes(category.slug);
 const isEarringCluster = category.slug === 'earrings';
@@ -824,33 +946,64 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       </div>
 
       <!-- Static Promotional Sub-Category Strip (files in public/images/promo/) -->
-      <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[24%] grid-flow-col gap-2.5 overflow-x-auto pb-5 sm:auto-cols-[15%] lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-6">
-        {[
-          { slug: 'rings', name: 'Rings ₹99', image: PROMO_IMAGES.homeRings },
-          { slug: 'earrings', name: 'Earrings', image: PROMO_IMAGES.homeEarrings },
-          { slug: 'necklaces', name: 'Necklaces', image: PROMO_IMAGES.homeNecklaces },
-          { slug: 'bracelets', name: 'Bracelets', image: PROMO_IMAGES.homeBracelets },
-          { slug: 'korean-jewellery', name: 'Korean Edit', image: PROMO_IMAGES.homeKoreanEdit },
-          { slug: 'mystery-jewellery-jar', name: 'Mystery Jar', image: PROMO_IMAGES.homeMysteryJar }
-        ].map((sub) => (
-          <a href={`/collections/${sub.slug}`} class="group snap-start flex flex-col items-center text-center">
-            <div class={`aspect-square w-full overflow-hidden rounded-xl bg-[#f6f6f6] ${category.slug === sub.slug ? 'ring-2 ring-[#121212]' : ''}`}>
-              <PromoPicture
-                src={sub.image}
-                alt={sub.name}
-                width="180"
-                height="180"
-                sizes="(min-width: 1024px) 16vw, 24vw"
-                loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <span class={`mt-1.5 text-[11px] leading-tight ${category.slug === sub.slug ? 'font-semibold text-[#121212]' : 'text-[#3a3a3a]'}`}>
-              {sub.name}
-            </span>
-          </a>
-        ))}
-      </div>
+      {isGiftCluster ? (
+        <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[26%] grid-flow-col gap-2.5 overflow-x-auto pb-5 sm:auto-cols-[16%] lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-6">
+          {[
+            { slug: 'gifts', name: 'All Gifts', image: PROMO_IMAGES.homeMostGifted },
+            { slug: 'gift-hampers', name: 'Gift Hampers', image: PROMO_IMAGES.homeGiftHampers },
+            { slug: 'birthday-gift-hampers', name: 'Birthday Hampers', image: '/images/products/happy-birthday-fairy-light-pink-gift-hamper.jpg' },
+            { slug: 'best-friend-gift-hampers', name: 'Best Friend', image: '/images/products/best-friend-jewellery-accessories-gift-hamper.jpg' },
+            { slug: 'mystery-jewellery-jar', name: 'Mystery Jar', image: PROMO_IMAGES.homeMysteryJar },
+            { slug: 'gifts-for-girlfriend-under-500', name: 'Gifts Under ₹500', image: PROMO_IMAGES.homeRings }
+          ].map((sub) => (
+            <a href={`/collections/${sub.slug}`} class="group snap-start flex flex-col items-center text-center">
+              <div class={`aspect-square w-full overflow-hidden rounded-xl bg-[#f6f6f6] ${category.slug === sub.slug ? 'ring-2 ring-[#4a090c]' : ''}`}>
+                <PromoPicture
+                  src={sub.image}
+                  alt={sub.name}
+                  width="180"
+                  height="180"
+                  sizes="(min-width: 1024px) 16vw, 26vw"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <span class={`mt-1.5 text-[11px] leading-tight ${category.slug === sub.slug ? 'font-semibold text-[#4a090c]' : 'text-[#3a3a3a]'}`}>
+                {sub.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[24%] grid-flow-col gap-2.5 overflow-x-auto pb-5 sm:auto-cols-[15%] lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-7">
+          {[
+            { slug: 'rings', name: 'Rings ₹99', image: PROMO_IMAGES.homeRings },
+            { slug: 'earrings', name: 'Earrings', image: PROMO_IMAGES.homeEarrings },
+            { slug: 'necklaces', name: 'Necklaces', image: PROMO_IMAGES.homeNecklaces },
+            { slug: 'bracelets', name: 'Bracelets', image: PROMO_IMAGES.homeBracelets },
+            { slug: 'korean-jewellery', name: 'Korean Edit', image: PROMO_IMAGES.homeKoreanEdit },
+            { slug: 'gift-hampers', name: 'Gift Hampers', image: PROMO_IMAGES.homeGiftHampers },
+            { slug: 'mystery-jewellery-jar', name: 'Mystery Jar', image: PROMO_IMAGES.homeMysteryJar }
+          ].map((sub) => (
+            <a href={`/collections/${sub.slug}`} class="group snap-start flex flex-col items-center text-center">
+              <div class={`aspect-square w-full overflow-hidden rounded-xl bg-[#f6f6f6] ${category.slug === sub.slug ? 'ring-2 ring-[#121212]' : ''}`}>
+                <PromoPicture
+                  src={sub.image}
+                  alt={sub.name}
+                  width="180"
+                  height="180"
+                  sizes="(min-width: 1024px) 14vw, 24vw"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <span class={`mt-1.5 text-[11px] leading-tight ${category.slug === sub.slug ? 'font-semibold text-[#121212]' : 'text-[#3a3a3a]'}`}>
+                {sub.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
     </header>
 
     <!-- Category rail (Internal SEO links) -->
@@ -943,6 +1096,34 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             Korean Edit
           </a>
           <a
+            href="/collections/gifts"
+            aria-current={category.slug === 'gifts' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'gifts' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            All Gifts
+          </a>
+          <a
+            href="/collections/gift-hampers"
+            aria-current={category.slug === 'gift-hampers' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'gift-hampers' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Gift Hampers
+          </a>
+          <a
+            href="/collections/birthday-gift-hampers"
+            aria-current={category.slug === 'birthday-gift-hampers' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'birthday-gift-hampers' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Birthday Hampers
+          </a>
+          <a
+            href="/collections/best-friend-gift-hampers"
+            aria-current={category.slug === 'best-friend-gift-hampers' ? 'page' : undefined}
+            class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'best-friend-gift-hampers' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
+          >
+            Best Friend Hampers
+          </a>
+          <a
             href="/collections/gifts-for-girlfriend-under-500"
             aria-current={category.slug === 'gifts-for-girlfriend-under-500' ? 'page' : undefined}
             class={`whitespace-nowrap pb-1 transition-colors hover:text-[#121212] ${category.slug === 'gifts-for-girlfriend-under-500' ? 'border-b-2 border-[#121212] text-[#121212]' : 'text-[#555555]'}`}
@@ -990,46 +1171,82 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         </div>
 
         <div class="scrollbar-none flex items-center gap-2 overflow-x-auto pb-0.5" role="group" aria-label="Filter collection">
-          <label for="facet-price" class="sr-only">Filter by price</label>
-          <select
-            id="facet-price"
-            aria-label="Filter by price"
-            class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
-          >
-            <option value="all">Price: All</option>
-            <option value="99">₹99 Picks</option>
-            <option value="under-200">Under ₹200</option>
-            <option value="200-plus">₹200+</option>
-          </select>
+          {isGiftCluster ? (
+            <>
+              <label for="facet-price" class="sr-only">Filter gifts by budget</label>
+              <select
+                id="facet-price"
+                aria-label="Filter gifts by budget"
+                class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
+              >
+                <option value="all">Budget: All</option>
+                <option value="under-500">Under ₹500</option>
+                <option value="500-999">₹500 – ₹999</option>
+                <option value="1000-plus">₹1,000+</option>
+              </select>
 
-          <label for="facet-finish" class="sr-only">Filter by finish</label>
-          <select
-            id="facet-finish"
-            aria-label="Filter by finish"
-            class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
-          >
-            <option value="all">Finish: All</option>
-            <option value="gold">18K Gold</option>
-            <option value="silver">Silver / Oxidized</option>
-          </select>
+              {[
+                { key: 'all', label: 'All Occasions' },
+                { key: 'birthday', label: 'Birthday' },
+                { key: 'best-friend', label: 'Best Friend' },
+                { key: 'luxury', label: 'Luxury & Perfume' },
+                { key: 'aesthetic', label: 'Aesthetic & Jhumka' },
+                { key: 'jar', label: 'Mystery Jar' }
+              ].map((occ, idx) => (
+                <button
+                  type="button"
+                  data-gift-occasion-btn={occ.key}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class="gift-occasion-btn min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#4a090c] aria-pressed:bg-[#4a090c] aria-pressed:text-white"
+                >
+                  {occ.label}
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              <label for="facet-price" class="sr-only">Filter by price</label>
+              <select
+                id="facet-price"
+                aria-label="Filter by price"
+                class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
+              >
+                <option value="all">Price: All</option>
+                <option value="99">₹99 Picks</option>
+                <option value="under-200">Under ₹200</option>
+                <option value="200-plus">₹200+</option>
+              </select>
 
-          <button
-            type="button"
-            id="facet-adjustable-btn"
-            aria-pressed="false"
-            class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
-          >
-            Adjustable Fit
-          </button>
+              <label for="facet-finish" class="sr-only">Filter by finish</label>
+              <select
+                id="facet-finish"
+                aria-label="Filter by finish"
+                class="shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 py-[11px] text-[12px] font-medium leading-[20px] text-[#121212] focus:border-[#121212] focus:outline-none"
+              >
+                <option value="all">Finish: All</option>
+                <option value="gold">18K Gold</option>
+                <option value="silver">Silver / Oxidized</option>
+              </select>
 
-          <button
-            type="button"
-            id="facet-style-korean-btn"
-            aria-pressed="false"
-            class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
-          >
-            Korean / Minimal
-          </button>
+              <button
+                type="button"
+                id="facet-adjustable-btn"
+                aria-pressed="false"
+                class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+              >
+                Adjustable Fit
+              </button>
+
+              <button
+                type="button"
+                id="facet-style-korean-btn"
+                aria-pressed="false"
+                class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+              >
+                Korean / Minimal
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -1302,21 +1519,30 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     const finishSelect = document.getElementById('facet-finish') as HTMLSelectElement | null;
     const adjBtn = document.getElementById('facet-adjustable-btn');
     const koreanBtn = document.getElementById('facet-style-korean-btn');
+    const giftOccasionBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.gift-occasion-btn'));
     const resetBtn = document.getElementById('facet-reset-btn');
     const emptyResetBtn = document.getElementById('collection-empty-reset-btn');
     const staticSignature = grid?.dataset.staticSignature || '';
     let lastSignature = '';
     let catalogSynced = false;
+    let activeGiftOccasion = 'all';
 
     const buildSignature = (items: { id: string; pricePaise: number }[]) =>
       items.map((p) => `${p.id}:${p.pricePaise}`).join('|');
 
     function getFacetAttrs(product: Product) {
-      const hay = `${product.name || ''} ${product.slug || ''} ${product.finish || ''} ${product.dimensions || ''} ${product.headline || ''}`.toLowerCase();
+      const tagsStr = Array.isArray((product as any).tags) ? (product as any).tags.join(' ') : '';
+      const hay = `${product.name || ''} ${product.slug || ''} ${product.category || ''} ${product.finish || ''} ${product.dimensions || ''} ${product.headline || ''} ${tagsStr}`.toLowerCase();
       const finishGroup = /\b(silver|oxidized|oxidised)\b/.test(hay) && !/\bgold\b/.test(product.finish || '') ? 'silver' : 'gold';
       const isAdj = /\b(adjustable|flexible|free size|open cuff|open)\b/.test(hay);
       const isKorean = /\b(korean|dainty|minimal|floral|flower|heart|clover|enamel|butterfly|swan)\b/.test(hay);
-      return { finishGroup, isAdj, isKorean };
+      const occasions: string[] = [];
+      if (/\b(birthday|teddy|fairy|light|kitkat|bunting)\b/.test(hay)) occasions.push('birthday');
+      if (/\b(best friend|bestie|friendship|bff)\b/.test(hay)) occasions.push('best-friend');
+      if (/\b(luxury|lavender|perfume|bella vita|parfum|date woman)\b/.test(hay)) occasions.push('luxury');
+      if (/\b(jhumka|scrunchie|claw|aesthetic|hair|bow|hamper)\b/.test(hay)) occasions.push('aesthetic');
+      if (product.category === 'mystery-jewellery-jar' || /\b(mystery|jar)\b/.test(hay)) occasions.push('jar');
+      return { finishGroup, isAdj, isKorean, giftOccasions: occasions.join(',') };
     }
 
     function applyFacetsAndSort() {
@@ -1328,7 +1554,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       const wantKorean = koreanBtn?.getAttribute('aria-pressed') === 'true';
       const sortMode = sortSelect?.value || 'curated';
 
-      const hasActiveFilter = priceVal !== 'all' || finishVal !== 'all' || wantAdj || wantKorean;
+      const hasActiveFilter =
+        priceVal !== 'all' || finishVal !== 'all' || wantAdj || wantKorean || activeGiftOccasion !== 'all';
       resetBtn?.classList.toggle('hidden', !hasActiveFilter);
 
       let visibleCount = 0;
@@ -1337,14 +1564,19 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         const finish = el.dataset.finishGroup || 'gold';
         const isAdj = el.dataset.adjustable === 'true';
         const isKorean = el.dataset.korean === 'true';
+        const occasions = (el.dataset.giftOccasions || '').split(',').filter(Boolean);
 
         let show = true;
         if (priceVal === '99' && price > 9900) show = false;
         if (priceVal === 'under-200' && price >= 20000) show = false;
         if (priceVal === '200-plus' && price < 20000) show = false;
+        if (priceVal === 'under-500' && price > 50000) show = false;
+        if (priceVal === '500-999' && (price < 50000 || price > 99900)) show = false;
+        if (priceVal === '1000-plus' && price < 100000) show = false;
         if (finishVal !== 'all' && finish !== finishVal) show = false;
         if (wantAdj && !isAdj) show = false;
         if (wantKorean && !isKorean) show = false;
+        if (activeGiftOccasion !== 'all' && !occasions.includes(activeGiftOccasion)) show = false;
 
         el.style.display = show ? '' : 'none';
         if (show) visibleCount += 1;
@@ -1401,6 +1633,43 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             return tB - tA || a.pricePaise - b.pricePaise;
           })
           .slice(0, 24);
+      } else if (slug === 'gifts') {
+        const giftCats = new Set(['gift-hampers', 'gift-sets', 'mystery-jewellery-jar']);
+        const giftPrimary = all.filter(
+          (p) => p.inStock !== false && (giftCats.has(p.category) || /\b(hamper|gift|jar)\b/i.test(`${p.name} ${p.slug}`))
+        );
+        matched = giftPrimary.length
+          ? giftPrimary.sort((a, b) => {
+              const rank = (c: string) => (c === 'gift-hampers' ? 0 : c === 'mystery-jewellery-jar' ? 1 : 2);
+              return rank(a.category) - rank(b.category) || a.pricePaise - b.pricePaise;
+            })
+          : all.filter((p) => p.inStock !== false && p.pricePaise <= 59900).sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'gift-hampers') {
+        matched = all
+          .filter((p) => p.inStock !== false && (p.category === 'gift-hampers' || /\bhamper\b/i.test(`${p.name} ${p.slug}`)))
+          .sort((a, b) => a.pricePaise - b.pricePaise);
+      } else if (slug === 'birthday-gift-hampers') {
+        const bday = all.filter(
+          (p) =>
+            p.inStock !== false &&
+            (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
+            /\b(birthday|fairy|teddy|luxury|lavender|perfume|jar|hamper)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+        );
+        matched = bday.sort((a, b) => {
+          const isBday = (p: Product) => (/\bbirthday\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+          return isBday(a) - isBday(b) || a.pricePaise - b.pricePaise;
+        });
+      } else if (slug === 'best-friend-gift-hampers') {
+        const bff = all.filter(
+          (p) =>
+            p.inStock !== false &&
+            (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
+            /\b(best friend|bestie|aesthetic|jhumka|scrunchie|claw|hamper|jar)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+        );
+        matched = bff.sort((a, b) => {
+          const isBff = (p: Product) => (/\bbest friend\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+          return isBff(a) - isBff(b) || a.pricePaise - b.pricePaise;
+        });
       } else if (slug === 'gifts-for-girlfriend-under-500') {
         matched = all.filter((p) => p.inStock !== false && p.pricePaise <= 49900).sort((a, b) => a.pricePaise - b.pricePaise);
       } else if (slug === 'rings-under-100') {
@@ -1483,8 +1752,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
 
       grid.innerHTML = matched
         .map((product) => {
-          const { finishGroup, isAdj, isKorean } = getFacetAttrs(product);
-          return `<div class="shop-item" data-price="${product.pricePaise}" data-name="${String(product.name).replace(/"/g, '&quot;')}" data-finish-group="${finishGroup}" data-adjustable="${isAdj}" data-korean="${isKorean}">${renderProductCard(product)}</div>`;
+          const { finishGroup, isAdj, isKorean, giftOccasions } = getFacetAttrs(product);
+          return `<div class="shop-item" data-price="${product.pricePaise}" data-name="${String(product.name).replace(/"/g, '&quot;')}" data-finish-group="${finishGroup}" data-adjustable="${isAdj}" data-korean="${isKorean}" data-gift-occasions="${giftOccasions}">${renderProductCard(product)}</div>`;
         })
         .join('');
 
@@ -1557,6 +1826,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
       if (finishSelect) finishSelect.value = 'all';
       adjBtn?.setAttribute('aria-pressed', 'false');
       koreanBtn?.setAttribute('aria-pressed', 'false');
+      activeGiftOccasion = 'all';
+      giftOccasionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.giftOccasionBtn === 'all')));
       applyFacetsAndSort();
     };
 
@@ -1587,6 +1858,13 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     koreanBtn?.addEventListener('click', () => {
       koreanBtn.setAttribute('aria-pressed', koreanBtn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       applyFacetsAndSort();
+    });
+    giftOccasionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGiftOccasion = btn.dataset.giftOccasionBtn || 'all';
+        giftOccasionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFacetsAndSort();
+      });
     });
     resetBtn?.addEventListener('click', resetAllFacets);
     emptyResetBtn?.addEventListener('click', resetAllFacets);
