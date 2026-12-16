@@ -36,38 +36,38 @@ const topMosaic = [
     title: 'Most Gifted',
     cta: 'Shop Now',
     href: '/collections/gifts-for-girlfriend-under-500',
-    image: '/images/products/mystery-jewellery-jar-deluxe-gold-ribbon.jpg'
+    image: PROMO_IMAGES.homeMostGifted
   }
 ];
 
-// Static promotional 2x2 Brand & Service Grid above Footer
+// Static promotional 2x2 Brand & Service Grid above Footer (change files in public/images/promo/)
 const serviceGrid = [
   {
     title: 'Vapi Workshop',
     cta: 'Our Story',
     href: '/about',
-    image: 'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_540,c_limit/v1796727194/satvastones_catalog/t7wubybxsp9dqogedncf.png',
+    image: PROMO_IMAGES.homeVapiWorkshop,
     contain: false
   },
   {
     title: 'Build a Set',
     cta: 'Save 15% On Sets',
     href: '/stack-builder',
-    image: 'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_540,c_limit/v1796727930/satvastones_catalog/krfskwp8hzdevww6jrnu.png',
+    image: PROMO_IMAGES.homeStackStudio,
     contain: false
   },
   {
     title: 'The Journal',
     cta: 'Buying Guides',
     href: '/journal',
-    image: 'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_540,c_limit/v1796727192/satvastones_catalog/tvt3xamf31ewvqvb9apl.png',
+    image: PROMO_IMAGES.homeJournal,
     contain: false
   },
   {
     title: 'Materials & Care',
     cta: 'Learn More',
     href: '/materials',
-    image: 'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_540,c_limit/v1796727922/satvastones_catalog/rym6u9bmpqd6vu5cnewe.png',
+    image: PROMO_IMAGES.homeMaterials,
     contain: false
   }
 ];
@@ -288,12 +288,12 @@ const homeFaqSchema = {
         <PromoPicture
           src={PROMO_IMAGES.homeMysteryJar}
           alt="Satvastones Mystery Jewellery Jar ₹599"
-          width="1200"
-          height="600"
+          width="1024"
+          height="768"
           sizes="100vw"
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          class="h-full w-full object-cover object-[50%_42%] transition-transform duration-700 group-hover:scale-[1.03]"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" aria-hidden="true"></div>
         <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] p-5 text-white sm:p-8 lg:px-12">

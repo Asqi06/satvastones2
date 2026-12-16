@@ -10,25 +10,25 @@ import { PROMO_IMAGES } from '../data/promoImages';
   <picture class="contents">
     <source
       type="image/avif"
-      srcset="/images/promo/home-most-gifted-480w.avif 480w, /images/promo/home-most-gifted.avif 941w"
+      srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
       sizes="100vw"
     />
     <source
       type="image/webp"
-      srcset="/images/promo/home-most-gifted-480w.webp 480w, /images/promo/home-most-gifted.webp 941w"
+      srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
       sizes="100vw"
     />
     <img
-      src={PROMO_IMAGES.homeMostGifted}
-      srcset="/images/promo/home-most-gifted-480w.jpg 480w, /images/promo/home-most-gifted.jpg 941w"
+      src={PROMO_IMAGES.heroPoster}
+      srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
       sizes="100vw"
-      alt="Close-up worn waterproof 18K gold plated bracelets and floral ring by Satvastones"
-      width="941"
-      height="1176"
+      alt="Four Indian women wearing Satvastones waterproof 18K gold plated everyday rings, hoops, necklaces, and bangles"
+      width="1024"
+      height="576"
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center"
+      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-[50%_25%]"
     />
   </picture>
 
