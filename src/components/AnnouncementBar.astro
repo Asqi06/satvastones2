@@ -2,18 +2,18 @@
 // Single streamlined announcement bar — readable 12px type & 44px dismiss touch target
 ---
 
-<div id="top-shipping-strip" class="relative z-50 w-full bg-[#4a090c] text-white" role="region" aria-label="Store announcements">
-  <div class="mx-auto flex min-h-[44px] max-w-[1440px] items-center justify-center px-12 py-1.5 text-center">
-    <p id="announcement-active-msg" class="truncate text-[12px] font-semibold tracking-[0.04em] transition-opacity duration-300">
+<div id="top-shipping-strip" class="relative z-50 w-full bg-[#4a090c] text-[#f8f5f0]" role="region" aria-label="Store announcements">
+  <div class="mx-auto flex min-h-[38px] max-w-[1440px] items-center justify-center px-12 py-1 text-center">
+    <p id="announcement-active-msg" class="truncate text-[11px] font-medium uppercase tracking-[0.11em] transition-opacity duration-200">
       Free Express Delivery ₹499+ · Auto 15% Off on 2+ Pieces
     </p>
     <button
       id="dismiss-shipping-strip"
       type="button"
       aria-label="Dismiss announcement"
-      class="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center text-white/85 transition-opacity hover:text-white"
+      class="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center text-[#f8f5f0]/75 transition-opacity hover:text-white"
     >
-      <svg class="h-4 w-4 stroke-[1.75]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <svg class="h-3.5 w-3.5 stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>

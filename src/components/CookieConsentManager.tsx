@@ -161,50 +161,50 @@ export default function CookieConsentManager() {
 
   return (
     <>
-      {/* 1. MAIN BANNER: Non-blocking slim bottom bar (anchored bottom-left on desktop so Buy Box & Cart CTAs stay unobstructed) */}
+      {/* 1. MAIN BANNER: Non-blocking slim bottom bar (lifted above mobile/tablet dock below lg) */}
       {isOpen && !isPreferencesOpen && (
         <div
           role="region"
           aria-label="Digital Personal Data Protection Consent Banner"
-          className="fixed bottom-[62px] left-2 right-2 z-[35] rounded-xl border border-[#dcdcdc] bg-white/98 p-3 shadow-[0_10px_28px_rgba(0,0,0,0.1)] sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[360px] sm:p-4"
+          className="fixed bottom-[68px] left-2 right-2 z-[35] rounded-[2px] border border-[#e9e5de] bg-white/98 p-3.5 shadow-[0_10px_28px_rgba(17,17,16,0.1)] backdrop-blur-md sm:left-4 sm:right-auto sm:max-w-[360px] sm:p-4 lg:bottom-5"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4a090c]">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
               Cookie Preferences
             </p>
-            <div className="flex items-center gap-2 text-[12px] text-[#555555]">
-              <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
+            <div className="flex items-center gap-2 text-[11.5px] text-[#6b6760]">
+              <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#111110]">
                 Privacy
               </a>
               <span aria-hidden="true">·</span>
-              <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#121212]">
+              <a href="/grievance-redressal" className="underline underline-offset-2 hover:text-[#111110]">
                 Support
               </a>
             </div>
           </div>
-          <p className="mt-1 text-[12px] leading-[1.45] text-[#444444]">
+          <p className="mt-1.5 text-[12px] leading-[1.45] text-[#3d3a36]">
             Essential cookies keep your bag and checkout working. Analytics stay off unless you allow them.
           </p>
 
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+          <div className="mt-3 grid grid-cols-3 gap-1.5">
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] bg-[#111110] px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2a2926]"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={handleRejectAll}
-              className="min-h-[44px] cursor-pointer rounded-lg border border-[#b0b0b0] bg-white px-2 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]"
             >
               Essential
             </button>
             <button
               type="button"
               onClick={() => setIsPreferencesOpen(true)}
-              className="min-h-[44px] cursor-pointer rounded-lg border border-[#b0b0b0] bg-white px-2 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]"
             >
               Manage
             </button>

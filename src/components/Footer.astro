@@ -52,14 +52,17 @@ const footerGroups = [
 ];
 ---
 
-<footer class="bg-[#faf7f4] pb-24 text-[#121212] lg:pb-12">
-  <div class="mx-auto max-w-[1440px] px-5 pt-10 sm:px-8 lg:px-10 lg:pt-14">
-    <!-- Missoma Sign Up Block integrated into footer -->
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+<footer class="border-t border-[#e9e5de] bg-[#f8f5f0] pb-24 text-[#111110] lg:pb-14">
+  <div class="mx-auto max-w-[1440px] px-5 pt-12 sm:px-8 lg:px-10 lg:pt-16">
+    <!-- Editorial Atelier Newsletter & Navigation Grid -->
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-4">
-        <h2 class="text-[20px] font-bold uppercase tracking-[0.02em] text-[#121212]">
-          SIGN UP FOR 10% OFF
+        <h2 class="font-display text-[28px] font-normal leading-[1.1] text-[#111110] sm:text-[32px]">
+          Join the <em>Atelier</em>
         </h2>
+        <p class="mt-2 max-w-xs text-[13px] leading-relaxed text-[#474440]">
+          Receive 10% off your first order, early access to drops, and private set offers.
+        </p>
 
         <form id="footer-signup-form" class="mt-6">
           <label for="footer-signup-email" class="sr-only">Enter your email address</label>
@@ -69,14 +72,14 @@ const footerGroups = [
               type="email"
               required
               autocomplete="email"
-              placeholder="Enter your email address"
-              class="min-h-[44px] w-full flex-1 rounded-lg border border-[#121212]/40 bg-white px-3.5 text-[14px] text-[#121212] placeholder:text-[#555555] focus:border-[#121212] focus:outline-none"
+              placeholder="Your email address"
+              class="min-h-[46px] w-full flex-1 rounded-[2px] border border-[#111110]/25 bg-white px-3.5 text-[13.5px] text-[#111110] placeholder:text-[#6b6760] focus:border-[#111110] focus:outline-none"
             />
             <button
               type="submit"
-              class="min-h-[44px] shrink-0 cursor-pointer rounded-lg bg-[#121212] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="btn-atelier shrink-0 cursor-pointer bg-[#111110] px-5 text-white hover:bg-[#2b2927]"
             >
-              Unlock 10% Off
+              Join · 10% Off
             </button>
           </div>
 
@@ -134,23 +137,23 @@ const footerGroups = [
       </div>
     </div>
 
-    <!-- Country / Currency Indicator Box (Missoma-style) -->
-    <div class="mt-8 flex flex-col items-center gap-6 border-t border-[#e5e1db] pt-7">
-      <div class="flex w-full max-w-xs items-center justify-between border border-[#121212]/40 bg-white px-4 py-1 text-[13px] text-[#121212]">
+    <!-- Country / Currency & Architectural Wordmark Base -->
+    <div class="mt-12 flex flex-col items-center gap-7 border-t border-[#e2ddd6] pt-9">
+      <div class="flex w-full max-w-xs items-center justify-between rounded-[2px] border border-[#111110]/20 bg-white px-4 py-1 text-[12.5px] text-[#111110]">
         <span>India (INR ₹) · Pan-India Express</span>
-        <button type="button" id="footer-cookie-pref-btn" class="inline-flex min-h-[44px] cursor-pointer items-center px-2 text-[12px] underline underline-offset-2">
+        <button type="button" id="footer-cookie-pref-btn" class="inline-flex min-h-[44px] cursor-pointer items-center px-2 text-[11.5px] underline underline-offset-2 hover:text-[#4a090c]">
           Cookies
         </button>
       </div>
 
       <!-- Payment Badges -->
-      <div class="flex flex-wrap items-center justify-center gap-2 text-[12px] font-semibold text-[#121212]">
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">UPI</span>
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">GPay</span>
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Visa</span>
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Mastercard</span>
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">Razorpay</span>
-        <span class="rounded bg-white px-3 py-1.5 shadow-2xs">COD</span>
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3d3a36]">
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">UPI</span>
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">GPay</span>
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">Visa</span>
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">Mastercard</span>
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">Razorpay</span>
+        <span class="rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5">COD</span>
       </div>
 
       <!-- Circular Social Icons (Real Brand Logos) -->
@@ -201,21 +204,24 @@ const footerGroups = [
         </a>
       </div>
 
-      <!-- Centered Copyright, Canonical NAP & GSTIN -->
-      <div class="space-y-1 text-center text-[12px] text-[#4a4a4a]">
-        <p class="font-semibold tracking-[0.12em] text-[#121212] uppercase">SATVASTONES JEWELLERY</p>
+      <!-- Centered Copyright, Canonical NAP, GSTIN & Flagship Wordmark -->
+      <div class="w-full space-y-2 text-center text-[12px] text-[#474440]">
+        <p class="font-display select-none text-[clamp(2.25rem,7vw,5.25rem)] font-normal leading-none tracking-[0.22em] text-[#111110]/[0.09] uppercase" aria-hidden="true">
+          SATVASTONES
+        </p>
+        <p class="font-medium tracking-[0.16em] text-[#111110] uppercase">Satvastones Jewellery</p>
         <p class="flex flex-wrap items-center justify-center gap-x-1">
           <span>© 2026 All Rights Reserved · Anirudh A Verma · GSTIN: 24DDAPV4074H1ZF ·</span>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center px-1 underline underline-offset-2 hover:text-[#121212]"
+            class="inline-flex min-h-[44px] items-center px-1 underline underline-offset-2 hover:text-[#111110]"
           >
             Chala, Vapi, Gujarat 396191
           </a>
           <span aria-hidden="true">·</span>
-          <a href="tel:+919016703180" class="inline-flex min-h-[44px] items-center px-1 underline underline-offset-2 hover:text-[#121212]">+91 90167 03180</a>
+          <a href="tel:+919016703180" class="inline-flex min-h-[44px] items-center px-1 underline underline-offset-2 hover:text-[#111110]">+91 90167 03180</a>
         </p>
       </div>
     </div>

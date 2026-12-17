@@ -805,7 +805,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
       ? `Save ${discountPercent}%`
       : badgeText || (p.pricePaise <= 9900 ? '₹99 Pick' : '');
   const singleBadgeHtml = badgeLabel
-    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-full ${isOutOfStock ? 'bg-[#121212] text-white' : 'bg-white/95 text-[#121212]'} px-2.5 py-0.5 text-[12px] font-medium shadow-2xs">${escapeHtml(badgeLabel)}</span>`
+    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-[2px] ${isOutOfStock ? 'bg-[#111110] text-white' : 'bg-white/92 text-[#111110] backdrop-blur-[2px]'} px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em]">${escapeHtml(badgeLabel)}</span>`
     : '';
   const cardMaterial = resolveProductMaterialSpec({
     name: p.name,
@@ -846,7 +846,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
   return `
     <div class="shop-item" data-price="${p.pricePaise}" data-name="${escapeHtml(p.name)}" data-category="${escapeHtml(p.category || '')}" data-collection="" data-finish-group="${finishGroup}" data-adjustable="${isAdjustable}" data-korean="${isKoreanFacet}" data-gift-occasions="${giftOccasionsAttr}" data-bestseller="${p.isBestseller ? 'true' : 'false'}" data-new-arrival="${p.isNewArrival ? 'true' : 'false'}" data-created="${createdMs}" data-in-stock="${isOutOfStock ? 'false' : 'true'}">
       <div class="product-card group relative flex flex-col" data-product-card>
-        <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#f5f2ed]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
             ${singleBadgeHtml}
             <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hasDistinctSecondary ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" />
@@ -863,27 +863,27 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
             data-wishlist-slug="${escapeHtml(p.slug)}"
             data-wishlist-price="${p.pricePaise}"
             data-wishlist-image="${img360}"
-            class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] bg-white/95 text-[#121212] shadow-xs transition-all hover:bg-white hover:text-[#4a090c] active:scale-95"
+            class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#111110]/10 bg-white/92 text-[#111110] transition-colors duration-200 hover:border-[#4a090c] hover:bg-white hover:text-[#4a090c] active:scale-95"
             title="Save to wishlist"
             aria-label="Save ${escapeHtml(p.name)} to wishlist"
             aria-pressed="false"
           >
-            <svg class="h-[17px] w-[17px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <svg class="h-[16px] w-[16px] stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
           </button>
         </div>
-        <div class="flex flex-1 flex-col gap-1 pt-2.5">
-          <h3 class="line-clamp-2 min-h-[2.65em] text-[13.5px] font-semibold leading-snug text-[#121212]">
-            <a href="/products/${encodeURIComponent(p.slug)}" class="hover:underline hover:underline-offset-2">${escapeHtml(p.name)}</a>
+        <div class="flex flex-1 flex-col gap-1 pt-3">
+          <h3 class="line-clamp-2 min-h-[2.6em] text-[13.5px] font-medium leading-snug text-[#111110]">
+            <a href="/products/${encodeURIComponent(p.slug)}" class="hover:underline hover:underline-offset-4">${escapeHtml(p.name)}</a>
           </h3>
-          <p class="truncate text-[12px] leading-snug text-[#4a4a4a]">${escapeHtml(shortMaterial)}</p>
+          <p class="truncate text-[11.5px] leading-snug text-[#6b6760]">${escapeHtml(shortMaterial)}</p>
           <div class="mt-0.5 flex items-baseline gap-2">
-            <span class="text-[14px] font-medium text-[#121212]">₹${priceRupees.toLocaleString('en-IN')}</span>
-            ${compareRupees && compareRupees > priceRupees ? `<span class="text-[12px] text-[#6b6b6b] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
+            <span class="tabular-price text-[14px] font-semibold text-[#111110]">₹${priceRupees.toLocaleString('en-IN')}</span>
+            ${compareRupees && compareRupees > priceRupees ? `<span class="tabular-price text-[12px] text-[#8a857e] line-through">₹${compareRupees.toLocaleString('en-IN')}</span>` : ''}
           </div>
-          <div class="mt-1 flex items-center justify-between gap-2">
-            <span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true">
+          <div class="mt-0.5 flex items-center justify-between gap-2">
+            <span class="flex h-[16px] w-[16px] items-center justify-center rounded-full border border-[#111110]/35 p-[2px]" aria-hidden="true">
               <span class="h-full w-full rounded-full" style="background:${swatchColor}"></span>
             </span>
             <button
@@ -891,14 +891,14 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
               data-quick-view-slug="${escapeHtml(p.slug)}"
               data-quick-view-id="${escapeHtml(p.id)}"
               aria-label="Quick view ${escapeHtml(p.name)}"
-              class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[12px] font-medium text-[#121212] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+              class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#474440] underline underline-offset-4 transition-colors hover:text-[#111110]"
             >
               Quick view
             </button>
           </div>
           ${
             isOutOfStock
-              ? `<button type="button" disabled aria-label="${escapeHtml(p.name)} is out of stock" class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12.5px] font-semibold text-[#6b6b6b]">Out of Stock</button>`
+              ? `<button type="button" disabled aria-label="${escapeHtml(p.name)} is out of stock" class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-[2px] border border-[#e2ddd6] bg-[#f5f2ed] px-3 text-[11px] font-medium uppercase tracking-[0.13em] text-[#6b6760]">Out of Stock</button>`
               : `<button
             type="button"
             data-add-to-bag="${escapeHtml(p.id)}"
@@ -906,7 +906,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
             data-slug="${escapeHtml(p.slug)}"
             data-price="${p.pricePaise}"
             data-image="${img360}"
-            class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#121212] bg-white px-3 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+            class="custom-add-to-bag mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#111110]/25 bg-white px-3 text-[11px] font-medium uppercase tracking-[0.13em] text-[#111110] transition-colors duration-200 hover:border-[#111110] hover:bg-[#111110] hover:text-white active:scale-[0.985]"
           >
             + Add to Bag
           </button>`
@@ -2705,13 +2705,20 @@ export default {
             // Promotional preview banners stay static in /public/images/promo/ (never overwritten by product cutouts).
             // Only hydrate the live Mystery Jar quick-add button metadata (id, price, cart thumb) from D1.
             if (normalizedPath === '/') {
-              const liveJar = allProducts.find(
-                (p) =>
-                  p.inStock &&
-                  (p.category === 'mystery-jewellery-jar' || /mystery|jar/i.test(p.slug) || /mystery|jar/i.test(p.name))
-              );
+              const liveJar = allProducts
+                .filter(
+                  (p) =>
+                    p.inStock &&
+                    (p.category === 'mystery-jewellery-jar' || /mystery|jar/i.test(p.slug) || /mystery|jar/i.test(p.name))
+                )
+                .sort((a, b) => a.pricePaise - b.pricePaise)[0];
               if (liveJar?.imageUrl) {
                 const safeJarImg = escapeHtml(optimizeSsrImage(liveJar.imageUrl, 640));
+                const jarPriceLabel = `₹${Math.round(liveJar.pricePaise / 100).toLocaleString('en-IN')}`;
+                html = html.replace(
+                  /<span([^>]*id="home-jar-price-note"[^>]*)>[\s\S]*?<\/span>/,
+                  `<span$1>${jarPriceLabel}</span>`
+                );
                 html = html.replace(
                   /<button([^>]*id="home-add-jar-btn"[^>]*)>[\s\S]*?<\/button>/,
                   (_m, attrs: string) => {
@@ -2721,7 +2728,7 @@ export default {
                       .replace(/\bdata-jar-slug="[^"]*"/, `data-jar-slug="${escapeHtml(liveJar.slug)}"`)
                       .replace(/\bdata-jar-price="[^"]*"/, `data-jar-price="${liveJar.pricePaise}"`)
                       .replace(/\bdata-jar-image="[^"]*"/, `data-jar-image="${safeJarImg}"`);
-                    return `<button${updatedAttrs}>Add Jar · ₹${Math.round(liveJar.pricePaise / 100).toLocaleString('en-IN')}</button>`;
+                    return `<button${updatedAttrs}>Add Jar · ${jarPriceLabel}</button>`;
                   }
                 );
               }
@@ -2739,7 +2746,7 @@ export default {
                 const stackMarkup = stackPicks
                   .map((item) => {
                     const img = escapeHtml(optimizeSsrImage(item.imageUrl, 400));
-                    return `<a href="/products/${encodeURIComponent(item.slug)}" class="group snap-center block"><div class="aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]"><img src="${img}" alt="${escapeHtml(item.name)}" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div><div class="mt-2.5 flex items-center justify-between rounded-lg border border-[#e8e8e8] bg-white px-3 py-2"><span class="truncate text-[12px] font-medium text-[#121212]">${escapeHtml(item.name)}</span><span class="ml-2 shrink-0 text-[12px] font-semibold text-[#121212]">₹${Math.round(item.pricePaise / 100).toLocaleString('en-IN')}</span></div></a>`;
+                    return `<a href="/products/${encodeURIComponent(item.slug)}" class="group snap-center block"><div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-[#f5f2ed]"><img src="${img}" alt="${escapeHtml(item.name)}" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" /></div><div class="mt-3 flex items-baseline justify-between gap-3 border-b border-[#e9e5de] pb-2.5"><span class="truncate text-[13px] font-medium text-[#111110]">${escapeHtml(item.name)}</span><span class="tabular-price shrink-0 text-[13px] font-medium text-[#111110]">₹${Math.round(item.pricePaise / 100).toLocaleString('en-IN')}</span></div></a>`;
                   })
                   .join('');
                 html = replaceBalancedDiv(html, /<div[^>]*data-home-stack-thumbs[^>]*>/, stackMarkup, 'data-ssr-hydrated="true"');

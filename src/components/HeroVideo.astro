@@ -4,7 +4,7 @@ import { PROMO_IMAGES } from '../data/promoImages';
 ---
 
 <section
-  class="hero relative isolate flex min-h-[470px] h-[64svh] max-h-[620px] w-full flex-col justify-end overflow-hidden bg-[#2b1a14] text-white"
+  class="hero relative isolate flex min-h-[500px] h-[72svh] max-h-[760px] w-full flex-col justify-end overflow-hidden bg-[#1e1511] text-white"
   aria-label="Satvastones featured campaign"
 >
   <picture class="contents">
@@ -28,35 +28,44 @@ import { PROMO_IMAGES } from '../data/promoImages';
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-[50%_24%]"
     />
   </picture>
 
-  <!-- Dark contrast gradient scrim so typography and CTAs pass WCAG AA over any part of the photo -->
-  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" aria-hidden="true"></div>
+  <!-- Directional editorial scrim: preserves luminous courtyard top while grounding lower-left type at WCAG AAA -->
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-[#111110]/85 via-[#111110]/30 to-[#111110]/10"
+    aria-hidden="true"
+  ></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-7 sm:px-8 sm:pb-11 lg:px-12">
+  <div class="relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between gap-8 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
     <div class="max-w-xl">
-      <h1 class="hero-fade font-display text-[30px] font-light leading-[1.08] tracking-[-0.01em] text-white sm:text-[44px] lg:text-[52px]">
-        Waterproof Anti-Tarnish Everyday Gold
+      <h1 class="hero-fade font-display text-[38px] font-normal leading-[1.03] tracking-[-0.02em] text-white pb-1 sm:text-[52px] lg:text-[62px]">
+        Waterproof Anti-Tarnish Everyday <em>Gold</em>
       </h1>
-      <p class="hero-fade hero-fade--delay mt-2.5 text-[14px] font-medium leading-snug text-white/95 sm:text-[15.5px]">
-        Nickel-free stainless steel &amp; 18K gold plated jewellery in India. Rings from ₹99, save 15% on any 2+ pieces.
+      <p class="hero-fade hero-fade--delay mt-3 max-w-md text-[14px] font-normal leading-relaxed text-[#f8f5f0]/90 sm:text-[15.5px]">
+        Nickel-free stainless steel &amp; 18K gold plated jewellery in India. Rings from ₹99, 15% off any 2+ pieces.
       </p>
-      <div class="hero-fade hero-fade--late mt-5 flex flex-wrap items-center gap-3">
+      <div class="hero-fade hero-fade--late mt-6 flex flex-wrap items-center gap-3">
         <a
           href="/collections/bestsellers"
-          class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-6 text-[13.5px] font-semibold text-[#121212] shadow-sm transition-colors hover:bg-[#faf7f4]"
+          class="btn-atelier bg-white px-7 text-[#111110] hover:bg-[#f8f5f0]"
         >
           Shop Best Sellers
         </a>
         <a
           href="/collections/mystery-jewellery-jar"
-          class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/85 bg-black/70 px-5 text-[13.5px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-black/90"
+          class="btn-atelier border border-white/75 bg-[#111110]/45 px-6 text-white backdrop-blur-xs hover:border-white hover:bg-[#111110]/75"
         >
-          Mystery Jar ₹599
+          Mystery Jar · ₹599
         </a>
       </div>
+    </div>
+
+    <!-- Subtle desktop house provenance stamp -->
+    <div class="hero-fade hero-fade--late hidden shrink-0 flex-col items-end border-r border-[#d6ba80]/60 pr-4 text-right lg:flex">
+      <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#f8f5f0]/90">Vapi Atelier · Est. 2024</span>
+      <span class="mt-1 text-[12px] text-[#f8f5f0]/75">Nickel-Free Steel · COD Across India</span>
     </div>
   </div>
 </section>
