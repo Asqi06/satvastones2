@@ -57,7 +57,7 @@ const fallbackRelated = relatedProducts.length >= 2 ? relatedProducts : PRODUCTS
 
 const showSizeGuide = ['rings', 'bangles', 'bracelets'].includes(product.category);
 
-const freeShippingThresholdPaise = 49900;
+const freeShippingThresholdPaise = 79900;
 const freeShippingRemainingPaise = Math.max(0, freeShippingThresholdPaise - product.pricePaise);
 
 const productBreadcrumbs = [
@@ -105,7 +105,7 @@ const productSchema: Record<string, any> = {
       '@type': 'OfferShippingDetails',
       shippingRate: {
         '@type': 'MonetaryAmount',
-        value: product.pricePaise >= 49900 ? '0.00' : '49.00',
+        value: product.pricePaise >= 79900 ? '0.00' : '49.00',
         currency: 'INR'
       },
       shippingDestination: {
@@ -156,9 +156,9 @@ const formatSeoTitle = (name: string) => {
 };
 const formatSeoDesc = (name: string, pricePaise: number) => {
   const priceStr = (pricePaise / 100).toLocaleString('en-IN');
-  const full = `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. Free PAN-India delivery > ₹499, COD & 7-day exchange.`;
+  const full = `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. 15% off 2+, free prepaid delivery ₹799+ & Partial COD.`;
   if (full.length <= 155) return full;
-  return `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. Free India delivery > ₹499 & COD.`.slice(0, 155);
+  return `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish steel. 15% off 2+, UPI bonus & Partial COD.`.slice(0, 155);
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
@@ -188,7 +188,7 @@ const pdpFaqSchema = {
       name: `How fast is dispatch and shipping for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every piece is hand-inspected and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free above ₹499 (₹49 below ₹499), with 7-day size exchange on rings, bracelets, bangles, and necklaces plus free transit damage replacement with a 48h unboxing video.'
+        text: 'Every piece is hand-inspected and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free on prepaid orders ₹799+ (₹49 below ₹799 or on Partial COD), with 7-day size exchange on rings, bracelets, bangles, and necklaces plus free transit damage replacement with a 48h unboxing video.'
       }
     }
   ]

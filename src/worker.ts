@@ -87,7 +87,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v45';
+const EDGE_CACHE_VERSION = 'v46';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
@@ -1720,9 +1720,9 @@ export default {
             (_m, o: string, c: string) => `${o}₹${priceRupees.toLocaleString('en-IN')}${c}`
           );
           const pdpShipMsg =
-            pricePaise >= 49900
-              ? 'Free express shipping included'
-              : `Free express shipping ₹499+ (add ₹${Math.round((49900 - pricePaise) / 100).toLocaleString('en-IN')})`;
+            pricePaise >= 79900
+              ? 'Free prepaid express shipping included'
+              : `Free prepaid shipping ₹799+ (add ₹${Math.round((79900 - pricePaise) / 100).toLocaleString('en-IN')})`;
           html = html.replace(
             /(<p[^>]*data-pdp-shipping-note[^>]*>)[\s\S]*?(<\/p>)/,
             (_m, o: string, c: string) => `${o}${pdpShipMsg} · 7-day size exchange · Drawstring pouch included${c}`

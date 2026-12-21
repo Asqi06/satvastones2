@@ -59,7 +59,7 @@ export function getStaticPaths() {
           slug: 'anti-tarnish-jewellery',
           tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
           description:
-            'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic stainless steel necklaces, rings, bracelets, sets & earrings for daily use. Free delivery over ₹499, COD & 7-day easy returns.',
+            'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic stainless steel necklaces, rings, bracelets, sets & earrings for daily use. Free prepaid delivery ₹799+, Partial COD & 7-day easy exchanges.',
           image: PROMO_IMAGES.homeBracelets,
           itemCount: 0
         },
@@ -123,7 +123,7 @@ export function getStaticPaths() {
           slug: 'gifts-for-girlfriend-under-500',
           tagline: 'Birthday & Best Friend Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
           description:
-            'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹99 pearl studs, ₹149 floral earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free delivery over ₹499 & COD.',
+            'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹99 pearl studs, ₹149 floral earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Save 15% on 2+ & Partial COD.',
           image: PROMO_IMAGES.homeMostGifted,
           itemCount: 0
         },
@@ -267,7 +267,7 @@ export function getStaticPaths() {
           slug: 'gifts',
           tagline: 'Curated Gift Hampers, Mystery Jewellery Jars & Waterproof Gift Sets India',
           description:
-            'Shop ready-to-gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, aesthetic jhumka & scrunchie hampers, luxury perfume + jewellery gift boxes, and our ₹599 Mystery Jewellery Jar with free express delivery over ₹499 & COD.',
+            'Shop ready-to-gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, aesthetic jhumka & scrunchie hampers, luxury perfume + jewellery gift boxes, and our ₹599 Mystery Jewellery Jar with Partial COD & 24–48h dispatch.',
           image: PROMO_IMAGES.homeMostGifted,
           itemCount: 0
         },
@@ -321,63 +321,63 @@ const { category, products } = Astro.props;
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 // Combines normal buyer search intent (rings, earrings, bracelets, gifts, jar) with waterproof/anti-tarnish USP.
 const seoTitles: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Anti-Tarnish Waterproof Jewellery From ₹99 | Satvastones',
-  'anti-tarnish-jewellery-under-250': 'Jewellery Under ₹250 · Waterproof Steel ₹99+ | Satvastones',
+  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery India From ₹99 — Waterproof Steel',
+  'anti-tarnish-jewellery-under-250': 'Waterproof Jewellery Under ₹250 (From ₹99) | Satvastones',
   'daily-wear-anti-tarnish-jewellery': 'Daily Wear Anti-Tarnish Jewellery From ₹99 | Satvastones',
-  'rings-under-100': 'Rings Under ₹100 (₹99 Waterproof Steel) | Satvastones',
+  'rings-under-100': 'Rings Under ₹100 — ₹99 Waterproof Steel Rings (Adjustable)',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Minimal Anti-Tarnish Gold Rings From ₹99 | Satvastones',
   'korean-jewellery': 'Korean Anti-Tarnish Rings & Earrings ₹99+ | Satvastones',
-  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 (+Under ₹500) | Satvastones',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 — Waterproof Steel, No Junk',
   'bracelets': 'Anti-Tarnish Gold Bracelets & Cuffs ₹179+ | Satvastones',
   'jewellery-set': 'Anti-Tarnish Gold Plated Jewellery Sets | Satvastones',
   'necklaces': 'Anti-Tarnish Gold Necklaces & Pendants ₹199+ | Satvastones',
   'rings': 'Anti-Tarnish Gold & Silver Rings From ₹99 | Satvastones',
-  'earrings': 'Nickel-Free Hypoallergenic Earrings ₹99+ | Satvastones',
+  'earrings': 'Nickel-Free Earrings for Sensitive Ears ₹99+ | Satvastones',
   'bangles': 'Anti-Tarnish Gold Bangles & Cuffs From ₹179 | Satvastones',
-  'gift-hampers': 'Curated Gift Hampers for Girls & Women India | Satvastones',
-  'gifts': 'Gift Hampers, Mystery Jar & Jewellery Gifts India | Satvastones',
-  'birthday-gift-hampers': 'Birthday Gift Hampers for Girlfriend & Girls India | Satvastones',
-  'best-friend-gift-hampers': 'Best Friend Gift Hampers & Aesthetic Gift Boxes | Satvastones',
+  'gift-hampers': 'Aesthetic Gift Hampers for Girls & Women India | Satvastones',
+  'gifts': 'Gift Hampers & Mystery Jewellery Jar India | Satvastones',
+  'birthday-gift-hampers': 'Birthday Gift Hampers for Girls & GF (Ready to Gift) India',
+  'best-friend-gift-hampers': 'Best Friend Gift Hampers — Jhumka & Jewellery Boxes India',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets & Jar India | Satvastones',
-  'bestsellers': 'Bestselling Anti-Tarnish Jewellery ₹99+ | Satvastones',
-  'new-arrivals': 'New Anti-Tarnish Jewellery From ₹99 (2026) | Satvastones',
+  'bestsellers': 'Bestselling Waterproof Jewellery From ₹99 — 15% Off 2+',
+  'new-arrivals': 'New Waterproof Jewellery Drops From ₹99 — 24h Dispatch',
   'adjustable-rings-for-women': 'Adjustable Anti-Tarnish Rings for Women ₹99+ | Satvastones',
   'signet-and-statement-rings': 'Gold Signet, Snake & Stackable Rings ₹99+ | Satvastones',
-  'earrings-under-200': 'Nickel-Free Earrings Under ₹200 (₹99+) | Satvastones',
-  'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+) | Satvastones',
+  'earrings-under-200': 'Earrings Under ₹200 — ₹99 Nickel-Free Studs, Hoops & Drops',
+  'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+) — Anti-Tarnish Gold',
   'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹99+ | Satvastones',
   'silver-rings-for-girls': 'Anti-Tarnish Silver Rings for Girls From ₹99 | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish rings (₹99), nickel-free earrings & bracelets on stainless steel. Zero green skin. 15% off 2+, free shipping ₹499+ & COD.',
-  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. Zero green skin, 15% off 2+ & COD India.',
-  'daily-wear-anti-tarnish-jewellery': 'Shower-safe daily wear anti-tarnish jewellery from ₹99 for office, college & Indian humidity. Zero green marks. 15% off 2+, free ship ₹499+ & COD.',
-  'rings-under-100': 'Shop waterproof gold & silver rings under ₹100 (₹99 each) on nickel-free steel. Adjustable, zero green skin. 15% off 2+ pieces & COD India.',
+  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish rings (₹99), nickel-free earrings & bracelets on stainless steel. Zero green skin. 15% off 2+, UPI bonus & Partial COD.',
+  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. Zero green skin, 15% off 2+ & Partial COD India.',
+  'daily-wear-anti-tarnish-jewellery': 'Shower-safe daily wear anti-tarnish jewellery from ₹99 for office, college & Indian humidity. Zero green marks. 15% off 2+ & Partial COD India.',
+  'rings-under-100': 'Real stainless steel rings at ₹99 (not cheap brass!). Waterproof, adjustable & zero green fingers. Buy any 2+ rings for ₹84 each + Partial COD.',
   'gifts-for-girlfriend-under-500': 'Waterproof anti-tarnish jewellery gifts for girlfriend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 pendants & cuffs. 15% off 2+ & COD.',
-  'anti-tarnish-minimal-rings': 'Simple waterproof gold & silver minimal rings for women from ₹99. Adjustable bands that never turn fingers green. Save 15% on 2+ & COD India.',
-  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), floral enamel drops, swan studs & heart pendants. Nickel-free steel, 15% off 2+ & COD India.',
-  'mystery-jewellery-jar': 'Order Waterproof Mystery Jewellery Jars (₹599 Classic & ₹799 Deluxe) with Free Delivery & COD, or ₹484* on 1st UPI order w/ WELCOME15FREE.',
-  'bracelets': 'Shop waterproof gold tennis bracelets, clover bangles & daisy cuffs from ₹179. Sweat-proof stainless steel, zero green wrists. 15% off 2+ & COD India.',
-  'jewellery-set': 'Shop coordinated waterproof anti-tarnish jewellery sets on nickel-free stainless steel for office, sarees & gifting. Free delivery ₹499+ & COD India.',
-  'necklaces': 'Shop dainty waterproof gold necklaces, clover & heart pendants from ₹199. Sweat-proof stainless steel that never dulls. Save 15% on 2+ & COD India.',
-  'rings': 'Shop waterproof anti-tarnish rings for women from ₹99: adjustable signet, snake, heart & floral bands. Zero green fingers. 15% off 2+ & COD India.',
-  'earrings': 'Shop nickel-free, hypoallergenic earrings for sensitive ears from ₹99: pearl studs, hoops & jhumkas. Waterproof steel, 15% off 2+ & COD.',
+  'anti-tarnish-minimal-rings': 'Simple waterproof gold & silver minimal rings for women from ₹99. Adjustable bands that never turn fingers green. Save 15% on 2+ & Partial COD.',
+  'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), floral enamel drops, swan studs & heart pendants. Nickel-free steel, 15% off 2+ & Partial COD.',
+  'mystery-jewellery-jar': 'Skip cheap alloy jars! Our ₹599 Mystery Jewellery Jar packs 3–5 waterproof anti-tarnish steel pieces in a ribbon glass jar. UPI bonus & Partial COD.',
+  'bracelets': 'Shop waterproof gold tennis bracelets, clover bangles & daisy cuffs from ₹179. Sweat-proof stainless steel, zero green wrists. 15% off 2+ & COD.',
+  'jewellery-set': 'Shop coordinated waterproof anti-tarnish jewellery sets on nickel-free stainless steel for office, sarees & gifting. 15% off 2+ & Partial COD.',
+  'necklaces': 'Shop dainty waterproof gold necklaces, clover & heart pendants from ₹199. Sweat-proof stainless steel that never dulls. Save 15% on 2+ & COD.',
+  'rings': 'Shop waterproof anti-tarnish rings for women from ₹99: adjustable signet, snake, heart & floral bands. Zero green fingers. 15% off 2+ & COD.',
+  'earrings': 'Zero itch, zero nickel! Waterproof stainless steel earrings from ₹99: pearl studs, hoops & jhumkas for sensitive ears. 15% off 2+ & Partial COD.',
   'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Sweat-proof stainless steel daily wear. 15% off 2+ & COD.',
-  'gift-hampers': 'Shop curated gift hampers for girls, best friends & girlfriends in India: birthday fairy-light boxes, jhumka & claw clip hampers & luxury perfume gift sets. COD.',
-  'gifts': 'Shop ready-to-gift hampers, ₹599 Mystery Jewellery Jars & waterproof jewellery gifts for birthdays & best friends across India. Free delivery ₹499+ & COD.',
-  'birthday-gift-hampers': 'Order ready-to-gift birthday gift hampers for girls & girlfriends in India with LED fairy lights, teddy, jewellery, accessories & chocolates. Fast dispatch & COD.',
-  'best-friend-gift-hampers': 'Shop aesthetic best friend gift hampers in India packed with jhumkas, floral claw clips, satin scrunchies, bracelets & ribbons. Pan-India delivery & COD.',
-  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, free shipping ₹499+ & COD.',
-  'bestsellers': 'Most-loved waterproof rings (₹99), nickel-free earrings, cuffs & ₹599 Mystery Jar. Zero green marks, 15% off 2+, free ship ₹499+ & COD.',
-  'new-arrivals': 'New waterproof gold & silver drops from ₹99: signet rings, floral studs & clover bangles. Dispatched in 24h from Vapi, 15% off 2+ & COD.',
+  'gift-hampers': 'Ready-to-gift aesthetic hampers for girls, girlfriends & best friends: fairy-light birthday boxes, jhumkas & scrunchies. 24–48h dispatch & COD.',
+  'gifts': 'Shop ready-to-gift hampers, ₹599 Mystery Jewellery Jars & waterproof jewellery gifts for birthdays & best friends across India. Partial COD.',
+  'birthday-gift-hampers': 'Ready-to-unbox birthday gift hampers for girlfriend & girls with LED fairy lights, jewellery, teddy & chocolates. Fast 24–48h dispatch & COD.',
+  'best-friend-gift-hampers': 'Aesthetic best friend gift hampers packed with oxidized jhumkas, floral claw clips, satin scrunchies & waterproof jewellery. Gift-boxed + COD.',
+  'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, UPI bonus & Partial COD.',
+  'bestsellers': 'Shop India’s most-loved waterproof rings (₹99), nickel-free earrings, clover cuffs & ₹599 Mystery Jar. Zero green skin, 15% off 2+ & Partial COD.',
+  'new-arrivals': 'Just dropped: waterproof 18K gold & silver steel rings (₹99), floral studs & clover bangles. Dispatched in 24h from Vapi, 15% off 2+ & COD.',
   'adjustable-rings-for-women': 'Shop free-size adjustable waterproof rings for women from ₹99: heart, signet, snake & floral bands in steel. Zero green skin. 15% off 2+ & COD.',
-  'signet-and-statement-rings': 'Shop waterproof gold signet, snake, multi-band & sculptural statement rings from ₹99 on stainless steel. Save 15% on 2+ & COD India.',
-  'earrings-under-200': 'Shop nickel-free earrings under ₹200 in India: ₹99 pearl studs, floral drops & jhumkas. Safe for sensitive ears, 15% off 2+ & COD.',
-  'bracelets-for-women-under-300': 'Shop waterproof gold bracelets for women under ₹300: daisy cuffs, clover bangles & charm chains. Sweat-proof steel, 15% off 2+ & COD.',
-  'floral-and-heart-jewellery': 'Shop waterproof heart rings, daisy cuffs, clover pendants & floral earrings from ₹99. Anti-tarnish everyday & gifting picks. 15% off 2+ & COD India.',
-  'silver-rings-for-girls': 'Shop waterproof silver rings for girls from ₹99, oxidized silver jhumkas & heart charm bracelets. Skin-safe steel that never darkens. 15% off 2+ & COD.'
+  'signet-and-statement-rings': 'Shop waterproof gold signet, snake, multi-band & sculptural statement rings from ₹99 on stainless steel. Save 15% on 2+ & Partial COD India.',
+  'earrings-under-200': 'Waterproof nickel-free earrings under ₹200: ₹99 pearl studs, floral enamel drops, gold hoops & jhumkas. Zero ear itch, 15% off 2+ & Partial COD.',
+  'bracelets-for-women-under-300': 'Sweat-proof gold bracelets & cuffs under ₹300 (from ₹179): clover bangles, daisy cuffs & charm chains on steel. Zero green wrists + 15% off 2+.',
+  'floral-and-heart-jewellery': 'Shop waterproof heart rings, daisy cuffs, clover pendants & floral earrings from ₹99. Anti-tarnish everyday & gifting picks. 15% off 2+ & COD.',
+  'silver-rings-for-girls': 'Shop waterproof silver rings for girls from ₹99, oxidized silver jhumkas & heart charm bracelets. Skin-safe steel that never darkens. 15% off 2+.'
 };
 
 const pageTitle = seoTitles[category.slug] || `Buy ${category.name} Online India | Satvastones`;
@@ -416,14 +416,14 @@ const itemListSchema = {
 
 const collectionBuyingGuides: Record<string, string[]> = {
   'anti-tarnish-jewellery': [
-    'Shop everyday waterproof anti-tarnish jewellery starting from ₹99 across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Build a Set bundle savings on 2+ pieces, free pan-India express delivery over ₹499, Cash on Delivery, and 7-day size exchanges.',
+    'Shop everyday waterproof anti-tarnish jewellery starting from ₹99 across dainty necklaces, minimal rings, cuff bracelets, huggie earrings, and gifting sets. Enjoy automatic 15% Build a Set bundle savings on 2+ pieces, free pan-India express delivery on prepaid orders ₹799+, Partial COD, and 7-day size exchanges.',
     'Every Satvastones piece is crafted on nickel-free stainless steel with an 18K gold plated, waterproof silver, or oxidized silver finish. Unlike cheap brass or copper fashion alloys that darken and leave green skin marks within days, stainless steel resists water splashes, gym sweat, and monsoon humidity cleanly. Always spray perfume, deodorant, or sanitizer before wearing since chemical sprays fade plated colour.',
     'Every order is checked by hand at our Chala, Vapi workshop in Gujarat, dispatched within 24–48 hours across 19,000+ Indian pin codes, and delivered with a keepsake pouch, care card, and official GST invoice.'
   ],
   'anti-tarnish-jewellery-under-250': [
     'All our budget anti-tarnish rings (₹99), nickel-free earrings (₹99–₹199), dainty heart pendants (₹199), and daisy cuff bracelets (₹179) live here under ₹250.',
     'Every piece is made on nickel-free stainless steel so it handles handwashing, sweat, and monsoon humidity without rusting or staining your skin green.',
-    'Pick any 2 or more pieces and your bag automatically drops the price by 15%. Orders over ₹499 get free shipping, and Cash on Delivery works across 19,000+ pin codes.'
+    'Pick any 2 or more pieces and your bag automatically drops the price by 15%. Prepaid orders ₹799+ get free shipping, and Partial COD works across 19,000+ pin codes.'
   ],
   'daily-wear-anti-tarnish-jewellery': [
     'Daily jewellery in India goes through water splashes, soap, sunscreen, and humid commutes. Brass and thin alloy plating darken quickly under those conditions.',
@@ -433,7 +433,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'rings-under-100': [
     'Looking for stylish gold or silver rings under ₹100 for girls and women that do not turn fingers green in two days? Every budget ring on this page starts at ₹99 and is built on skin-safe stainless steel rather than cheap artificial brass or zinc alloy.',
     'Choose from adjustable open-band heart rings, olive branch wrap rings, butterfly bands, and stackable gold or silver designs that fit comfortably without worrying about exact finger sizing.',
-    'Pick any 2 or more ₹99 rings and save 15% automatically in your bag (bringing each ₹99 ring down to ₹84). Orders above ₹499 unlock Free Express Pan-India delivery with UPI and Cash on Delivery.'
+    'Pick any 2 or more ₹99 rings and save 15% automatically in your bag (bringing each ₹99 ring down to ₹84). Prepaid orders ₹799+ unlock Free Express Pan-India delivery with instant UPI rewards and Partial COD.'
   ],
   'gifts-for-girlfriend-under-500': [
     'If you want a birthday or everyday gift for your girlfriend or best friend under ₹500 that she can wear every day, start with waterproof stainless steel jewellery from ₹99 to ₹325.',

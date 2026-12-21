@@ -529,7 +529,7 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         ? (Number(p.compareAtPricePaise) / 100).toFixed(2)
         : (p.pricePaise / 100).toFixed(2);
       const salePrice = hasSale ? (p.pricePaise / 100).toFixed(2) : null;
-      const shippingCost = p.pricePaise >= 49900 ? '0.00' : '49.00';
+      const shippingCost = p.pricePaise >= 79900 ? '0.00' : '49.00';
 
       const brand = sanitizeMerchantText(p.brand || 'Satvastones') || 'Satvastones';
       const color = inferProductColor(p);
