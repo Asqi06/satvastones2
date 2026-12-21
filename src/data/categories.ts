@@ -80,8 +80,8 @@ export const CATEGORIES: Category[] = [
     id: 'mystery-jewellery-jar',
     name: 'Mystery Jewellery Jar',
     slug: 'mystery-jewellery-jar',
-    tagline: 'Surprise Anti-Tarnish Capsule (₹599 · Free Shipping · Worth ₹750–₹950)',
-    description: 'The viral SatvaStones Mystery Jewellery Jar experience. Unbox 3 to 4 waterproof stainless steel pieces dispatched from our Vapi store location.',
+    tagline: 'Curated Anti-Tarnish Keepsake Jar (₹599 · Free Express Delivery)',
+    description: 'The Satvastones Mystery Jewellery Jar experience. Hand-assembled at our Vapi workshop with curated waterproof stainless steel jewellery pieces.',
     image: '/images/promo/home-mystery-jar.jpg',
     itemCount: 1
   }

@@ -46,22 +46,13 @@ function formatCardMaterial(product: Product): { label: string; swatch: string }
   const haystack = `${product.name || ''} ${product.finish || ''} ${product.material || ''}`.toLowerCase();
   const isOxidized = haystack.includes('oxidized') || haystack.includes('oxidised');
   const isRoseGold = haystack.includes('rose gold') || haystack.includes('rose-gold');
-  const isAdjustable = /\badjustable\b|\bflexible\b|\bfree size\b|\bopen cuff\b/i.test(
-    `${product.name || ''} ${product.dimensions || ''}`
-  );
-  const fitCue = isAdjustable
-    ? 'Adjustable Fit · Zero Green Skin'
-    : product.dimensions
-      ? product.dimensions.split(';')[0].trim()
-      : 'Zero Green Skin · Nickel-Free';
   if (isOxidized && !haystack.includes('gold')) {
-    return { label: `Oxidized Silver · ${fitCue}`, swatch: '#b8bec6' };
+    return { label: 'Oxidized Silver', swatch: '#b8bec6' };
   }
   if (haystack.includes('silver') && !haystack.includes('gold')) {
-    return { label: `Waterproof Silver · ${fitCue}`, swatch: '#cfd3d8' };
+    return { label: 'Silver Finish', swatch: '#cfd3d8' };
   }
-  const goldLabel = haystack.includes('pvd') ? '18K Gold PVD' : isRoseGold ? '18K Rose Gold' : '18K Gold Plated';
-  return { label: `${goldLabel} · ${fitCue}`, swatch: isRoseGold ? '#d9a594' : '#e2cc8c' };
+  return { label: isRoseGold ? '18K Rose Gold' : '18K Gold', swatch: isRoseGold ? '#d9a594' : '#d8be84' };
 }
 
 export function renderProductCard(product: Product): string {
@@ -69,35 +60,20 @@ export function renderProductCard(product: Product): string {
   const rawSecondary = product.images?.[1]?.url || rawPrimary;
   const primary = optimizedImage(rawPrimary, 360);
   const secondary = optimizedImage(rawSecondary, 360);
-  const compare = product.compareAtPricePaise || 0;
-  const discount = compare > product.pricePaise ? Math.round(((compare - product.pricePaise) / compare) * 100) : 0;
   const mat = formatCardMaterial(product);
 
   const outOfStock = product.inStock === false;
-  const badgeLabel =
-    discount > 0
-      ? `Save ${discount}%`
-      : product.isBestseller
-        ? 'Best Seller'
-        : product.isNewArrival
-          ? 'New In'
-          : product.pricePaise <= 9900
-            ? '₹99 Pick'
-            : '';
+  const badgeLabel = product.isBestseller
+    ? 'Bestseller'
+    : product.isNewArrival
+      ? 'New'
+      : product.pricePaise <= 19900
+        ? 'Under ₹199'
+        : '';
   const badgeHtml = outOfStock
     ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-[2px] bg-[#111110] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-white">Sold Out</span>`
     : badgeLabel
       ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-[2px] bg-white/92 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#111110] backdrop-blur-[2px]">${esc(badgeLabel)}</span>`
-      : '';
-
-  const starsHtml =
-    Number(product.reviewCount) > 0 && Number(product.rating) > 0
-      ? `<div class="flex items-center gap-0.5 text-[#111110]">${Array.from({ length: 5 })
-          .map(
-            (_, i) =>
-              `<svg class="h-3 w-3 ${i < Math.round(Number(product.rating)) ? 'fill-[#111110]' : 'fill-[#dad5cc]'}" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`
-          )
-          .join('')}</div>`
       : '';
 
   return `
@@ -126,35 +102,22 @@ export function renderProductCard(product: Product): string {
     </button>
   </div>
 
-  <div class="flex flex-1 flex-col gap-1 pt-3">
-    ${starsHtml}
-    <h3 class="line-clamp-2 min-h-[2.6em] text-[13.5px] font-medium leading-snug text-[#111110]">
+  <div class="flex flex-1 flex-col pt-3">
+    <h3 class="truncate text-[13.5px] font-medium leading-snug text-[#111110]">
       <a href="/products/${esc(product.slug)}" class="hover:underline hover:underline-offset-4">${esc(product.name)}</a>
     </h3>
-    <p class="truncate text-[11.5px] leading-snug text-[#6b6760]">${esc(mat.label)}</p>
-    <div class="mt-0.5 flex items-baseline gap-2">
+    <div class="mt-1 flex items-center justify-between gap-2">
       <span class="tabular-price text-[14px] font-semibold text-[#111110]">${formatPrice(product.pricePaise)}</span>
-      ${compare > product.pricePaise ? `<span class="tabular-price text-[12px] text-[#8a857e] line-through">${formatPrice(compare)}</span>` : ''}
-    </div>
-    <div class="mt-0.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5" aria-hidden="true">
-        <span class="flex h-[16px] w-[16px] items-center justify-center rounded-full border border-[#111110]/35 p-[2px]">
+      <span class="inline-flex items-center gap-1.5 text-[11px] text-[#6b6760]" title="${esc(mat.label)}">
+        <span class="flex h-[13px] w-[13px] items-center justify-center rounded-full border border-[#111110]/25 p-[1.5px]" aria-hidden="true">
           <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
         </span>
-      </div>
-      <button
-        type="button"
-        data-quick-view-slug="${esc(product.slug)}"
-        data-quick-view-id="${esc(product.id)}"
-        aria-label="Quick view ${esc(product.name)}"
-        class="quick-view-btn min-h-[44px] cursor-pointer px-2 -mr-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#474440] underline underline-offset-4 transition-colors hover:text-[#111110]"
-      >
-        Quick view
-      </button>
+        <span class="sr-only">${esc(mat.label)}</span>
+      </span>
     </div>
     ${
       outOfStock
-        ? `<button type="button" disabled aria-label="${esc(product.name)} is out of stock" class="mt-1 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-[2px] border border-[#e2ddd6] bg-[#f5f2ed] px-3 text-[11px] font-medium uppercase tracking-[0.13em] text-[#6b6760]">Out of Stock</button>`
+        ? `<button type="button" disabled aria-label="${esc(product.name)} is out of stock" class="mt-3 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-[2px] border border-[#e2ddd6] bg-[#f5f2ed] px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b6760]">Out of Stock</button>`
         : `<button
       type="button"
       data-product-id="${esc(product.id)}"
@@ -162,9 +125,9 @@ export function renderProductCard(product: Product): string {
       data-product-slug="${esc(product.slug)}"
       data-product-price="${esc(product.pricePaise)}"
       data-product-image="${esc(primary)}"
-      class="card-add-bag-btn mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#111110]/25 bg-white px-3 text-[11px] font-medium uppercase tracking-[0.13em] text-[#111110] transition-colors duration-200 hover:border-[#111110] hover:bg-[#111110] hover:text-white active:scale-[0.985]"
+      class="card-add-bag-btn mt-3 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#111110]/20 bg-white px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#111110] transition-colors duration-200 hover:border-[#111110] hover:bg-[#111110] hover:text-white active:scale-[0.985]"
     >
-      + Add to Bag
+      Add to Bag
     </button>`
     }
   </div>
@@ -274,7 +237,7 @@ export function bindProductCards(root: ParentNode = document): void {
         const prev = cardAddBtn.textContent;
         cardAddBtn.textContent = 'Added';
         setTimeout(() => {
-          cardAddBtn.textContent = prev || '+ Add to Bag';
+          cardAddBtn.textContent = prev || 'Add to Bag';
         }, 900);
       });
     }

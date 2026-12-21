@@ -39,6 +39,9 @@ export async function submitOrderToCloudflare(order: AdminOrder & {
   razorpayPaymentId?: string;
   razorpayOrderId?: string;
   razorpaySignature?: string;
+  prepaidBonusPaise?: number;
+  partialCodAdvancePaise?: number;
+  partialCodBalancePaise?: number;
 }): Promise<CreateOrderResult> {
   try {
     const res = await fetch('/api/orders', {

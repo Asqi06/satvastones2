@@ -341,10 +341,10 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       autoStackDiscountPaise = Math.round((rawBaseSubtotalPaise * (stackDiscountPercent / 100)) / 100) * 100;
     }
 
-    // Shipping follows the owner's settings, with env override for one-off deployments.
+    // Shipping follows the owner's settings (default ₹799 prepaid-only threshold).
     const freeShippingThreshold = Math.max(
-      0,
-      Number(settings.freeShippingThresholdPaise ?? env?.FREE_SHIPPING_THRESHOLD_PAISE) || 49900
+      79900,
+      Number(settings.freeShippingThresholdPaise ?? env?.FREE_SHIPPING_THRESHOLD_PAISE) || 79900
     );
     const shippingChargePaise = Math.max(
       0,
@@ -419,26 +419,28 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     }
 
     const itemsJson = JSON.stringify(items);
-    const baseDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
-    const netOrderPaise = Math.max(0, subtotalPaise - baseDiscountPaise);
+    const rawBaseDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
 
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
     const isCod = /cod|cash on delivery/i.test(paymentMethod);
-    const COD_MIN_ORDER_PAISE = 34900; // ₹349 minimum order value for COD
-    if (isCod && netOrderPaise < COD_MIN_ORDER_PAISE) {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: 'Cash on Delivery is available on orders of ₹349 or more. Please complete your order via UPI or online payment.'
-        }),
-        { status: 400, headers: corsHeaders }
-      );
+
+    // Partial COD Policy (all orders eligible, 30% advance via Razorpay + 70% on delivery):
+    // - No free shipping on COD (shipping charge always applies)
+    // - Max 5% total discount cap on COD (even when applying email/promo coupons or 2+ sets)
+    const maxCodDiscountPaise = Math.round((subtotalPaise * 0.05) / 100) * 100;
+    const baseDiscountPaise = isCod ? Math.min(rawBaseDiscountPaise, maxCodDiscountPaise) : rawBaseDiscountPaise;
+    if (isCod) {
+      shippingPaise = shippingChargePaise;
     }
 
-    // Instant ₹25 prepaid reward on Razorpay/UPI orders of ₹199+ (reduces RTO & rewards prepaid checkout)
-    const PREPAID_PERK_MIN_PAISE = 19900;
-    const PREPAID_PERK_PAISE = 2500;
-    const prepaidDiscountPaise = !isCod && netOrderPaise >= PREPAID_PERK_MIN_PAISE ? PREPAID_PERK_PAISE : 0;
+    const netOrderPaise = Math.max(0, subtotalPaise - baseDiscountPaise);
+
+    // Random Prepaid UPI instant reward (up to ₹200, strictly bounded server-side to <= 35% of net order & <= ₹200)
+    const requestedBonusPaise = Math.max(0, Math.round(Number(data.prepaidBonusPaise || 0) / 100) * 100);
+    const maxAllowedBonusPaise = Math.min(20000, Math.floor((netOrderPaise * 0.35) / 100) * 100);
+    const prepaidDiscountPaise = !isCod
+      ? Math.min(requestedBonusPaise, maxAllowedBonusPaise)
+      : 0;
     const discountPaise = baseDiscountPaise + prepaidDiscountPaise;
 
     const giftPackaging = Boolean(data.giftPackaging);
@@ -446,10 +448,15 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const giftNote = String(data.giftNote || '').trim().slice(0, 240);
     const totalPaise = Math.max(0, netOrderPaise - prepaidDiscountPaise + shippingPaise + giftPackagingFeePaise);
 
-    // Server-controlled payment verification + replay protection
-    let paymentStatus: 'PENDING_ON_DELIVERY' | 'PAID' | 'PENDING' = 'PENDING_ON_DELIVERY';
+    // Partial COD requires 30% advance via Razorpay; remaining 70% collected at doorstep
+    const codAdvancePaise = isCod ? Math.max(100, Math.round((totalPaise * 0.3) / 100) * 100) : 0;
+    const codBalancePaise = isCod ? Math.max(0, totalPaise - codAdvancePaise) : 0;
+    const expectedRazorpayAmountPaise = isCod ? codAdvancePaise : totalPaise;
+
+    // Server-controlled payment verification + replay protection (both Full Prepaid and 30% Partial COD advance)
+    let paymentStatus: 'PENDING_ON_DELIVERY' | 'PAID' | 'PENDING' = isCod ? 'PENDING_ON_DELIVERY' : 'PENDING';
     let verifiedPaymentRef: string | null = null;
-    if (!isCod) {
+    {
       const rzpKeyId = String(env?.RAZORPAY_KEY_ID || env?.PUBLIC_RAZORPAY_KEY_ID || settings.razorpayKeyId || '').trim();
       const rzpSecret = String(env?.RAZORPAY_KEY_SECRET || settings.razorpayKeySecret || '').trim();
       const rzpOrderId = String(data.razorpayOrderId || '').trim();
@@ -494,7 +501,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
             { status: 403, headers: corsHeaders }
           );
         }
-        paymentStatus = 'PAID';
+        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PAID';
       } else if (rzpKeyId && rzpSecret && /^pay_[A-Za-z0-9]+$/.test(rzpPaymentId)) {
         // Server-to-server Razorpay payment status & amount verification
         const verifyRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(rzpPaymentId)}`, {
@@ -508,17 +515,16 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         }
         const paymentObj: any = await verifyRes.json();
         const validState = paymentObj?.status === 'captured' || paymentObj?.status === 'authorized';
-        const validAmount = Number(paymentObj?.amount) >= totalPaise;
+        const validAmount = Number(paymentObj?.amount) >= expectedRazorpayAmountPaise;
         if (!validState || !validAmount) {
           return new Response(
             JSON.stringify({ success: false, error: 'Payment amount or status mismatch.' }),
             { status: 402, headers: corsHeaders }
           );
         }
-        paymentStatus = 'PAID';
+        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PAID';
       } else {
-        // Never mark PAID without server-side cryptographic or API confirmation
-        paymentStatus = 'PENDING';
+        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PENDING';
       }
     }
 
@@ -528,8 +534,13 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
     const noteParts: string[] = [];
     if (verifiedPaymentRef) noteParts.push(verifiedPaymentRef);
-    if (appliedCouponCode) noteParts.push(`Coupon: ${appliedCouponCode}`);
-    if (prepaidDiscountPaise > 0) noteParts.push('Prepaid UPI Reward (-₹25)');
+    if (isCod) {
+      noteParts.push(
+        `Partial COD: 30% Advance ₹${Math.round(codAdvancePaise / 100)} via Razorpay · Balance on Delivery ₹${Math.round(codBalancePaise / 100)}`
+      );
+    }
+    if (appliedCouponCode) noteParts.push(`Coupon: ${appliedCouponCode}${isCod ? ' (5% COD cap)' : ''}`);
+    if (prepaidDiscountPaise > 0) noteParts.push(`Prepaid UPI Bonus (-₹${Math.round(prepaidDiscountPaise / 100)})`);
     if (giftPackaging) noteParts.push('Gift Packaging (+₹25)');
     if (giftNote) noteParts.push(`Note: ${giftNote}`);
     const internalNotesValue = noteParts.length > 0 ? noteParts.join(' | ') : null;

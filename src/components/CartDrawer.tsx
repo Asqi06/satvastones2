@@ -11,9 +11,8 @@ import { validateCouponCode, syncCouponsFromCloudflare, getSiteSettings } from '
 import { ensureCatalog } from '../stores/catalogStore';
 import { estimateDeliveryForPincode } from '../utils/deliveryEta';
 
-const FREE_SHIPPING_THRESHOLD_PAISE = 49900; // ₹499
+const FREE_SHIPPING_THRESHOLD_PAISE = 79900; // ₹799 (Prepaid only)
 const GIFT_PACKAGING_FEE_PAISE = 2500; // ₹25 optional gift wrapping
-const PREPAID_PERK_MIN_PAISE = 19900; // ₹199+ unlocks ₹25 UPI prepaid reward
 const GIFT_PREF_KEY = 'satvastones_gift_packaging';
 
 export default function CartDrawer() {
@@ -236,7 +235,6 @@ export default function CartDrawer() {
     couponFreeShipping || postStackSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
   const giftWrapPaise = items.length > 0 && giftWrapEnabled ? GIFT_PACKAGING_FEE_PAISE : 0;
   const grandTotalPaise = Math.max(0, netSubtotalPaise + shippingPaise + giftWrapPaise);
-  const prepaidEligible = netSubtotalPaise >= PREPAID_PERK_MIN_PAISE;
   const stackUnlocked = itemCount >= 2;
   const freeShipUnlocked = shippingPaise === 0 && subtotalPaise > 0;
 
@@ -459,19 +457,26 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Compact Single-Strip Dual Milestone Bar (gives generous viewport space to bag items) */}
-        <div className="shrink-0 border-b border-[#e6e6e6] bg-[#faf7f4] px-5 py-2">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-medium">
-            <span className={stackUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#121212]'}>
-              {stackUnlocked ? '✓ 15% Stack Unlocked' : `Add ${Math.max(1, 2 - itemCount)} more for 15% OFF`}
+        {/* Calm Dual-Milestone Progress Bar (15% off 2+ pieces & Free Express Delivery ₹499+) */}
+        <div className="shrink-0 border-b border-[#e9e5de] bg-[#f8f5f0] px-5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-medium">
+            <span className={stackUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#111110]'}>
+              {stackUnlocked ? `✓ ${stackPercent}% set savings active` : `Add ${Math.max(1, 2 - itemCount)} more for ${stackPercent}% off`}
             </span>
-            <span className={freeShipUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#555555]'}>
-              {freeShipUnlocked ? '✓ Free Express Active' : `Free Delivery ₹499+ (${formatINR(freeShippingRemaining)} left)`}
+            <span className={freeShipUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#6b6760]'}>
+              {freeShipUnlocked ? '✓ Free prepaid delivery' : `${formatINR(freeShippingRemaining)} to free prepaid delivery`}
             </span>
           </div>
-          <div className="mt-1.5 h-[4px] w-full overflow-hidden rounded-full bg-[#e2ddd6]">
+          <div
+            className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[#e2ddd6]"
+            role="progressbar"
+            aria-label="Free express delivery progress"
+            aria-valuenow={subtotalPaise === 0 ? 0 : shippingProgress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
             <div
-              className="h-full rounded-full bg-[#4a090c] transition-all duration-500"
+              className={`h-full rounded-full transition-all duration-500 ${freeShipUnlocked ? 'bg-[#18603e]' : 'bg-[#4a090c]'}`}
               style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(8, shippingProgress)}%` }}
             />
           </div>
@@ -841,7 +846,7 @@ export default function CartDrawer() {
 
             <div className="flex items-baseline justify-between text-[#121212]">
               <span className="text-[11px] font-medium uppercase tracking-[0.12em]">
-                Total {prepaidEligible ? '(or −₹25 on UPI)' : ''}
+                Estimated Total (Prepaid)
               </span>
               <span className="font-display text-[1.5rem] leading-none">{formatINR(grandTotalPaise)}</span>
             </div>
@@ -863,8 +868,8 @@ export default function CartDrawer() {
               </a>
             )}
 
-            <p className="text-center text-[11.5px] leading-snug text-[#4a4a4a]">
-              UPI Prepaid: Extra ₹25 OFF (₹199+) · COD: ₹349+ · 7-Day Size Exchange
+            <p className="text-center text-[11px] leading-snug text-[#6b6760]">
+              Prepaid: Extra UPI reward up to ₹200 + Free delivery ₹799+ · Partial COD (30% advance) on all orders
             </p>
           </div>
         )}

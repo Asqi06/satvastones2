@@ -27,6 +27,8 @@ const navLinks = [
         type="button"
         class="-ml-1.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#111110] transition-opacity hover:opacity-65 lg:hidden"
         aria-label="Open navigation menu"
+        aria-controls="mobile-nav-drawer"
+        aria-expanded="false"
       >
         <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
@@ -144,11 +146,16 @@ const navLinks = [
 
 <div
   id="mobile-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  aria-hidden="true"
+  inert
   class="fixed inset-y-0 left-0 z-[99999] flex w-[88vw] max-w-[360px] -translate-x-full flex-col bg-white text-[#111110] shadow-2xl transition-transform duration-300 ease-out"
   style="background-color: #ffffff !important; opacity: 1 !important;"
 >
   <div class="flex h-14 items-center justify-between border-b border-[#e9e5de] px-5">
-    <a href="/" class="font-display text-[22px] font-medium tracking-[0.18em] text-[#111110] uppercase">SATVASTONES</a>
+    <span class="font-display text-[20px] font-medium tracking-[0.16em] text-[#111110] uppercase">SATVASTONES</span>
     <button
       id="close-mobile-drawer"
       type="button"
@@ -229,22 +236,37 @@ const navLinks = [
   const overlay = document.getElementById('mobile-drawer-overlay');
 
   const openDrawer = () => {
-    drawer?.classList.remove('-translate-x-full');
+    if (!drawer) return;
+    drawer.removeAttribute('inert');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.classList.remove('-translate-x-full');
+    toggleBtn?.setAttribute('aria-expanded', 'true');
     overlay?.classList.remove('opacity-0', 'pointer-events-none');
     overlay?.classList.add('opacity-100');
     document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
   };
 
   const closeDrawer = () => {
-    drawer?.classList.add('-translate-x-full');
+    if (!drawer) return;
+    drawer.classList.add('-translate-x-full');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
     overlay?.classList.remove('opacity-100');
     overlay?.classList.add('opacity-0', 'pointer-events-none');
     document.body.style.overflow = '';
+    toggleBtn?.focus();
   };
 
   toggleBtn?.addEventListener('click', openDrawer);
   closeBtn?.addEventListener('click', closeDrawer);
   overlay?.addEventListener('click', closeDrawer);
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer?.getAttribute('aria-hidden') === 'false') {
+      closeDrawer();
+    }
+  });
 
   document.getElementById('header-cart-toggle')?.addEventListener('click', () => {
     window.dispatchEvent(new CustomEvent('satvastones:open_cart'));

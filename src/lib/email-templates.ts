@@ -345,7 +345,7 @@ export function renderSatvaEmailHtml(opts: SatvaEmailShellOptions): string {
             <td align="center" style="background-color:#faf7f4;padding:20px 24px;border-top:1px solid #ede2dc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
               <p style="margin:0 0 6px 0;font-size:12.5px;font-weight:700;color:#121212;">Satvastones Jewellery · Chala, Vapi</p>
               <p style="margin:0;font-size:11.5px;line-height:1.55;color:#6e6761;">
-                Nickel-free stainless steel · 7-day size exchange · Free shipping above ₹499<br />
+                Nickel-free stainless steel · 7-day size exchange · Free Prepaid shipping above ₹799<br />
                 Questions? Reply directly or <a href="https://wa.me/919016703180" style="color:#4a090c;text-decoration:underline;">WhatsApp +91 90167 03180</a>
               </p>
             </td>
@@ -386,7 +386,7 @@ export function buildBagSavedStep1Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Whenever you feel like picking these up, code ${code} takes 10% off your bag. Picking any 2+ pieces applies 15% off automatically.`
+      `Whenever you feel like picking these up, code ${code} takes 10% off on Prepaid (capped at 5% on Partial COD). Picking any 2+ pieces applies 15% off automatically on Prepaid.`
     ],
     couponCard: {
       label: 'SAVED BAG CODE (10% OFF)',

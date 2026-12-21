@@ -2136,7 +2136,7 @@ export default {
                 ? 'https://schema.org/OutOfStock'
                 : 'https://schema.org/InStock';
             if (node.offers.shippingDetails?.shippingRate) {
-              node.offers.shippingDetails.shippingRate.value = pricePaise >= 49900 ? '0.00' : '49.00';
+              node.offers.shippingDetails.shippingRate.value = pricePaise >= 79900 ? '0.00' : '49.00';
             }
             if (Number.isFinite(ratingValue) && ratingValue > 0 && reviewCount > 0) {
               node.aggregateRating = {
@@ -2216,7 +2216,7 @@ export default {
                 name: `What is the price, COD availability & delivery time for ${rawName} in India?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: `${rawName} is priced at ${priceText}. Dispatched in 24–48 hours from Vapi, Gujarat (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 49900 ? 'Free Express Shipping is included' : 'Free Express Shipping above ₹499 (flat ₹49 below ₹499)'}, with UPI, Cards & Cash on Delivery available.`
+                  text: `${rawName} is priced at ${priceText}. Priority 24–48 hour dispatch on Prepaid from Vapi, Gujarat (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 79900 ? 'Free Express Shipping is included on Prepaid' : 'Free Express Shipping on Prepaid orders ₹799+ (flat ₹49 below ₹799 or on COD)'}, with UPI rewards up to ₹200 and Partial COD (30% advance) available on all orders.`
                 }
               },
               {
@@ -2224,7 +2224,7 @@ export default {
                 name: 'How do I unlock 15% off and free shipping?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Build a Set) for an automatic 15% bundle discount. Orders over ₹499 qualify for Free Express Pan-India Shipping.'
+                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Build a Set) for an automatic 15% bundle discount on Prepaid. Prepaid orders of ₹799+ qualify for Free Express Pan-India Shipping.'
                 }
               }
             ];

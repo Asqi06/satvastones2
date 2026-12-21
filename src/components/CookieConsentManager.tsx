@@ -159,20 +159,33 @@ export default function CookieConsentManager() {
     saveConsent({ analytics, marketing });
   };
 
+  // Broadcast banner visibility on <html> so mobile floating widgets (e.g. WhatsApp) never overlap it
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (isOpen && !isPreferencesOpen) {
+      document.documentElement.setAttribute('data-cookie-banner-open', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-cookie-banner-open');
+    }
+    return () => {
+      document.documentElement.removeAttribute('data-cookie-banner-open');
+    };
+  }, [isOpen, isPreferencesOpen]);
+
   return (
     <>
-      {/* 1. MAIN BANNER: Non-blocking slim bottom bar (lifted above mobile/tablet dock below lg) */}
+      {/* 1. MAIN BANNER: Compact non-blocking bar (clears 56px mobile bottom dock cleanly) */}
       {isOpen && !isPreferencesOpen && (
         <div
           role="region"
           aria-label="Digital Personal Data Protection Consent Banner"
-          className="fixed bottom-[68px] left-2 right-2 z-[35] rounded-[2px] border border-[#e9e5de] bg-white/98 p-3.5 shadow-[0_10px_28px_rgba(17,17,16,0.1)] backdrop-blur-md sm:left-4 sm:right-auto sm:max-w-[360px] sm:p-4 lg:bottom-5"
+          className="fixed bottom-[calc(62px+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-[45] rounded-[2px] border border-[#e9e5de] bg-white/98 px-3.5 py-3 shadow-[0_10px_28px_rgba(17,17,16,0.12)] backdrop-blur-md sm:left-4 sm:right-auto sm:max-w-[360px] sm:p-4 lg:bottom-5"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
               Cookie Preferences
             </p>
-            <div className="flex items-center gap-2 text-[11.5px] text-[#6b6760]">
+            <div className="flex items-center gap-2 text-[11px] text-[#6b6760]">
               <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#111110]">
                 Privacy
               </a>
@@ -182,29 +195,29 @@ export default function CookieConsentManager() {
               </a>
             </div>
           </div>
-          <p className="mt-1.5 text-[12px] leading-[1.45] text-[#3d3a36]">
-            Essential cookies keep your bag and checkout working. Analytics stay off unless you allow them.
+          <p className="mt-1 text-[11.5px] leading-[1.45] text-[#3d3a36]">
+            Essential cookies keep your bag working. Analytics stay off unless allowed.
           </p>
 
-          <div className="mt-3 grid grid-cols-3 gap-1.5">
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="min-h-[44px] cursor-pointer rounded-[2px] bg-[#111110] px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2a2926]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] bg-[#111110] px-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2a2926]"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={handleRejectAll}
-              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111110] transition-colors hover:border-[#111110]"
             >
               Essential
             </button>
             <button
               type="button"
               onClick={() => setIsPreferencesOpen(true)}
-              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]"
+              className="min-h-[44px] cursor-pointer rounded-[2px] border border-[#d8d3ca] bg-white px-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111110] transition-colors hover:border-[#111110]"
             >
               Manage
             </button>
