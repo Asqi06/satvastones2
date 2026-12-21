@@ -8,9 +8,13 @@ export interface FunnelEventPayload {
   eventType:
     | 'page_view'
     | 'product_view'
+    | 'cart_opened'
     | 'add_to_cart'
+    | 'lead_captured'
     | 'checkout_started'
     | 'checkout_field_filled'
+    | 'cod_selected'
+    | 'cod_nudge_switched_prepaid'
     | 'exit_offer_shown'
     | 'exit_offer_accepted'
     | 'checkout_abandoned'
@@ -62,20 +66,56 @@ function readSignedInCustomer(): { id?: string; fullName?: string; email?: strin
   }
 }
 
+function readCapturedAttribution(): Record<string, string> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref', 'creator'];
+    const found: Record<string, string> = {};
+    utmKeys.forEach((k) => {
+      const v = params.get(k);
+      if (v) found[k] = v.slice(0, 80);
+    });
+    if (Object.keys(found).length > 0) {
+      sessionStorage.setItem('satva_utm_attr', JSON.stringify(found));
+    }
+    const stored = JSON.parse(sessionStorage.getItem('satva_utm_attr') || '{}');
+    return {
+      ...stored,
+      device: window.innerWidth < 768 ? 'mobile' : 'desktop',
+      referrer: document.referrer ? document.referrer.slice(0, 120) : 'direct'
+    };
+  } catch {
+    return {};
+  }
+}
+
+function readCapturedWhatsapp(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    return localStorage.getItem('satvastones_captured_wa') || '';
+  } catch {
+    return '';
+  }
+}
+
 export function trackFunnelEvent(payload: FunnelEventPayload, useBeacon = false): void {
   if (typeof window === 'undefined') return;
   const path = window.location.pathname;
   if (path.startsWith('/admin')) return;
 
   const cust = readSignedInCustomer();
+  const capturedWa = readCapturedWhatsapp();
+  const attr = readCapturedAttribution();
   const body = JSON.stringify({
     sessionId: getFunnelSessionId(),
     customerId: cust.id || undefined,
     fullName: payload.fullName || cust.fullName || undefined,
     email: payload.email || cust.email || undefined,
-    whatsappNumber: payload.whatsappNumber || payload.phone || cust.phone || undefined,
+    whatsappNumber: payload.whatsappNumber || payload.phone || cust.phone || capturedWa || undefined,
     pagePath: payload.pagePath || path,
-    ...payload
+    ...payload,
+    metadata: { ...attr, ...(payload.metadata || {}) }
   });
 
   try {

@@ -1579,6 +1579,13 @@ import DPDPNotice from '../components/DPDPNotice';
       if (rzpRadio) rzpRadio.checked = true;
       closeCodNudgeModal();
       updatePaymentUI();
+      trackFunnelEvent({
+        eventType: 'cod_nudge_switched_prepaid',
+        pagePath: '/checkout',
+        subtotalPaise,
+        valuePaise: baseTotalPaise,
+        items
+      });
     });
     openCodCompareBtn?.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1677,9 +1684,18 @@ import DPDPNotice from '../components/DPDPNotice';
     methodRadios.forEach((radio) => {
       radio.addEventListener('change', () => {
         updatePaymentUI();
-        if (isCodSelected && !codNudgeShownOnce) {
-          codNudgeShownOnce = true;
-          openCodNudgeModal();
+        if (isCodSelected) {
+          trackFunnelEvent({
+            eventType: 'cod_selected',
+            pagePath: '/checkout',
+            subtotalPaise,
+            valuePaise: baseTotalPaise,
+            items
+          });
+          if (!codNudgeShownOnce) {
+            codNudgeShownOnce = true;
+            openCodNudgeModal();
+          }
         }
       });
     });
@@ -1860,6 +1876,15 @@ import DPDPNotice from '../components/DPDPNotice';
         emitCheckoutEvent('checkout_abandoned', true);
       }
     });
+
+    // Auto-prefill WhatsApp phone if captured earlier in CartDrawer 1-tap lead bar
+    try {
+      const capturedWa = (localStorage.getItem('satvastones_captured_wa') || '').replace(/\D/g, '').slice(-10);
+      const phoneInput = document.getElementById('checkout-phone') as HTMLInputElement | null;
+      if (phoneInput && !phoneInput.value.trim() && /^[6-9]\d{9}$/.test(capturedWa)) {
+        phoneInput.value = `+91 ${capturedWa}`;
+      }
+    } catch {}
 
     // Auto-prefill details if a personal customer account is logged in
     const savedCustomerStr = localStorage.getItem('satva_customer_user');

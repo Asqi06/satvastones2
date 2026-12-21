@@ -12,9 +12,13 @@ import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
 const ALLOWED_EVENTS = new Set([
   'page_view',
   'product_view',
+  'cart_opened',
   'add_to_cart',
+  'lead_captured',
   'checkout_started',
   'checkout_field_filled',
+  'cod_selected',
+  'cod_nudge_switched_prepaid',
   'exit_offer_shown',
   'exit_offer_accepted',
   'checkout_abandoned',
@@ -99,11 +103,14 @@ export async function onRequestPost(context: { request: Request; env: any; waitU
       )
       .run();
 
-    // 2. Sync live abandoned_carts record for cart & checkout funnel stages
+    // 2. Sync live abandoned_carts record for cart, contact-capture & checkout funnel stages
     const cartEvents = new Set([
       'add_to_cart',
+      'lead_captured',
       'checkout_started',
       'checkout_field_filled',
+      'cod_selected',
+      'cod_nudge_switched_prepaid',
       'exit_offer_shown',
       'exit_offer_accepted',
       'checkout_abandoned',

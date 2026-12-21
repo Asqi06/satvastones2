@@ -424,10 +424,13 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
     const isCod = /cod|cash on delivery/i.test(paymentMethod);
 
-    // Partial COD Policy (all orders eligible, 30% advance via Razorpay + 70% on delivery):
-    // - No free shipping on COD (shipping charge always applies)
-    // - Max 5% total discount cap on COD (even when applying email/promo coupons or 2+ sets)
-    const maxCodDiscountPaise = Math.round((subtotalPaise * 0.05) / 100) * 100;
+    // Partial COD Policy (configurable from Admin Settings; defaults: 30% advance, max 5% discount cap, no free shipping)
+    const codMaxDiscountPct = Math.min(20, Math.max(0, Number(settings.codMaxDiscountPercent ?? 5)));
+    const partialCodAdvancePct = Math.min(80, Math.max(10, Number(settings.partialCodAdvancePercent ?? 30)));
+    const upiBonusEnabled = settings.prepaidUpiBonusEnabled !== false;
+    const upiBonusMaxPaise = Math.min(20000, Math.max(0, Math.round(Number(settings.prepaidUpiBonusMaxRupees ?? 200)) * 100));
+
+    const maxCodDiscountPaise = Math.round((subtotalPaise * (codMaxDiscountPct / 100)) / 100) * 100;
     const baseDiscountPaise = isCod ? Math.min(rawBaseDiscountPaise, maxCodDiscountPaise) : rawBaseDiscountPaise;
     if (isCod) {
       shippingPaise = shippingChargePaise;
@@ -435,9 +438,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
     const netOrderPaise = Math.max(0, subtotalPaise - baseDiscountPaise);
 
-    // Random Prepaid UPI instant reward (up to ₹200, strictly bounded server-side to <= 35% of net order & <= ₹200)
+    // Random Prepaid UPI instant reward (strictly bounded server-side to <= 35% of net order & <= admin max)
     const requestedBonusPaise = Math.max(0, Math.round(Number(data.prepaidBonusPaise || 0) / 100) * 100);
-    const maxAllowedBonusPaise = Math.min(20000, Math.floor((netOrderPaise * 0.35) / 100) * 100);
+    const maxAllowedBonusPaise = upiBonusEnabled
+      ? Math.min(upiBonusMaxPaise, Math.floor((netOrderPaise * 0.35) / 100) * 100)
+      : 0;
     const prepaidDiscountPaise = !isCod
       ? Math.min(requestedBonusPaise, maxAllowedBonusPaise)
       : 0;
@@ -448,8 +453,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const giftNote = String(data.giftNote || '').trim().slice(0, 240);
     const totalPaise = Math.max(0, netOrderPaise - prepaidDiscountPaise + shippingPaise + giftPackagingFeePaise);
 
-    // Partial COD requires 30% advance via Razorpay; remaining 70% collected at doorstep
-    const codAdvancePaise = isCod ? Math.max(100, Math.round((totalPaise * 0.3) / 100) * 100) : 0;
+    // Partial COD requires configured % advance via Razorpay; remaining balance collected at doorstep
+    const codAdvancePaise = isCod ? Math.max(100, Math.round((totalPaise * (partialCodAdvancePct / 100)) / 100) * 100) : 0;
     const codBalancePaise = isCod ? Math.max(0, totalPaise - codAdvancePaise) : 0;
     const expectedRazorpayAmountPaise = isCod ? codAdvancePaise : totalPaise;
 

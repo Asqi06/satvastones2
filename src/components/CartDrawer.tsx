@@ -10,6 +10,7 @@ import {
 import { validateCouponCode, syncCouponsFromCloudflare, getSiteSettings } from '../stores/adminStore';
 import { ensureCatalog } from '../stores/catalogStore';
 import { estimateDeliveryForPincode } from '../utils/deliveryEta';
+import { trackFunnelEvent } from '../lib/funnel-tracker';
 
 const FREE_SHIPPING_THRESHOLD_PAISE = 79900; // ₹799 (Prepaid only)
 const GIFT_PACKAGING_FEE_PAISE = 2500; // ₹25 optional gift wrapping
@@ -31,6 +32,9 @@ export default function CartDrawer() {
   const [giftWrapEnabled, setGiftWrapEnabled] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinEstimate, setPinEstimate] = useState<{ ok: boolean; text: string } | null>(null);
+  const [waLeadInput, setWaLeadInput] = useState('');
+  const [waLeadSaved, setWaLeadSaved] = useState('');
+  const [waLeadError, setWaLeadError] = useState('');
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -46,6 +50,11 @@ export default function CartDrawer() {
     setItems(getCartItems());
     try {
       setGiftWrapEnabled(localStorage.getItem(GIFT_PREF_KEY) === '1');
+      const savedWa = (localStorage.getItem('satvastones_captured_wa') || '').replace(/\D/g, '').slice(-10);
+      if (/^[6-9]\d{9}$/.test(savedWa)) {
+        setWaLeadSaved(savedWa);
+        setWaLeadInput(savedWa);
+      }
       const savedPin = localStorage.getItem('satvastones_last_pincode') || '';
       if (savedPin.length === 6) {
         setPinInput(savedPin);
@@ -91,7 +100,14 @@ export default function CartDrawer() {
     };
     restoreSavedCoupon();
 
-    const handleOpen = () => setIsOpen(true);
+    const handleOpen = () => {
+      setIsOpen(true);
+      const currentItems = getCartItems();
+      if (currentItems.length > 0) {
+        const sub = currentItems.reduce((s, i) => s + i.pricePaise * i.quantity, 0);
+        trackFunnelEvent({ eventType: 'cart_opened', subtotalPaise: sub, valuePaise: sub, items: currentItems });
+      }
+    };
     const handleUpdate = (e: CustomEvent<CartItem[]>) => {
       setItems(e.detail || []);
     };
@@ -244,6 +260,28 @@ export default function CartDrawer() {
       localStorage.setItem(GIFT_PREF_KEY, checked ? '1' : '0');
       window.dispatchEvent(new CustomEvent('satvastones:gift_pref_updated', { detail: { enabled: checked } }));
     } catch (_) {}
+  };
+
+  const handleSaveWhatsappLead = (e: React.FormEvent) => {
+    e.preventDefault();
+    const digits = waLeadInput.replace(/\D/g, '').slice(-10);
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setWaLeadError('Enter a valid 10-digit Indian WhatsApp number.');
+      return;
+    }
+    setWaLeadError('');
+    setWaLeadSaved(digits);
+    try {
+      localStorage.setItem('satvastones_captured_wa', digits);
+    } catch {}
+    trackFunnelEvent({
+      eventType: 'lead_captured',
+      whatsappNumber: digits,
+      subtotalPaise,
+      valuePaise: grandTotalPaise,
+      items,
+      metadata: { source: 'cart_drawer_1tap' }
+    });
   };
 
   const handleCheckCartPin = (e: React.FormEvent) => {
@@ -685,6 +723,52 @@ export default function CartDrawer() {
                   )}
                 </div>
               )}
+
+              {/* 1-Tap WhatsApp Bag Save & UPI Reward Lock (Captures Contact Before Checkout) */}
+              <div className="mt-4 rounded-xl border border-[#cfe3d6] bg-[#f0f7f2] p-3">
+                {waLeadSaved ? (
+                  <div className="flex items-center justify-between gap-2 text-[11.5px] text-[#18603e]">
+                    <span>
+                      <strong className="font-semibold">✓ Bag saved &amp; UPI reward locked</strong> for +91 {waLeadSaved}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setWaLeadSaved('')}
+                      className="shrink-0 cursor-pointer text-[10.5px] underline underline-offset-2"
+                    >
+                      Edit
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSaveWhatsappLead} className="space-y-2">
+                    <p className="text-[11px] font-semibold text-[#18603e]">
+                      Save bag on WhatsApp &amp; lock instant UPI reward (up to ₹200)
+                    </p>
+                    <div className="flex gap-1.5">
+                      <span className="flex h-9 items-center rounded-lg border border-[#cfe3d6] bg-white px-2 text-[11.5px] font-medium text-[#433f3b]">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        value={waLeadInput}
+                        onChange={(e) => setWaLeadInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        placeholder="10-digit WhatsApp number"
+                        aria-label="WhatsApp number to save bag and unlock UPI reward"
+                        className="h-9 flex-1 rounded-lg border border-[#cfe3d6] bg-white px-2.5 text-[12px] text-[#141312] placeholder:text-[#6e6861] focus:border-[#18603e] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="h-9 shrink-0 cursor-pointer rounded-lg bg-[#18603e] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#134c31]"
+                      >
+                        Lock
+                      </button>
+                    </div>
+                    {waLeadError && <p className="text-[10.5px] font-medium text-[#a32626]">{waLeadError}</p>}
+                  </form>
+                )}
+              </div>
 
               {/* Optional Gift Packaging (+₹25) & Free Pouch Guarantee */}
               <div className="mt-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-3">

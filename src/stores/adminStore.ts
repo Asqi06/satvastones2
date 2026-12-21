@@ -125,6 +125,12 @@ export interface SiteSettings {
   shippingChargePaise: number; // e.g. 4900 = ₹49
   freeShippingThresholdPaise: number; // e.g. 79900 = ₹799
   stackDiscountPercent: number; // e.g. 15%
+  partialCodEnabled?: boolean;
+  partialCodAdvancePercent?: number;
+  codMaxDiscountPercent?: number;
+  prepaidUpiBonusEnabled?: boolean;
+  prepaidUpiBonusMinRupees?: number;
+  prepaidUpiBonusMaxRupees?: number;
   announcementText: string;
   heroHeadline: string;
   heroTagline: string;
@@ -323,6 +329,12 @@ const DEFAULT_SETTINGS: SiteSettings = {
   shippingChargePaise: 4900,
   freeShippingThresholdPaise: 79900,
   stackDiscountPercent: 15,
+  partialCodEnabled: true,
+  partialCodAdvancePercent: 30,
+  codMaxDiscountPercent: 5,
+  prepaidUpiBonusEnabled: true,
+  prepaidUpiBonusMinRupees: 25,
+  prepaidUpiBonusMaxRupees: 200,
   announcementText: 'FREE EXPRESS DELIVERY ON PREPAID ORDERS ₹799+ · AUTOMATIC 15% OFF ANY 2+ PIECES · HAND-INSPECTED & DISPATCHED FROM VAPI',
   heroHeadline: 'Anti Tarnish Jewellery That Feels Like You.',
   heroTagline: 'Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from Vapi.',
