@@ -12,15 +12,15 @@
   --color-urgency-text: #18603e;
   --color-marquee-bg: #121212;
   
-  --color-canvas: #ffffff;
-  --color-surface: #f8f5f0;
-  --color-surface-hover: #efece6;
-  --color-text-main: #111110;
-  --color-text-body: #3d3a36;
-  --color-text-muted: #6b6760;
-  --color-price-old: #8a857e;
-  --color-border-subtle: #e9e5de;
-  --color-border-light: #dad5cc;
+  --color-canvas: #faf8f5;
+  --color-surface: #f3efe9;
+  --color-surface-hover: #eae4dc;
+  --color-text-main: #141312;
+  --color-text-body: #433f3b;
+  --color-text-muted: #6e6861;
+  --color-price-old: #8a837b;
+  --color-border-subtle: #e7e1d8;
+  --color-border-light: #d9d1c5;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: 'Lora', Georgia, "Times New Roman", serif;
@@ -51,8 +51,8 @@
   html {
     font-size: 100%;
     font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #111110;
+    background-color: #faf8f5;
+    color: #141312;
     scroll-behavior: auto;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;

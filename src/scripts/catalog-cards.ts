@@ -63,26 +63,18 @@ export function renderProductCard(product: Product): string {
   const mat = formatCardMaterial(product);
 
   const outOfStock = product.inStock === false;
-  const badgeLabel = product.isBestseller
-    ? 'Bestseller'
-    : product.isNewArrival
-      ? 'New'
-      : product.pricePaise <= 19900
-        ? 'Under ₹199'
-        : '';
-  const badgeHtml = outOfStock
-    ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-[2px] bg-[#111110] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-white">Sold Out</span>`
-    : badgeLabel
-      ? `<span class="absolute left-2.5 top-2.5 z-10 rounded-[2px] bg-white/92 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#111110] backdrop-blur-[2px]">${esc(badgeLabel)}</span>`
-      : '';
+  const microTag = product.isBestseller ? 'Bestseller' : product.isNewArrival ? 'New' : '';
+  const soldOutHtml = outOfStock
+    ? `<span class="absolute left-3 top-3 z-10 bg-[#141312] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white">Sold Out</span>`
+    : '';
 
   return `
 <div class="product-card group relative flex flex-col" data-product-card>
-  <div class="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#f5f2ed]">
+  <div class="relative aspect-[4/5] overflow-hidden bg-[#f3efe9]">
     <a href="/products/${esc(product.slug)}" class="block h-full w-full" aria-label="${esc(product.name)}">
-      ${badgeHtml}
-      <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
-      <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      ${soldOutHtml}
+      <img src="${esc(primary)}" srcset="${esc(optimizedImage(rawPrimary, 240))} 240w, ${esc(optimizedImage(rawPrimary, 360))} 360w, ${esc(optimizedImage(rawPrimary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[0]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out group-hover:opacity-0" />
+      <img src="${esc(secondary)}" srcset="${esc(optimizedImage(rawSecondary, 240))} 240w, ${esc(optimizedImage(rawSecondary, 360))} 360w, ${esc(optimizedImage(rawSecondary, 540))} 540w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${esc(product.images?.[1]?.alt || product.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100" />
     </a>
     <button
       type="button"
@@ -91,33 +83,18 @@ export function renderProductCard(product: Product): string {
       data-wishlist-slug="${esc(product.slug)}"
       data-wishlist-price="${esc(product.pricePaise)}"
       data-wishlist-image="${esc(primary)}"
-      class="card-wishlist-btn absolute bottom-2 right-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#111110]/10 bg-white/92 text-[#111110] transition-colors duration-200 hover:border-[#4a090c] hover:bg-white hover:text-[#4a090c] active:scale-95"
+      class="card-wishlist-btn absolute right-2 top-2 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#141312] backdrop-blur-[2px] transition-colors duration-200 hover:bg-white hover:text-[#4a090c] active:scale-95"
       title="Save to wishlist"
       aria-label="Save ${esc(product.name)} to wishlist"
       aria-pressed="false"
     >
-      <svg class="h-[16px] w-[16px] stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <svg class="h-[15px] w-[15px] stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
       </svg>
     </button>
-  </div>
-
-  <div class="flex flex-1 flex-col pt-3">
-    <h3 class="truncate text-[13.5px] font-medium leading-snug text-[#111110]">
-      <a href="/products/${esc(product.slug)}" class="hover:underline hover:underline-offset-4">${esc(product.name)}</a>
-    </h3>
-    <div class="mt-1 flex items-center justify-between gap-2">
-      <span class="tabular-price text-[14px] font-semibold text-[#111110]">${formatPrice(product.pricePaise)}</span>
-      <span class="inline-flex items-center gap-1.5 text-[11px] text-[#6b6760]" title="${esc(mat.label)}">
-        <span class="flex h-[13px] w-[13px] items-center justify-center rounded-full border border-[#111110]/25 p-[1.5px]" aria-hidden="true">
-          <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
-        </span>
-        <span class="sr-only">${esc(mat.label)}</span>
-      </span>
-    </div>
     ${
       outOfStock
-        ? `<button type="button" disabled aria-label="${esc(product.name)} is out of stock" class="mt-3 flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-[2px] border border-[#e2ddd6] bg-[#f5f2ed] px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b6760]">Out of Stock</button>`
+        ? ''
         : `<button
       type="button"
       data-product-id="${esc(product.id)}"
@@ -125,11 +102,43 @@ export function renderProductCard(product: Product): string {
       data-product-slug="${esc(product.slug)}"
       data-product-price="${esc(product.pricePaise)}"
       data-product-image="${esc(primary)}"
-      class="card-add-bag-btn mt-3 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#111110]/20 bg-white px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#111110] transition-colors duration-200 hover:border-[#111110] hover:bg-[#111110] hover:text-white active:scale-[0.985]"
+      class="card-add-bag-btn hidden lg:flex absolute inset-x-3 bottom-3 z-10 min-h-[42px] translate-y-2 cursor-pointer items-center justify-center bg-[#faf8f5]/95 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] opacity-0 backdrop-blur-xs transition-all duration-300 ease-out hover:bg-[#141312] hover:text-white focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
     >
-      Add to Bag
+      + Add to Bag
     </button>`
     }
+  </div>
+
+  <div class="flex flex-1 flex-col pt-3">
+    <div class="flex items-baseline justify-between gap-2">
+      <h3 class="truncate text-[13.5px] font-medium leading-snug text-[#141312]">
+        <a href="/products/${esc(product.slug)}" class="hover:underline hover:underline-offset-4">${esc(product.name)}</a>
+      </h3>
+      <span class="flex h-[11px] w-[11px] shrink-0 items-center justify-center rounded-full border border-[#141312]/25 p-[1.5px]" title="${esc(mat.label)}" aria-hidden="true">
+        <span class="h-full w-full rounded-full" style="background:${mat.swatch}"></span>
+      </span>
+    </div>
+    <div class="mt-1 flex items-center justify-between gap-2">
+      <div class="flex items-baseline gap-2">
+        <span class="tabular-price text-[13.5px] font-semibold text-[#141312]">${formatPrice(product.pricePaise)}</span>
+        ${microTag ? `<span class="font-display text-[11.5px] italic text-[#6e6861]">${esc(microTag)}</span>` : ''}
+      </div>
+      ${
+        outOfStock
+          ? `<span class="text-[10.5px] uppercase tracking-[0.12em] text-[#6e6861] lg:hidden">Sold Out</span>`
+          : `<button
+        type="button"
+        data-product-id="${esc(product.id)}"
+        data-product-name="${esc(product.name)}"
+        data-product-slug="${esc(product.slug)}"
+        data-product-price="${esc(product.pricePaise)}"
+        data-product-image="${esc(primary)}"
+        class="card-add-bag-btn inline-flex min-h-[36px] cursor-pointer items-center border-b border-[#141312]/40 px-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141312] transition-colors hover:border-[#4a090c] hover:text-[#4a090c] lg:hidden"
+      >
+        + Bag
+      </button>`
+      }
+    </div>
   </div>
 </div>`;
 }
@@ -170,7 +179,7 @@ export function bindProductCards(root: ParentNode = document): void {
 
     const wishlistBtn = card.querySelector<HTMLElement>('.card-wishlist-btn');
     const addBtn = card.querySelector<HTMLElement>('.quick-add-btn');
-    const cardAddBtn = card.querySelector<HTMLElement>('.card-add-bag-btn, .custom-add-to-bag');
+    const cardAddBtns = card.querySelectorAll<HTMLElement>('.card-add-bag-btn, .custom-add-to-bag');
 
     if (wishlistBtn) {
       const id = wishlistBtn.dataset.wishlistId || '';
@@ -222,7 +231,7 @@ export function bindProductCards(root: ParentNode = document): void {
       });
     }
 
-    if (cardAddBtn) {
+    cardAddBtns.forEach((cardAddBtn) => {
       cardAddBtn.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -237,10 +246,10 @@ export function bindProductCards(root: ParentNode = document): void {
         const prev = cardAddBtn.textContent;
         cardAddBtn.textContent = 'Added';
         setTimeout(() => {
-          cardAddBtn.textContent = prev || 'Add to Bag';
+          cardAddBtn.textContent = prev || '+ Add to Bag';
         }, 900);
       });
-    }
+    });
   });
 }
 

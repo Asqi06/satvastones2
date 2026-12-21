@@ -296,12 +296,9 @@ import DPDPNotice from '../components/DPDPNotice';
             </div>
 
             <!-- Unlocked Prepaid UPI Reward Banner -->
-            <div id="prepaid-bonus-banner" class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#cfe3d6] bg-[#f0f7f2] px-4 py-3 text-[12px] text-[#18603e]">
-              <div class="min-w-0 flex-1">
-                <p class="font-semibold">Instant UPI Reward Unlocked: Save <span id="prepaid-banner-amount">₹0</span> Extra on Prepaid</p>
-                <p class="mt-0.5 text-[11.5px] text-[#18603e]/90">Priority 24–48h dispatch · Full 15% / coupon savings · Free delivery on ₹799+</p>
-              </div>
-              <span class="shrink-0 rounded-[2px] bg-[#18603e] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">Up to ₹200</span>
+            <div id="prepaid-bonus-banner" class="mt-4 flex items-center justify-between gap-3 rounded-lg border border-[#cfe3d6] bg-[#f0f7f2] px-4 py-2.5 text-[12px] text-[#18603e]">
+              <p class="font-semibold">Instant UPI Reward: Save <span id="prepaid-banner-amount">₹0</span> Extra on Prepaid</p>
+              <span class="shrink-0 rounded-[2px] bg-[#18603e] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">Up to ₹200</span>
             </div>
 
             <div class="mt-4 space-y-3">
@@ -310,23 +307,16 @@ import DPDPNotice from '../components/DPDPNotice';
                 id="payment-card-razorpay"
                 class="pay-card is-selected flex cursor-pointer items-start gap-3.5 rounded-xl p-4"
               >
-                <input type="radio" name="payment-method" value="RAZORPAY" checked class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#111110]" />
+                <input type="radio" name="payment-method" value="RAZORPAY" checked class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#141312]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#111110]">UPI, Cards &amp; Netbanking (Prepaid · Priority Dispatch)</span>
+                    <span class="text-[13.5px] font-semibold text-[#141312]">UPI, Cards &amp; Netbanking (Prepaid)</span>
                     <span id="prepaid-perk-pill" class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#18603e]">
                       Instant UPI reward active
                     </span>
                   </span>
-                  <span class="mt-1 block text-[12px] leading-relaxed text-[#3d3a36]">
-                    Fastest 24–48h dispatch from Vapi · Free express delivery on ₹799+ · Full coupon &amp; 15% set discounts + random UPI reward up to ₹200.
-                  </span>
-                  <span class="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#e9e5de] pt-2.5 text-[10px] text-[#6b6760]">
-                    <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">Google Pay</span>
-                    <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">PhonePe</span>
-                    <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">Paytm</span>
-                    <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">Cards</span>
-                    <span class="rounded border border-[#e6e6e6] bg-white px-2 py-0.5">Netbanking</span>
+                  <span class="mt-1 block text-[12px] text-[#433f3b]">
+                    Priority 24–48h dispatch · Free delivery ₹799+ · Full 15% / coupon savings.
                   </span>
                 </span>
               </label>
@@ -336,27 +326,26 @@ import DPDPNotice from '../components/DPDPNotice';
                 id="payment-card-cod"
                 class="pay-card flex cursor-pointer items-start gap-3.5 rounded-xl p-4"
               >
-                <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#111110]" />
+                <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#141312]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#111110]">Cash on Delivery (Partial COD · 30% Advance)</span>
-                    <span id="cod-availability-pill" class="rounded-full border border-[#e2ddd6] bg-[#f8f5f0] px-2.5 py-0.5 text-[10px] font-medium text-[#3d3a36]">
-                      All Orders · 30% Now + 70% on Delivery
+                    <span class="text-[13.5px] font-semibold text-[#141312]">Partial COD (30% Now + 70% on Delivery)</span>
+                    <span id="cod-availability-pill" class="rounded-full border border-[#e7e1d8] bg-[#faf8f5] px-2.5 py-0.5 text-[10px] font-medium text-[#433f3b]">
+                      All Orders
                     </span>
                   </span>
-                  <span class="mt-1 block text-[12px] leading-relaxed text-[#3d3a36]">
-                    Pay 30% confirmation advance securely via Razorpay now, and pay the remaining 70% in cash or UPI at your doorstep.
+                  <span class="mt-1 block text-[12px] text-[#433f3b]">
+                    30% confirmation advance via Razorpay; balance at doorstep. Flat ₹49 shipping · Max 5% discount.
                   </span>
-                  <span id="cod-policy-callout" class="mt-2.5 block rounded-lg border border-[#e9e5de] bg-[#f8f5f0] p-3 text-[11.5px] leading-relaxed text-[#3d3a36]">
-                    <strong class="font-semibold text-[#111110]">Why 30% advance?</strong> As a small independent Vapi jewellery studio, fake and unclaimed COD parcels cause heavy courier losses and damage to handcrafted pieces. This small confirmation advance helps us keep everyday waterproof jewellery starting at ₹99 and deliver genuine orders safely.
-                    <span class="mt-1.5 block text-[11px] text-[#6b6760]">Note: COD orders carry flat ₹49 shipping (no free delivery), max 5% discount cap, and slower verification dispatch than Prepaid.</span>
+                  <span id="cod-policy-callout" class="mt-2 block rounded-lg border border-[#e7e1d8] bg-[#faf8f5] px-3 py-2 text-[11px] leading-relaxed text-[#6e6861]">
+                    <strong class="font-semibold text-[#141312]">Why 30%?</strong> Protects our small Vapi studio from fake COD returns so prices stay from ₹99.
                   </span>
                   <button
                     type="button"
                     id="open-cod-compare-btn"
-                    class="mt-2 inline-flex cursor-pointer text-[11.5px] font-semibold text-[#4a090c] underline underline-offset-4 hover:text-[#111110]"
+                    class="mt-2 inline-flex cursor-pointer text-[11px] font-semibold text-[#4a090c] underline underline-offset-4 hover:text-[#141312]"
                   >
-                    Compare Partial COD vs Prepaid savings →
+                    Compare Prepaid vs Partial COD →
                   </button>
                 </span>
               </label>
@@ -543,26 +532,13 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
             </div>
 
-            <!-- Risk-Reversal & Anti-Abandonment Trust Card -->
-            <div class="mt-4 rounded-xl border border-[#e2ddd6] bg-white p-4">
-              <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Satvastones Buyer Protection</p>
-              <ul class="mt-2.5 space-y-2 text-[11.5px] leading-snug text-[#3d3a36]">
-                <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[#18603e]" aria-hidden="true">✓</span>
-                  <span><strong class="font-semibold text-[#111110]">100% Real Studio in Vapi, Gujarat</strong> · GSTIN 24DDAPV4074H1ZF</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[#18603e]" aria-hidden="true">✓</span>
-                  <span><strong class="font-semibold text-[#111110]">Free Express Delivery on Prepaid ₹799+</strong> · Priority 24–48h dispatch</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[#18603e]" aria-hidden="true">✓</span>
-                  <span><strong class="font-semibold text-[#111110]">48-Hour Transit Replacement &amp; 7-Day Size Exchange</strong> · Sheer pouch included</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="mt-0.5 text-[#18603e]" aria-hidden="true">✓</span>
-                  <span>Questions before paying? <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20am%20on%20checkout%20and%20have%20a%20quick%20question." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#111110] underline underline-offset-2 hover:text-[#4a090c]">WhatsApp +91 90167 03180</a></span>
-                </li>
+            <!-- Compact Risk-Reversal Trust Card -->
+            <div class="mt-4 rounded-xl border border-[#e7e1d8] bg-white p-4">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Buyer Protection</p>
+              <ul class="mt-2 space-y-1.5 text-[11.5px] text-[#433f3b]">
+                <li>✓ Verified Vapi Studio · GSTIN 24DDAPV4074H1ZF</li>
+                <li>✓ 48h Transit Replacement · 7-Day Size Exchange</li>
+                <li>✓ Need help? <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20am%20on%20checkout%20and%20have%20a%20quick%20question." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#141312] underline underline-offset-2 hover:text-[#4a090c]">WhatsApp +91 90167 03180</a></li>
               </ul>
             </div>
           </div>

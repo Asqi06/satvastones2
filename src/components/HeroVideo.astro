@@ -1,71 +1,77 @@
 ---
-// HeroVideo.astro — Missoma-style full-bleed campaign banner with mobile + desktop autoplay video.
+// HeroVideo.astro — Architectural Split-Canvas Maison Hero (zero muddy text-over-photo clutter)
 import { PROMO_IMAGES } from '../data/promoImages';
 ---
 
 <section
-  class="hero relative isolate flex min-h-[500px] h-[72svh] max-h-[760px] w-full flex-col justify-end overflow-hidden bg-[#1e1511] text-white"
+  class="hero relative grid w-full grid-cols-1 bg-[#faf8f5] text-[#141312] lg:min-h-[620px] lg:h-[82svh] lg:max-h-[820px] lg:grid-cols-12"
   aria-label="Satvastones featured campaign"
 >
-  <picture class="contents">
-    <source
-      type="image/avif"
-      srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
-      sizes="100vw"
-    />
-    <source
-      type="image/webp"
-      srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
-      sizes="100vw"
-    />
-    <img
-      src={PROMO_IMAGES.heroPoster}
-      srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
-      sizes="100vw"
-      alt="Four Indian women wearing Satvastones waterproof 18K gold plated everyday rings, hoops, necklaces, and bangles"
-      width="1024"
-      height="576"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      class="hero-bg-img absolute inset-0 h-full w-full object-cover object-[50%_24%]"
-    />
-  </picture>
+  <!-- Editorial Campaign Photography (top on mobile, right 7 columns on desktop — completely unobstructed) -->
+  <div class="relative aspect-[4/3.6] w-full overflow-hidden bg-[#ece6dd] lg:order-2 lg:col-span-7 lg:aspect-auto lg:h-full">
+    <picture class="contents">
+      <source
+        type="image/avif"
+        srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
+        sizes="(min-width: 1024px) 58vw, 100vw"
+      />
+      <source
+        type="image/webp"
+        srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
+        sizes="(min-width: 1024px) 58vw, 100vw"
+      />
+      <img
+        src={PROMO_IMAGES.heroPoster}
+        srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        alt="Four Indian women wearing Satvastones waterproof 18K gold plated everyday rings, hoops, necklaces, and bangles"
+        width="1024"
+        height="576"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="hero-bg-img h-full w-full object-cover object-[50%_22%]"
+      />
+    </picture>
+  </div>
 
-  <!-- Directional editorial scrim: preserves luminous courtyard top while grounding lower-left type at WCAG AAA -->
-  <div
-    class="absolute inset-0 bg-gradient-to-t from-[#111110]/85 via-[#111110]/30 to-[#111110]/10"
-    aria-hidden="true"
-  ></div>
+  <!-- Sculptural Alabaster Typography Panel (below photo on mobile, left 5 columns on desktop) -->
+  <div class="flex flex-col justify-between border-b border-[#e7e1d8] px-5 py-9 sm:px-8 sm:py-12 lg:order-1 lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14 xl:px-16">
+    <div class="hero-fade flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
+      <span>Vapi Atelier · Est. 2024</span>
+      <span class="text-[#6e6861]">From ₹99</span>
+    </div>
 
-  <div class="relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between gap-8 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
-    <div class="max-w-xl">
-      <h1 class="hero-fade font-display text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-white pb-1 sm:text-[46px] lg:text-[54px]">
-        Waterproof Everyday <em>Gold</em>
+    <div class="my-7 lg:my-auto">
+      <h1 class="hero-fade font-display text-[38px] font-medium leading-[1.03] tracking-[-0.03em] text-[#141312] sm:text-[50px] lg:text-[54px] xl:text-[62px]">
+        Gold that<br />never <em>fades.</em>
       </h1>
-      <p class="hero-fade hero-fade--delay mt-3 max-w-md text-[14.5px] font-normal leading-relaxed text-[#f8f5f0]/95 sm:text-[16px]">
-        Anti-tarnish, nickel-free stainless steel and 18K gold-plated pieces made for daily Indian wear.
+      <p class="hero-fade hero-fade--delay mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-[#433f3b] sm:text-[15.5px]">
+        Waterproof, nickel-free 18K gold-plated steel crafted for daily Indian wear.
       </p>
-      <div class="hero-fade hero-fade--late mt-6 flex flex-wrap items-center gap-5">
+
+      <div class="hero-fade hero-fade--late mt-7 flex flex-wrap items-center gap-6">
         <a
           href="/collections/bestsellers"
-          class="btn-atelier bg-white px-7 text-[#111110] hover:bg-[#f8f5f0]"
+          class="btn-atelier bg-[#141312] px-8 text-[#faf8f5] hover:bg-[#4a090c]"
         >
           Shop Best Sellers
         </a>
         <a
           href="/collections/mystery-jewellery-jar"
-          class="inline-flex min-h-[44px] items-center border-b border-white/80 pb-0.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#f8f5f0] transition-colors hover:border-white hover:text-white"
+          class="inline-flex min-h-[44px] items-center border-b border-[#141312]/45 pb-0.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#141312] transition-colors hover:border-[#4a090c] hover:text-[#4a090c]"
         >
-          Explore Mystery Jar
+          Mystery Jar · ₹599
         </a>
       </div>
     </div>
 
-    <!-- Subtle desktop house provenance stamp -->
-    <div class="hero-fade hero-fade--late hidden shrink-0 flex-col items-end border-r border-[#d6ba80]/60 pr-4 text-right lg:flex">
-      <span class="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#f8f5f0]/95">Vapi Workshop · Est. 2024</span>
-      <span class="mt-1 text-[12.5px] text-[#f8f5f0]/80">Hand-Inspected Waterproof Steel</span>
+    <div class="hero-fade hero-fade--late flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#e7e1d8] pt-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6e6861]">
+      <span>Waterproof Steel</span>
+      <span aria-hidden="true">·</span>
+      <span>Zero Green Skin</span>
+      <span aria-hidden="true">·</span>
+      <span>24–48h Dispatch</span>
     </div>
   </div>
 </section>
@@ -76,7 +82,7 @@ import { PROMO_IMAGES } from '../data/promoImages';
   }
 
   .hero-fade {
-    animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-fade--delay {
@@ -89,7 +95,7 @@ import { PROMO_IMAGES } from '../data/promoImages';
 
   @keyframes hero-subtle-settle {
     from {
-      transform: scale(1.045);
+      transform: scale(1.035);
     }
     to {
       transform: scale(1);
@@ -99,7 +105,7 @@ import { PROMO_IMAGES } from '../data/promoImages';
   @keyframes hero-rise {
     from {
       opacity: 0;
-      transform: translate3d(0, 12px, 0);
+      transform: translate3d(0, 10px, 0);
     }
     to {
       opacity: 1;
@@ -114,68 +120,3 @@ import { PROMO_IMAGES } from '../data/promoImages';
     }
   }
 </style>
-
-<script>
-  const video = document.getElementById('hero-video') as HTMLVideoElement | null;
-  if (video) {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealVideo = () => video.classList.remove('opacity-0');
-
-    // Enforce muted & inline properties before calling play() for iOS Safari & Android Chrome autoplay
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', 'true');
-
-    if (prefersReducedMotion) {
-      video.pause();
-    } else {
-      video.addEventListener('playing', revealVideo, { once: true });
-      video.addEventListener('canplay', revealVideo, { once: true });
-      video.addEventListener('loadeddata', revealVideo, { once: true });
-
-      const startDeferredVideo = () => {
-        const videoSrc = video.dataset.videoSrc;
-        if (videoSrc && !video.getAttribute('src')) {
-          video.src = videoSrc;
-          video.load();
-        }
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise
-            .then(() => revealVideo())
-            .catch(() => {
-              // Mobile Low Power Mode fallback: start seamlessly on first touch or scroll
-              const unlock = () => {
-                video.muted = true;
-                video.play().then(revealVideo).catch(() => {});
-                window.removeEventListener('touchstart', unlock);
-                window.removeEventListener('pointerdown', unlock);
-                window.removeEventListener('scroll', unlock);
-              };
-              window.addEventListener('touchstart', unlock, { passive: true, once: true });
-              window.addEventListener('pointerdown', unlock, { passive: true, once: true });
-              window.addEventListener('scroll', unlock, { passive: true, once: true });
-            });
-        }
-      };
-
-      // Defer compressed ~0.98 MB hero video fetch until after LCP poster image finishes loading
-      const scheduleVideo = () => {
-        if ('requestIdleCallback' in window) {
-          (window as any).requestIdleCallback(startDeferredVideo, { timeout: 1500 });
-        } else {
-          setTimeout(startDeferredVideo, 400);
-        }
-      };
-
-      if (document.readyState === 'complete') {
-        scheduleVideo();
-      } else {
-        window.addEventListener('load', scheduleVideo, { once: true });
-      }
-    }
-  }
-</script>

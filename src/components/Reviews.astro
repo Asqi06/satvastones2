@@ -1,70 +1,60 @@
 ---
 // Authentic Customer Reviews synced live from Cloudflare D1.
-// When 0 real reviews exist, renders a truthful Vapi Workshop Quality Inspection guarantee
-// instead of an empty hidden section or fabricated testimonials.
+// When 0 real reviews exist, renders a compact, whisper-quiet 2-column Vapi Workshop Quality Strip
+// (cuts visual bloat while building real material trust).
 ---
 
 <section
   id="home-reviews-section"
-  class="border-t border-[#e9e5de] bg-white py-14 sm:py-20"
+  class="border-t border-[#e7e1d8] bg-[#f3efe9] py-14 sm:py-16"
   aria-labelledby="home-social-proof-heading"
 >
   <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-    <!-- Default Truthful Reassurance Block (shown when 0 real D1 reviews exist) -->
-    <div id="home-qc-fallback">
-      <div class="flex flex-col justify-between gap-4 border-b border-[#e9e5de] pb-5 sm:flex-row sm:items-end">
-        <div>
-          <p class="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
-            Quality Standard
-          </p>
-          <h2 id="home-social-proof-heading" class="font-display mt-2 text-[26px] font-medium leading-[1.12] text-[#111110] sm:text-[34px]">
-            Hand-Inspected in <em>Vapi</em> Before Dispatch
-          </h2>
-        </div>
+    <!-- Compact Quiet-Luxury Workshop Guarantee (shown when 0 real D1 reviews exist) -->
+    <div id="home-qc-fallback" class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5">
+        <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
+          Vapi Workshop
+        </p>
+        <h2 id="home-social-proof-heading" class="font-display mt-2 text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[#141312] sm:text-[34px]">
+          Hand-inspected before <em>dispatch.</em>
+        </h2>
         <a
           href="/materials"
-          class="inline-flex min-h-[44px] items-center text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#111110] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+          class="mt-4 inline-flex min-h-[44px] items-center border-b border-[#141312]/40 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] transition-colors hover:border-[#4a090c] hover:text-[#4a090c]"
         >
-          Read Material Specs
+          Material Specs
         </a>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div class="rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-6">
-          <h3 class="font-display text-[20px] font-medium leading-snug text-[#111110]">Plating &amp; Clasp Check</h3>
-          <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#3d3a36]">
-            Every ring, hoop hinge, and chain clasp is checked by hand at our Chala, Vapi workshop before packing so pieces arrive ready to wear.
-          </p>
+      <div class="divide-y divide-[#ddd5ca] border-y border-[#ddd5ca] lg:col-span-7">
+        <div class="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+          <h3 class="font-display text-[18px] font-medium text-[#141312]">Plating &amp; Clasp Check</h3>
+          <p class="text-[13px] text-[#6e6861]">Every hinge, ring, and clasp checked by hand in Vapi.</p>
         </div>
-
-        <div class="rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-6">
-          <h3 class="font-display text-[20px] font-medium leading-snug text-[#111110]">Nickel-Free Steel Core</h3>
-          <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#3d3a36]">
-            Crafted on waterproof stainless steel with anti-tarnish 18K gold or silver finishes designed for Indian humidity, sweat, and zero green marks.
-          </p>
+        <div class="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+          <h3 class="font-display text-[18px] font-medium text-[#141312]">Nickel-Free Steel Core</h3>
+          <p class="text-[13px] text-[#6e6861]">Waterproof, sweat-safe, zero green skin marks.</p>
         </div>
-
-        <div class="rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-6">
-          <h3 class="font-display text-[20px] font-medium leading-snug text-[#111110]">Protected Transit &amp; Fit</h3>
-          <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#3d3a36]">
-            Packed in a reusable drawstring pouch with a care card, backed by 48-hour transit damage replacement and 7-day size exchanges.
-          </p>
+        <div class="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+          <h3 class="font-display text-[18px] font-medium text-[#141312]">Protected Transit &amp; Fit</h3>
+          <p class="text-[13px] text-[#6e6861]">48h damage replacement · 7-day ring size exchange.</p>
         </div>
       </div>
     </div>
 
     <!-- Real Verified Customer Reviews (unhidden only when D1 returns >= 1 real review) -->
     <div id="home-reviews-live" class="hidden">
-      <div class="flex flex-col justify-between gap-4 border-b border-[#e9e5de] pb-5 sm:flex-row sm:items-end">
+      <div class="flex flex-col justify-between gap-4 border-b border-[#ddd5ca] pb-4 sm:flex-row sm:items-end">
         <div>
-          <p class="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">
-            Verified Client Notes
+          <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
+            Client Notes
           </p>
-          <h2 class="font-display mt-2 text-[26px] font-medium leading-[1.12] text-[#111110] sm:text-[34px]">
-            Worn Daily Across <em class="italic font-medium text-[#4a090c]">India</em>
+          <h2 class="font-display mt-1.5 text-[28px] font-medium leading-[1.1] text-[#141312] sm:text-[34px]">
+            Worn Daily Across <em>India</em>
           </h2>
         </div>
-        <a href="/collections/bestsellers" class="inline-flex min-h-[44px] items-center text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#111110] underline underline-offset-4 transition-colors hover:text-[#4a090c]">
+        <a href="/collections/bestsellers" class="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] underline underline-offset-4 hover:text-[#4a090c]">
           Shop Best Sellers
         </a>
       </div>
@@ -118,10 +108,10 @@
           .slice(0, 2);
 
         return `
-        <article class="flex flex-col justify-between rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-6">
+        <article class="flex flex-col justify-between bg-[#faf8f5] p-6">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <div class="flex gap-0.5 text-[#111110]" aria-label="${Number(r.rating) || 5} out of 5 stars">
+              <div class="flex gap-0.5 text-[#141312]" aria-label="${Number(r.rating) || 5} out of 5 stars">
                 ${Array.from({ length: 5 })
                   .map(
                     (_, i) =>
@@ -131,26 +121,21 @@
               </div>
               ${
                 r.verifiedBuyer
-                  ? '<span class="rounded-[2px] border border-[#cfe3d6] bg-[#f0f7f2] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#18603e]">Verified</span>'
+                  ? '<span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#18603e]">Verified</span>'
                   : ''
               }
             </div>
-            <h3 class="font-display mt-3.5 text-[20px] font-medium leading-snug text-[#111110]">${esc(r.title)}</h3>
-            <p class="mt-2 text-[13px] leading-relaxed text-[#3d3a36]">${esc(r.content)}</p>
-            ${
-              r.photoUrl
-                ? `<img src="${esc(r.photoUrl)}" alt="Customer wear photo by ${esc(r.authorName)}" width="72" height="72" loading="lazy" class="mt-3.5 h-16 w-16 rounded-[2px] border border-[#e9e5de] object-cover" />`
-                : ''
-            }
+            <h3 class="font-display mt-3 text-[19px] font-medium leading-snug text-[#141312]">${esc(r.title)}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#433f3b]">${esc(r.content)}</p>
           </div>
 
-          <div class="mt-5 flex items-center gap-3 border-t border-[#e9e5de] pt-3.5">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e9e5de] bg-white text-[11px] font-semibold text-[#4a090c]" aria-hidden="true">
+          <div class="mt-5 flex items-center gap-3 border-t border-[#e7e1d8] pt-3.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[10.5px] font-semibold text-[#4a090c]" aria-hidden="true">
               ${esc(initials)}
             </span>
             <div class="min-w-0 flex-1">
-              <p class="truncate text-[12px] font-semibold text-[#111110]">${esc(r.authorName)}</p>
-              <p class="truncate text-[11px] text-[#6b6760]">${esc(r.city || 'India')} · ${esc(r.productName || 'Satvastones Piece')}</p>
+              <p class="truncate text-[12px] font-semibold text-[#141312]">${esc(r.authorName)}</p>
+              <p class="truncate text-[11px] text-[#6e6861]">${esc(r.city || 'India')} · ${esc(r.productName || 'Satvastones')}</p>
             </div>
           </div>
         </article>
