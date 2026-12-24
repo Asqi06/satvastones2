@@ -232,7 +232,7 @@ export default function QuickViewModal() {
                   <ul className="mt-4 space-y-1.5 border-y border-[#D3C2C9] py-3 text-[12px] text-[#4F4349]">
                     <li>· Hand-checked &amp; packed in a sheer drawstring pouch in Vapi</li>
                     <li>· 15% off automatically on any 2+ pieces (Prepaid)</li>
-                    <li>· Free prepaid express shipping ₹799+ · Partial COD available</li>
+                    <li>· Free prepaid delivery ₹799+ · COD via WhatsApp</li>
                   </ul>
                 </div>
 

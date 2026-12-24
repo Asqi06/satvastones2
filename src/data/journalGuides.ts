@@ -118,7 +118,7 @@ Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water 
 Yes. Stainless steel [daily-wear anti-tarnish jewellery](/collections/anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly without turning skin green. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
 
 ### How do I start without overspending?
-Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free prepaid shipping on ₹799+, Partial COD, and a 7-day size exchange.`
+Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free prepaid shipping on ₹799+, COD via WhatsApp, and a 7-day size exchange.`
   },
   {
     id: 'guide-gujarat-anti-tarnish',
@@ -167,7 +167,7 @@ Satvastones operates directly from our GST-registered atelier in **Chala, Vapi, 
 
 - **1–2 business days** delivery to Surat, Vapi, Valsad, Navsari, Ahmedabad, Gandhinagar, and Vadodara
 - **2–3 business days** delivery to Rajkot, Jamnagar, Bhavnagar, and Saurashtra
-- **Free express shipping on prepaid orders ₹799+**, Partial Cash on Delivery (30% advance), and an official GST tax invoice on every order
+- **Free express shipping on prepaid orders ₹799+**, Cash on Delivery via WhatsApp, and an official GST tax invoice on every order
 
 Ready to build a lasting daily rotation? Explore our [full waterproof collection](/shop) or combine any 2+ pieces in [Build a Set](/stack-builder) for an automatic 15% discount.`
   },
@@ -384,7 +384,7 @@ Heavy statement jhumkas stretch piercings and worsen sensitivity. For daily Indi
 2. Keep hairspray and perfume away from earring backs.
 3. Choose lightweight nickel-free posts for fresh or second/third lobe piercings.
 
-Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection](/collections/earrings) starting at ₹99 with Partial COD and free pan-India prepaid delivery on ₹799+.`
+Shop our complete [Everyday Earrings collection](/collections/earrings) starting at ₹99 with COD via WhatsApp and free pan-India prepaid delivery on ₹799+.`
   },
   {
     id: 'guide-gifts-under-500-india',
@@ -594,7 +594,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
   'korean-aesthetic-anti-tarnish-rings-earrings-india-guide': [
     {
       q: 'Where can I buy affordable Korean aesthetic anti-tarnish rings in India?',
-      a: 'You can buy waterproof Korean aesthetic adjustable rings, open heart enamel bands, olive leaf wraps, and floral rings online at Satvastones starting at just ₹99 with Partial COD and free pan-India prepaid shipping on ₹799+.'
+      a: 'You can buy Korean aesthetic adjustable rings, open heart enamel bands, olive leaf wraps, and floral rings online at Satvastones starting at ₹99 with COD via WhatsApp and free pan-India prepaid shipping on ₹799+.'
     },
     {
       q: 'Are ₹99 anti-tarnish Korean rings actually waterproof and skin-safe?',
@@ -612,7 +612,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
     },
     {
       q: 'Does the Mystery Jewellery Jar qualify for free delivery and COD in India?',
-      a: 'Yes! You can order with UPI Prepaid (with an instant surprise bonus up to ₹200 and priority dispatch, plus free shipping on prepaid carts ₹799+) or choose Partial Cash on Delivery (30% advance via Razorpay, 70% on delivery).'
+      a: 'Yes! You can order with UPI Prepaid (with an instant reward up to ₹200 and free shipping on prepaid carts ₹799+) or choose Cash on Delivery directly on WhatsApp (+91 90167 03180) and pay the full amount at delivery.'
     },
     {
       q: 'Is the Mystery Jewellery Jar gift-ready for birthdays and anniversaries?',
@@ -630,7 +630,7 @@ export function getJournalGuideFaqs(slug: string, title: string, category: strin
     },
     {
       q: 'What is the starting price and shipping policy at Satvastones India?',
-      a: 'Anti-tarnish rings start at ₹99, hypoallergenic earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Prepaid orders ₹799+ get Free Express Pan-India delivery (flat ₹49 below ₹799 or on Partial COD), with 15% off automatically when you bundle 2+ pieces.'
+      a: 'Rings start at ₹99, earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Prepaid orders ₹799+ get Free Express Pan-India delivery (flat ₹49 below ₹799 or on COD via WhatsApp), with 15% off automatically when you bundle 2+ pieces on Prepaid.'
     },
     {
       q: `How quickly are orders featured in "${title}" dispatched across India?`,

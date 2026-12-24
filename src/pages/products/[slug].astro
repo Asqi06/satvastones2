@@ -156,9 +156,9 @@ const formatSeoTitle = (name: string) => {
 };
 const formatSeoDesc = (name: string, pricePaise: number) => {
   const priceStr = (pricePaise / 100).toLocaleString('en-IN');
-  const full = `Buy ${name} for ₹${priceStr} from Satvastones Vapi. Everyday stainless steel jewellery. Auto 15% off 2+, free prepaid delivery ₹799+ & Partial COD.`;
+  const full = `Buy ${name} for ₹${priceStr} from Satvastones Vapi. Everyday stainless steel jewellery. Auto 15% off 2+, free prepaid delivery ₹799+ & COD via WhatsApp.`;
   if (full.length <= 155) return full;
-  return `Buy ${name} for ₹${priceStr} from Satvastones. Everyday stainless steel piece. 15% off 2+, UPI bonus & Partial COD.`.slice(0, 155);
+  return `Buy ${name} for ₹${priceStr} from Satvastones. Everyday steel piece. 15% off 2+, UPI bonus & COD via WhatsApp.`.slice(0, 155);
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
@@ -188,7 +188,7 @@ const pdpFaqSchema = {
       name: `How fast is dispatch and shipping for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every piece is checked by hand and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free on Prepaid orders ₹799+ (flat ₹49 below ₹799 or on Partial COD).'
+        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Free shipping on Prepaid ₹799+ (flat ₹49 below ₹799 or on COD).'
       }
     }
   ]
@@ -557,19 +557,19 @@ const pdpFaqSchema = {
         <ul data-pdp-highlights class="mt-7 grid grid-cols-2 gap-3 border-y border-[#D3C2C9] py-5 text-[12px] text-[#4F4349]">
           <li class="border border-[#D3C2C9] bg-white p-3">
             <strong class="block font-semibold text-[#1B1C1B]">Everyday Steel Base</strong>
-            Keep sprays &amp; perfumes off plating; no colour or shine warranty.
+            Keep sprays off plating; no colour or shine warranty.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
             <strong class="block font-semibold text-[#1B1C1B]">7-Day Size Exchange</strong>
-            Easy size swap on unused rings &amp; bangles in original packing.
+            Unused rings &amp; bangles in original packing.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">Prepaid UPI Bonus</strong>
-            Random instant reward up to ₹200 + free delivery ₹799+.
+            <strong class="block font-semibold text-[#1B1C1B]">Prepaid or COD</strong>
+            Instant UPI bonus online · COD via WhatsApp.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
             <strong class="block font-semibold text-[#1B1C1B]">48h Transit Cover</strong>
-            Free replacement with continuous unboxing video.
+            Free replacement with unboxing video.
           </li>
         </ul>
 
@@ -577,14 +577,14 @@ const pdpFaqSchema = {
         <div class="mt-6 overflow-hidden border border-[#D3C2C9] bg-white">
           <table class="w-full border-collapse text-left text-[12px]">
             <caption class="border-b border-[#D3C2C9] bg-[#F6F3F1] px-3.5 py-2.5 text-left font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#310924]">
-              Product Specifications &amp; Care Notes
+              Quick Details
             </caption>
             <tbody data-pdp-quick-specs class="divide-y divide-[#D3C2C9]/70">
               <tr><th scope="row" class="w-[42%] bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Base Metal</th><td class="px-3.5 py-2 text-[#4F4349]">{product.material}</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Surface Tone</th><td class="px-3.5 py-2 text-[#4F4349]">{product.finish}</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Care &amp; Warranty</th><td class="px-3.5 py-2 text-[#4F4349]">Keep perfumes, sprays &amp; harsh chemicals off plating; wipe dry after wear. No material, colour, or shine warranty.</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off auto on 2+ (Prepaid)</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#4F4349]">24-48h from Chala, Vapi · Free Prepaid ₹799+ · Partial COD available</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Finish</th><td class="px-3.5 py-2 text-[#4F4349]">{product.finish}</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Care Note</th><td class="px-3.5 py-2 text-[#4F4349]">Keep sprays off; wipe dry. No colour or shine warranty.</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Offer</th><td class="px-3.5 py-2 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off 2+ (Prepaid)</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch</th><td class="px-3.5 py-2 text-[#4F4349]">24-48h from Vapi · Free Prepaid ₹799+ · COD via WhatsApp</td></tr>
             </tbody>
           </table>
         </div>
@@ -764,7 +764,7 @@ const pdpFaqSchema = {
                 <li><strong class="font-semibold text-[#1B1C1B]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191</li>
               </ul>
               <p class="mt-3 border-l-2 border-[#310924] bg-[#F6F3F1] px-3.5 py-2.5 text-[12px] text-[#4F4349]">
-                <strong class="font-semibold text-[#1B1C1B]">Straight talk on plating &amp; wear:</strong> Fashion jewellery wears differently depending on skin chemistry, humidity, sweat, perfume, soaps, and storage. We do not offer any material, colour, or shine guarantee or warranty. Keep perfumes and sprays away, wipe dry after wear, and store in the included pouch. Every order is still covered by our 48-hour transit damage replacement (with unboxing video) and 7-day size exchange on unused rings, bracelets, bangles, and necklaces.
+                <strong class="font-semibold text-[#1B1C1B]">Honest note:</strong> We do not guarantee material, colour, or shine. Keep sprays off and store dry in the pouch. Covered by 48h transit replacement (unboxing video) and 7-day size exchange.
               </p>
             </div>
           </details>
@@ -776,16 +776,13 @@ const pdpFaqSchema = {
             </summary>
             <div class="space-y-2.5 pt-3 text-[13px] leading-relaxed text-[#4F4349]">
               <p>
-                <strong class="font-semibold text-[#1B1C1B]">Dispatch:</strong> Every order is checked by hand and dispatched from our Chala, Vapi workshop (Gujarat) within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
+                <strong class="font-semibold text-[#1B1C1B]">Dispatch:</strong> Hand-checked and shipped from Vapi within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
               </p>
               <p>
-                <strong class="font-semibold text-[#1B1C1B]">Shipping fee:</strong> Free express shipping on prepaid orders ₹799+. Flat ₹49 below ₹799 or on Partial COD orders.
+                <strong class="font-semibold text-[#1B1C1B]">Shipping:</strong> Free on Prepaid ₹799+. Flat ₹49 below ₹799 or on COD (confirmed via WhatsApp).
               </p>
               <p>
-                <strong class="font-semibold text-[#1B1C1B]">Cancellation:</strong> Cancel any time before dispatch. Once handed to the courier, orders cannot be cancelled.
-              </p>
-              <p>
-                <strong class="font-semibold text-[#1B1C1B]">Damaged parcels:</strong> We do not offer cash refunds. If a piece arrives broken in transit, share an unedited 360° unboxing video within 48 hours for a free replacement.
+                <strong class="font-semibold text-[#1B1C1B]">Cancellation &amp; Damage:</strong> Cancel anytime before dispatch. Damaged in transit? Share a 360° unboxing video within 48 hours for a free replacement.
               </p>
               <p class="text-[12px]">
                 Support: <a href="mailto:support@satvastones.in" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">support@satvastones.in</a>
@@ -828,9 +825,9 @@ const pdpFaqSchema = {
     <section class="bg-[#4A1E3A] text-white" aria-label="How we pack and ship">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
-          { kicker: '01 · Vapi Check', title: 'Hand-checked before packing', copy: 'Every clasp, post, and finish is checked at our Chala, Vapi desk before it goes into a sheer drawstring pouch.' },
-          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'Official GST invoice on every order (GSTIN 24DDAPV4074H1ZF), auto 15% off 2+ prepaid pieces, and Partial COD.' },
-          { kicker: '03 · Real Support', title: '7-day size exchange & 48h cover', copy: 'Wrong fit? Swap unused pieces within 7 days. Damaged in transit? Send a 360° unboxing video within 48 hours.' }
+          { kicker: '01 · Vapi Check', title: 'Hand-checked in Vapi', copy: 'Every clasp and finish is checked before packing in a sheer pouch.' },
+          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'GST invoice included, auto 15% off 2+ Prepaid pieces, and COD via WhatsApp.' },
+          { kicker: '03 · Real Support', title: '7-day exchange & 48h cover', copy: 'Swap unused sizes within 7 days; free transit replacement with unboxing video.' }
         ].map((item) => (
           <div class="px-6 py-8 sm:px-8 sm:py-10">
             <span class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#F4B4D7]">{item.kicker}</span>
@@ -1231,7 +1228,7 @@ const pdpFaqSchema = {
       try {
         localStorage.setItem('satvastones_last_pincode', est.pincode);
       } catch {}
-      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel}). Free prepaid shipping ₹799+ & Partial COD on all orders.`;
+      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}). Free prepaid shipping ₹799+ · COD via WhatsApp.`;
       pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#051E00]';
     } else {
       pinMsg.textContent = 'Please enter a valid 6-digit Indian PIN code (e.g. 396191).';

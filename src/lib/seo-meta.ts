@@ -310,27 +310,27 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
 
     if (input.category === 'mystery-jewellery-jar') {
       candidates.push(
-        `Order Satvastones Mystery Jewellery Jar (${priceText}): 3–5 waterproof anti-tarnish steel pieces in a ribbon glass jar. UPI bonus & Partial COD India.`
+        `Order Satvastones Mystery Jewellery Jar (${priceText}): 3–5 everyday pieces in a ribbon glass jar. UPI bonus & COD via WhatsApp.`
       );
     } else if (input.category === 'earrings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Nickel-free ${materialSpec.descMetalPhrase} earrings for sensitive ears. 15% off 2+, UPI bonus & Partial COD.`,
-        `Buy ${shortDescName} at ${priceText}. Nickel-free ${materialSpec.descMetalPhrase} earrings safe for sensitive ears. Save 15% on 2+ & COD India.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings packed in Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings from Satvastones. Save 15% on 2+ & COD.`
       );
     } else if (input.category === 'rings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Waterproof ${materialSpec.descMetalPhrase} anti-tarnish ring, zero green marks. 15% off 2+, UPI bonus & Partial COD.`,
-        `Buy ${shortDescName} at ${priceText}. Waterproof ${materialSpec.descMetalPhrase} anti-tarnish ring, zero green marks. 15% off 2+ & COD India.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring packed in Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring from Satvastones. Save 15% on 2+ & COD.`
       );
     } else if (input.category === 'bracelets' || input.category === 'bangles') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Sweat-proof ${materialSpec.descMetalPhrase} anti-tarnish daily wear. 15% off 2+, UPI bonus & Partial COD.`,
-        `Buy ${shortDescName} at ${priceText}. Sweat-proof ${materialSpec.descMetalPhrase} anti-tarnish daily wear. Save 15% on 2+ & COD India.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Satvastones. Save 15% on 2+ & COD.`
       );
     } else {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Waterproof ${materialSpec.descMetalPhrase} anti-tarnish jewellery. 15% off 2+, UPI bonus & Partial COD.`,
-        `Buy ${shortDescName} at ${priceText}. Waterproof ${materialSpec.descMetalPhrase} anti-tarnish daily wear. Save 15% on 2+ & COD India.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Satvastones. Save 15% on 2+ & COD.`
       );
     }
 

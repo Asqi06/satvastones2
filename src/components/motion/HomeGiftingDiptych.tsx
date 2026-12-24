@@ -151,7 +151,7 @@ export default function HomeGiftingDiptych({
                 Mystery Jewellery <em className='italic text-[#310924]'>Jar</em>
               </h2>
               <p id='home-jar-subtitle' className='mt-3 text-[14px] leading-relaxed text-[#4F4349]'>
-                A hand-picked surprise mix of everyday pieces sealed in a reusable glass keepsake jar with satin ribbon.
+                A surprise mix of everyday pieces in a reusable glass jar with satin ribbon.
               </p>
             </div>
             <div className='flex flex-wrap items-center gap-4'>
@@ -211,7 +211,7 @@ export default function HomeGiftingDiptych({
                 Gift <em className='italic text-[#310924]'>Hampers</em>
               </h2>
               <p className='mt-3 text-[14px] leading-relaxed text-[#4F4349]'>
-                Birthday and best-friend gift boxes packed with sheer drawstring pouches, scrunchies, and space for your note.
+                Ready-to-gift birthday and best-friend boxes with space for your personal note.
               </p>
             </div>
             <div>

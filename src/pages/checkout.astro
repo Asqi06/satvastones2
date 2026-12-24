@@ -5,7 +5,7 @@ import DPDPNotice from '../components/DPDPNotice';
 
 <BaseLayout
   title="Secure Checkout | Satvastones Jewellery"
-  description="Complete your Satvastones order via Razorpay UPI, cards, or Partial COD. Free express shipping on prepaid orders ₹799+, instant UPI rewards up to ₹200, dispatched from Vapi, Gujarat."
+  description="Complete your Satvastones order via Razorpay UPI, cards, or Cash on Delivery on WhatsApp. Free express shipping on prepaid orders ₹799+, dispatched from Vapi, Gujarat."
   noindex={true}
 >
   <!-- Razorpay Official Checkout SDK (loaded only on checkout) -->
@@ -231,48 +231,38 @@ import DPDPNotice from '../components/DPDPNotice';
 
           <!-- Packaging, Special Note & Optional Gift Wrap -->
           <section class="space-y-4 border border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-6" aria-labelledby="checkout-gift-title">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 id="checkout-gift-title" class="text-[14px] font-semibold text-[#1B1C1B]">
-                  Special note &amp; gift options
-                </h2>
-                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#051E00]">
-                  Sheer pouch included free
-                </span>
-              </div>
-              <p class="mt-1 text-[12px] leading-relaxed text-[#4F4349]">
-                Every order leaves Vapi tucked inside a sheer drawstring pouch with a simple printed care card.
-              </p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="checkout-gift-title" class="text-[14px] font-semibold text-[#1B1C1B]">
+                Gift note &amp; wrap <span class="font-normal text-[#4F4349]">(optional)</span>
+              </h2>
+              <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#051E00]">
+                Free pouch included
+              </span>
             </div>
 
             <div id="gift-message-box">
               <label for="gift-note-input" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4F4349]">
-                Add a special note <span class="normal-case tracking-normal text-[#817379]">(optional · free)</span>
+                Personal note <span class="normal-case tracking-normal text-[#817379]">(free)</span>
               </label>
               <input
                 type="text"
                 id="gift-note-input"
                 maxlength="240"
-                placeholder="Add a personal gift note (e.g. Happy Birthday Rhea!)"
+                placeholder="e.g. Happy Birthday Rhea!"
                 class="checkout-input bg-[#FFFFFF]"
               />
             </div>
 
-            <label class="flex cursor-pointer items-start gap-3 border border-[#D3C2C9] bg-[#FFFFFF] p-3.5 transition-colors hover:border-[#310924]">
+            <label class="flex cursor-pointer items-center gap-3 border border-[#D3C2C9] bg-[#FFFFFF] p-3.5 transition-colors hover:border-[#310924]">
               <input
                 type="checkbox"
                 id="gift-packaging-check"
-                class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]"
+                class="h-4 w-4 shrink-0 cursor-pointer accent-[#310924]"
               />
-              <span class="min-w-0 flex-1">
-                <span class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[13px] font-semibold text-[#1B1C1B]">Add gift presentation wrapping</span>
-                  <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1B1C1B]">
-                    +₹25
-                  </span>
-                </span>
-                <span class="mt-0.5 block text-[12px] leading-relaxed text-[#4F4349]">
-                  Sending this as a gift? We wrap the drawstring pouch in gift-ready presentation paper before dispatch.
+              <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
+                <span class="text-[13px] font-semibold text-[#1B1C1B]">Add gift wrapping</span>
+                <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1B1C1B]">
+                  +₹25
                 </span>
               </span>
             </label>
@@ -289,18 +279,18 @@ import DPDPNotice from '../components/DPDPNotice';
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                Encrypted &amp; safe
+                Secure checkout
               </span>
             </div>
 
             <!-- Unlocked Prepaid UPI Reward Banner -->
             <div id="prepaid-bonus-banner" class="mt-4 flex items-center justify-between gap-3 bg-[#18340C] px-4 py-2.5 text-[12px] text-[#C9EDB3]">
-              <p class="font-medium tracking-[0.02em]">Instant UPI Reward: Save <span id="prepaid-banner-amount" class="font-mono font-semibold text-white">₹0</span> Extra on Prepaid</p>
-              <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C9EDB3]">Up to ₹200</span>
+              <p class="font-medium tracking-[0.02em]">Prepaid Bonus: Save <span id="prepaid-banner-amount" class="font-mono font-semibold text-white">₹0</span> extra on UPI / Cards</p>
+              <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C9EDB3]">Instant</span>
             </div>
 
             <div class="mt-4 space-y-3">
-              <!-- Razorpay Prepaid (Recommended) -->
+              <!-- Razorpay Prepaid (Standard Online Checkout — No WhatsApp Flow) -->
               <label
                 id="payment-card-razorpay"
                 class="pay-card is-selected flex cursor-pointer items-start gap-3.5 p-4"
@@ -310,16 +300,16 @@ import DPDPNotice from '../components/DPDPNotice';
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
                     <span class="text-[13.5px] font-semibold text-[#1B1C1B]">UPI, Cards &amp; Netbanking (Prepaid)</span>
                     <span id="prepaid-perk-pill" class="font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#051E00]">
-                      Instant UPI reward active
+                      UPI reward active
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] text-[#4F4349]">
-                    Priority 24 to 48h dispatch · Free delivery ₹799+ · Full 15% stack / coupon savings.
+                    Instant Razorpay checkout · Free delivery ₹799+ · 15% off 2+ pieces.
                   </span>
                 </span>
               </label>
 
-              <!-- Partial COD (Available on ALL orders: 30% Advance via Razorpay + 70% on Delivery) -->
+              <!-- Open Cash on Delivery (Direct WhatsApp Order Confirmation) -->
               <label
                 id="payment-card-cod"
                 class="pay-card flex cursor-pointer items-start gap-3.5 p-4"
@@ -327,24 +317,30 @@ import DPDPNotice from '../components/DPDPNotice';
                 <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#1B1C1B]">Partial COD (30% Now + 70% on Delivery)</span>
-                    <span id="cod-availability-pill" class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#4F4349]">
-                      All Orders
+                    <span class="text-[13.5px] font-semibold text-[#1B1C1B]">Cash on Delivery (COD)</span>
+                    <span id="cod-availability-pill" class="border border-[#18340C]/30 bg-[#EBF5E6] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#18340C]">
+                      Order via WhatsApp
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] text-[#4F4349]">
-                    30% confirmation advance via Razorpay; balance at doorstep. Flat ₹49 shipping · Max 5% discount.
+                    Pay full amount at delivery (flat ₹49 shipping). Confirm directly on WhatsApp.
                   </span>
-                  <span id="cod-policy-callout" class="mt-2 block border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-2 text-[11px] leading-relaxed text-[#4F4349]">
-                    <strong class="font-semibold text-[#855233]">Why 30%?</strong> Protects our small Vapi workshop from fake COD returns so prices stay honest from ₹99.
+
+                  <span id="cod-whatsapp-panel" class="mt-3 hidden block border border-[#18340C]/25 bg-[#F4F9F2] p-3.5">
+                    <span class="block text-[12px] leading-snug text-[#1B1C1B]">
+                      Tap below to send your full bag &amp; address directly to our WhatsApp desk (<strong class="font-mono">+91 90167 03180</strong>) for instant COD confirmation.
+                    </span>
+                    <button
+                      type="button"
+                      id="cod-direct-whatsapp-btn"
+                      class="mt-2.5 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#18340C] px-4 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#102607] sm:w-auto"
+                    >
+                      <svg class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2C6.498 2 2 6.498 2 12.031c0 1.771.463 3.499 1.341 5.016L2 22l5.093-1.335a9.98 9.98 0 004.938 1.304h.004c5.532 0 10.03-4.498 10.03-10.031C22.065 6.498 17.563 2 12.031 2zm5.847 14.172c-.246.693-1.441 1.326-1.992 1.409-.506.076-1.148.108-1.852-.116-.426-.135-.972-.317-1.671-.619-2.938-1.269-4.857-4.249-5.004-4.445-.147-.196-1.196-1.592-1.196-3.038 0-1.446.757-2.156 1.025-2.451.269-.294.587-.368.782-.368.195 0 .391.002.562.01.181.009.423-.069.662.505.246.588.832 2.034.906 2.181.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.635 2.033 1.124 1.002 2.072 1.313 2.366 1.46.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.195-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.489.22.562.343.074.122.074.71-.171 1.403z" />
+                      </svg>
+                      <span>Send COD Order on WhatsApp</span>
+                    </button>
                   </span>
-                  <button
-                    type="button"
-                    id="open-cod-compare-btn"
-                    class="mt-2 inline-flex cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#310924] underline underline-offset-4 hover:text-[#1B1C1B]"
-                  >
-                    Compare Prepaid vs Partial COD →
-                  </button>
                 </span>
               </label>
             </div>
@@ -417,8 +413,8 @@ import DPDPNotice from '../components/DPDPNotice';
                 </div>
               </div>
 
-              <div id="cod-cap-note-row" class="hidden border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-2 text-[11px] leading-snug text-[#310924]">
-                Partial COD caps discounts at 5% and includes ₹49 shipping. Switch to Prepaid to unlock full savings + instant UPI reward.
+              <div id="cod-whatsapp-summary-note" class="hidden border border-[#18340C]/25 bg-[#F4F9F2] px-3 py-2.5 text-[11.5px] leading-snug text-[#18340C]">
+                <strong class="font-semibold">Cash on Delivery:</strong> Pay full amount at delivery. Your order will open in WhatsApp for quick confirmation.
               </div>
 
               <div id="gift-fee-row" class="hidden">
@@ -429,20 +425,8 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
 
               <div class="flex items-baseline justify-between border-t border-[#D3C2C9] pt-3 text-[#1B1C1B]">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">Order Total</span>
+                <span id="checkout-total-label" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">Order Total</span>
                 <span id="checkout-total" class="font-display text-[30px] leading-none tabular-nums">₹0</span>
-              </div>
-
-              <!-- Partial COD 30/70 Split Breakdown -->
-              <div id="partial-cod-split-box" class="hidden space-y-1.5 border border-[#D3C2C9] bg-[#F6F3F1] p-3 text-[12px]">
-                <div class="flex items-center justify-between font-semibold text-[#1B1C1B]">
-                  <span>Pay Now via Razorpay (30% Advance)</span>
-                  <span id="checkout-cod-advance" class="font-mono tabular-nums text-[#310924]">₹0</span>
-                </div>
-                <div class="flex items-center justify-between text-[#4F4349]">
-                  <span>Pay on Delivery (70% Balance)</span>
-                  <span id="checkout-cod-balance" class="font-mono tabular-nums font-medium">₹0</span>
-                </div>
               </div>
             </div>
 
@@ -530,95 +514,34 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
             </div>
 
+            <!-- WhatsApp COD Handoff Confirmation (shown after clicking Send COD Order on WhatsApp) -->
+            <div id="cod-whatsapp-sent-box" class="mt-4 hidden border border-[#18340C] bg-[#F4F9F2] p-5 text-center">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#18340C]">COD Order Ready on WhatsApp</p>
+              <h3 class="font-display mt-1 text-[24px] leading-tight text-[#1B1C1B]">Tap Send in WhatsApp</h3>
+              <p class="mt-1.5 text-[12px] leading-relaxed text-[#4F4349]">
+                Your items, address, and COD total are pre-filled. Send the message to confirm your Cash on Delivery dispatch.
+              </p>
+              <a
+                id="cod-whatsapp-retry-link"
+                href="https://wa.me/919016703180"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[2px] bg-[#18340C] px-4 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#102607]"
+              >
+                Open WhatsApp to Confirm COD →
+              </a>
+            </div>
+
             <!-- Compact Risk-Reversal Trust Card -->
             <div class="mt-4 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
-              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Buyer Protection</p>
-              <ul class="mt-2 space-y-1.5 text-[11.5px] text-[#4F4349]">
-                <li>✓ Verified Vapi Workshop · GSTIN <span class="font-mono text-[#1B1C1B]">24DDAPV4074H1ZF</span></li>
-                <li>✓ 48h Transit Replacement (unboxing video) · 7-Day Size Exchange</li>
-                <li>✓ Need help? <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20am%20on%20checkout%20and%20have%20a%20quick%20question." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1B1C1B] underline underline-offset-2 hover:text-[#310924]">WhatsApp +91 90167 03180</a></li>
+              <ul class="space-y-1.5 text-[11.5px] text-[#4F4349]">
+                <li>✓ Vapi Workshop · GSTIN <span class="font-mono text-[#1B1C1B]">24DDAPV4074H1ZF</span></li>
+                <li>✓ 48h Transit Cover · 7-Day Size Exchange</li>
+                <li>✓ Help: <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20have%20a%20question%20on%20checkout." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1B1C1B] underline underline-offset-2 hover:text-[#310924]">WhatsApp +91 90167 03180</a></li>
               </ul>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- COD Comparison & Prepaid Savings Modal (shown when customer selects Partial COD) -->
-  <div
-    id="cod-nudge-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cod-nudge-heading"
-    class="fixed inset-0 z-[10000] hidden items-center justify-center bg-[#1B1C1B]/75 p-4"
-  >
-    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[#D3C2C9] bg-[#FCF9F7] p-5 text-[#1B1C1B] sm:p-7">
-      <button
-        type="button"
-        id="cod-nudge-close-btn"
-        aria-label="Close comparison"
-        class="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] text-[#4F4349] transition-colors hover:border-[#310924] hover:text-[#310924]"
-      >
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">
-        Before You Choose Partial COD
-      </p>
-      <h2 id="cod-nudge-heading" class="font-display mt-1.5 text-[26px] leading-[1.12] text-[#1B1C1B] sm:text-[32px]">
-        Save <span id="cod-nudge-savings-highlight" class="text-[#051E00]">₹0</span> more &amp; get faster dispatch with Prepaid
-      </h2>
-
-      <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="border-2 border-[#18340C]/40 bg-[#FFFFFF] p-3.5">
-          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#051E00]">Prepaid (UPI / Cards)</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] text-[#1B1C1B]">
-            <li>✓ <strong>Extra <span id="cod-nudge-upi-bonus" class="font-mono">₹0</span></strong> instant UPI reward (up to ₹200)</li>
-            <li>✓ <strong>Free delivery</strong> on orders ₹799+</li>
-            <li>✓ <strong>Full discount</strong> (15% set / email coupons)</li>
-            <li>✓ <strong>Priority dispatch</strong> in 24 to 48 hours</li>
-          </ul>
-          <p class="mt-2.5 border-t border-[#D3C2C9] pt-2 font-mono text-[12.5px] font-semibold text-[#051E00]">
-            Total: <span id="cod-nudge-prepaid-total">₹0</span>
-          </p>
-        </div>
-
-        <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-3.5">
-          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Partial COD (30% + 70%)</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] text-[#4F4349]">
-            <li>· No extra UPI reward</li>
-            <li>· <strong>No free delivery</strong> (₹49 always applies)</li>
-            <li>· Discounts capped at <strong>max 5%</strong></li>
-            <li>· Verification dispatch (2 to 4 days)</li>
-          </ul>
-          <p class="mt-2.5 border-t border-[#D3C2C9] pt-2 font-mono text-[12px] font-medium text-[#1B1C1B]">
-            Total: <span id="cod-nudge-cod-total">₹0</span> <span class="text-[11px] text-[#4F4349]">(<span id="cod-nudge-advance">₹0</span> now + <span id="cod-nudge-balance">₹0</span> at door)</span>
-          </p>
-        </div>
-      </div>
-
-      <p class="mt-4 border border-[#D3C2C9] bg-[#FFFFFF] p-3 text-[11.5px] leading-relaxed text-[#4F4349]">
-        <strong class="font-semibold text-[#1B1C1B]">A quick note from our Vapi workshop:</strong> Refused COD parcels create heavy two-way courier losses for a small independent store. Asking for a 30% Razorpay advance keeps our everyday jewellery fairly priced from ₹99.
-      </p>
-
-      <div class="mt-5 space-y-2.5">
-        <button
-          type="button"
-          id="cod-nudge-switch-prepaid-btn"
-          class="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
-        >
-          Switch to Prepaid &amp; Save More
-        </button>
-        <button
-          type="button"
-          id="cod-nudge-keep-cod-btn"
-          class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-4 text-[11.5px] font-medium text-[#4F4349] transition-colors hover:border-[#1B1C1B] hover:text-[#1B1C1B]"
-        >
-          Continue with Partial COD (30% Now + 70% on Delivery)
-        </button>
       </div>
     </div>
   </div>
@@ -847,27 +770,17 @@ import DPDPNotice from '../components/DPDPNotice';
   const prepaidDiscountValEl = document.getElementById('checkout-prepaid-discount');
   const prepaidPerkPill = document.getElementById('prepaid-perk-pill');
   const prepaidBannerAmountEl = document.getElementById('prepaid-banner-amount');
-  const codCapNoteRow = document.getElementById('cod-cap-note-row');
-  const partialCodSplitBox = document.getElementById('partial-cod-split-box');
-  const codAdvanceEl = document.getElementById('checkout-cod-advance');
-  const codBalanceEl = document.getElementById('checkout-cod-balance');
-  const openCodCompareBtn = document.getElementById('open-cod-compare-btn');
-  const codNudgeModal = document.getElementById('cod-nudge-modal');
-  const codNudgeCloseBtn = document.getElementById('cod-nudge-close-btn');
-  const codNudgeSwitchPrepaidBtn = document.getElementById('cod-nudge-switch-prepaid-btn');
-  const codNudgeKeepCodBtn = document.getElementById('cod-nudge-keep-cod-btn');
-  const codNudgeSavingsHighlight = document.getElementById('cod-nudge-savings-highlight');
-  const codNudgeUpiBonus = document.getElementById('cod-nudge-upi-bonus');
-  const codNudgePrepaidTotal = document.getElementById('cod-nudge-prepaid-total');
-  const codNudgeCodTotal = document.getElementById('cod-nudge-cod-total');
-  const codNudgeAdvance = document.getElementById('cod-nudge-advance');
-  const codNudgeBalance = document.getElementById('cod-nudge-balance');
+  const codWhatsappPanel = document.getElementById('cod-whatsapp-panel');
+  const codDirectWhatsappBtn = document.getElementById('cod-direct-whatsapp-btn') as HTMLButtonElement | null;
+  const codWhatsappSummaryNote = document.getElementById('cod-whatsapp-summary-note');
+  const codWhatsappSentBox = document.getElementById('cod-whatsapp-sent-box');
+  const codWhatsappRetryLink = document.getElementById('cod-whatsapp-retry-link') as HTMLAnchorElement | null;
+  const checkoutTotalLabel = document.getElementById('checkout-total-label');
+  const completeBtnIcon = document.getElementById('complete-btn-icon');
   const bridgeBox = document.getElementById('checkout-bridge-box');
   const bridgeTitle = document.getElementById('checkout-bridge-title');
   const bridgeCopy = document.getElementById('checkout-bridge-copy');
   const bridgeList = document.getElementById('checkout-bridge-list');
-  const codRadio = document.getElementById('payment-radio-cod') as HTMLInputElement | null;
-  const rzpRadio = document.querySelector<HTMLInputElement>('input[name="payment-method"][value="RAZORPAY"]');
   const completeBtn = document.getElementById('complete-order-btn') as HTMLButtonElement;
   const completeBtnText = document.getElementById('complete-btn-text');
   const successModal = document.getElementById('order-success-modal');
@@ -900,7 +813,6 @@ import DPDPNotice from '../components/DPDPNotice';
   const GIFT_PACKAGING_FEE_PAISE = 2500; // Optional ₹25 gift packaging
   const UPI_BONUS_STORAGE_KEY = 'satvastones_upi_bonus_paise_v1';
   let isCodSelected = false;
-  let codNudgeShownOnce = false;
   let catalogCache: any[] = [];
 
   // Roll a random Prepaid UPI reward up to ₹200 (85% weighted ₹25–₹95, 15% lucky ₹100–₹200) once per session
@@ -1183,8 +1095,6 @@ import DPDPNotice from '../components/DPDPNotice';
     let orderNetPaise = 0;
     let baseTotalPaise = 0;
     let rawDiscountPaise = 0;
-    let codAdvancePaise = 0;
-    let codBalancePaise = 0;
 
     const escHtml = (val: unknown) =>
       String(val ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
@@ -1509,7 +1419,7 @@ import DPDPNotice from '../components/DPDPNotice';
       }
     });
 
-    // Compute exact Prepaid vs Partial COD comparison numbers (hoisted function to avoid TDZ on initial recompute)
+    // Compute Prepaid vs Open COD totals (no Partial COD advance split)
     function computePaymentComparison() {
       const cfg = readPricingSettings();
       const prepaidNet = Math.max(0, subtotalPaise - rawDiscountPaise);
@@ -1518,14 +1428,11 @@ import DPDPNotice from '../components/DPDPNotice';
       const prepaidShip = couponFreeShipping || postStackSubtotalPaise >= cfg.freeThreshold ? 0 : cfg.shipCharge;
       const prepaidTotal = Math.max(0, prepaidNet - effectiveUpiBonus + prepaidShip + giftPackagingPaise);
 
-      // Partial COD: max 5% discount cap, NO free delivery, 30% Razorpay advance + 70% balance on delivery
-      const maxCodDiscount = Math.round((subtotalPaise * 0.05) / 100) * 100;
-      const codDiscount = Math.min(rawDiscountPaise, maxCodDiscount);
+      // Open COD via WhatsApp: flat ₹49 shipping, manual coupon discount if applied, full amount paid on delivery
+      const codDiscount = couponIsEligible ? couponDiscountPaise : 0;
       const codNet = Math.max(0, subtotalPaise - codDiscount);
       const codShip = cfg.shipCharge;
       const codTotal = Math.max(0, codNet + codShip + giftPackagingPaise);
-      const advance = Math.max(100, Math.round((codTotal * 0.3) / 100) * 100);
-      const balance = Math.max(0, codTotal - advance);
       const extraPrepaidSavings = Math.max(0, codTotal - prepaidTotal);
 
       return {
@@ -1538,67 +1445,14 @@ import DPDPNotice from '../components/DPDPNotice';
         codNet,
         codShip,
         codTotal,
-        advance,
-        balance,
         extraPrepaidSavings
       };
-    };
+    }
 
-    function openCodNudgeModal() {
-      if (!codNudgeModal) return;
-      const cmp = computePaymentComparison();
-      if (codNudgeSavingsHighlight) codNudgeSavingsHighlight.textContent = formatINR(cmp.extraPrepaidSavings);
-      if (codNudgeUpiBonus) codNudgeUpiBonus.textContent = formatINR(cmp.effectiveUpiBonus);
-      if (codNudgePrepaidTotal) codNudgePrepaidTotal.textContent = formatINR(cmp.prepaidTotal);
-      if (codNudgeCodTotal) codNudgeCodTotal.textContent = formatINR(cmp.codTotal);
-      if (codNudgeAdvance) codNudgeAdvance.textContent = formatINR(cmp.advance);
-      if (codNudgeBalance) codNudgeBalance.textContent = formatINR(cmp.balance);
-      if (codNudgeSwitchPrepaidBtn) {
-        codNudgeSwitchPrepaidBtn.textContent =
-          cmp.extraPrepaidSavings > 0
-            ? `Switch to Prepaid & Save ${formatINR(cmp.extraPrepaidSavings)}`
-            : 'Switch to Prepaid (Priority 24–48h Dispatch)';
-      }
-      if (codNudgeKeepCodBtn) {
-        codNudgeKeepCodBtn.textContent = `Continue with Partial COD (${formatINR(cmp.advance)} Now + ${formatINR(cmp.balance)} on Delivery)`;
-      }
-      codNudgeModal.classList.remove('hidden');
-      codNudgeModal.classList.add('flex');
-    };
-
-    function closeCodNudgeModal() {
-      if (!codNudgeModal) return;
-      codNudgeModal.classList.add('hidden');
-      codNudgeModal.classList.remove('flex');
-    };
-
-    codNudgeCloseBtn?.addEventListener('click', closeCodNudgeModal);
-    codNudgeKeepCodBtn?.addEventListener('click', closeCodNudgeModal);
-    codNudgeSwitchPrepaidBtn?.addEventListener('click', () => {
-      if (rzpRadio) rzpRadio.checked = true;
-      closeCodNudgeModal();
-      updatePaymentUI();
-      trackFunnelEvent({
-        eventType: 'cod_nudge_switched_prepaid',
-        pagePath: '/checkout',
-        subtotalPaise,
-        valuePaise: baseTotalPaise,
-        items
-      });
-    });
-    openCodCompareBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      openCodNudgeModal();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && codNudgeModal && !codNudgeModal.classList.contains('hidden')) {
-        closeCodNudgeModal();
-      }
-    });
-
-    // Handle Payment Selection Toggle (Prepaid UPI/Razorpay vs Partial COD 30% + 70% on ALL orders)
+    // Handle Payment Selection Toggle (Prepaid Razorpay vs Open COD via WhatsApp)
     function updatePaymentUI() {
+      const LOCK_ICON_SVG = '<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />';
+      const WHATSAPP_ICON_SVG = '<path fill="currentColor" stroke="none" d="M12.031 2C6.498 2 2 6.498 2 12.031c0 1.771.463 3.499 1.341 5.016L2 22l5.093-1.335a9.98 9.98 0 004.938 1.304h.004c5.532 0 10.03-4.498 10.03-10.031C22.065 6.498 17.563 2 12.031 2zm5.847 14.172c-.246.693-1.441 1.326-1.992 1.409-.506.076-1.148.108-1.852-.116-.426-.135-.972-.317-1.671-.619-2.938-1.269-4.857-4.249-5.004-4.445-.147-.196-1.196-1.592-1.196-3.038 0-1.446.757-2.156 1.025-2.451.269-.294.587-.368.782-.368.195 0 .391.002.562.01.181.009.423-.069.662.505.246.588.832 2.034.906 2.181.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.635 2.033 1.124 1.002 2.072 1.313 2.366 1.46.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.195-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.489.22.562.343.074.122.074.71-.171 1.403z" />';
       const cmp = computePaymentComparison();
       const disableStack = couponIsEligible && couponOverrideStack;
       const selected = (document.querySelector('input[name="payment-method"]:checked') as HTMLInputElement)?.value;
@@ -1612,28 +1466,24 @@ import DPDPNotice from '../components/DPDPNotice';
         shippingPaise = cmp.codShip;
         prepaidDiscountPaise = 0;
         baseTotalPaise = cmp.codTotal;
-        codAdvancePaise = cmp.advance;
-        codBalancePaise = cmp.balance;
       } else {
         discountPaise = rawDiscountPaise;
         orderNetPaise = cmp.prepaidNet;
         shippingPaise = cmp.prepaidShip;
         prepaidDiscountPaise = cmp.effectiveUpiBonus;
         baseTotalPaise = cmp.prepaidTotal;
-        codAdvancePaise = 0;
-        codBalancePaise = 0;
       }
 
       if (discountPaise > 0) {
         discountRow?.classList.remove('hidden');
         if (couponCodeEl) {
-          if (isCodSelected && rawDiscountPaise > cmp.codDiscount) {
-            couponCodeEl.textContent = 'Max 5% COD cap';
+          if (isCodSelected) {
+            couponCodeEl.textContent = appliedCouponCode || 'Promo';
           } else if (disableStack) {
             couponCodeEl.textContent = `Creator code ${appliedCouponCode}`;
           } else if (autoStackDiscountPaise >= couponDiscountPaise) {
             couponCodeEl.textContent = `2+ pieces · ${cmp.cfg.stackPercent}% off`;
-          } else if (couponFreeShipping && !isCodSelected) {
+          } else if (couponFreeShipping) {
             couponCodeEl.textContent = `${appliedCouponCode} · Free Delivery`;
           } else {
             couponCodeEl.textContent = appliedCouponCode || 'Promo';
@@ -1646,32 +1496,47 @@ import DPDPNotice from '../components/DPDPNotice';
 
       if (shippingEl) {
         shippingEl.textContent = shippingPaise === 0 ? 'FREE' : formatINR(shippingPaise);
-        shippingEl.className = shippingPaise === 0 ? 'font-medium text-[#18603e]' : 'font-medium text-[#121212]';
+        shippingEl.className = shippingPaise === 0 ? 'font-mono font-medium text-[#051E00]' : 'font-mono font-medium text-[#1B1C1B]';
       }
 
       prepaidDiscountRow?.classList.toggle('hidden', prepaidDiscountPaise === 0);
       if (prepaidDiscountValEl) prepaidDiscountValEl.textContent = `−${formatINR(prepaidDiscountPaise)}`;
-      codCapNoteRow?.classList.toggle('hidden', !isCodSelected);
-      partialCodSplitBox?.classList.toggle('hidden', !isCodSelected);
-      if (codAdvanceEl) codAdvanceEl.textContent = formatINR(codAdvancePaise);
-      if (codBalanceEl) codBalanceEl.textContent = formatINR(codBalancePaise);
+      codWhatsappPanel?.classList.toggle('hidden', !isCodSelected);
+      codWhatsappSummaryNote?.classList.toggle('hidden', !isCodSelected);
+      if (!isCodSelected) {
+        codWhatsappSentBox?.classList.add('hidden');
+      }
 
       if (prepaidPerkPill) {
         prepaidPerkPill.textContent = isCodSelected
-          ? `Switch to save ${formatINR(cmp.extraPrepaidSavings)}`
-          : `−${formatINR(cmp.effectiveUpiBonus)} UPI reward applied`;
+          ? `Save ${formatINR(cmp.extraPrepaidSavings)} on Prepaid`
+          : `−${formatINR(cmp.effectiveUpiBonus)} UPI reward active`;
+      }
+
+      if (checkoutTotalLabel) {
+        checkoutTotalLabel.textContent = isCodSelected ? 'Pay on Delivery (COD)' : 'Order Total';
       }
 
       if (isCodSelected) {
         cardCod?.classList.add('is-selected');
         cardRazorpay?.classList.remove('is-selected');
         if (totalEl) totalEl.textContent = formatINR(baseTotalPaise);
-        if (completeBtnText) completeBtnText.textContent = `Pay 30% Advance (${formatINR(codAdvancePaise)}) via Razorpay`;
+        if (completeBtnText) completeBtnText.textContent = `Send COD Order on WhatsApp (${formatINR(baseTotalPaise)})`;
+        if (completeBtn) {
+          completeBtn.classList.remove('bg-[#310924]', 'hover:bg-[#4A1E3A]');
+          completeBtn.classList.add('bg-[#18340C]', 'hover:bg-[#102607]');
+        }
+        if (completeBtnIcon) completeBtnIcon.innerHTML = WHATSAPP_ICON_SVG;
       } else {
         cardRazorpay?.classList.add('is-selected');
         cardCod?.classList.remove('is-selected');
         if (totalEl) totalEl.textContent = formatINR(baseTotalPaise);
-        if (completeBtnText) completeBtnText.textContent = `Pay ${formatINR(baseTotalPaise)} via Razorpay & Confirm`;
+        if (completeBtnText) completeBtnText.textContent = `Pay ${formatINR(baseTotalPaise)} via Razorpay`;
+        if (completeBtn) {
+          completeBtn.classList.remove('bg-[#18340C]', 'hover:bg-[#102607]');
+          completeBtn.classList.add('bg-[#310924]', 'hover:bg-[#4A1E3A]');
+        }
+        if (completeBtnIcon) completeBtnIcon.innerHTML = LOCK_ICON_SVG;
       }
 
       renderThresholdBridge();
@@ -1691,10 +1556,6 @@ import DPDPNotice from '../components/DPDPNotice';
             valuePaise: baseTotalPaise,
             items
           });
-          if (!codNudgeShownOnce) {
-            codNudgeShownOnce = true;
-            openCodNudgeModal();
-          }
         }
       });
     });
@@ -1981,8 +1842,6 @@ import DPDPNotice from '../components/DPDPNotice';
         razorpayOrderId: opts.razorpayOrderId,
         razorpaySignature: opts.razorpaySignature,
         prepaidBonusPaise: opts.isCod ? 0 : prepaidDiscountPaise,
-        partialCodAdvancePaise: opts.isCod ? codAdvancePaise : 0,
-        partialCodBalancePaise: opts.isCod ? codBalancePaise : 0,
         fulfillmentStatus: 'VERIFIED',
         courierPartner,
         trackingNumber: fallbackTrackingNumber
@@ -2044,27 +1903,14 @@ import DPDPNotice from '../components/DPDPNotice';
         orderAwbDisplay.textContent = `Courier AWB: ${trackingNumber} · ${finalCourier}`;
       }
       if (orderPaymentModeDisplay) {
-        if (opts.isCod) {
-          const advancePaid = Math.max(100, Math.round((finalTotalPaise * 0.3) / 100) * 100);
-          const balanceDue = Math.max(0, finalTotalPaise - advancePaid);
-          orderPaymentModeDisplay.textContent = `30% Advance Paid (${formatINR(advancePaid)}) · Balance on Delivery: ${formatINR(balanceDue)}`;
-          orderPaymentModeDisplay.className = 'inline-block border border-[#e6d6bb] bg-[#faf3e6] px-3 py-1 text-[10px] font-medium text-[#8a5314]';
-        } else {
-          orderPaymentModeDisplay.textContent = `Payment verified via Razorpay (${opts.paymentId})`;
-          orderPaymentModeDisplay.className = 'inline-block border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-1 text-[10px] font-medium text-[#2f7d5a]';
-        }
+        orderPaymentModeDisplay.textContent = `Payment verified via Razorpay (${opts.paymentId})`;
+        orderPaymentModeDisplay.className = 'inline-block border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-1 text-[10px] font-medium text-[#2f7d5a]';
       }
       if (orderSuccessNote) {
-        if (opts.isCod) {
-          const advancePaid = Math.max(100, Math.round((finalTotalPaise * 0.3) / 100) * 100);
-          const balanceDue = Math.max(0, finalTotalPaise - advancePaid);
-          orderSuccessNote.innerHTML = `Your <strong class="font-semibold">Partial COD</strong> order is confirmed with a 30% advance (<strong class="font-semibold">${formatINR(advancePaid)}</strong>) verified via Razorpay. Please keep the remaining <strong class="font-semibold">${formatINR(balanceDue)}</strong> ready in cash or UPI for the delivery partner.`;
-        } else {
-          orderSuccessNote.innerHTML = `Your payment of <strong class="font-semibold">${formatINR(finalTotalPaise)}</strong> was authorised via Razorpay. Your order is queued for <strong class="font-semibold">priority 24–48h dispatch</strong> from our Vapi workshop in ${wantsGiftPackaging ? 'gift-ready wrapping &amp; a sheer drawstring pouch' : 'a sheer drawstring pouch'}.`;
-        }
+        orderSuccessNote.innerHTML = `Payment of <strong class="font-semibold">${formatINR(finalTotalPaise)}</strong> received. Your order will be packed and dispatched from Vapi in 24 to 48 hours.`;
       }
       if (successTitle) {
-        successTitle.textContent = opts.isCod ? 'Partial COD confirmed (30% paid)' : 'Payment verified, order confirmed';
+        successTitle.textContent = 'Order confirmed';
       }
       if (trackOrderLink) {
         trackOrderLink.href = `/track-order?ref=${orderNumber}`;
@@ -2150,7 +1996,84 @@ import DPDPNotice from '../components/DPDPNotice';
       if (willOpen) buyerGstinInput?.focus();
     });
 
-    completeBtn?.addEventListener('click', async () => {
+    const buildAndLaunchWhatsAppCodOrder = () => {
+      const nameInput = document.getElementById('checkout-name') as HTMLInputElement;
+      const phoneInput = document.getElementById('checkout-phone') as HTMLInputElement;
+      const emailInput = document.getElementById('checkout-email') as HTMLInputElement;
+      const addr1Input = document.getElementById('checkout-addr1') as HTMLInputElement;
+      const addr2Input = document.getElementById('checkout-addr2') as HTMLInputElement;
+      const cityInput = document.getElementById('checkout-city') as HTMLInputElement;
+      const stateInput = document.getElementById('checkout-state') as HTMLSelectElement;
+      const pinInput = document.getElementById('checkout-pin') as HTMLInputElement;
+
+      const cfg = readPricingSettings();
+      const disableStack = couponIsEligible && couponOverrideStack;
+      const itemLines = items.map((it) => {
+        const unitPaise = resolveCartItemDisplayPricePaise(it, cfg.stackPercent, disableStack);
+        return `• ${it.quantity}× ${it.name} (${formatINR(unitPaise * it.quantity)})`;
+      });
+
+      const fullAddress = [
+        addr1Input?.value.trim(),
+        addr2Input?.value.trim(),
+        `${cityInput?.value.trim()}, ${stateInput?.value.trim()} - ${pinInput?.value.trim()}`
+      ]
+        .filter(Boolean)
+        .join(', ');
+
+      const customerNote = (giftNoteInput?.value || '').trim();
+      const wantsGiftWrap = Boolean(giftCheck?.checked);
+      const gstinVal = (buyerGstinInput?.value || '').trim().toUpperCase();
+
+      const lines = [
+        'Hi Satvastones! I would like to place a Cash on Delivery (COD) order:',
+        '',
+        '*Order Items:*',
+        ...itemLines,
+        '',
+        '*Order Summary:*',
+        `Subtotal: ${formatINR(subtotalPaise)}`,
+        ...(discountPaise > 0 ? [`Discount (${appliedCouponCode || 'Promo'}): -${formatINR(discountPaise)}`] : []),
+        `Shipping (COD): ${formatINR(shippingPaise)}`,
+        ...(wantsGiftWrap ? [`Gift Wrap: +${formatINR(GIFT_PACKAGING_FEE_PAISE)}`] : []),
+        `*Total Payable on Delivery (COD): ${formatINR(baseTotalPaise)}*`,
+        '',
+        '*Delivery Details:*',
+        `Name: ${nameInput?.value.trim()}`,
+        `Phone: ${phoneInput?.value.trim()}`,
+        ...(emailInput?.value.trim() ? [`Email: ${emailInput.value.trim()}`] : []),
+        `Address: ${fullAddress}`,
+        ...(customerNote ? [`Gift Note: ${customerNote}`] : []),
+        ...(gstinVal ? [`GSTIN: ${gstinVal}`] : []),
+        '',
+        'Please confirm my COD order!'
+      ];
+
+      const waUrl = `https://wa.me/919016703180?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      orderCompleted = true;
+      trackFunnelEvent({
+        eventType: 'cod_selected',
+        pagePath: '/checkout',
+        subtotalPaise,
+        valuePaise: baseTotalPaise,
+        fullName: nameInput?.value.trim() || '',
+        email: emailInput?.value.trim() || '',
+        phone: phoneInput?.value.trim() || '',
+        items,
+        metadata: { channel: 'whatsapp_direct_cod' }
+      });
+
+      if (codWhatsappRetryLink) codWhatsappRetryLink.href = waUrl;
+      if (codWhatsappSentBox) {
+        codWhatsappSentBox.classList.remove('hidden');
+        codWhatsappSentBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    const handleCheckoutSubmit = async () => {
       clearFormError();
 
       const liveById = new Map(catalogCache.map((p) => [p.id, p]));
@@ -2205,9 +2128,14 @@ import DPDPNotice from '../components/DPDPNotice';
         return;
       }
 
-      // BOTH Full Prepaid AND Partial COD (30% advance) process securely through Razorpay
-      const isPartialCodFlow = isCodSelected;
-      const chargeNowPaise = isPartialCodFlow ? codAdvancePaise : baseTotalPaise;
+      // Open COD routes directly to WhatsApp for confirmation (no Razorpay advance)
+      if (isCodSelected) {
+        buildAndLaunchWhatsAppCodOrder();
+        return;
+      }
+
+      // Prepaid (UPI / Cards / Netbanking) runs standard Razorpay online checkout
+      const chargeNowPaise = baseTotalPaise;
       const currentOrderTotalPaise = baseTotalPaise;
       const settings = getSiteSettings();
       const configuredKey = (
@@ -2246,21 +2174,17 @@ import DPDPNotice from '../components/DPDPNotice';
             amount: chargeNowPaise,
             currency: 'INR',
             name: 'Satvastones Jewellery',
-            description: isPartialCodFlow
-              ? `Partial COD 30% Advance (Balance ${formatINR(codBalancePaise)} on Delivery)`
-              : 'Anti-Tarnish Everyday Jewellery Order',
+            description: 'Satvastones Everyday Jewellery Order',
             image: '/satvastones-logo.png',
             handler: function (response: any) {
               void finalizeOrder({
-                paymentMethod: isPartialCodFlow
-                  ? `Partial COD (30% Razorpay · Balance ${formatINR(codBalancePaise)} on Delivery)`
-                  : `Razorpay Online (${response.razorpay_payment_id || 'Instant'})`,
-                paymentStatus: isPartialCodFlow ? 'PENDING_ON_DELIVERY' : 'PAID',
+                paymentMethod: `Razorpay Online (${response.razorpay_payment_id || 'Instant'})`,
+                paymentStatus: 'PAID',
                 paymentId: response.razorpay_payment_id || `pay_${Date.now()}`,
                 razorpayOrderId: response.razorpay_order_id,
                 razorpaySignature: response.razorpay_signature,
                 totalAmountPaise: currentOrderTotalPaise,
-                isCod: isPartialCodFlow
+                isCod: false
               });
             },
             prefill: {
@@ -2269,7 +2193,7 @@ import DPDPNotice from '../components/DPDPNotice';
               contact: phoneInput.value
             },
             theme: {
-              color: '#4a090c'
+              color: '#310924'
             },
             modal: {
               ondismiss: function () {
@@ -2301,28 +2225,38 @@ import DPDPNotice from '../components/DPDPNotice';
 
       // Interactive UPI dialog fallback
       if (rzpModal && rzpModalAmount) {
-        rzpModalAmount.textContent = isPartialCodFlow
-          ? `${formatINR(chargeNowPaise)} (30% COD Advance)`
-          : formatINR(chargeNowPaise);
+        rzpModalAmount.textContent = formatINR(chargeNowPaise);
         rzpModal.classList.remove('hidden');
       }
+    };
+
+    completeBtn?.addEventListener('click', () => {
+      void handleCheckoutSubmit();
     });
 
-    // Interactive UPI Dialog Actions
+    codDirectWhatsappBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const codInput = document.getElementById('payment-radio-cod') as HTMLInputElement | null;
+      if (codInput && !codInput.checked) {
+        codInput.checked = true;
+        updatePaymentUI();
+      }
+      void handleCheckoutSubmit();
+    });
+
+    // Interactive UPI Dialog Actions (Prepaid only)
     function triggerRazorpayUPIPayment(methodName: string) {
       if (rzpProcessing) rzpProcessing.classList.remove('hidden');
-      const isPartialCodFlow = isCodSelected;
       setTimeout(() => {
         if (rzpProcessing) rzpProcessing.classList.add('hidden');
         if (rzpModal) rzpModal.classList.add('hidden');
         finalizeOrder({
-          paymentMethod: isPartialCodFlow
-            ? `Partial COD (30% UPI ${methodName} · Balance ${formatINR(codBalancePaise)} on Delivery)`
-            : `Razorpay UPI (${methodName})`,
-          paymentStatus: isPartialCodFlow ? 'PENDING_ON_DELIVERY' : 'PAID',
+          paymentMethod: `Razorpay UPI (${methodName})`,
+          paymentStatus: 'PAID',
           paymentId: `pay_rzp_${Math.floor(10000000 + Math.random() * 90000000)}`,
           totalAmountPaise: baseTotalPaise,
-          isCod: isPartialCodFlow
+          isCod: false
         });
       }, 700);
     }

@@ -386,7 +386,7 @@ export function buildBagSavedStep1Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Whenever you feel like picking these up, code ${code} takes 10% off on Prepaid (capped at 5% on Partial COD). Picking any 2+ pieces applies 15% off automatically on Prepaid.`
+      `Whenever you feel like picking these up, code ${code} takes 10% off your order. Picking any 2+ pieces applies 15% off automatically on Prepaid.`
     ],
     couponCard: {
       label: 'SAVED BAG CODE (10% OFF)',

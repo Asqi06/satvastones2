@@ -539,7 +539,7 @@ export default function CartDrawer() {
               <div className="flex flex-col items-center justify-center px-4 py-6 text-center">
                 <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
                 <p className="mt-2 max-w-[270px] text-[12.5px] leading-relaxed text-[#4F4349]">
-                  Everyday stainless steel rings start at ₹99. Pick any 2+ pieces for automatic 15% off on Prepaid.
+                  Rings from ₹99. Pick 2+ pieces for 15% off on Prepaid.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                   <a
@@ -797,7 +797,7 @@ export default function CartDrawer() {
                       <span className="text-[#4a090c]">+₹25</span>
                     </span>
                     <span className="mt-0.5 block text-[11px] text-[#555555]">
-                      Every parcel already includes a free sheer drawstring pouch &amp; care card.
+                      Free sheer pouch already included.
                     </span>
                   </span>
                 </label>
@@ -971,7 +971,7 @@ export default function CartDrawer() {
             )}
 
             <p className="text-center font-mono text-[10.5px] leading-snug text-[#4F4349]">
-              Razorpay SSL · Free Prepaid Delivery ₹799+ · Partial COD (30%) Available
+              Razorpay Prepaid (Free ₹799+) · COD via WhatsApp
             </p>
           </div>
         )}

@@ -84,8 +84,8 @@ export default function HomeStackStudio({ initialItems }: HomeStackStudioProps) 
           <h2 className='font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-white sm:text-[50px]'>
             The 3-Piece <em className='italic text-[#F4B4D7]'>Stack</em>
           </h2>
-          <p className='text-[15px] leading-relaxed text-[#F4B4D7]/90 sm:text-[16px]'>
-            One ready-to-wear everyday pairing picked from our live Vapi shelves. Add all three together in one tap and your 15% set discount applies automatically on Prepaid.
+          <p className='text-[14.5px] leading-relaxed text-[#F4B4D7]/90'>
+            Three ready-to-wear picks from Vapi. Add all three in one tap for 15% off on Prepaid.
           </p>
 
           <div className='flex flex-wrap items-baseline gap-3 pt-1'>

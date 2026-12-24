@@ -69,24 +69,20 @@ const workshopLinks = [
 
 const FAQS = [
   {
-    q: 'What are Satvastones pieces made of, and do you offer a colour or shine warranty?',
-    a: 'Most pieces are made on a stainless steel base with gold-tone or silver-tone plating for regular wear. Because perfume, deodorant, sanitiser, and daily friction affect any plated jewellery differently, we do not offer a guarantee or warranty on material, colour, or shine. Keep sprays off your jewellery and wipe pieces dry after wear to help them last longer.'
-  },
-  {
-    q: 'Can I wear these pieces daily in Indian weather?',
-    a: 'Yes, customers pick our stainless steel pieces for college, office, and everyday outings. Just put on perfume or lotion first, wait a moment, and store pieces dry inside the sheer pouch included with your order.'
+    q: 'Do you offer a colour, shine, or material warranty?',
+    a: 'No. Everyday wear varies with perfume, sweat, and storage, so we do not guarantee material, colour, or shine. Keep sprays off pieces and wipe dry after wear.'
   },
   {
     q: 'How do the 15% set discount and free delivery work?',
-    a: 'Add any 2 or more pieces to your bag and 15% off applies automatically on Prepaid orders. Prepaid orders of ₹799 or more ship free across India; below ₹799, flat express shipping is ₹49.'
+    a: 'Pick any 2+ pieces for auto 15% off on Prepaid. Prepaid orders ₹799+ ship free across India (flat ₹49 below ₹799).'
   },
   {
-    q: 'Is Cash on Delivery available?',
-    a: 'Yes. Partial COD is available on every order: pay 30% confirmation advance via Razorpay and the remaining 70% at your doorstep (flat ₹49 shipping, max 5% discount). Prepaid orders get priority 24-48h dispatch from Vapi plus a random instant UPI reward up to ₹200.'
+    q: 'Is Cash on Delivery (COD) available?',
+    a: 'Yes. Select COD at checkout to send your order directly on WhatsApp (+91 90167 03180) and pay full amount at delivery (flat ₹49 shipping). Prepaid runs normally via Razorpay.'
   },
   {
-    q: 'What if my ring size feels tight or loose, or a parcel arrives damaged?',
-    a: 'We offer a 7-day size exchange on unused rings and bangles in original packaging, plus a free 48-hour transit damage replacement when you share a continuous unboxing video on WhatsApp at +91 90167 03180.'
+    q: 'What if my size does not fit or an item arrives damaged?',
+    a: '7-day size exchange on unused rings and bangles, plus free 48h transit damage replacement with an unboxing video on WhatsApp.'
   }
 ];
 
@@ -122,7 +118,7 @@ const homeFaqSchema = {
 
 <BaseLayout
   title="Everyday Stainless Steel Jewellery India From ₹99 | Satvastones"
-  description="Shop gold-tone and silver-tone stainless steel rings from ₹99, earrings, necklaces, bracelets, Mystery Jewellery Jar, and birthday hampers packed in Vapi, Gujarat. Auto 15% off 2+ & Partial COD."
+  description="Shop everyday rings from ₹99, earrings, necklaces, bracelets, Mystery Jewellery Jar, and gift hampers packed in Vapi, Gujarat. Auto 15% off 2+ on Prepaid & COD via WhatsApp."
   ogImage={OG_IMAGES.home}
   schema={[homeItemListSchema, homeFaqSchema]}
 >
@@ -168,8 +164,8 @@ const homeFaqSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
           </svg>
           <div>
-            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">UPI or Partial COD</p>
-            <p class="text-[12px] text-[#4F4349]">30% advance keeps prices low</p>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Prepaid or COD</p>
+            <p class="text-[12px] text-[#4F4349]">UPI online · COD on WhatsApp</p>
           </div>
         </div>
       </div>
@@ -297,8 +293,8 @@ const homeFaqSchema = {
             <h2 class="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[44px]">
               How we pick and pack our everyday pieces.
             </h2>
-            <p data-speakable class="aeo-answer mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-[#4F4349]">
-              Instead of making big claims about lifetime shine, we tell you upfront what you are buying: everyday fashion jewellery on a stainless steel base, hand-checked for smooth clasps and neat finish in Chala, Vapi. We do not offer any guarantee on material, colour, or shine.
+            <p data-speakable class="aeo-answer mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-[#4F4349]">
+              Hand-checked everyday fashion jewellery from Vapi. We share clear care habits and do not offer any guarantee on material, colour, or shine.
             </p>
           </div>
 
@@ -367,21 +363,21 @@ const homeFaqSchema = {
 
           <div class="flex flex-col gap-4 border-t border-[#D3C2C9] pt-4">
             <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
-              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clasp &amp; Hinge Check</span>
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clasp &amp; Finish Check</span>
               <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
-                Every hoop latch, chain lock, and band is checked before packing.
+                Checked by hand before packing.
               </span>
             </div>
             <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
-              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clean Packing</span>
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Neat Packing</span>
               <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
-                Sealed in sheer drawstring pouches and cushioned mailers with a GST invoice.
+                Sheer pouch, cushioned mailer &amp; GST invoice.
               </span>
             </div>
             <div class="flex items-start justify-between gap-4">
-              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Transit &amp; Fit Support</span>
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Easy Support</span>
               <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
-                48-hour transit damage replacement and 7-day size exchange on rings.
+                48h transit replacement &amp; 7-day size exchange.
               </span>
             </div>
           </div>
