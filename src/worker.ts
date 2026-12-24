@@ -968,6 +968,67 @@ export default {
     }
     const url = new URL(request.url);
 
+    // Helper: recover link equity for legacy /product/* and discontinued jewellery /products/* slugs
+    // Declared before Block 0 so apex/app single-hop redirects can invoke it without TDZ ReferenceError.
+    const resolveDiscontinuedProductRedirect = async (
+      rawSlug: string,
+      forceRedirect: boolean
+    ): Promise<string | null> => {
+      const slug = rawSlug.toLowerCase().trim();
+      if (!slug || /\.(php|asp|aspx|jsp|env|git|xml|txt|json|js|css|map|ico|png|jpg|webp)$/i.test(slug)) {
+        return null;
+      }
+
+      const isMongoObjectId = /^[a-f0-9]{24}$/.test(slug);
+      const isJewellerySlug =
+        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|drop|drops|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|anklet|anklets|charm|band|link|jar|hamper|gift|set|anti-tarnish|tarnish|waterproof|hypoallergenic|gold|silver|rose|korean|minimalist|minimal|dainty|stainless|steel|pearl|crystal|zircon|rhinestone|enamel|floral|flower|daisy|clover|butterfly|snake|swan|fish|cat|bunny|heart|moon|star|sun|leaf|vine|olive|feather|plumeria|botanical|rudraksha|mosaic|medusa|solitaire|marquise|croissant|herringbone|huggie|oxidized|oxidised|marbled|teardrop|celestial|satvastones|jewellery|jewelry|watch|women|girls|unisex|combo|adjustable|free-size|304|316l|pvd|plated)\b/.test(
+          slug.replace(/-/g, ' ')
+        );
+
+      if (!forceRedirect && !isMongoObjectId && !isJewellerySlug) {
+        return null;
+      }
+
+      const liveProducts = env.DB ? await loadLivePublishedProducts(env.DB) : [];
+      const liveSlugSet = new Set(liveProducts.map((p) => p.slug.toLowerCase()));
+
+      // Exact live replacement product matches for high-impression historical URLs
+      const directReplacementMap: Array<{ match: RegExp; targetSlug: string }> = [
+        {
+          match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar|hexagonal-glass-gift-jar)/,
+          targetSlug: 'anti-tarnish-mystery-jewellery-jar-gift-set'
+        },
+        {
+          match: /(laurel|olive-leaf|wreath-ring|olive-branch-wrap-ring)/,
+          targetSlug: 'korean-gold-olive-leaf-adjustable-wrap-ring'
+        },
+        {
+          match: /(open-hollow-heart-adjustable-ring|adjustable-gold-open-heart-ring|adjustable-heart-ring-with-white-marbled)/,
+          targetSlug: 'korean-white-marbled-enamel-heart-gold-ring'
+        }
+      ];
+      for (const entry of directReplacementMap) {
+        if (entry.match.test(slug) && liveSlugSet.has(entry.targetSlug)) {
+          return `${SITE_URL}/products/${entry.targetSlug}`;
+        }
+      }
+
+      // Infer closest collection and ensure it has live in-stock items (otherwise fall back to flagship pillar)
+      let candidateCol = 'anti-tarnish-jewellery';
+      if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
+      else if (/hamper/.test(slug)) candidateCol = 'gift-hampers';
+      else if (/(gift|mothers|combo)/.test(slug)) candidateCol = 'gifts';
+      else if (/(earring|hoop|stud|jhumka|bali)/.test(slug)) candidateCol = 'earrings';
+      else if (/(bangle|kada)/.test(slug)) candidateCol = 'bangles';
+      else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';
+      else if (/(necklace|pendant|chain|choker|amulet)/.test(slug)) candidateCol = 'necklaces';
+      else if (/(ring|band|solitaire)/.test(slug)) candidateCol = 'rings';
+
+      const targetItems = filterCollectionProducts(liveProducts, candidateCol);
+      const finalCol = targetItems.length > 0 ? candidateCol : 'anti-tarnish-jewellery';
+      return `${SITE_URL}/collections/${finalCol}`;
+    };
+
     // 0. Canonical SEO & Legacy Migration Single-Hop 301 Redirects
     if ((request.method === 'GET' || request.method === 'HEAD') && !url.pathname.startsWith('/api/')) {
       const lowerHost = url.hostname.toLowerCase();
@@ -1423,67 +1484,6 @@ export default {
         });
       });
     }
-
-    // Helper: recover link equity for legacy /product/* and discontinued jewellery /products/* slugs
-    // Always verifies the destination collection or replacement product is live in D1 (never redirects to noindex/404).
-    const resolveDiscontinuedProductRedirect = async (
-      rawSlug: string,
-      forceRedirect: boolean
-    ): Promise<string | null> => {
-      const slug = rawSlug.toLowerCase().trim();
-      if (!slug || /\.(php|asp|aspx|jsp|env|git|xml|txt|json|js|css|map|ico|png|jpg|webp)$/i.test(slug)) {
-        return null;
-      }
-
-      const isMongoObjectId = /^[a-f0-9]{24}$/.test(slug);
-      const isJewellerySlug =
-        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|drop|drops|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|anklet|anklets|charm|band|link|jar|hamper|gift|set|anti-tarnish|tarnish|waterproof|hypoallergenic|gold|silver|rose|korean|minimalist|minimal|dainty|stainless|steel|pearl|crystal|zircon|rhinestone|enamel|floral|flower|daisy|clover|butterfly|snake|swan|fish|cat|bunny|heart|moon|star|sun|leaf|vine|olive|feather|plumeria|botanical|rudraksha|mosaic|medusa|solitaire|marquise|croissant|herringbone|huggie|oxidized|oxidised|marbled|teardrop|celestial|satvastones|jewellery|jewelry|watch|women|girls|unisex|combo|adjustable|free-size|304|316l|pvd|plated)\b/.test(
-          slug.replace(/-/g, ' ')
-        );
-
-      if (!forceRedirect && !isMongoObjectId && !isJewellerySlug) {
-        return null;
-      }
-
-      const liveProducts = env.DB ? await loadLivePublishedProducts(env.DB) : [];
-      const liveSlugSet = new Set(liveProducts.map((p) => p.slug.toLowerCase()));
-
-      // Exact live replacement product matches for high-impression historical URLs
-      const directReplacementMap: Array<{ match: RegExp; targetSlug: string }> = [
-        {
-          match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar|hexagonal-glass-gift-jar)/,
-          targetSlug: 'anti-tarnish-mystery-jewellery-jar-gift-set'
-        },
-        {
-          match: /(laurel|olive-leaf|wreath-ring|olive-branch-wrap-ring)/,
-          targetSlug: 'korean-gold-olive-leaf-adjustable-wrap-ring'
-        },
-        {
-          match: /(open-hollow-heart-adjustable-ring|adjustable-gold-open-heart-ring|adjustable-heart-ring-with-white-marbled)/,
-          targetSlug: 'korean-white-marbled-enamel-heart-gold-ring'
-        }
-      ];
-      for (const entry of directReplacementMap) {
-        if (entry.match.test(slug) && liveSlugSet.has(entry.targetSlug)) {
-          return `${SITE_URL}/products/${entry.targetSlug}`;
-        }
-      }
-
-      // Infer closest collection and ensure it has live in-stock items (otherwise fall back to flagship pillar)
-      let candidateCol = 'anti-tarnish-jewellery';
-      if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
-      else if (/hamper/.test(slug)) candidateCol = 'gift-hampers';
-      else if (/(gift|mothers|combo)/.test(slug)) candidateCol = 'gifts';
-      else if (/(earring|hoop|stud|jhumka|bali)/.test(slug)) candidateCol = 'earrings';
-      else if (/(bangle|kada)/.test(slug)) candidateCol = 'bangles';
-      else if (/(bracelet|cuff|watch)/.test(slug)) candidateCol = 'bracelets';
-      else if (/(necklace|pendant|chain|choker|amulet)/.test(slug)) candidateCol = 'necklaces';
-      else if (/(ring|band|solitaire)/.test(slug)) candidateCol = 'rings';
-
-      const targetItems = filterCollectionProducts(liveProducts, candidateCol);
-      const finalCol = targetItems.length > 0 ? candidateCol : 'anti-tarnish-jewellery';
-      return `${SITE_URL}/collections/${finalCol}`;
-    };
 
     // 2.5 Legacy singular /product/* URLs (MongoDB IDs & old slugs from previous storefront) -> Single-hop 301
     if (url.pathname.startsWith('/product/')) {

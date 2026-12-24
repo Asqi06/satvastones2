@@ -397,7 +397,7 @@ Shop our complete [Everyday Earrings collection](/collections/earrings) starting
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: 'Best Gifts for Girlfriend Under ₹500 (2026 Guide)',
+    seoTitle: 'Best Gifts for Girlfriend Under ₹500',
     seoDescription:
       'Find thoughtful waterproof 18K gold plated jewellery gifts for your girlfriend under ₹500 in India. Nickel-free earrings, cuffs & rings with COD.',
     coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',
