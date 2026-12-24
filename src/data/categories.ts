@@ -54,7 +54,7 @@ export const CATEGORIES: Category[] = [
     slug: 'gift-hampers',
     tagline: 'Curated Birthday, Best Friend & Luxury Gift Boxes India · Ready to Gift',
     description:
-      'Shop curated gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, best friend jhumka & scrunchie hampers, and luxury perfume + anti-tarnish jewellery gift boxes with free express delivery & COD.',
+      'Shop curated gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, best friend jhumka & scrunchie hampers, and luxury perfume + everyday jewellery gift boxes. Free prepaid delivery ₹799+ & COD via WhatsApp.',
     image: '/images/promo/home-gift-hampers.jpg',
     itemCount: 4
   },
@@ -80,7 +80,7 @@ export const CATEGORIES: Category[] = [
     id: 'mystery-jewellery-jar',
     name: 'Mystery Jewellery Jar',
     slug: 'mystery-jewellery-jar',
-    tagline: 'Curated Anti-Tarnish Keepsake Jar (₹599 · Free Express Delivery)',
+    tagline: 'Curated Keepsake Glass Jar (₹599 · Custom Stacks Under ₹500)',
     description: 'The Satvastones Mystery Jewellery Jar experience. Hand-assembled at our Vapi workshop with curated everyday stainless steel jewellery pieces.',
     image: '/images/promo/home-mystery-jar.jpg',
     itemCount: 1

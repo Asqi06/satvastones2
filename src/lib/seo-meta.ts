@@ -244,6 +244,7 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
 
   let finalTitle = '';
   if (
+    input.category !== 'mystery-jewellery-jar' &&
     rawCustomTitle &&
     customTitleMatchesPrice &&
     !customTitleDoubleBrand &&
@@ -259,28 +260,31 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
   }
 
   if (!finalTitle) {
-    const maxCoreBudget = Math.max(16, 60 - priceSuffix.length);
-    let bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
+    if (input.category === 'mystery-jewellery-jar') {
+      const jarTitle = 'Mystery Jewellery Jar: 3–5 Steel Pieces | Satvastones';
+      finalTitle = jarTitle.length <= 60 ? jarTitle : `Mystery Jewellery Jar${brandSuffix}`;
+    } else {
+      const maxCoreBudget = Math.max(16, 60 - priceSuffix.length);
+      let bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
 
-    // Opportunistically prepend high-CTR differentiator when space permits cleanly
-    const prefixCandidates =
-      input.category === 'mystery-jewellery-jar'
-        ? ['Waterproof']
-        : input.category === 'earrings'
+      // Opportunistically prepend high-CTR differentiator when space permits cleanly
+      const prefixCandidates =
+        input.category === 'earrings'
           ? ['Anti-Tarnish', 'Nickel-Free']
           : ['Anti-Tarnish'];
 
-    for (const prefix of prefixCandidates) {
-      if (
-        !new RegExp(`\\b${prefix}\\b`, 'i').test(bestCore) &&
-        `${prefix} ${bestCore}${priceSuffix}`.length <= 60
-      ) {
-        bestCore = `${prefix} ${bestCore}`;
-        break;
+      for (const prefix of prefixCandidates) {
+        if (
+          !new RegExp(`\\b${prefix}\\b`, 'i').test(bestCore) &&
+          `${prefix} ${bestCore}${priceSuffix}`.length <= 60
+        ) {
+          bestCore = `${prefix} ${bestCore}`;
+          break;
+        }
       }
-    }
 
-    finalTitle = `${bestCore}${priceSuffix}`;
+      finalTitle = `${bestCore}${priceSuffix}`;
+    }
   }
 
   // Validate custom description strictly: exact live price, no stale old price (e.g. "at ₹299" when price is ₹349), accurate steel grade
@@ -310,7 +314,7 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
 
     if (input.category === 'mystery-jewellery-jar') {
       candidates.push(
-        `Order Satvastones Mystery Jewellery Jar (${priceText}): 3–5 everyday pieces in a ribbon glass jar. UPI bonus & COD via WhatsApp.`
+        `Mystery Jewellery Jar (${priceText}): 3–5 everyday steel pieces in a ribbon glass jar. Build under-₹500 stacks (15% off 2+) & COD via WhatsApp.`
       );
     } else if (input.category === 'earrings') {
       candidates.push(

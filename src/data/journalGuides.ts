@@ -397,7 +397,7 @@ Shop our complete [Everyday Earrings collection](/collections/earrings) starting
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: false,
-    seoTitle: 'Jewellery Gifts Under ₹500 for Girlfriend (2026 Guide) | Satvastones',
+    seoTitle: 'Best Gifts for Girlfriend Under ₹500 (2026 Guide)',
     seoDescription:
       'Find thoughtful waterproof 18K gold plated jewellery gifts for your girlfriend under ₹500 in India. Nickel-free earrings, cuffs & rings with COD.',
     coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',
@@ -487,7 +487,7 @@ Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
-    seoTitle: 'Korean Aesthetic Anti-Tarnish Rings & Earrings India ₹99 | Satvastones',
+    seoTitle: 'Korean Anti-Tarnish Rings & Earrings India (₹99+)',
     seoDescription:
       'Shop waterproof Korean aesthetic rings (₹99) & floral earrings (₹129-₹325) in India. Nickel-free stainless steel + 18K gold with COD & 15% stack off.',
     coverImage: 'https://www.satvastones.in/images/og/og-korean.jpg',
@@ -530,9 +530,9 @@ Korean-inspired jewellery: open heart rings, olive laurel wrap bands, dainty flo
     author: 'Satvastones Editorial',
     status: 'published',
     isFeatured: true,
-    seoTitle: 'Mystery Jewellery Jar India ₹599 & Under ₹500 | Satvastones',
+    seoTitle: 'Mystery Jewellery Jar India: Under ₹500 & ₹599 Guide',
     seoDescription:
-      'Inside the ₹599 Satvastones Mystery Jewellery Jar: 3-4 waterproof steel pieces + Free Delivery. Just ₹484* on 1st UPI order w/ WELCOME15FREE or COD.',
+      'What is inside our ₹599 Mystery Jewellery Jar vs typical under-₹500 alloy jars, plus how to build custom stainless steel gift stacks under ₹500.',
     coverImage: 'https://www.satvastones.in/images/og/og-mystery-jar.jpg',
     readTimeMinutes: 4,
     publishedAt: '2026-12-02T09:00:00.000Z',
@@ -547,7 +547,7 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 | :--- | :--- | :--- |
 | **Material** | Curated Stainless Steel & Fashion Finishes | Mixed brass/zinc alloy + plastic fillers |
 | **Pieces Inside** | 3–4 wearable jewellery pieces (₹750–₹950 value) | High piece count padded with hair ties/scrunchies |
-| **Shipping Cost** | **Free Express Pan-India Shipping Included** | Often ₹50–₹80 extra shipping at checkout |
+| **Shipping Cost** | **₹49 Prepaid (Free ₹799+ / 1st order w/ WELCOME15FREE)** | Often ₹50–₹80 extra shipping at checkout |
 | **Skin Safety** | Nickel-free, hypoallergenic, zero green marks | Frequently causes earlobe itch or green fingers |
 | **Under-₹500 Option** | build a custom 3 to 4 piece gift bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
 
@@ -565,7 +565,7 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 
 ## Delivery, COD & Unboxing Video Policy
 
-Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees: with **Free Express Shipping** and **Cash on Delivery (COD)** included.
+Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees. Prepaid shipping is **Free on orders ₹799+** (**₹49 below ₹799**, or free on your first Prepaid order with **WELCOME15FREE**); **Cash on Delivery via WhatsApp** carries flat ₹89 shipping and no discounts.
 
 Order directly from our [Mystery Jewellery Jar collection](/collections/mystery-jewellery-jar) or explore [Gifts for Girlfriend Under ₹500](/collections/gifts-for-girlfriend-under-500).`
   }

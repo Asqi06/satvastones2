@@ -803,8 +803,8 @@ Apply perfume, deodorant, body mist, and sanitizer first and wait until dry befo
 ### Q: Shipping, COD, GST Invoice & Return Policy
 - **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.
 - **Delivery Time:** 1-2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2-3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3-5 business days across 19,000+ pin codes.
-- **Shipping Fee:** Free express shipping on orders above ₹499; flat ₹49 below ₹499.
-- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (extra ₹25 off on ₹199+), plus Cash on Delivery on orders ₹349+.
+- **Shipping Fee:** Free express shipping on Prepaid orders ₹799+; flat ₹49 below ₹799.
+- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (auto 15% off on 2+ pieces Prepaid), plus Cash on Delivery via WhatsApp (+91 90167 03180) with flat ₹89 shipping and no discounts.
 - **Returns & Transit Damage:** 7-day size exchange on rings, bracelets, bangles, and necklaces; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video (final sale on earrings for hygiene). Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
 
 ---

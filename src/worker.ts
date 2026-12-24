@@ -1073,6 +1073,30 @@ export default {
       if (isNonCanonicalHost || legacyTarget || hasTrailingSlash) {
         const targetHost = isNonCanonicalHost ? 'www.satvastones.in' : url.host;
         const targetPath = legacyTarget || cleanPath;
+        // Resolve legacy singular /product/* in ONE hop even when requested on apex/app subdomains
+        if (!legacyTarget && lowerCleanPath.startsWith('/product/')) {
+          const prodSlug = cleanPath.slice('/product/'.length).replace(/\/$/, '').trim();
+          if (prodSlug) {
+            if (env.DB) {
+              try {
+                const exactRow: any = await env.DB.prepare(
+                  'SELECT slug FROM products WHERE slug = ? OR id = ? LIMIT 1'
+                )
+                  .bind(prodSlug, prodSlug)
+                  .first();
+                if (exactRow?.slug) {
+                  return Response.redirect(`${SITE_URL}/products/${exactRow.slug}`, 301);
+                }
+              } catch {
+                /* fall through to smart category redirect */
+              }
+            }
+            const recovered = await resolveDiscontinuedProductRedirect(prodSlug, true);
+            if (recovered) {
+              return Response.redirect(recovered, 301);
+            }
+          }
+        }
         const targetSearch = stripSearch ? '' : url.search;
         const targetUrl = `https://${targetHost}${targetPath}${targetSearch}`;
         return Response.redirect(targetUrl, 301);
@@ -1848,7 +1872,7 @@ export default {
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Water &amp; Spray Care</th><td class="px-3.5 py-2.5 text-[#555555]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off plating)</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2.5 text-[#555555]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 49900 ? 'Free Express Shipping Included' : 'Free above ₹499 (₹49 flat fee under ₹499)'} · COD</td></tr>`
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'} · COD via WhatsApp (₹89)</td></tr>`
           ].join('');
           html = html.replace(
             /(<tbody[^>]*data-pdp-quick-specs[^>]*>)[\s\S]*?(<\/tbody>)/,
@@ -1909,7 +1933,9 @@ export default {
                   img.alt || rawName
                 )}" aria-label="View photo ${index + 1} of ${gallery.length}" class="lb-thumb h-14 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent opacity-65 transition-opacity hover:opacity-100"><img src="${escapeHtml(
                   img.url
-                )}" alt="" width="80" height="100" class="h-full w-full object-cover" /></button>`
+                )}" alt="${escapeHtml(
+                  img.alt || `${rawName} preview ${index + 1}`
+                )}" width="80" height="100" class="h-full w-full object-cover" /></button>`
             )
             .join('');
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-lb-thumbs[^>]*>/, lbThumbMarkup);
@@ -2003,13 +2029,13 @@ export default {
           }
 
           if (category === 'earrings') {
-            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Safe for sensitive ears, zero itch</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoops' : `${escapeHtml(metalFinishLabel)}`}</strong>Daily comfort at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Spray Perfume Before Wearing</strong>Keep direct sprays off plating</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">UPI ₹25 Off (₹199+)</strong>Free shipping ₹499+ · COD ₹349+</span></li>`;
+            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Safe for sensitive ears, zero itch</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoops' : `${escapeHtml(metalFinishLabel)}`}</strong>Daily comfort at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Spray Perfume Before Wearing</strong>Keep direct sprays off plating</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ · COD via WhatsApp</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${earringHighlights}${c}`
             );
           } else if (category === 'rings') {
-            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${escapeHtml(metalFinishLabel)}</strong>Everyday wear finish at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Water-safe anti-tarnish steel</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">UPI ₹25 Off (₹199+)</strong>COD ₹349+ &amp; free shipping &gt; ₹499</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>Sheer drawstring pouch included</span></li>`;
+            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${escapeHtml(metalFinishLabel)}</strong>Everyday wear finish at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Water-safe anti-tarnish steel</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ · COD via WhatsApp</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>Sheer drawstring pouch included</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${ringHighlights}${c}`
@@ -2122,8 +2148,10 @@ export default {
               suggestedMinAge: gmcAgeGroup === 'adult' ? 13 : gmcAgeGroup === 'kids' ? 5 : 1
             };
             node.offers = node.offers && typeof node.offers === 'object' ? node.offers : {};
+            const validFromIso = toHttpDate(row.created_at) ? new Date(row.created_at).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
             node.offers.url = canonicalPdpUrl;
             node.offers.price = (pricePaise / 100).toFixed(2);
+            node.offers.validFrom = validFromIso;
             node.offers.priceValidUntil = priceValidUntil;
             node.offers.itemCondition =
               gmcCondition === 'refurbished'
@@ -2185,6 +2213,7 @@ export default {
           });
 
           html = updateJsonLdNodes(html, 'BreadcrumbList', (node) => {
+            node.name = 'Breadcrumb';
             node.itemListElement = [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
               { '@type': 'ListItem', position: 2, name: 'Anti-Tarnish Jewellery', item: `${SITE_URL}/collections/anti-tarnish-jewellery` },
@@ -2445,10 +2474,9 @@ export default {
             const jarSlug = escapeHtml(liveClassicJar?.slug || MYSTERY_JAR_SOCIAL_VIDEO.classicJarSlug);
             const jarPricePaise = liveClassicJar?.pricePaise || 59900;
             const jarPriceRupees = Math.round(jarPricePaise / 100);
-            const jarFirstOrderUpiRupees = Math.max(0, Math.round(jarPriceRupees * 0.85) - 25);
             const jarImg = escapeHtml(optimizeSsrImage(liveClassicJar?.imageUrl || MYSTERY_JAR_SOCIAL_VIDEO.classicJarImage, 400));
 
-            const quickBarHtml = `<p class="leading-snug"><strong class="font-semibold text-[#4a090c]">Mystery Jar ₹${jarPriceRupees}:</strong> 3–4 waterproof pieces + Free Express Delivery. Use <strong>WELCOME15FREE</strong> + UPI for <strong>₹${jarFirstOrderUpiRupees}</strong> on your first order.</p><div class="flex flex-wrap items-center gap-2"><button type="button" data-add-to-bag="${jarId}" data-name="${jarName}" data-slug="${jarSlug}" data-price="${jarPricePaise}" data-image="${jarImg}" class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">+ Add Classic Jar · ₹${jarPriceRupees}</button><a href="/collections/gifts-for-girlfriend-under-500" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">Sets Under ₹500</a></div>`;
+            const quickBarHtml = `<p class="leading-snug"><strong class="font-semibold text-[#4a090c]">Mystery Jar ₹${jarPriceRupees}:</strong> 3–5 everyday pieces in a keepsake glass jar. First order? Try <strong>WELCOME15FREE</strong> on Prepaid (15% off + Free Delivery).</p><div class="flex flex-wrap items-center gap-2"><button type="button" data-add-to-bag="${jarId}" data-name="${jarName}" data-slug="${jarSlug}" data-price="${jarPricePaise}" data-image="${jarImg}" class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">+ Add Classic Jar · ₹${jarPriceRupees}</button><a href="/collections/gifts-for-girlfriend-under-500" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">Sets Under ₹500</a></div>`;
             html = replaceBalancedDiv(html, /<div[^>]*data-journal-quick-bar[^>]*>/, quickBarHtml);
           } else if (slugLower.includes('korean')) {
             matchedGuideProducts = filterCollectionProducts(liveJournalProducts, 'korean-jewellery').slice(0, 4);
@@ -2553,6 +2581,7 @@ export default {
             node.mainEntityOfPage = { '@type': 'WebPage', '@id': canonical };
           });
           html = updateJsonLdNodes(html, 'BreadcrumbList', (node) => {
+            node.name = 'Breadcrumb';
             node.itemListElement = [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
               { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE_URL}/journal` },

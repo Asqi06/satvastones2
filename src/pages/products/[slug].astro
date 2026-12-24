@@ -67,6 +67,7 @@ const productBreadcrumbs = [
   { name: product.name, url: `/products/${product.slug}` }
 ];
 
+const validFrom = new Date().toISOString().slice(0, 10);
 const priceValidUntilDate = new Date();
 priceValidUntilDate.setFullYear(priceValidUntilDate.getFullYear() + 1);
 const priceValidUntil = priceValidUntilDate.toISOString().slice(0, 10);
@@ -90,9 +91,10 @@ const productSchema: Record<string, any> = {
   },
   offers: {
     '@type': 'Offer',
-    url: Astro.url.href.replace('satvastonesjewellery.in', 'www.satvastones.in').split('?')[0],
+    url: Astro.url.href.replace('satvastonesjewellery.in', 'www.satvastones.in').split('?')[0].replace(/\/$/, ''),
     priceCurrency: 'INR',
     price: (product.pricePaise / 100).toFixed(2),
+    validFrom: validFrom,
     priceValidUntil: priceValidUntil,
     availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     itemCondition: 'https://schema.org/NewCondition',

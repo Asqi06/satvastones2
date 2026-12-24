@@ -142,7 +142,7 @@ export async function setCreatorDefaultMarginPercent(db: any, rawMargin: unknown
   const nextMargin = clampMarginPercent(rawMargin, DEFAULT_MARGIN_PERCENT);
   let current: Record<string, any> = {
     shippingChargePaise: 4900,
-    freeShippingThresholdPaise: 49900,
+    freeShippingThresholdPaise: 79900,
     stackDiscountPercent: 15
   };
 

@@ -332,6 +332,7 @@ const webPageSchema = !noindex ? {
 const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
+  'name': 'Breadcrumb',
   'itemListElement': breadcrumbs.map((crumb, idx) => ({
     '@type': 'ListItem',
     'position': idx + 1,

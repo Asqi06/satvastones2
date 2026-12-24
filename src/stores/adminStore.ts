@@ -256,7 +256,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'gifts-for-girlfriend-under-500',
     name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
     tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
-    description: 'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free delivery over ₹499 & COD.',
+    description: 'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free prepaid delivery ₹799+ & COD via WhatsApp.',
     image: '/images/promo/home-most-gifted.jpg'
   },
   {
@@ -280,7 +280,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'anti-tarnish-jewellery',
     name: 'Anti-Tarnish Jewellery',
     tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
-    description: 'Buy waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on stainless steel, with free delivery over ₹499, COD & 7-day size exchanges.',
+    description: 'Buy waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on stainless steel, with free prepaid delivery ₹799+, COD via WhatsApp & 7-day size exchanges.',
     image: '/images/promo/hero-poster.jpg'
   },
   {
