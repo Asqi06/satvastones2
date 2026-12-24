@@ -156,9 +156,9 @@ const formatSeoTitle = (name: string) => {
 };
 const formatSeoDesc = (name: string, pricePaise: number) => {
   const priceStr = (pricePaise / 100).toLocaleString('en-IN');
-  const full = `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish stainless steel. 15% off 2+, free prepaid delivery ₹799+ & Partial COD.`;
+  const full = `Buy ${name} for ₹${priceStr} from Satvastones Vapi. Everyday stainless steel jewellery. Auto 15% off 2+, free prepaid delivery ₹799+ & Partial COD.`;
   if (full.length <= 155) return full;
-  return `Buy ${name} for ₹${priceStr}. Waterproof anti-tarnish steel. 15% off 2+, UPI bonus & Partial COD.`.slice(0, 155);
+  return `Buy ${name} for ₹${priceStr} from Satvastones. Everyday stainless steel piece. 15% off 2+, UPI bonus & Partial COD.`.slice(0, 155);
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
@@ -169,18 +169,18 @@ const pdpFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: `Is ${product.name} waterproof, anti-tarnish, and how should I care for it?`,
+      name: `What is ${product.name} made of, and how should I care for it?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes. ${product.name} is crafted on ${product.material} with ${product.finish}, built to resist water splashes and sweat without turning skin green. Always apply perfume, deodorant, or chemical sprays before wearing so the finish stays bright.`
+        text: `${product.name} is made on ${product.material} with a ${product.finish} tone for everyday wear. Keep perfume, deodorant, hairspray, and sanitiser off the finish and wipe it dry after water contact. Please note: we do not provide a guarantee or warranty on material, colour, or shine.`
       }
     },
     {
       '@type': 'Question',
-      name: `Will ${product.name} turn skin green or irritate sensitive skin?`,
+      name: `Is a size exchange or transit replacement available for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Satvastones stainless steel pieces are nickel-free and lead-free with zero copper or brass base alloy, built for comfortable everyday wear without green skin marks.'
+        text: 'Yes. Unused rings, bracelets, bangles, and necklaces kept in original packaging qualify for a 7-day size exchange, and damaged parcels are replaced free when you share a continuous 48-hour unboxing video.'
       }
     },
     {
@@ -188,7 +188,7 @@ const pdpFaqSchema = {
       name: `How fast is dispatch and shipping for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every piece is hand-inspected and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free on prepaid orders ₹799+ (₹49 below ₹799 or on Partial COD), with 7-day size exchange on rings, bracelets, bangles, and necklaces plus free transit damage replacement with a 48h unboxing video.'
+        text: 'Every piece is checked by hand and dispatched from our Chala, Vapi workshop in Gujarat within 24 to 48 hours. Shipping is free on Prepaid orders ₹799+ (flat ₹49 below ₹799 or on Partial COD).'
       }
     }
   ]
@@ -202,24 +202,26 @@ const pdpFaqSchema = {
   schema={[productSchema, pdpFaqSchema]}
   breadcrumbs={productBreadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
-    <!-- Breadcrumb rail -->
-    <div class="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
-      <nav aria-label="Breadcrumb" class="overflow-x-auto scrollbar-none">
-        <ol class="flex items-center gap-2 whitespace-nowrap text-[12px] font-medium text-[#555555]">
-          <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a href="/collections/anti-tarnish-jewellery" class="transition-colors hover:text-[#121212]">Anti-Tarnish Jewellery</a></li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a data-pdp-category-crumb href={`/collections/${product.category}`} class="capitalize transition-colors hover:text-[#121212]">
-              {product.category.replace(/-/g, ' ')}
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="max-w-[200px] truncate text-[#121212] sm:max-w-xs">{product.name}</li>
-        </ol>
-      </nav>
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- Stitch Breadcrumb rail -->
+    <div class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 py-3 sm:px-6 lg:px-12">
+        <nav aria-label="Breadcrumb" class="overflow-x-auto scrollbar-none">
+          <ol class="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
+            <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/shop" class="transition-colors hover:text-[#310924]">Shop</a></li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a data-pdp-category-crumb href={`/collections/${product.category}`} class="transition-colors hover:text-[#310924]">
+                {product.category.replace(/-/g, ' ')}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="max-w-[200px] truncate text-[#310924] sm:max-w-xs">{product.name}</li>
+          </ol>
+        </nav>
+      </div>
     </div>
 
     <!-- Product hero -->
@@ -235,7 +237,7 @@ const pdpFaqSchema = {
             <img
               id="pdp-main-image"
               src={product.images[0]?.url}
-              alt={product.images[0]?.alt || `${product.name} anti-tarnish waterproof stainless steel jewellery India`}
+              alt={product.images[0]?.alt || `${product.name} everyday fashion jewellery Satvastones India`}
               width="1000"
               height="1250"
               loading="eager"
@@ -312,22 +314,20 @@ const pdpFaqSchema = {
       <div class="lg:col-span-5">
         <div data-pdp-badges class="flex flex-wrap items-center gap-2">
           {product.isBestseller && (
-            <span class="rounded-full bg-[#b9c5cd] px-3 py-1 text-[11px] font-medium text-[#121212]">
+            <span class="bg-[#18340C] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#C9EDB3]">
               Best Seller
             </span>
           )}
-          <span class="rounded-full bg-[#f4f4f4] px-3 py-1 text-[11px] font-medium text-[#121212]">
+          <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#4F4349]">
             {/\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish}`)
-              ? 'Nickel-Free · Oxidized Silver'
+              ? 'Oxidized Silver Tone'
               : /\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
-                ? 'Waterproof Silver · Stainless Steel'
-                : /\bpvd\b/i.test(`${product.finish || ''} ${product.material || ''}`)
-                  ? '18K Gold Plated · Stainless Steel'
-                  : '18K Gold Plated · Anti-Tarnish'}
+                ? 'Silver Tone · Stainless Steel'
+                : 'Gold Tone · Stainless Steel'}
           </span>
         </div>
 
-        <h1 id="pdp-title" class="font-display mt-3.5 text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111110] sm:text-[34px]">
+        <h1 id="pdp-title" class="font-display mt-3.5 text-[32px] leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[42px]">
           {product.name}
         </h1>
 
@@ -397,11 +397,11 @@ const pdpFaqSchema = {
           </span>
         </div>
 
-        <!-- Honest dispatch urgency -->
-        <div class="mt-4 flex items-start gap-2.5 border-l-2 border-[#4a090c] pl-3.5 text-[12px] leading-relaxed text-[#444444]">
+        <!-- Honest Vapi dispatch notice (no fake countdown) -->
+        <div class="mt-4 flex items-start gap-2.5 border border-[#D3C2C9] bg-[#F6F3F1] p-3.5 text-[12.5px] leading-relaxed text-[#4F4349]">
+          <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#051E00]" aria-hidden="true"></span>
           <p>
-            Order within <strong id="pdp-dispatch-countdown" class="font-semibold text-[#4a090c]">3h 14m 20s</strong>{' '}for same-day dispatch from our Vapi workshop.{' '}
-            <span class="text-[#666666]">Delivered in 2–4 business days.</span>
+            <strong class="font-semibold text-[#1B1C1B]">Hand-packed in Chala, Vapi.</strong> Dispatched within 24-48 hours via BlueDart or Delhivery Air (typical delivery 2-4 business days).
           </p>
         </div>
 
@@ -509,10 +509,10 @@ const pdpFaqSchema = {
               data-product-image={product.images[0]?.url}
               data-in-stock={product.inStock === false ? 'false' : 'true'}
               disabled={product.inStock === false}
-              class={`flex h-12 flex-1 items-center justify-center rounded-[2px] px-5 text-[11.5px] font-semibold uppercase tracking-[0.18em] transition-all ${
+              class={`flex h-12 flex-1 items-center justify-center rounded-[2px] px-5 text-[12px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                 product.inStock === false
-                  ? 'cursor-not-allowed bg-[#e9e5de] text-[#6b6760]'
-                  : 'cursor-pointer bg-[#111110] text-white hover:bg-[#2a2926] active:scale-[0.985]'
+                  ? 'cursor-not-allowed bg-[#E5E2E0] text-[#4F4349]'
+                  : 'cursor-pointer bg-[#310924] text-white hover:bg-[#4A1E3A]'
               }`}
             >
               {product.inStock === false ? 'Out of Stock' : 'Add to Bag'}
@@ -524,7 +524,7 @@ const pdpFaqSchema = {
               id="pdp-buy-now"
               type="button"
               disabled
-              class="mt-2.5 flex h-12 w-full cursor-not-allowed items-center justify-center rounded-[2px] bg-[#e9e5de] px-5 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#6b6760]"
+              class="mt-2.5 flex h-12 w-full cursor-not-allowed items-center justify-center rounded-[2px] bg-[#E5E2E0] px-5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]"
             >
               Currently Out of Stock
             </button>
@@ -532,81 +532,59 @@ const pdpFaqSchema = {
             <a
               id="pdp-buy-now"
               href="/checkout"
-              class="mt-2.5 flex h-12 w-full items-center justify-center rounded-[2px] bg-[#4a090c] px-5 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-white transition-all hover:bg-[#621115] active:scale-[0.985]"
+              class="mt-2.5 flex h-12 w-full items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-transparent px-5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#1B1C1B] transition-colors hover:bg-[#F0EDEB]"
             >
               Buy Now · Express Checkout
             </a>
           )}
 
           <!-- Inline AOV stack savings nudge -->
-          <div class="mt-3 flex items-center justify-between gap-3 rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] px-3.5 py-2.5 text-[12px] text-[#111110]">
+          <div class="mt-3 flex items-center justify-between gap-3 border border-[#D3C2C9] bg-[#F6F3F1] px-3.5 py-2.5 text-[12px] text-[#1B1C1B]">
             <span>
-              <strong class="font-semibold text-[#4a090c]">Save 15% automatically</strong> on any 2+ pieces.
+              <strong class="font-semibold text-[#310924]">Save 15% automatically</strong> on any 2+ pieces (Prepaid).
             </span>
-            <a href="#complete-the-stack" class="shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.14em] underline underline-offset-4">
+            <a href="#complete-the-stack" class="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
               Style It With
             </a>
           </div>
 
-          <p data-pdp-shipping-note class="mt-3 text-center text-[12px] text-[#6b6760]">
-            {freeShippingRemainingPaise === 0
-              ? 'Free express shipping included'
-              : `Free express shipping ₹499+ (add ${formatPrice(freeShippingRemainingPaise)})`}
-            <span class="mx-1.5 text-[#d8d3ca]">·</span>
-            7-day size exchange
-            <span class="mx-1.5 text-[#d8d3ca]">·</span>
-            Drawstring pouch included
+          <p data-pdp-shipping-note class="mt-3 text-center font-mono text-[11px] text-[#4F4349]">
+            Free Prepaid Delivery ₹799+ · 7-day size exchange · Sheer pouch included
           </p>
         </div>
 
-        <!-- Key Features / Trust list -->
-        <ul data-pdp-highlights class="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 border-y border-[#e6e6e6] py-5 text-[12px] text-[#4a4a4a]">
-          <li class="flex gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-            </svg>
-            <span>
-              <strong class="block font-semibold text-[#121212]">
-                {/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
-                  ? 'Waterproof Silver Steel'
-                  : 'Anti-Tarnish Stainless Steel'}
-              </strong>
-              Waterproof &amp; sweat-safe daily wear
-            </span>
+        <!-- Honest Buyer Protection & Care Highlights (No material/shine/color guarantees) -->
+        <ul data-pdp-highlights class="mt-7 grid grid-cols-2 gap-3 border-y border-[#D3C2C9] py-5 text-[12px] text-[#4F4349]">
+          <li class="border border-[#D3C2C9] bg-white p-3">
+            <strong class="block font-semibold text-[#1B1C1B]">Everyday Steel Base</strong>
+            Keep sprays &amp; perfumes off plating; no colour or shine warranty.
           </li>
-          <li class="flex gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-            <span><strong class="block font-semibold text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Hypoallergenic for sensitive ears &amp; skin</span>
+          <li class="border border-[#D3C2C9] bg-white p-3">
+            <strong class="block font-semibold text-[#1B1C1B]">7-Day Size Exchange</strong>
+            Easy size swap on unused rings &amp; bangles in original packing.
           </li>
-          <li class="flex gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-            </svg>
-            <span><strong class="block font-semibold text-[#121212]">UPI ₹25 Off (₹199+)</strong>Free delivery ₹499+ · COD ₹349+</span>
+          <li class="border border-[#D3C2C9] bg-white p-3">
+            <strong class="block font-semibold text-[#1B1C1B]">Prepaid UPI Bonus</strong>
+            Random instant reward up to ₹200 + free delivery ₹799+.
           </li>
-          <li class="flex gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#4a090c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-            </svg>
-            <span><strong class="block font-semibold text-[#121212]">7-Day Size Exchange</strong>Easy exchange on rings &amp; cuffs</span>
+          <li class="border border-[#D3C2C9] bg-white p-3">
+            <strong class="block font-semibold text-[#1B1C1B]">48h Transit Cover</strong>
+            Free replacement with continuous unboxing video.
           </li>
         </ul>
 
-        <!-- Always-visible AI-extractable Quick Specifications Table -->
-        <div class="mt-6 overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
+        <!-- Always-visible Honest Quick Specifications Table -->
+        <div class="mt-6 overflow-hidden border border-[#D3C2C9] bg-white">
           <table class="w-full border-collapse text-left text-[12px]">
-            <caption class="border-b border-[#e6e6e6] bg-[#faf7f4] px-3.5 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
-              Quick Specifications · Stainless Steel Anti-Tarnish
+            <caption class="border-b border-[#D3C2C9] bg-[#F6F3F1] px-3.5 py-2.5 text-left font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#310924]">
+              Product Specifications &amp; Care Notes
             </caption>
-            <tbody data-pdp-quick-specs class="divide-y divide-[#ececec]">
-              <tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Base Metal</th><td class="px-3.5 py-2 text-[#4a4a4a]">{product.material}</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Plating / Finish</th><td class="px-3.5 py-2 text-[#4a4a4a]">{product.finish}</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Water &amp; Sweat Care</th><td class="px-3.5 py-2 text-[#4a4a4a]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off)</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2 text-[#4a4a4a]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 font-medium text-[#121212]">{productPriceDisplay} · 15% off automatically on 2+ pieces</td></tr>
-              <tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#4a4a4a]">24–48h from Vapi, Gujarat · Free Express &gt; ₹499 · COD</td></tr>
+            <tbody data-pdp-quick-specs class="divide-y divide-[#D3C2C9]/70">
+              <tr><th scope="row" class="w-[42%] bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Base Metal</th><td class="px-3.5 py-2 text-[#4F4349]">{product.material}</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Surface Tone</th><td class="px-3.5 py-2 text-[#4F4349]">{product.finish}</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Care &amp; Warranty</th><td class="px-3.5 py-2 text-[#4F4349]">Keep perfumes, sprays &amp; harsh chemicals off plating; wipe dry after wear. No material, colour, or shine warranty.</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Price &amp; Stack Offer</th><td class="px-3.5 py-2 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off auto on 2+ (Prepaid)</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2 text-[#4F4349]">24-48h from Chala, Vapi · Free Prepaid ₹799+ · Partial COD available</td></tr>
             </tbody>
           </table>
         </div>
@@ -655,29 +633,29 @@ const pdpFaqSchema = {
     )}
 
     <!-- Complete the stack -->
-    <section id="complete-the-stack" class="border-y border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="stack-title">
+    <section id="complete-the-stack" class="border-y border-[#D3C2C9] bg-[#F6F3F1]" aria-labelledby="stack-title">
       <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Save With Sets</p>
-            <h2 id="stack-title" class="font-display mt-1.5 text-[28px] leading-tight text-[#121212] sm:text-[36px]">Style It With.</h2>
-            <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#4a4a4a]">
-              Add any 2 or 3 pieces together and save 15% automatically in your bag. No code needed.
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Save With Sets</p>
+            <h2 id="stack-title" class="font-display mt-1.5 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">Style It With.</h2>
+            <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#4F4349]">
+              Pair any 2 or 3 pieces together and save 15% automatically on prepaid orders in your bag. No coupon needed.
             </p>
           </div>
-          <span class="self-start rounded-full bg-[#4a090c] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white sm:self-auto">
+          <span class="self-start bg-[#310924] px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-white sm:self-auto">
             Save 15% on 2+ pieces
           </span>
         </div>
 
         <div data-pdp-bundle-grid class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {bundleItems.map((item, idx) => (
-            <label class={`group relative flex items-center gap-3.5 rounded-xl border border-[#e6e6e6] bg-white p-3 transition-colors has-[:checked]:border-[#121212] ${item.inStock === false ? 'cursor-not-allowed opacity-65' : 'cursor-pointer'}`}>
+            <label class={`group relative flex items-center gap-3.5 border border-[#D3C2C9] bg-[#FFFFFF] p-3 transition-colors has-[:checked]:border-[#310924] ${item.inStock === false ? 'cursor-not-allowed opacity-65' : 'cursor-pointer'}`}>
               <input
                 type="checkbox"
                 checked={item.inStock !== false}
                 disabled={idx === 0 || item.inStock === false}
-                class="bundle-item-check h-4 w-4 shrink-0 accent-[#121212]"
+                class="bundle-item-check h-4 w-4 shrink-0 accent-[#310924]"
                 data-item-id={item.id}
                 data-item-name={item.name}
                 data-item-slug={item.slug}
@@ -692,32 +670,32 @@ const pdpFaqSchema = {
                 width="80"
                 height="100"
                 decoding="async"
-                class="h-[80px] w-[66px] shrink-0 rounded-lg bg-[#f6f6f6] object-cover"
+                class="h-[80px] w-[66px] shrink-0 bg-[#F0EDEB] object-cover"
               />
               <div class="min-w-0 flex-1">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
+                <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#855233]">
                   {item.inStock === false ? 'Out of stock' : idx === 0 ? 'This piece' : 'Pairs with'}
                 </p>
-                <p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#121212]">{item.name}</p>
-                <p class="mt-1 text-[12.5px] font-semibold text-[#121212]">{formatPrice(item.pricePaise)}</p>
+                <p class="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#1B1C1B]">{item.name}</p>
+                <p class="mt-1 font-mono text-[12.5px] font-semibold tabular-nums text-[#1B1C1B]">{formatPrice(item.pricePaise)}</p>
               </div>
             </label>
           ))}
         </div>
 
-        <div class="mt-6 flex flex-col items-start justify-between gap-5 border-t border-[#e2ddd6] pt-6 sm:flex-row sm:items-center">
+        <div class="mt-6 flex flex-col items-start justify-between gap-5 border-t border-[#D3C2C9] pt-6 sm:flex-row sm:items-center">
           <div class="text-[12.5px]">
-            <div id="bundle-raw-row" class="flex gap-3 text-[#666666]">
+            <div id="bundle-raw-row" class="flex gap-3 text-[#4F4349]">
               <span>Combined value</span>
-              <span id="bundle-raw-val" class="line-through">{formatPrice(bundleRawSumPaise)}</span>
+              <span id="bundle-raw-val" class="font-mono line-through tabular-nums">{formatPrice(bundleRawSumPaise)}</span>
             </div>
-            <div id="bundle-savings-row" class="mt-1 flex gap-3 font-medium text-[#18603e]">
+            <div id="bundle-savings-row" class="mt-1 flex gap-3 font-medium text-[#051E00]">
               <span id="bundle-savings-label">Bundle savings (15% off)</span>
-              <span id="bundle-savings-val">− {formatPrice(bundleDiscountPaise)}</span>
+              <span id="bundle-savings-val" class="font-mono tabular-nums">− {formatPrice(bundleDiscountPaise)}</span>
             </div>
-            <div class="mt-2 flex items-baseline gap-3 border-t border-[#e2ddd6] pt-2 text-[#121212]">
-              <span id="bundle-price-label" class="text-[11px] font-semibold uppercase tracking-[0.12em]">Set price</span>
-              <span id="bundle-final-val" class="font-display text-[28px] leading-none">{formatPrice(bundleFinalPaise)}</span>
+            <div class="mt-2 flex items-baseline gap-3 border-t border-[#D3C2C9] pt-2 text-[#1B1C1B]">
+              <span id="bundle-price-label" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">Set price</span>
+              <span id="bundle-final-val" class="font-display text-[30px] leading-none tabular-nums">{formatPrice(bundleFinalPaise)}</span>
             </div>
           </div>
 
@@ -725,12 +703,12 @@ const pdpFaqSchema = {
             <button
               id="bundle-add-btn"
               type="button"
-              class="flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#111110] px-8 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#2a2926] sm:w-auto"
+              class="flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-8 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#4A1E3A] sm:w-auto"
             >
               Add all 3 to bag (15% off)
             </button>
-            <p class="mt-2 text-center text-[11px] text-[#555555] sm:text-left">
-              Free express shipping · Gift pouch included
+            <p class="mt-2 text-center text-[11px] text-[#4F4349] sm:text-left">
+              Free prepaid shipping ₹799+ · Sheer pouch included
             </p>
           </div>
         </div>
@@ -741,123 +719,122 @@ const pdpFaqSchema = {
     <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="details-title" data-reveal>
       <div class="grid gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Product Details</p>
-          <h2 id="details-title" class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+          <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Product Details</p>
+          <h2 id="details-title" class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
             Details, care<br class="hidden sm:block" /> &amp; delivery.
           </h2>
-          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            Everything we make is built for real daily life, including water, workouts, and Indian summers.
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4F4349]">
+            Plain facts on what this piece is made of, how to keep it looking neat, and how we pack and ship it from Vapi.
           </p>
           <div class="mt-5 flex flex-col gap-2 text-[12px] font-medium">
-            <a href="/materials" class="self-start text-[#121212] underline underline-offset-4">Our materials</a>
-            <a href="/jewellery-care" class="self-start text-[#121212] underline underline-offset-4">Jewellery care guide</a>
-            <a href={`/collections/${product.category}`} class="self-start capitalize text-[#121212] underline underline-offset-4">
+            <a href="/materials" class="self-start text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Materials &amp; workshop notes</a>
+            <a href="/jewellery-care" class="self-start text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Simple care guide</a>
+            <a href={`/collections/${product.category}`} class="self-start capitalize text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">
               All {product.category.replace(/-/g, ' ')}
             </a>
           </div>
         </div>
 
-        <div class="border-t border-[#e6e6e6]">
-          <details open class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+        <div class="border-t border-[#D3C2C9]">
+          <details open class="group border-b border-[#D3C2C9] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-              <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Description &amp; styling</h3>
-              <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              <h3 class="font-display text-[1.2rem] leading-snug text-[#1B1C1B]">Description &amp; styling</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <div class="pt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+            <div class="pt-3 text-[13px] leading-relaxed text-[#4F4349]">
               <p data-pdp-description data-speakable class="whitespace-pre-line">{product.description}</p>
               <p class="mt-2">
-                Designed for daily wear, whether it is a coffee run, office day, or evening dinner.
+                Easy to pair with workwear, college outfits, or weekend plans without feeling heavy.
               </p>
             </div>
           </details>
 
-          <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details class="group border-b border-[#D3C2C9] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-              <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Material &amp; craftsmanship</h3>
-              <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              <h3 class="font-display text-[1.2rem] leading-snug text-[#1B1C1B]">Material &amp; honest care policy</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <div class="pt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+            <div class="pt-3 text-[13px] leading-relaxed text-[#4F4349]">
               <ul data-pdp-specs class="space-y-1.5">
-                <li><strong class="font-semibold text-[#121212]">Core metal:</strong> {product.material}</li>
-                <li><strong class="font-semibold text-[#121212]">Finish:</strong> {product.finish}</li>
-                {product.dimensions && <li><strong class="font-semibold text-[#121212]">Dimensions:</strong> {product.dimensions}</li>}
-                {product.weightGrams && <li><strong class="font-semibold text-[#121212]">Weight:</strong> {product.weightGrams} grams</li>}
-                <li><strong class="font-semibold text-[#121212]">Skin compatibility:</strong> Nickel-free, lead-free, hypoallergenic</li>
-                <li><strong class="font-semibold text-[#121212]">Country of origin:</strong> India</li>
-                <li><strong class="font-semibold text-[#121212]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat – 396191</li>
+                <li><strong class="font-semibold text-[#1B1C1B]">Base material:</strong> {product.material}</li>
+                <li><strong class="font-semibold text-[#1B1C1B]">Finish:</strong> {product.finish}</li>
+                {product.dimensions && <li><strong class="font-semibold text-[#1B1C1B]">Dimensions:</strong> {product.dimensions}</li>}
+                {product.weightGrams && <li><strong class="font-semibold text-[#1B1C1B]">Weight:</strong> {product.weightGrams} grams</li>}
+                <li><strong class="font-semibold text-[#1B1C1B]">Country of origin:</strong> India</li>
+                <li><strong class="font-semibold text-[#1B1C1B]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191</li>
               </ul>
-              <p class="mt-3 border-l-2 border-[#4a090c] pl-3 text-[12px] text-[#555555]">
-                <strong class="font-semibold text-[#121212]">Our honest shine policy:</strong> Stainless steel jewellery is anti-tarnish in everyday water and sweat, though spraying perfume, deodorant, hairspray, or harsh chemicals directly onto plated finishes will fade their colour. Because external chemical spray contact cannot be controlled after delivery, we do not offer a colour warranty; every order is backed by our free transit damage replacement (with 48h unboxing video) and 7-day size exchange on rings, bracelets, bangles, and necklaces.
+              <p class="mt-3 border-l-2 border-[#310924] bg-[#F6F3F1] px-3.5 py-2.5 text-[12px] text-[#4F4349]">
+                <strong class="font-semibold text-[#1B1C1B]">Straight talk on plating &amp; wear:</strong> Fashion jewellery wears differently depending on skin chemistry, humidity, sweat, perfume, soaps, and storage. We do not offer any material, colour, or shine guarantee or warranty. Keep perfumes and sprays away, wipe dry after wear, and store in the included pouch. Every order is still covered by our 48-hour transit damage replacement (with unboxing video) and 7-day size exchange on unused rings, bracelets, bangles, and necklaces.
               </p>
             </div>
           </details>
 
-          <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details class="group border-b border-[#D3C2C9] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-              <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Shipping &amp; Vapi dispatch</h3>
-              <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              <h3 class="font-display text-[1.2rem] leading-snug text-[#1B1C1B]">Shipping &amp; Vapi dispatch</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <div class="space-y-2.5 pt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+            <div class="space-y-2.5 pt-3 text-[13px] leading-relaxed text-[#4F4349]">
               <p>
-                <strong class="font-semibold text-[#121212]">Dispatch:</strong> Every order is quality-checked and dispatched from our Vapi workshop (Gujarat, India) within 24–48 hours via BlueDart, Delhivery, or Xpressbees.
+                <strong class="font-semibold text-[#1B1C1B]">Dispatch:</strong> Every order is checked by hand and dispatched from our Chala, Vapi workshop (Gujarat) within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
               </p>
               <p>
-                <strong class="font-semibold text-[#121212]">Free shipping:</strong> Free on orders above ₹499; a flat ₹49 applies below that.
+                <strong class="font-semibold text-[#1B1C1B]">Shipping fee:</strong> Free express shipping on prepaid orders ₹799+. Flat ₹49 below ₹799 or on Partial COD orders.
               </p>
               <p>
-                <strong class="font-semibold text-[#121212]">Cancellation:</strong> Cancel any time before dispatch. Once dispatched, cancellation is not possible.
+                <strong class="font-semibold text-[#1B1C1B]">Cancellation:</strong> Cancel any time before dispatch. Once handed to the courier, orders cannot be cancelled.
               </p>
               <p>
-                <strong class="font-semibold text-[#121212]">Damaged goods:</strong> We do not offer cash refunds. If a piece arrives damaged, share an unedited 360° unboxing video within 48 hours and we will verify and replace it free of charge.
+                <strong class="font-semibold text-[#1B1C1B]">Damaged parcels:</strong> We do not offer cash refunds. If a piece arrives broken in transit, share an unedited 360° unboxing video within 48 hours for a free replacement.
               </p>
               <p class="text-[12px]">
-                Support: <a href="mailto:support@satvastones.in" class="text-[#121212] underline underline-offset-4">support@satvastones.in</a>
+                Support: <a href="mailto:support@satvastones.in" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">support@satvastones.in</a>
               </p>
             </div>
           </details>
 
-          <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details class="group border-b border-[#D3C2C9] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-              <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Jewellery care</h3>
-              <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              <h3 class="font-display text-[1.2rem] leading-snug text-[#1B1C1B]">Jewellery care</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <ul data-pdp-care class="list-disc space-y-1.5 pt-3 pl-4 text-[13px] leading-relaxed text-[#4a4a4a]">
+            <ul data-pdp-care class="list-disc space-y-1.5 pt-3 pl-4 text-[13px] leading-relaxed text-[#4F4349]">
               {product.careInstructions.map((tip) => (
                 <li>{tip}</li>
               ))}
             </ul>
           </details>
 
-          <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details class="group border-b border-[#D3C2C9] py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-              <h3 class="font-display text-[1.15rem] leading-snug text-[#121212]">Statutory disclosures</h3>
-              <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              <h3 class="font-display text-[1.2rem] leading-snug text-[#1B1C1B]">Statutory disclosures</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <div class="grid grid-cols-1 gap-2 pt-3 text-[12px] leading-relaxed text-[#4a4a4a] sm:grid-cols-2">
-              <p><strong class="font-semibold text-[#121212]">Country of origin:</strong> India</p>
-              <p><strong class="font-semibold text-[#121212]">Commodity:</strong> Anti-tarnish fashion jewellery</p>
-              <p><strong class="font-semibold text-[#121212]">Net quantity:</strong> 1 unit (piece, velvet pouch &amp; authenticity card)</p>
-              <p><strong class="font-semibold text-[#121212]">Shelf life:</strong> Not applicable</p>
-              <p class="sm:col-span-2"><strong class="font-semibold text-[#121212]">Manufactured, packed &amp; marketed by:</strong> Anirudh A Verma (Satvastones Jewellery), Chala, Vapi, Gujarat – 396191, India</p>
-              <p><strong class="font-semibold text-[#121212]">GSTIN:</strong> 24DDAPV4074H1ZF</p>
-              <p class="sm:col-span-2"><strong class="font-semibold text-[#121212]">Consumer care:</strong> Anirudh A Verma (Grievance Officer) · support@satvastones.in · grievance@satvastones.in · +91 90167 03180</p>
+            <div class="grid grid-cols-1 gap-2 pt-3 text-[12px] leading-relaxed text-[#4F4349] sm:grid-cols-2">
+              <p><strong class="font-semibold text-[#1B1C1B]">Country of origin:</strong> India</p>
+              <p><strong class="font-semibold text-[#1B1C1B]">Commodity:</strong> Fashion jewellery</p>
+              <p><strong class="font-semibold text-[#1B1C1B]">Net quantity:</strong> 1 unit (piece, sheer drawstring pouch &amp; care card)</p>
+              <p><strong class="font-semibold text-[#1B1C1B]">Shelf life:</strong> Not applicable</p>
+              <p class="sm:col-span-2"><strong class="font-semibold text-[#1B1C1B]">Packed &amp; marketed by:</strong> Anirudh A Verma (Satvastones Jewellery), Chala, Vapi, Gujarat 396191, India</p>
+              <p><strong class="font-semibold text-[#1B1C1B]">GSTIN:</strong> <span class="font-mono">24DDAPV4074H1ZF</span></p>
+              <p class="sm:col-span-2"><strong class="font-semibold text-[#1B1C1B]">Consumer care:</strong> Anirudh A Verma (Grievance Officer) · support@satvastones.in · grievance@satvastones.in · +91 90167 03180</p>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Missoma Deep Burgundy Trust Strip -->
-    <section class="bg-[#4a090c] text-white" aria-label="The Satvastones promise">
+    <!-- Stitch Deep Plum Workshop Ledger Strip -->
+    <section class="bg-[#4A1E3A] text-white" aria-label="How we pack and ship">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
-          { kicker: '01', title: 'Waterproof stainless steel', copy: 'Handles daily splashes, sweat, and monsoon humidity. Spray perfume first before wearing.' },
-          { kicker: '02', title: 'Skin-safe, always', copy: 'Nickel-free and lead-free. Made for sensitive ears and everyday wrists.' },
-          { kicker: '03', title: 'Direct from Vapi', copy: 'Checked by hand in our Vapi workshop and dispatched within 24–48 hours.' }
+          { kicker: '01 · Vapi Check', title: 'Hand-checked before packing', copy: 'Every clasp, post, and finish is checked at our Chala, Vapi desk before it goes into a sheer drawstring pouch.' },
+          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'Official GST invoice on every order (GSTIN 24DDAPV4074H1ZF), auto 15% off 2+ prepaid pieces, and Partial COD.' },
+          { kicker: '03 · Real Support', title: '7-day size exchange & 48h cover', copy: 'Wrong fit? Swap unused pieces within 7 days. Damaged in transit? Send a 360° unboxing video within 48 hours.' }
         ].map((item) => (
           <div class="px-6 py-8 sm:px-8 sm:py-10">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">{item.kicker}</span>
-            <h2 class="font-display mt-2 text-[22px] leading-tight text-white">{item.title}</h2>
+            <span class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#F4B4D7]">{item.kicker}</span>
+            <h2 class="font-display mt-2 text-[24px] leading-tight text-white">{item.title}</h2>
             <p class="mt-2 max-w-xs text-[12.5px] leading-relaxed text-white/80">{item.copy}</p>
           </div>
         ))}
@@ -877,13 +854,13 @@ const pdpFaqSchema = {
 
     <!-- Related -->
     <section class="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-10" aria-labelledby="related-title" data-reveal>
-      <div class="flex flex-wrap items-end justify-between gap-4 border-t border-[#e6e6e6] pt-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-t border-[#D3C2C9] pt-8">
         <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">More to Love</p>
-          <h2 id="related-title" class="font-display mt-1.5 text-[28px] leading-tight text-[#121212] sm:text-[34px]">You may also like.</h2>
+          <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">More to Explore</p>
+          <h2 id="related-title" class="font-display mt-1.5 text-[28px] leading-tight text-[#1B1C1B] sm:text-[36px]">You may also like.</h2>
         </div>
-        <a data-pdp-related-all href={`/collections/${product.category}`} class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-          View All
+        <a data-pdp-related-all href={`/collections/${product.category}`} class="font-mono text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">
+          View All →
         </a>
       </div>
 
@@ -908,13 +885,13 @@ const pdpFaqSchema = {
   <!-- Split Sticky Bottom Buy Bar (mobile/tablet only) -->
   <div
     id="pdp-sticky-bar"
-    class="fixed inset-x-0 bottom-[56px] z-40 border-t border-[#e9e5de] bg-white/98 px-4 py-2.5 shadow-[0_-6px_20px_rgba(17,17,16,0.06)] backdrop-blur-md transition-transform duration-300 lg:hidden"
+    class="fixed inset-x-0 bottom-[56px] z-40 border-t border-[#D3C2C9] bg-[#FCF9F7] px-4 py-2.5 transition-transform duration-300 lg:hidden"
     aria-hidden="true"
   >
     <div class="mx-auto max-w-[1440px]">
       <div class="mb-2 flex items-center justify-between gap-3 text-[13px]">
-        <p class="truncate font-medium text-[#111110]">{product.name}</p>
-        <p data-pdp-sticky-price class="tabular-price shrink-0 font-semibold text-[#111110]">{formatPrice(product.pricePaise)}</p>
+        <p class="truncate font-medium text-[#1B1C1B]">{product.name}</p>
+        <p data-pdp-sticky-price class="font-mono shrink-0 font-semibold tabular-nums text-[#1B1C1B]">{formatPrice(product.pricePaise)}</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button
@@ -923,8 +900,8 @@ const pdpFaqSchema = {
           disabled={product.inStock === false}
           class={`flex h-11 items-center justify-center rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
             product.inStock === false
-              ? 'cursor-not-allowed bg-[#e9e5de] text-[#6b6760]'
-              : 'cursor-pointer bg-[#111110] text-white hover:bg-[#2a2926]'
+              ? 'cursor-not-allowed bg-[#E5E2E0] text-[#4F4349]'
+              : 'cursor-pointer bg-[#310924] text-white hover:bg-[#4A1E3A]'
           }`}
         >
           {product.inStock === false ? 'Out of Stock' : 'Add to Bag'}
@@ -934,7 +911,7 @@ const pdpFaqSchema = {
             id="pdp-sticky-buy-btn"
             type="button"
             disabled
-            class="flex h-11 cursor-not-allowed items-center justify-center rounded-[2px] bg-[#e9e5de] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b6760]"
+            class="flex h-11 cursor-not-allowed items-center justify-center rounded-[2px] bg-[#E5E2E0] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4F4349]"
           >
             Unavailable
           </button>
@@ -942,7 +919,7 @@ const pdpFaqSchema = {
           <a
             id="pdp-sticky-buy-btn"
             href="/checkout"
-            class="flex h-11 items-center justify-center rounded-[2px] bg-[#4a090c] text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#621115]"
+            class="flex h-11 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
           >
             Buy Now
           </a>
@@ -963,11 +940,11 @@ const pdpFaqSchema = {
   }
 
   .pdp-thumb[data-active='true'] {
-    border-color: #121212;
+    border-color: #310924;
   }
 
   .pdp-wishlist[data-saved='true'] {
-    color: #4a090c;
+    color: #310924;
   }
 
   .pdp-wishlist[data-saved='true'] svg {
@@ -1254,11 +1231,11 @@ const pdpFaqSchema = {
       try {
         localStorage.setItem('satvastones_last_pincode', est.pincode);
       } catch {}
-      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel}). COD ₹349+ & free shipping over ₹499.`;
-      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#18603e]';
+      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}, ${est.regionLabel}). Free prepaid shipping ₹799+ & Partial COD on all orders.`;
+      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#051E00]';
     } else {
       pinMsg.textContent = 'Please enter a valid 6-digit Indian PIN code (e.g. 396191).';
-      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#4a090c]';
+      pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#310924]';
     }
   };
 

@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { CartItem, Product } from '../types/ecommerce';
+import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
 import {
   getCartItems,
   updateQuantity,
@@ -37,6 +39,7 @@ export default function CartDrawer() {
   const [waLeadError, setWaLeadError] = useState('');
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const syncPricingSettings = () => {
@@ -387,9 +390,9 @@ export default function CartDrawer() {
     } catch (_) {}
   };
 
-  // Real catalogue pieces only — goal-aware ordering to lift basket size & AOV naturally:
+  // Real catalogue pieces only: goal-aware ordering to lift basket size & AOV naturally:
   // 1) If 1 piece in bag: prioritize affordable pairings (₹99–₹199) so customer triggers 15% off easily.
-  // 2) If 2+ pieces & short of ₹499 free shipping: prioritize pieces close to bridging the shipping gap.
+  // 2) If 2+ pieces & short of ₹799 free prepaid shipping: prioritize pieces close to bridging the shipping gap.
   // 3) Otherwise: show complementary cross-category bestsellers.
   const catalogById = new Map(catalogProducts.map((p) => [p.id, p]));
   const soldOutItemIds = new Set(
@@ -457,16 +460,16 @@ export default function CartDrawer() {
       {/* Backdrop */}
       <div
         onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 bg-black/50 transition-opacity duration-300 ${
           isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden="true"
       />
 
-      {/* Slide-over (Missoma crisp gallery-white bag drawer) */}
+      {/* Slide-over (Stitch Architectural Bag Drawer) */}
       <div
         ref={drawerRef}
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-full transform flex-col border-l border-[#e6e6e6] bg-white text-[#121212] shadow-2xl transition-[transform,visibility] duration-300 ease-out sm:max-w-[430px] ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-full transform flex-col border-l border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B] transition-[transform,visibility] duration-250 ease-out sm:max-w-[460px] ${
           isOpen ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
         role="dialog"
@@ -475,47 +478,56 @@ export default function CartDrawer() {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-[#e6e6e6] px-5 py-3">
-          <div className="flex items-baseline gap-2.5">
-            <h2 id="cart-title" className="font-display text-[1.55rem] font-light leading-none">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#D3C2C9] px-5 py-4 sm:px-6">
+          <div className="flex items-baseline gap-3">
+            <h2 id="cart-title" className="font-display text-[28px] leading-none text-[#1B1C1B]">
               Your Bag
             </h2>
-            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b6b6b]">
-              {itemCount} {itemCount === 1 ? 'piece' : 'pieces'}
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349] tabular-nums">
+              <SlidingNumber value={itemCount} />
+              <span>{itemCount === 1 ? 'piece' : 'pieces'}</span>
             </span>
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#dcdcdc] text-[#121212] transition-colors hover:border-[#121212]"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B] transition-colors hover:bg-[#F0EDEB]"
             aria-label="Close bag"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        {/* Calm Dual-Milestone Progress Bar (15% off 2+ pieces & Free Express Delivery ₹499+) */}
-        <div className="shrink-0 border-b border-[#e9e5de] bg-[#f8f5f0] px-5 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-medium">
-            <span className={stackUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#111110]'}>
-              {stackUnlocked ? `✓ ${stackPercent}% set savings active` : `Add ${Math.max(1, 2 - itemCount)} more for ${stackPercent}% off`}
+        {/* Calm Dual-Milestone Progress Bar (15% off 2+ pieces & Free Express Delivery ₹799+ Prepaid) */}
+        <div className="shrink-0 border-b border-[#D3C2C9] bg-[#F6F3F1] px-5 py-3.5 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11.5px] font-semibold">
+            <span className={stackUnlocked ? 'uppercase tracking-[0.06em] text-[#051E00]' : 'uppercase tracking-[0.06em] text-[#1B1C1B]'}>
+              {stackUnlocked ? `${stackPercent}% stack discount unlocked` : `Add ${Math.max(1, 2 - itemCount)} more for ${stackPercent}% off`}
             </span>
-            <span className={freeShipUnlocked ? 'font-semibold text-[#18603e]' : 'text-[#6b6760]'}>
-              {freeShipUnlocked ? '✓ Free prepaid delivery' : `${formatINR(freeShippingRemaining)} to free prepaid delivery`}
+            <span className={`font-mono text-[11px] tabular-nums ${freeShipUnlocked ? 'text-[#051E00]' : 'text-[#4F4349]'}`}>
+              {freeShipUnlocked ? 'Free Prepaid Delivery' : `${formatINR(freeShippingRemaining)} to Free Shipping`}
             </span>
           </div>
           <div
-            className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[#e2ddd6]"
+            className="mt-2 h-1.5 w-full overflow-hidden bg-[#E5E2E0]"
             role="progressbar"
             aria-label="Free express delivery progress"
             aria-valuenow={subtotalPaise === 0 ? 0 : shippingProgress}
             aria-valuemin={0}
             aria-valuemax={100}
           >
-            <div
-              className={`h-full rounded-full transition-all duration-500 ${freeShipUnlocked ? 'bg-[#18603e]' : 'bg-[#4a090c]'}`}
-              style={{ width: `${subtotalPaise === 0 ? 0 : Math.max(8, shippingProgress)}%` }}
+            <motion.div
+              className={`h-full ${freeShipUnlocked ? 'bg-[#051E00]' : 'bg-[#310924]'}`}
+              initial={false}
+              animate={{
+                width: `${subtotalPaise === 0 ? 0 : Math.max(8, shippingProgress)}%`,
+              }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 180, damping: 26 }
+              }
             />
           </div>
         </div>
@@ -526,21 +538,21 @@ export default function CartDrawer() {
             <div className="flex flex-col gap-6 py-4">
               <div className="flex flex-col items-center justify-center px-4 py-6 text-center">
                 <h3 className="font-display text-[1.6rem] leading-tight">Your bag is empty.</h3>
-                <p className="mt-2 max-w-[260px] text-[12px] leading-relaxed text-[#555555]">
-                  Waterproof stainless steel rings start at ₹99. Pick any 2+ pieces for automatic 15% off.
+                <p className="mt-2 max-w-[270px] text-[12.5px] leading-relaxed text-[#4F4349]">
+                  Everyday stainless steel rings start at ₹99. Pick any 2+ pieces for automatic 15% off on Prepaid.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                   <a
                     href="/collections/rings"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#000000] px-5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
                   >
                     Shop ₹99 Rings
                   </a>
                   <a
                     href="/collections/mystery-jewellery-jar"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#121212] px-4 text-[12.5px] font-semibold text-[#121212] hover:bg-[#faf7f4]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[#1B1C1B] px-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:bg-[#F0EDEB]"
                   >
                     Mystery Jar ₹599
                   </a>
@@ -633,7 +645,7 @@ export default function CartDrawer() {
                         </p>
                         {soldOutItemIds.has(item.productId) && (
                           <p className="mt-1 inline-block rounded bg-[#f8eeee] px-2 py-0.5 text-[11px] font-semibold text-[#8c1d1d]">
-                            Out of stock — remove to checkout
+                            Out of stock: remove to checkout
                           </p>
                         )}
                       </div>
@@ -880,7 +892,10 @@ export default function CartDrawer() {
                 <div className="space-y-1 text-[12px] text-[#555555]">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
-                    <span className="font-medium text-[#121212]">{formatINR(subtotalPaise)}</span>
+                    <span className="tabular-price inline-flex items-center font-medium text-[#121212]">
+                      <span>₹</span>
+                      <SlidingNumber value={Math.round(subtotalPaise / 100)} useIndianGrouping />
+                    </span>
                   </div>
                   {effectiveDiscountPaise > 0 && (
                     <div className="flex justify-between font-medium text-[#18603e]">
@@ -912,11 +927,11 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {/* Compact Pinned Checkout Footer */}
+        {/* Compact Pinned Checkout Footer (Stitch Deep Plum CTA) */}
         {items.length > 0 && (
-          <div className="shrink-0 space-y-2.5 border-t border-[#e6e6e6] bg-white px-5 pb-4 pt-3">
+          <div className="shrink-0 space-y-2.5 border-t border-[#D3C2C9] bg-[#FCF9F7] px-5 pb-4 pt-3.5 sm:px-6">
             {hasSoldOutItems && (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-[#f0c7c7] bg-[#fdf4f4] px-3 py-2 text-[11.5px] text-[#8c1d1d]">
+              <div className="flex items-center justify-between gap-2 border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-[11.5px] text-[#93000A]">
                 <span>Out-of-stock item in bag.</span>
                 <button
                   type="button"
@@ -928,32 +943,35 @@ export default function CartDrawer() {
               </div>
             )}
 
-            <div className="flex items-baseline justify-between text-[#121212]">
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em]">
+            <div className="flex items-baseline justify-between text-[#1B1C1B]">
+              <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em]">
                 Estimated Total (Prepaid)
               </span>
-              <span className="font-display text-[1.5rem] leading-none">{formatINR(grandTotalPaise)}</span>
+              <span className="font-mono tabular-price inline-flex items-baseline text-[22px] font-semibold leading-none">
+                <span>₹</span>
+                <SlidingNumber value={Math.round(grandTotalPaise / 100)} useIndianGrouping />
+              </span>
             </div>
 
             {hasSoldOutItems ? (
               <button
                 type="button"
                 disabled
-                className="flex min-h-[46px] w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#d8d8d8] text-[13px] font-semibold text-[#555555]"
+                className="flex min-h-[48px] w-full cursor-not-allowed items-center justify-center rounded-[2px] bg-[#E5E2E0] text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#4F4349]"
               >
                 Remove Sold-Out Items to Checkout
               </button>
             ) : (
               <a
                 href="/checkout"
-                className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-[#310924] text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
               >
                 Proceed to Secure Checkout
               </a>
             )}
 
-            <p className="text-center text-[11px] leading-snug text-[#6b6760]">
-              Prepaid: Extra UPI reward up to ₹200 + Free delivery ₹799+ · Partial COD (30% advance) on all orders
+            <p className="text-center font-mono text-[10.5px] leading-snug text-[#4F4349]">
+              Razorpay SSL · Free Prepaid Delivery ₹799+ · Partial COD (30%) Available
             </p>
           </div>
         )}

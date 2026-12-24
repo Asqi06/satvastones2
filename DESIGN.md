@@ -1,53 +1,51 @@
-# Satvastones Design System (`DESIGN.md`) — Quiet-Luxury Editorial Flagship
+# Satvastones Jewellery — Design System & Editorial Copy Standard
 
-> **Design Philosophy**: Digital Vitrine — make every ₹99–₹599 waterproof piece feel like a ₹4,000 boutique heirloom through extreme restraint, generous negative space, asymmetric editorial pacing, and ultra-low cognitive load.
+## 1. Visual Language (Stitch Architectural Ledger + Motion Primitives)
+- **Aesthetic:** Warm architectural editorial luxury ("Quiet Vapi Atelier"). Flat tonal layering separated by `1px solid #D3C2C9` hairlines. No decorative drop shadows on cards, buttons, or navigation bars.
+- **Border Radius:** `0px` on structural containers, cards, tables, and image frames; `2px` (`rounded-[2px]`) on interactive buttons, inputs, tabs, and tags; `9999px` reserved for small status dots and circular icon badges.
 
-## 1. Conversion Psychology & Anti-Slop Principles
+## 2. Color Tokens (`src/styles/global.css`)
+- **Surfaces:**
+  - Linen Canvas (`--color-surface`): `#FCF9F7`
+  - Pure Lowest (`--color-surface-lowest`): `#FFFFFF`
+  - Warm Low (`--color-surface-low`): `#F6F3F1`
+  - Container (`--color-surface-container`): `#F0EDEB`
+  - Highest (`--color-surface-highest`): `#E5E2E0`
+- **Ink & Hairlines:**
+  - Primary Ink: `#1B1C1B`
+  - Secondary / Muted Ink: `#4F4349`
+  - Outline: `#817379`
+  - Hairline Border: `#D3C2C9`
+- **Brand Accents:**
+  - Deep Plum Primary CTA (`--color-plum`): `#310924`
+  - Plum Container Band (`--color-plum-container`): `#4A1E3A` (with `#F4B4D7` soft rose labels)
+  - Warm Bronze Eyebrows (`--color-bronze`): `#855233`
+  - Highlight Gold (`--color-gold`): `#C59B38`
+  - Forest Trust / Savings (`--color-forest`): `#051E00` (badge `#18340C` / `#C9EDB3`)
+  - Inverse Footer (`--color-inverse-surface`): `#30302F` (text `#F3F0EE`)
 
-1. **Halo Effect (Gallery Framing)**: Borderless `4:5` studio photography, zero boxy discount stickers, zero star-rating clutter on product grids, and generous whitespace elevate perceived value before price is even read.
-2. **Hick's Law (Low Cognitive Load)**:
-   - Headlines: **2–4 words** (`Everyday Waterproof Gold`, `Most Wanted`, `The 3-Piece Stack`).
-   - Subcopy: **1 short line (≤ 12 words)** per section. Never multi-sentence walls of text on the homepage.
-   - Single primary CTA per viewport; secondary actions use understated underlined links.
-3. **Anti-AI-Slop Rhythm**: Every consecutive section uses a **distinct structural composition** (Full-bleed Hero -> Hairline Trust Bar -> 5:7 Asymmetric Category Lookbook -> Digital Vitrine Product Row -> 4:8 Split Bundle Studio -> 7:5 Gifting Diptych -> Hairline Atelier Guarantee -> Compact FAQ). Zero repetitive identical 3-card or 4-card template blocks.
-4. **Honest Trust & Risk Reversal**: Real GSTIN (`24DDAPV4074H1ZF`), Chala Vapi workshop provenance, Razorpay 256-bit SSL, 48h transit replacement, and 7-day size exchanges — never fake urgency, fake scarcity, or invented testimonials.
+## 3. Typography
+- **Display / Headings (`--font-serif` / `.font-display`):** `Instrument Serif` (weight 400, italic accents in `#310924`).
+- **UI & Body (`--font-sans`):** `Instrument Sans` (400 / 500 / 600).
+- **Tabular Prices, SKUs, GSTIN, Micro-Labels (`--font-mono`):** `Source Code Pro` with `tabular-nums`.
 
-## 2. Color Tokens (Warm Parchment & Deep Oxblood)
+## 4. Motion Primitives (`src/components/motion-primitives/`)
+Powered by `motion` (`motion/react`) with full `useReducedMotion()` support:
+- `ReadingScrollProgress` (`ScrollProgress`) in the sticky header.
+- `AnimatedBackground` gliding plum indicator for collection tabs and metal comparison tabs.
+- `SlidingNumber` (with Indian `en-IN` rupee grouping) for Bag Drawer totals and Stack Studio pricing.
+- `TextMorph` for stateful Add to Bag / Added feedback.
+- `Magnetic` subtle pointer attraction on primary studio CTAs.
+- `Accordion` for smooth FAQ disclosure panels.
+- `InView`, `Spotlight`, `Tilt`, `TransitionPanel`, `TextEffect` for restrained section choreography (Antislop dial: ENERGY 2 / RHYTHM 3 / MOTION 2).
 
-| Token | Hex | Role |
-|---|---|---|
-| `--color-canvas` | `#faf8f5` | Warm alabaster page canvas (softer & richer than stark `#fff`) |
-| `--color-surface` | `#f3efe9` | Warm travertine/stone section & studio photo backdrop |
-| `--color-surface-elevated` | `#ffffff` | Crisp elevated surfaces (header, modals, checkout cards) |
-| `--color-text-main` / `--ink` | `#141312` | Deep espresso-charcoal ink (17.5:1 on alabaster) |
-| `--color-text-body` | `#433f3b` | Secondary editorial copy (9.8:1 on alabaster) |
-| `--color-text-muted` | `#6e6861` | Quiet metadata & hairline captions (5.1:1 WCAG AA) |
-| `--color-border-subtle` | `#e7e1d8` | Warm hairline rules (`1px`) |
-| `--color-accent` | `#4a090c` | Signature Satvastones deep oxblood/burgundy (announcement strip, micro-accents) |
-| `--color-brand-gold` / `--gold` | `#b5945b` | Restrained brushed-gold focus rings & hairlines |
-| `--color-urgency-text` | `#18603e` | Calm confirmation green (unlocked cart/prepaid rewards) |
-
-## 3. Typography & Tracking Tokens
-
-- **Display Serif**: `'Lora', Georgia, serif` (`.font-display`, weight `500`, tight tracking `-0.025em`, italic emphasis on 1 focal word).
-- **UI Sans**: `'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif` (weights `400`–`600`, `tabular-nums` on all prices).
-- **Case & Tracking**:
-  - Micro-labels / eyebrows: `10.5px–11px`, uppercase, `tracking-[0.16em]`.
-  - Product titles: `13.5px` medium, sentence case, 1-line truncated.
-  - Prices: `13.5px` semibold, `tabular-nums`, calm ink `#141312`.
-
-## 4. Digital Vitrine Product Card Spec
-
-- **Image**: Edge-to-edge `4:5` studio frame on `#f3efe9`, `700ms` slow opacity cross-fade to worn/secondary view.
-- **No stickers on photo** (only `Sold Out` if unavailable).
-- **Quick Add**:
-  - Desktop (`hover: hover`): Quiet full-width `+ Add to Bag` bar slides up cleanly inside the bottom edge of the photo on hover/focus-within.
-  - Mobile/Touch: Compact hairline `+ Bag` button cleanly integrated alongside the price row so cards stay ultra-short and airy.
-- **Metadata**: 1-line title + price + 10px finish pip + quiet micro-status (`Bestseller` / `New`) in italic/muted text only when earned.
-
-## 5. Active Business Rules (Preserved Everywhere)
-
-- **Free Express Delivery**: `₹799+` on **Prepaid orders only** (`₹49` below ₹799 or on COD).
-- **Automatic Stack Savings**: `15% off` any `2+` pieces on Prepaid.
-- **Prepaid UPI Bonus**: Random instant reward **up to ₹200** (weighted mostly ₹25–₹95, server-capped ≤ 35% of net order).
-- **Partial COD (All Orders)**: `30%` confirmation advance via Razorpay + `70%` on delivery; flat `₹49` shipping; max `5%` discount cap; interactive Prepaid comparison screen.
+## 5. Copywriting, SEO / GEO / AEO & Honesty Mandate
+- **Strictly NO material, colour, or shine guarantees anywhere:** Never promise "100% waterproof", "never fades", "lifetime shine", "zero green skin guarantee", or colour warranties. Always explain clearly that fashion jewellery wear depends on skin chemistry, sweat, humidity, soaps, perfumes, and storage habits.
+- **Humanized Indian English:** Warm, direct, scannable copy with zero AI clichés and zero em dashes (`—`).
+- **Business Rules (Consistent Site-Wide):**
+  - Free Express Delivery: `₹799+` on **Prepaid orders only** (`₹49` below ₹799 or on Partial COD).
+  - Auto Stack Savings: `15% off` any `2+` pieces on Prepaid.
+  - Prepaid UPI Reward: Instant random reward up to `₹200`.
+  - Partial COD: `30%` Razorpay confirmation advance + `70%` on delivery (flat `₹49` shipping, max `5%` discount cap).
+  - Buyer Protection: `7-day size exchange` on unused rings, bracelets, bangles, and necklaces + `48-hour transit damage replacement` with continuous 360° unboxing video.
+  - Verified Entity: Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191 · GSTIN `24DDAPV4074H1ZF` · WhatsApp `+91 90167 03180`.

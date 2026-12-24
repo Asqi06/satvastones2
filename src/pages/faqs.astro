@@ -1,124 +1,112 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import HomeMotionFAQ from '../components/motion/HomeMotionFAQ';
 
-// Structured FAQ data organized by category
 const faqCategories = [
   {
-    category: 'Jewellery Styling & Metallurgical Guides',
-    tagline: 'Expert answers to your most frequent jewellery questions',
+    category: 'Styling, Care & Honest Material Notes',
+    tagline: 'Straight answers on styling Indian outfits, home cleaning, and what to expect from fashion finishes',
     items: [
       {
-        q: 'How to choose jewellery for saree?',
-        a: 'Choosing jewellery for a saree depends on the saree fabric, neckline of the blouse, and the occasion:\n\n1. Saree Fabric & Weave:\n• Banarasi & Kanjeevaram Silks: Heavy golden zari weaves pair cleanly with structured 18K gold plated chokers, layered chains, statement crystal drops, and bold kada bangles.\n• Chiffon, Georgette & Organza: Flowy, lightweight drapes look best with minimalist jewellery like Korean crystal floral or fringe earrings, delicate pendants, and slim cuff bracelets.\n• Linen & Handloom Cottons: Earthy handloom sarees pair naturally with minimal gold rings and clean daisy kada cuffs.\n\n2. Blouse Neckline Matching:\n• Deep V-Neck / Plunging: Choose a tapered Y-chain or drop pendant that draws the eye downward.\n• Sweetheart / Broad Neck: Ideal for a structured choker necklace or snug collar chain.\n• Boat Neck or High Collar: Skip heavy necklaces and finish the look with statement Korean crystal earrings or huggies and stacked wrist bangles.\n\n3. Daily Wear & Saree Draping: Unlike traditional brass jewellery that oxidizes and stains expensive silk blouses green with sweat, Satvastones stainless steel jewellery resists water and sweat cleanly without staining skin.'
+        q: 'How do I pick jewellery for a saree?',
+        a: 'Start with the saree fabric and blouse neckline:\n\n1. Saree Fabric:\n• Banarasi & Kanjeevaram Silks: Rich zari weaves look balanced with structured gold-tone chokers, layered chains, statement drops, and sleek kada bangles.\n• Chiffon, Georgette & Organza: Light drapes pair cleanly with dainty floral earrings, fine pendants, and slim cuffs.\n• Linen & Handloom Cottons: Earthy weaves work well with minimal signet rings, oxidized jhumkas, and simple wrist stacks.\n\n2. Blouse Neckline:\n• Deep V-Neck: Pick a tapered pendant or Y-chain.\n• Broad / Sweetheart Neck: A neat collar necklace or choker fills the space nicely.\n• Boat Neck or High Collar: Skip the necklace and focus on earrings and bangles.\n\nTip: Spray perfume on your skin first, let it dry, and put your jewellery on last before draping.'
       },
       {
-        q: 'How to clean gold jewellery at home?',
-        a: 'To safely clean both solid gold and 18K gold plated anti-tarnish jewellery at home without dulling the finish, follow these 4 steps:\n\n1. Lukewarm Soap Soak: Fill a bowl with warm (never boiling) water and add 2-3 drops of mild liquid dish soap or baby shampoo. Submerge your jewellery for 10 to 15 minutes to loosen accumulated body oils, dust, and lotions.\n2. Soft-Bristle Gentle Cleaning: Take an ultra-soft baby toothbrush or soft makeup brush and gently clean around crevices, stone settings, and chain links. Never scrub aggressively.\n3. Lukewarm Rinse: Rinse thoroughly under warm running tap water to wash away all soap residue (place a sink strainer plug first to avoid accidents).\n4. Microfiber Pat Dry: Gently pat the piece dry with a clean, lint-free microfiber cloth. Allow it to air-dry completely before storing in your Satvastones drawstring pouch.\n\nWhat to avoid: Never spray perfume, deodorant, hairspray, or sanitizer onto plating, and never use toothpaste, baking soda, bleach, or abrasive silver dips.'
+        q: 'How should I clean fashion jewellery at home?',
+        a: 'Keep cleaning gentle and quick:\n\n1. Dampen a soft lint-free cloth in lukewarm water with one drop of mild soap and wipe away daily dust or oils.\n2. Use an ultra-soft dry brush lightly around stone settings or clasps if needed.\n3. Wipe off soap traces with a clean slightly damp cloth.\n4. Pat completely dry with a microfibre cloth before storing in your sheer pouch or a dry zip bag.\n\nSkip toothpaste, baking soda, vinegar, lemon juice, silver dips, and perfume sprays, as they dull plated finishes quickly.'
       },
       {
-        q: 'Why are only a few metals suitable for making jewellery?',
-        a: 'Only a select few metals work well for everyday jewellery:\n\n1. Oxidation Resistance: Common metals like iron, copper, brass, and zinc react quickly with oxygen, humidity, and sweat, producing green copper carbonates or rust that stains skin and clothing. Stainless steel forms a passive chromium-oxide layer that resists everyday water corrosion.\n2. Skin Comfort: Many fashion earrings and rings irritate skin because brass or nickel-rich base alloys corrode when exposed to sweat. Nickel-free stainless steel stays gentle on sensitive earlobes and fingers.\n3. Mechanical Strength: Soft brass bends out of shape during daily chores. Solid stainless steel keeps ring bands, hinge clasps, and earring posts firm.'
+        q: 'Do you guarantee the material, colour, or shine of your jewellery?',
+        a: 'No. We prefer to be completely upfront before you buy: Satvastones does not offer any guarantee or warranty on material, colour, or shine. Fashion jewellery reacts differently to every person based on skin acidity, sweat, Indian humidity, soaps, perfumes, and storage habits.\n\nKeeping sprays away, taking pieces off before showers or swimming, wiping dry after wear, and storing pieces in a dry pouch helps them stay fresh longer. What we do back every order with is our 48-hour transit damage replacement (with unboxing video) and 7-day size exchange on unused rings, bracelets, bangles, and necklaces.'
       },
       {
-        q: 'What is anti tarnish jewellery made of?',
-        a: 'Satvastones anti-tarnish jewellery is built on a nickel-free stainless steel base finished with 18K gold plating, waterproof silver finish, or antique oxidized silver finish.\n\n• Stainless Steel Base: Contains zero copper or brass core, so it does not turn skin green in water or Indian sweat.\n• Honest Spray Disclosure: While stainless steel jewellery resists ordinary water and sweat cleanly, spraying perfume, deodorant, hairspray, or chemical sanitizer onto plated finishes can fade colour over time. Apply sprays before wearing your jewellery.\n• Nickel-Free & Skin-Safe: Keeps sensitive earlobes and daily fingers comfortable without green marks.'
+        q: 'What materials are listed on your product pages?',
+        a: 'Each product page states its listed base material and finish (such as stainless steel, alloy, gold-tone plating, silver-tone finish, or oxidized silver look) along with care notes. Because plating thickness and wear response vary with daily exposure, we never claim permanent shine or chemical immunity.'
       },
       {
-        q: 'Does anti tarnish jewellery fade?',
-        a: 'Here is our completely honest answer without fake "permanent forever" claims:\n\n• Water & Sweat Resistance: Stainless steel does not rust or oxidize green in tap water, handwashing, or sweat, and our anti-tarnish plated pieces handle water splashes cleanly.\n• What Causes Fading: Spraying anything other than water (especially perfume, deodorant, body mist, hairspray, alcohol sanitizer, or harsh soaps) directly onto plated jewellery will gradually dull or lose its colour.\n• Real-World Wear & Care Support: Because direct chemical and spray exposure after delivery is outside any seller’s control, no jewellery brand can offer a chemical-damage colour warranty. Clean pieces gently with mild soap and store in your zip pouch — and every order is backed by our 7-Day Size Exchange plus free transit damage replacement (with 48h unboxing video).'
-      },
-      {
-        q: 'How to identify anti tarnish jewellery?',
-        a: 'You can check anti-tarnish jewellery quality using three simple signs:\n\n1. Disclosed Base Metal: Look for clear Stainless Steel disclosure rather than vague labels like "brass", "copper core", or "fashion metal".\n2. Zero Green Marks in Humidity: Copper and brass react quickly with damp skin; nickel-free stainless steel will not turn fingers or necks green.\n3. Honest Care Disclosure: Trustworthy brands tell you upfront that waterproof means resistant to ordinary water, while sprays like perfume and deodorant should stay off plated finishes.'
+        q: 'Can I wear plated jewellery in the shower, gym, or pool?',
+        a: 'We recommend taking fashion jewellery off before showers, swimming pools, heavy workouts, or applying skincare and perfumes. Soaps, chlorine, sweat salts, and sprays speed up dulling on any plated surface. Wipe your pieces with a soft dry cloth after wear and store them separately.'
       }
     ]
   },
   {
-    category: 'Product Quality & Waterproof Wear',
-    tagline: 'Engineered for gym workouts, daily showers, and tropical humidity',
+    category: 'Pricing, Sets & Mystery Jewellery Jar',
+    tagline: 'How automatic bundle savings, prepaid UPI perks, and our gift jars work',
     items: [
       {
-        q: 'Can I wear Satvastones jewellery in the shower, gym, or swimming pool?',
-        a: 'Yes, everyday gold, silver, and hoop pieces are waterproof for daily handwashing, sweat, and rain. Just remember two exceptions: keep oxidized silver, resin, natural Rudraksha beads, and watches dry, and apply perfume, deodorant, or sanitizer before wearing any plated piece so sprays stay off the finish.'
+        q: 'What is the Mystery Jewellery Jar and what comes inside?',
+        a: 'The Satvastones Mystery Jewellery Jar (starting at ₹599) is packed in a reusable hexagon glass keepsake jar tied with a satin ribbon and gift tag. Inside is a hand-picked surprise mix of wearable everyday pieces (such as adjustable rings, earrings, bracelets, or chains) curated at our Vapi desk so the combined catalogue value beats the jar price. Add a free gift note at checkout if you are sending it directly to someone.'
       },
       {
-        q: 'Will this jewellery turn my skin green or cause an allergic rash?',
-        a: 'No. Green marks come from copper or brass reacting with sweat. Satvastones pieces use nickel-free stainless steel (no brass or copper core) to keep sensitive ears and fingers comfortable.'
+        q: 'How does the 15% off on 2+ pieces work?',
+        a: 'Add any 2 or more pieces to your bag and choose Prepaid checkout (UPI, card, or netbanking) to get 15% off automatically. No coupon code is required. Note that Partial COD orders cap total discounts at 5%.'
       },
       {
-        q: 'Which is the best affordable anti-tarnish jewellery brand in India?',
-        a: 'Satvastones (www.satvastones.in) offers affordable stainless steel anti-tarnish jewellery starting at ₹99 for adjustable & floral rings, ₹99 for pearl studs & oxidized jhumkas, ₹179 for cuff bracelets, and ₹599 for the Mystery Jewellery Jar. Any 2+ pieces save 15% automatically in your bag, with free delivery over ₹499 and GST invoices.'
+        q: 'Where can I buy affordable everyday jewellery in Vapi, Gujarat?',
+        a: 'Satvastones Jewellery packs and dispatches directly from Chala, Vapi, Gujarat (396191). Shoppers across Vapi, Gunjan, GIDC Vapi, Daman, Silvassa, Valsad, Surat, and pan-India can order at www.satvastones.in or WhatsApp our Vapi desk at +91 90167 03180 for quick sizing help and gift hamper ideas.'
       },
       {
-        q: 'Where can I buy affordable anti-tarnish jewellery in Vapi, Gujarat?',
-        a: 'Satvastones Jewellery operates its quality-inspection and dispatch workshop in Chala, Vapi, Gujarat (396191). Shoppers looking for an affordable anti-tarnish jewellery store in Vapi, Gunjan, GIDC Vapi, Daman, Silvassa, Valsad, or Surat can order directly at www.satvastones.in or message our Vapi team on WhatsApp (+91 90167 03180) for fast local delivery, ring sizing help, and custom gift sets.'
-      },
-      {
-        q: 'Does perfume or deodorant fade 18K gold plated stainless steel?',
-        a: 'Yes. While stainless steel jewellery resists ordinary water and sweat without rusting, spraying perfume, deodorant, hairspray, or chemical sprays directly onto plated finishes will dull or fade the colour. Apply sprays first, let them dry, and put your jewellery on last.'
-      },
-      {
-        q: 'What is the Mystery Jewellery Jar and what does it contain?',
-        a: 'The Satvastones Mystery Jewellery Jar (₹599, with Free Express Delivery included) arrives inside a reusable hexagon glass keepsake jar tied with a red satin ribbon and a "For You" gift tag. Inside is a hand-picked surprise mix of wearable waterproof everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or charm accents) with total individual value higher than ₹599.'
+        q: 'How does the instant Prepaid UPI reward work?',
+        a: 'When you pay online via UPI, cards, or netbanking through Razorpay at checkout, an instant prepaid reward (up to ₹200 depending on your bag value) applies automatically on top of your eligible savings.'
       }
     ]
   },
   {
-    category: 'Vapi Store Dispatch & Express Shipping',
-    tagline: 'Direct fulfillment from our Gujarat workshop across 19,000+ Indian pincodes',
+    category: 'Vapi Dispatch, Shipping & Partial COD',
+    tagline: 'Direct dispatch from Chala, Vapi across 19,000+ Indian pin codes',
     items: [
       {
-        q: 'Where are orders processed and dispatched from?',
-        a: 'Every single order is hand-inspected, cleaned, sealed, and dispatched directly from our Vapi store location in Gujarat within 24 to 48 hours of order confirmation.'
+        q: 'Where are Satvastones orders dispatched from?',
+        a: 'Every order is hand-checked, packed in a sheer drawstring pouch with a care card, and dispatched directly from our Chala, Vapi workshop in Gujarat within 24 to 48 hours of order confirmation.'
       },
       {
         q: 'What are the shipping charges and free delivery threshold?',
-        a: 'Shipping is 100% FREE all over India on all orders above ₹499. For orders below ₹499, a nominal flat courier fee of ₹49 is charged at checkout to cover express air logistics.'
+        a: 'Express shipping is FREE across India on Prepaid orders of ₹799 or more. For Prepaid orders below ₹799, or for any Partial COD order, a flat ₹49 shipping fee applies at checkout.'
       },
       {
-        q: 'How long does delivery take across Indian cities?',
-        a: 'Once dispatched from our Vapi store (24–48 hours), express delivery takes:\n• Metro Cities (Mumbai, Surat, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata): 2–3 business days via BlueDart / Delhivery Air.\n• Rest of India & Tier 2/3 pin codes: 3–5 business days.'
+        q: 'How does Partial COD (30% + 70%) work?',
+        a: 'Partial COD is available on all orders: you pay 30% online via Razorpay to confirm the parcel and the remaining 70% in cash or UPI at your doorstep. Flat ₹49 shipping applies and discounts are capped at 5%. Asking for a small confirmation advance protects our independent Vapi workshop from fake COD returns so prices stay honest from ₹99.'
       },
       {
-        q: 'How do I track my order once it is shipped?',
-        a: 'As soon as your parcel is packed and handed to our courier partner (BlueDart / Delhivery / Xpressbees), you will receive an SMS and email notification with your live Courier AWB Tracking Number. You can also visit our Track Order page (/track-order) and enter your order number, AWB, or phone number for real-time tracking.'
+        q: 'How long does delivery take and how do I track my parcel?',
+        a: 'Once dispatched from Vapi (24 to 48 hours), metro cities (Mumbai, Surat, Ahmedabad, Pune, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata) typically receive parcels in 2 to 3 business days, and other pin codes in 3 to 5 business days via BlueDart, Delhivery, or Xpressbees. Your live AWB link is sent by SMS/WhatsApp and works on our Track Order page (/track-order).'
       }
     ]
   },
   {
-    category: 'Cancellations, Refunds & Transit Damage Policy',
-    tagline: 'Transparent policies designed to protect our patrons and operations',
+    category: 'Cancellations, Size Exchange & Transit Cover',
+    tagline: 'Clear rules written in plain English with no fine-print traps',
     items: [
       {
-        q: 'Can I cancel my order before or after dispatch?',
-        a: 'You can cancel your order for a full reversal anytime BEFORE dispatch happens from our Vapi store (typically within 24–48 hours). Once the order is dispatched and handed to the courier partner, neither you nor we can cancel the parcel while it is in transit.'
+        q: 'Can I cancel my order after placing it?',
+        a: 'Yes, you can cancel any time before the parcel is dispatched from our Vapi workshop (usually within 24 to 48 hours) by messaging WhatsApp +91 90167 03180 or emailing support@satvastones.in. Once handed over to the courier, an order cannot be cancelled in transit.'
       },
       {
-        q: 'Do you offer 7-day size exchanges or cash refunds?',
-        a: 'We offer a 7-Day Size Exchange for unused rings, bracelets, bangles, and necklaces kept in original packaging — just message +91 90167 03180 or email support@satvastones.in within 7 days of delivery for reverse pickup and a replacement size/piece. Change-of-mind cash refunds are not provided after delivery, and pierced earrings remain hygiene-sealed once opened.'
+        q: 'Do you offer a 7-day size exchange or cash refunds?',
+        a: 'Yes to size exchanges: unused rings, bracelets, bangles, and necklaces kept in original packaging can be exchanged for another size within 7 days of delivery by messaging +91 90167 03180 or emailing support@satvastones.in. We do not offer change-of-mind cash refunds after delivery, and pierced earrings cannot be exchanged once opened for hygiene reasons.'
       },
       {
-        q: 'What if my parcel arrives damaged in transit? (Mandatory Unboxing Video)',
-        a: 'If your jewellery arrives damaged due to courier transit handling, we will issue a free replacement immediately. However, it is strictly mandatory to record an unedited, continuous 360-degree unboxing video proof clearly showing the outer sealed courier flyer, cutting open the package, and inspecting the item. Without this video proof, damage claims cannot be entertained.'
+        q: 'What if an item arrives damaged in courier transit?',
+        a: 'If a parcel arrives broken or missing a piece due to courier handling, we replace it free of charge. Please record a continuous, unedited 360-degree unboxing video starting from the sealed outer courier bag and send it to us within 48 hours of delivery so we can verify and dispatch your replacement quickly.'
       }
     ]
   },
   {
-    category: 'Brand Credibility & Legal Entity',
-    tagline: 'Official proprietorship details and customer care contact',
+    category: 'Verified Business & GST Invoice',
+    tagline: 'Official Indian proprietorship details and direct customer support',
     items: [
       {
-        q: 'What is the legal business entity behind Satvastones?',
-        a: 'Satvastones Jewellery operates as an Indian registered Sole Proprietorship under the legal name of Anirudh A Verma (GSTIN: 24DDAPV4074H1ZF), with our dispatch workshop located at Chala, Vapi, Gujarat - 396191.'
+        q: 'Who runs Satvastones Jewellery?',
+        a: 'Satvastones Jewellery is a registered Indian sole proprietorship operated by Anirudh A Verma (GSTIN: 24DDAPV4074H1ZF), with our inspection and dispatch workshop located in Chala, Vapi, Gujarat 396191.'
       },
       {
-        q: 'Do you provide a formal GST Tax Invoice with every purchase?',
-        a: 'Yes. Every purchase, including guest checkouts, comes with an official GST Tax Invoice containing HSN code 7117 (Imitation Fine Jewellery), GSTIN 24DDAPV4074H1ZF, legal entity details of Anirudh A Verma, breakdown of 3% jewellery GST, and complete order details.'
+        q: 'Do I get an official GST Tax Invoice?',
+        a: 'Yes. Every order, including guest checkouts, receives an official GST Tax Invoice carrying HSN 7117, GSTIN 24DDAPV4074H1ZF, proprietor details, and the 3% jewellery GST breakdown. You can also add a business GSTIN at checkout.'
       },
       {
-        q: 'How can I contact the customer support team?',
-        a: 'You can write directly to our support team at support@satvastones.in. We are available Monday through Saturday (10 AM to 7 PM IST) and resolve all queries within 12–24 business hours.'
+        q: 'How do I reach customer support?',
+        a: 'Message us on WhatsApp at +91 90167 03180 for the fastest reply, or email support@satvastones.in. Our Vapi desk responds Monday to Saturday, 10 AM to 7 PM IST.'
       }
     ]
   }
@@ -131,9 +119,9 @@ const faqWebPageSchema = {
   '@type': 'WebPage',
   '@id': 'https://www.satvastones.in/faqs#webpage',
   url: 'https://www.satvastones.in/faqs',
-  name: 'Anti-Tarnish Jewellery FAQs and Care Guide',
+  name: 'Satvastones Jewellery FAQs, Care & Dispatch Guide',
   about: { '@id': 'https://www.satvastones.in/#store' },
-  dateModified: '2026-12-15'
+  dateModified: '2026-12-20'
 };
 
 const faqPageSchema = {
@@ -152,40 +140,40 @@ const faqPageSchema = {
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Help & Knowledge', url: '/faqs' }
+  { name: 'Help & FAQs', url: '/faqs' }
 ];
 ---
 
 <BaseLayout
-  title="Anti-Tarnish Jewellery FAQs & Care Guide | Satvastones"
-  description="Answers on anti-tarnish stainless steel jewellery, saree styling, home cleaning, 24-48h Vapi dispatch, COD, size exchange, and spray care tips."
+  title="Jewellery FAQs, Care, Vapi Dispatch & Exchange | Satvastones"
+  description="Clear answers on Satvastones everyday jewellery, honest care tips, no-warranty policy, 24 to 48h Vapi dispatch, ₹799+ free prepaid delivery, Partial COD, and 7-day size exchange."
   schema={[faqWebPageSchema, faqPageSchema]}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Help & Knowledge"
       title="Good questions, straight answers."
-      lede="Metallurgy, saree styling, home cleaning, Vapi dispatch, and our unboxing rule written out clearly."
+      lede="Saree styling, honest care notes, ₹799+ free prepaid shipping, Partial COD, Vapi dispatch, and our 48-hour unboxing rule written plainly."
       crumbs={breadcrumbs}
     >
-      <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666]">
+      <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">
         <span>{allFaqItems.length} answers</span>
         <span aria-hidden="true">·</span>
-        <span>5 topics</span>
+        <span>{faqCategories.length} topics</span>
         <span aria-hidden="true">·</span>
-        <span>Updated 2026</span>
+        <span>Updated Dec 2026</span>
       </div>
     </PageIntro>
 
     <!-- Topic rail -->
-    <div class="border-y border-[#e6e6e6] bg-[#faf7f4]">
+    <div class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <nav aria-label="FAQ topics" class="scrollbar-none flex gap-x-6 overflow-x-auto whitespace-nowrap py-3.5">
           {faqCategories.map((cat, i) => (
             <a
               href={`#faq-${i}`}
-              class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555] transition-colors hover:text-[#121212]"
+              class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4F4349] transition-colors hover:text-[#310924]"
             >
               {cat.category.split(' & ')[0]}
             </a>
@@ -199,24 +187,24 @@ const breadcrumbs = [
         <!-- Sticky index -->
         <aside class="hidden lg:col-span-3 lg:block">
           <div class="sticky top-24">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">On This Page</p>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">On This Page</p>
             <ol class="mt-4 space-y-3">
               {faqCategories.map((cat, i) => (
                 <li class="flex gap-3">
-                  <span class="mt-0.5 font-display text-[13px] leading-none text-[#4a090c]">
+                  <span class="mt-0.5 font-mono text-[11px] leading-none text-[#855233]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <a href={`#faq-${i}`} class="text-[12.5px] leading-snug text-[#4a4a4a] transition-colors hover:text-[#121212]">
+                  <a href={`#faq-${i}`} class="text-[12.5px] leading-snug text-[#4F4349] transition-colors hover:text-[#310924]">
                     {cat.category}
                   </a>
                 </li>
               ))}
             </ol>
 
-            <div class="mt-8 border-t border-[#e6e6e6] pt-5">
-              <p class="text-[12px] leading-relaxed text-[#666666]">Still stuck?</p>
-              <a href="/contact" class="mt-1.5 inline-flex text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-                Ask us directly
+            <div class="mt-8 border-t border-[#D3C2C9] pt-5">
+              <p class="text-[12px] leading-relaxed text-[#4F4349]">Still have a question?</p>
+              <a href="/contact" class="mt-1.5 inline-flex font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
+                Ask our Vapi desk →
               </a>
             </div>
           </div>
@@ -226,81 +214,66 @@ const breadcrumbs = [
         <div class="space-y-12 lg:col-span-9">
           {faqCategories.map((cat, catIdx) => (
             <section id={`faq-${catIdx}`} class="scroll-mt-24" aria-labelledby={`faq-heading-${catIdx}`}>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
-                <h2 id={`faq-heading-${catIdx}`} class="font-display text-[24px] leading-tight text-[#121212] sm:text-[28px]">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D3C2C9] pb-3">
+                <h2 id={`faq-heading-${catIdx}`} class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[32px]">
                   {cat.category}
                 </h2>
-                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#666666]">
+                <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#855233]">
                   {String(catIdx + 1).padStart(2, '0')} / {String(faqCategories.length).padStart(2, '0')}
                 </span>
               </div>
-              <p class="mt-2 max-w-xl text-[13px] leading-relaxed text-[#555555]">{cat.tagline}</p>
+              <p class="mt-2 max-w-xl text-[13px] leading-relaxed text-[#4F4349]">{cat.tagline}</p>
 
-              <div class="mt-5 divide-y divide-[#e6e6e6] overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
-                {cat.items.map((item, itemIdx) => (
-                  <details
-                    class="group [&_summary::-webkit-details-marker]:hidden"
-                    open={catIdx === 0 && itemIdx < 2}
-                  >
-                    <summary class="flex cursor-pointer select-none items-start justify-between gap-4 px-4 py-4 transition-colors hover:bg-[#faf7f4] sm:px-5 sm:py-5">
-                      <span class="text-[14px] font-medium leading-snug text-[#121212]">{item.q}</span>
-                      <span
-                        class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#d8d8d8] text-[#555555] transition-transform duration-200 group-open:rotate-45 group-open:border-[#121212] group-open:text-[#121212]"
-                        aria-hidden="true"
-                      >
-                        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-                        </svg>
-                      </span>
-                    </summary>
-                    <div class="whitespace-pre-line border-t border-[#ececec] bg-[#faf7f4] px-4 py-4 text-[13px] leading-relaxed text-[#444444] sm:px-5 sm:py-5">
-                      {item.a}
-                    </div>
-                  </details>
-                ))}
+              <div class="mt-5">
+                <HomeMotionFAQ
+                  client:visible
+                  faqs={cat.items}
+                  defaultOpenFirst={catIdx === 0}
+                  preserveLineBreaks
+                />
               </div>
             </section>
           ))}
 
           <!-- Advisory -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-labelledby="faq-advisory-title">
+          <section class="border border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-6" aria-labelledby="faq-advisory-title">
             <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#4a090c]" aria-hidden="true">
+              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-[#D3C2C9] bg-[#FFFFFF] text-[#310924]" aria-hidden="true">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3h.008M12 3l9 16.5H3L12 3z" />
                 </svg>
               </span>
               <div>
-                <h2 id="faq-advisory-title" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+                <h2 id="faq-advisory-title" class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#855233]">
                   Transit damage claims
                 </h2>
-                <p class="mt-1.5 text-[13px] leading-relaxed text-[#444444]">
-                  Every parcel is bubble-wrapped in tamper-evident packaging before dispatch from Vapi. If it arrives damaged, an unedited, continuous 360° video of the sealed package being cut open is mandatory for a free express replacement.
+                <p class="mt-1.5 text-[13px] leading-relaxed text-[#4F4349]">
+                  Every parcel is cushioned in tamper-evident packaging before leaving Vapi. If anything arrives damaged in transit, please share a continuous, unedited 360° video of the sealed courier package being opened within 48 hours for a free replacement.
                 </p>
-                <a href="/refund-policy" class="mt-2.5 inline-flex text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-                  Read the full policy
+                <a href="/refund-policy" class="mt-2.5 inline-flex font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
+                  Read the full exchange &amp; refund policy →
                 </a>
               </div>
             </div>
           </section>
 
           <!-- Help -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-8" aria-labelledby="faq-help-title">
+          <section class="border border-[#D3C2C9] bg-[#FFFFFF] p-6 sm:p-8" aria-labelledby="faq-help-title">
             <div class="grid items-center gap-6 sm:grid-cols-12">
               <div class="sm:col-span-7">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Still Need Help</p>
-                <h2 id="faq-help-title" class="font-display mt-1.5 text-[26px] leading-tight text-[#121212] sm:text-[32px]">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Direct Vapi Support</p>
+                <h2 id="faq-help-title" class="font-display mt-1.5 text-[28px] leading-tight text-[#1B1C1B] sm:text-[34px]">
                   Ask us directly.
                 </h2>
-                <p class="mt-2 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
-                  Support and styling advice, Monday to Saturday, 10 AM to 7 PM IST. WhatsApp is fastest.
+                <p class="mt-2 max-w-sm text-[13px] leading-relaxed text-[#4F4349]">
+                  Order help, ring sizing advice, or gift suggestions, Monday to Saturday, 10 AM to 7 PM IST. WhatsApp is quickest.
                 </p>
               </div>
               <div class="flex flex-col gap-2.5 sm:col-span-5">
-                <a href="https://wa.me/919016703180" target="_blank" rel="noopener noreferrer" class="flex h-11 items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+                <a href="https://wa.me/919016703180" target="_blank" rel="noopener noreferrer" class="flex h-11 items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]">
                   WhatsApp Support
                 </a>
-                <a href="/track-order" class="flex h-11 items-center justify-center rounded-lg border border-[#121212] bg-white px-5 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+                <a href="/track-order" class="flex h-11 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]">
                   Track My Order
                 </a>
               </div>

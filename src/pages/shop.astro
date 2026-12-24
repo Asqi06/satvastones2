@@ -5,21 +5,21 @@ import RecentlyViewedStrip from '../components/RecentlyViewedStrip.astro';
 import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
 
-const title = 'Shop Anti-Tarnish Jewellery Online India ₹99+ | Satvastones';
-const description = 'Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, bracelets, necklaces & ₹599 Mystery Jar. Save 15% on 2+, free delivery ₹499+ & COD.';
+const title = 'Shop Everyday Stainless Steel Jewellery India From ₹99 | Satvastones';
+const description = 'Shop gold-tone and silver-tone stainless steel rings from ₹99, earrings, bracelets, necklaces, hampers, and Mystery Jar from Vapi, Gujarat. Save 15% on 2+ pieces & Partial COD.';
 
 const shopFaqs = [
   {
-    q: 'What makes Satvastones anti-tarnish jewellery waterproof and sweat-proof?',
-    a: 'Every piece is made from nickel-free stainless steel with a waterproof 18K gold plated or silver-tone finish, making it tough against rain, daily handwashing, and humid Indian weather. Avoid spraying perfume or harsh chemicals directly onto plated finishes to preserve their shine.'
+    q: 'What are Satvastones pieces made of, and how should I care for them?',
+    a: 'Most pieces are made on a stainless steel base with gold-tone or silver-tone plating for daily wear. Avoid spraying perfume, deodorant, or sanitiser directly on the plating and wipe pieces dry after wear. We do not provide a guarantee or warranty on material, colour, or shine.'
   },
   {
     q: 'What is the price range, and is Cash on Delivery available?',
-    a: 'Our live collection starts at ₹99, with everyday pieces under ₹500. You save 15% automatically on any 2+ items, get free express delivery above ₹499, and can pay via UPI, cards, netbanking, or Cash on Delivery.'
+    a: 'Our collection starts at ₹99, with everyday pieces under ₹500. Any 2+ pieces get 15% off automatically on Prepaid orders, Prepaid orders ₹799+ ship free across India, and Partial COD (30% Razorpay advance + 70% on delivery) is available on all orders.'
   },
   {
-    q: 'Is Satvastones jewellery safe for sensitive ears and skin?',
-    a: 'Yes. Because we use nickel-free, lead-free stainless steel with zero brass or copper base alloys, our rings, earrings, bracelets, and necklaces will not turn skin green or irritate sensitive ears.'
+    q: 'What if a ring size feels off or a parcel arrives damaged?',
+    a: 'We offer a 7-day size exchange on unused rings and bangles kept in original packaging, plus a 48-hour transit damage replacement when you share a continuous unboxing video on WhatsApp at +91 90167 03180.'
   }
 ];
 
@@ -56,88 +56,97 @@ const totalPieces = PRODUCTS.length;
 ---
 
 <BaseLayout title={title} description={description} ogImage="/images/og/og-home.jpg" schema={[collectionPageSchema, itemListSchema]} breadcrumbs={breadcrumbs}>
-  <div class="bg-white text-[#111110]">
-    <!-- Editorial Gallery PLP Header -->
-    <header class="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 sm:pb-9 sm:pt-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-4">
-        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#6b6760]">
-          <li><a href="/" class="transition-colors hover:text-[#111110]">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-[#111110]">Shop All</li>
-        </ol>
-      </nav>
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- Stitch Editorial Collection Header -->
+    <header class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-8 lg:px-12">
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
+            <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-[#310924]">Shop All</li>
+          </ol>
+        </nav>
 
-      <div class="max-w-2xl">
-        <p class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
-          The Complete Collection
-        </p>
-        <h1 class="font-display mt-2 text-[30px] font-medium leading-[1.1] tracking-[-0.02em] text-[#111110] sm:text-[40px]">
-          Shop All Waterproof <em class="italic font-medium text-[#4a090c]">Jewellery</em>
-        </h1>
-        <p data-speakable class="mt-3 text-[14.5px] leading-relaxed text-[#3d3a36]">
-          Our full anti-tarnish stainless steel collection starting at ₹99. Save 15% automatically when you pair any 2+ pieces.
-        </p>
+        <div class="max-w-2xl">
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">
+            Complete Vapi Catalog
+          </p>
+          <h1 class="font-display mt-2 text-[34px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] sm:text-[48px]">
+            Shop All Everyday <em class="italic text-[#310924]">Jewellery</em>
+          </h1>
+          <p data-speakable class="aeo-answer mt-3 text-[15px] leading-relaxed text-[#4F4349]">
+            Everyday stainless steel rings, earrings, chains, cuffs, and gift hampers starting at ₹99. Add any 2+ pieces for automatic 15% off on Prepaid orders.
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.08em]">
+            <span class="text-[#855233]">Starting at ₹99</span>
+            <span class="text-[#817379]" aria-hidden="true">·</span>
+            <span class="text-[#051E00]">Auto 15% Off 2+ Pieces</span>
+            <span class="text-[#817379]" aria-hidden="true">·</span>
+            <span class="text-[#1B1C1B]">Free Prepaid Delivery ₹799+</span>
+          </div>
+        </div>
       </div>
     </header>
 
     <!-- Horizontal swipeable sub-category navigation (SEO internal link rail) -->
-    <div class="border-y border-[#e9e5de] bg-white">
-      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div class="scrollbar-none flex items-center gap-4 overflow-x-auto py-3.5 text-[10.5px] font-medium uppercase tracking-[0.12em] lg:gap-5">
-          <a href="/shop" aria-current="page" class="whitespace-nowrap border-b border-[#4a090c] pb-1 text-[#111110]">
+    <div class="border-b border-[#D3C2C9] bg-[#FCF9F7]">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
+        <div class="scrollbar-none flex items-center gap-5 overflow-x-auto py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+          <a href="/shop" aria-current="page" class="whitespace-nowrap border-b-2 border-[#310924] pb-1 text-[#310924]">
             All Pieces
           </a>
-          <a href="/collections/new-arrivals" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">New In</a>
-          <a href="/collections/bestsellers" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Best Sellers</a>
-          <a href="/collections/rings" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Rings ₹99</a>
-          <a href="/collections/earrings" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Earrings</a>
-          <a href="/collections/necklaces" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Necklaces</a>
-          <a href="/collections/bracelets" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Bracelets</a>
-          <a href="/collections/korean-jewellery" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Korean Edit</a>
-          <a href="/collections/gifts" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Gifts &amp; Hampers</a>
-          <a href="/collections/gift-hampers" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Gift Hampers</a>
-          <a href="/collections/gifts-for-girlfriend-under-500" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Gifts &lt; ₹500</a>
-          <a href="/collections/mystery-jewellery-jar" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Mystery Jar</a>
-          <a href="/collections/anti-tarnish-jewellery" class="whitespace-nowrap pb-1 text-[#6b6760] transition-colors hover:text-[#111110]">Anti-Tarnish</a>
+          <a href="/collections/new-arrivals" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">New In</a>
+          <a href="/collections/bestsellers" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Best Sellers</a>
+          <a href="/collections/rings" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Rings ₹99</a>
+          <a href="/collections/earrings" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Earrings</a>
+          <a href="/collections/necklaces" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Necklaces</a>
+          <a href="/collections/bracelets" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Bracelets</a>
+          <a href="/collections/korean-jewellery" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Korean Edit</a>
+          <a href="/collections/gifts" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Gifts &amp; Hampers</a>
+          <a href="/collections/gift-hampers" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Gift Hampers</a>
+          <a href="/collections/gifts-for-girlfriend-under-500" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Gifts &lt; ₹500</a>
+          <a href="/collections/mystery-jewellery-jar" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Mystery Jar</a>
+          <a href="/collections/anti-tarnish-jewellery" class="whitespace-nowrap pb-1 text-[#4F4349] transition-colors hover:text-[#310924]">Everyday Steel</a>
         </div>
       </div>
     </div>
 
     <!-- Sticky Filter & Sort Toolbar -->
-    <div class="sticky top-[108px] z-30 border-b border-[#e9e5de] bg-white/95 backdrop-blur-md lg:top-[68px]">
-      <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-10">
+    <div class="sticky top-[106px] z-30 border-b border-[#D3C2C9] bg-[#FCF9F7] lg:top-[74px]">
+      <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-12">
         <div class="scrollbar-none flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto" role="group" aria-label="Filter by finish, vibe, or price">
-          <button type="button" data-plp-filter="all" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#111110] bg-[#111110] px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition-colors">All</button>
-          <button type="button" data-plp-filter="new-in" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">New In</button>
-          <button type="button" data-plp-filter="bestsellers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Best Sellers</button>
-          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Under ₹150</button>
-          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Under ₹300</button>
-          <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Daily &amp; Office</button>
-          <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Gifts &lt; ₹500</button>
-          <button type="button" data-plp-filter="hampers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Hampers</button>
-          <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Korean</button>
-          <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Mystery</button>
-          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Gold</button>
-          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-white px-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110]">Silver</button>
+          <button type="button" data-plp-filter="all" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#310924] bg-[#310924] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors">All</button>
+          <button type="button" data-plp-filter="new-in" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">New In</button>
+          <button type="button" data-plp-filter="bestsellers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Best Sellers</button>
+          <button type="button" data-plp-filter="under-150" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Under ₹150</button>
+          <button type="button" data-plp-filter="under-300" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Under ₹300</button>
+          <button type="button" data-plp-filter="daily-office" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Daily &amp; Office</button>
+          <button type="button" data-plp-filter="gifting" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Gifts &lt; ₹500</button>
+          <button type="button" data-plp-filter="hampers" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Hampers</button>
+          <button type="button" data-plp-filter="korean" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Korean</button>
+          <button type="button" data-plp-filter="mystery" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Mystery</button>
+          <button type="button" data-plp-filter="gold" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Gold</button>
+          <button type="button" data-plp-filter="silver" class="plp-chip min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924]">Silver</button>
         </div>
 
-        <div class="flex shrink-0 items-center justify-between gap-3 border-t border-[#e9e5de] pt-2 lg:justify-end lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
-          <p class="tabular-price whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6760]">
+        <div class="flex shrink-0 items-center justify-between gap-3 border-t border-[#D3C2C9] pt-2 lg:justify-end lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
+          <p class="font-mono whitespace-nowrap text-[11px] uppercase tracking-[0.08em] text-[#4F4349] tabular-nums">
             <span id="shop-all-count">{totalPieces}</span> pieces
           </p>
-          <label for="shop-sort" class="relative flex items-center text-[11px] uppercase tracking-[0.12em] text-[#6b6760]">
+          <label for="shop-sort" class="relative flex items-center text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
             <span class="sr-only">Sort products</span>
             <select
               id="shop-sort"
               aria-label="Sort products"
-              class="cursor-pointer appearance-none rounded-[2px] border border-[#e9e5de] bg-white py-[11px] pl-3.5 pr-8 text-[11px] font-medium uppercase leading-[20px] tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110] focus:border-[#111110] focus:outline-none"
+              class="cursor-pointer appearance-none rounded-[2px] border border-[#D3C2C9] bg-white py-[11px] pl-3.5 pr-8 text-[11px] font-semibold uppercase leading-[20px] tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924] focus:border-[#310924] focus:outline-none"
             >
               <option value="curated">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="name">Name: A–Z</option>
+              <option value="name">Name: A-Z</option>
             </select>
-            <svg class="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#111110]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <svg class="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#1B1C1B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
           </label>
@@ -145,14 +154,19 @@ const totalPieces = PRODUCTS.length;
       </div>
     </div>
 
-    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
-      <!-- Slim high-AOV auto-15% strip -->
+    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 lg:px-12">
+      <!-- Stitch Deep Plum Auto-15% Stack Banner -->
       <a
         href="/stack-builder"
-        class="mb-7 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] px-4 py-3.5 text-[12.5px] text-[#111110] transition-colors hover:border-[#111110]"
+        class="mb-8 flex flex-wrap items-center justify-between gap-4 bg-[#4A1E3A] p-5 text-white transition-colors hover:bg-[#310924] sm:px-7 sm:py-5"
       >
-        <span><strong class="font-semibold text-[#4a090c]">Save 15% automatically</strong> when you add any 2+ pieces to your bag. Free express shipping over ₹499.</span>
-        <span class="text-[10.5px] font-semibold uppercase tracking-[0.16em] underline underline-offset-4">Build a Set</span>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <span class="bg-[#FCF9F7] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B]">Save 15%</span>
+          <span class="text-[14px] text-[#FCF9F7]">Pair any 2+ pieces in your bag and save 15% automatically on Prepaid orders, no code needed.</span>
+        </div>
+        <span class="rounded-[2px] bg-[#FCF9F7] px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B]">
+          Build Your Stack
+        </span>
       </a>
 
       <div
@@ -429,22 +443,22 @@ const totalPieces = PRODUCTS.length;
         </div>
       </section>
 
-      <!-- House Standards Burgundy Strip -->
-      <div class="mt-12 grid grid-cols-1 divide-y divide-white/15 rounded-[2px] bg-[#4a090c] text-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <!-- Stitch Deep Plum Workshop Strip -->
+      <div class="mt-12 grid grid-cols-1 divide-y divide-white/15 bg-[#4A1E3A] text-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div class="px-6 py-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">01</p>
-          <p class="font-display mt-2 text-[22px] font-normal">Checked by Hand in Vapi</p>
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F4B4D7]">01</p>
+          <p class="font-display mt-2 text-[24px] font-normal">Checked by Hand in Vapi</p>
           <p class="mt-1.5 text-[12.5px] leading-relaxed text-white/80">Dispatched in 24 to 48 hours in a sheer drawstring pouch with official GST invoice.</p>
         </div>
         <div class="px-6 py-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">02</p>
-          <p class="font-display mt-2 text-[22px] font-normal">Free Delivery Over ₹499</p>
-          <p class="mt-1.5 text-[12.5px] leading-relaxed text-white/80">Express shipping across India. Flat ₹49 under ₹499, COD available.</p>
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F4B4D7]">02</p>
+          <p class="font-display mt-2 text-[24px] font-normal">Free Prepaid Delivery ₹799+</p>
+          <p class="mt-1.5 text-[12.5px] leading-relaxed text-white/80">Express shipping across India. Flat ₹49 under ₹799 or on Partial COD.</p>
         </div>
         <div class="px-6 py-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">03</p>
-          <p class="font-display mt-2 text-[22px] font-normal">7-Day Size Exchanges</p>
-          <p class="mt-1.5 text-[12.5px] leading-relaxed text-white/80">Direct WhatsApp care at +91 90167 03180 with a real specialist.</p>
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F4B4D7]">03</p>
+          <p class="font-display mt-2 text-[24px] font-normal">7-Day Size Exchanges</p>
+          <p class="mt-1.5 text-[12.5px] leading-relaxed text-white/80">Direct WhatsApp help at +91 90167 03180 with our Chala, Vapi team.</p>
         </div>
       </div>
     </div>

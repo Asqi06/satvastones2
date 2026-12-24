@@ -480,9 +480,9 @@ export default function WelcomeOfferPopup() {
           </div>
 
           <div className="relative mt-6 space-y-2 border-t border-white/15 pt-5 text-[11.5px] text-white/85">
-            <div><strong className="font-semibold text-white">15% OFF</strong> your entire first bag</div>
-            <div><strong className="font-semibold text-white">Free express delivery</strong> (even under ₹499)</div>
-            <div>Waterproof stainless steel · Vapi dispatch</div>
+            <div><strong className="font-semibold text-white">15% OFF</strong> your entire first prepaid bag</div>
+            <div><strong className="font-semibold text-white">Free express delivery</strong> on prepaid ₹799+</div>
+            <div>Hand-checked in Vapi · Sheer pouch included</div>
           </div>
 
           <p className="relative mt-5 text-[10px] leading-relaxed text-white/60">

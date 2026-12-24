@@ -1,17 +1,31 @@
 ---
-// Single-line calm announcement bar — 2 clearest value anchors verified from cartStore.ts & wrangler.toml
+// AnnouncementBar.astro - Stitch Deep Plum Top Offer & Vapi Atelier Trust Bar
 ---
 
-<div id="top-shipping-strip" class="relative z-50 w-full bg-[#4a090c] text-[#f8f5f0]" role="region" aria-label="Store offer">
-  <div class="mx-auto flex min-h-[36px] max-w-[1440px] items-center justify-center px-11 py-1 text-center">
-    <p id="announcement-active-msg" class="truncate text-[11.5px] font-medium tracking-[0.02em] sm:text-[12px]">
-      Free Delivery ₹799+ (Prepaid) · 15% Off 2+ Pieces
+<div
+  id="top-shipping-strip"
+  class="relative z-50 w-full border-b border-[#4A1E3A] bg-[#310924] text-white"
+  role="region"
+  aria-label="Store offers and Vapi workshop details"
+>
+  <div class="mx-auto flex min-h-[38px] max-w-[1440px] items-center justify-between gap-4 px-4 py-1.5 pr-12 sm:px-6 lg:px-12">
+    <span class="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-[#F4B4D7] lg:inline">
+      Vapi Atelier · Est. 2024 · GSTIN 24DDAPV4074H1ZF
+    </span>
+
+    <p id="announcement-active-msg" class="mx-auto truncate text-center text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white lg:mx-0">
+      Free Delivery ₹799+ (Prepaid) · Auto 15% Off 2+ Pieces
     </p>
+
+    <span class="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-[#F4B4D7] md:inline tabular-nums">
+      24-48h Vapi Dispatch
+    </span>
+
     <button
       id="dismiss-shipping-strip"
       type="button"
       aria-label="Dismiss announcement"
-      class="absolute right-0.5 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center text-[#f8f5f0]/75 transition-opacity hover:text-white"
+      class="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center text-white/75 transition-opacity hover:text-white"
     >
       <svg class="h-3.5 w-3.5 stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

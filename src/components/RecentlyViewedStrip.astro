@@ -8,7 +8,7 @@ const { excludeProductId = '', title = 'Pieces you checked recently' } = Astro.p
 ---
 
 <section
-  class="recently-viewed-section hidden border-t border-[#e6e6e6] bg-white"
+  class="recently-viewed-section hidden border-t border-[#D3C2C9] bg-[#FCF9F7]"
   data-recently-viewed-root
   data-exclude-id={excludeProductId}
   aria-labelledby="recently-viewed-heading"
@@ -16,13 +16,13 @@ const { excludeProductId = '', title = 'Pieces you checked recently' } = Astro.p
   <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Recently Viewed</p>
-        <h2 id="recently-viewed-heading" class="font-display mt-1 text-[24px] leading-tight text-[#121212] sm:text-[30px]">
+        <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Recently Viewed</p>
+        <h2 id="recently-viewed-heading" class="font-display mt-1 text-[26px] leading-tight text-[#1B1C1B] sm:text-[32px]">
           {title}
         </h2>
       </div>
-      <a href="/shop" class="min-h-[44px] inline-flex items-center text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-        Browse all pieces
+      <a href="/shop" class="min-h-[44px] inline-flex items-center font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#310924] underline underline-offset-4">
+        Browse all pieces →
       </a>
     </div>
 
@@ -70,8 +70,8 @@ const { excludeProductId = '', title = 'Pieces you checked recently' } = Astro.p
         .map((item) => {
           const hasCompare = item.compareAtPricePaise && item.compareAtPricePaise > item.pricePaise;
           return `
-            <article class="flex flex-col">
-              <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+            <article class="flex flex-col border border-[#D3C2C9] bg-[#FFFFFF]">
+              <div class="relative aspect-[4/5] overflow-hidden bg-[#F0EDEB]">
                 <a href="/products/${esc(item.slug)}" class="block h-full w-full" aria-label="${esc(item.name)}">
                   <img
                     src="${esc(item.image)}"
@@ -84,20 +84,20 @@ const { excludeProductId = '', title = 'Pieces you checked recently' } = Astro.p
                   />
                 </a>
               </div>
-              <div class="mt-2.5 flex flex-1 flex-col justify-between gap-2">
+              <div class="flex flex-1 flex-col justify-between gap-2.5 p-3">
                 <div>
-                  <h3 class="truncate text-[13px] font-semibold text-[#121212]">
-                    <a href="/products/${esc(item.slug)}" class="hover:underline hover:underline-offset-2">${esc(item.name)}</a>
+                  <h3 class="truncate text-[13px] font-semibold text-[#1B1C1B]">
+                    <a href="/products/${esc(item.slug)}" class="hover:text-[#310924]">${esc(item.name)}</a>
                   </h3>
                   <div class="mt-0.5 flex items-baseline gap-2">
-                    <span class="text-[13px] font-medium text-[#121212]">${formatINR(item.pricePaise)}</span>
-                    ${hasCompare ? `<span class="text-[11.5px] text-[#6b6b6b] line-through">${formatINR(item.compareAtPricePaise || 0)}</span>` : ''}
+                    <span class="font-mono text-[13px] font-medium tabular-nums text-[#1B1C1B]">${formatINR(item.pricePaise)}</span>
+                    ${hasCompare ? `<span class="font-mono text-[11px] text-[#817379] line-through tabular-nums">${formatINR(item.compareAtPricePaise || 0)}</span>` : ''}
                   </div>
                 </div>
                 <button
                   type="button"
                   data-rv-add-id="${esc(item.id)}"
-                  class="min-h-[44px] w-full cursor-pointer rounded-lg border border-[#121212] bg-white px-3 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white active:scale-[0.985]"
+                  class="min-h-[40px] w-full cursor-pointer rounded-[2px] bg-[#310924] px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
                 >
                   Add to Bag
                 </button>

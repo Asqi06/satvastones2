@@ -9,52 +9,52 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="My Wishlist | Satvastones Anti-Tarnish Jewellery"
-  description="Your saved anti-tarnish jewellery pieces. Move anything straight to the bag, or build a stack of three and save 15%."
+  title="My Wishlist | Satvastones Jewellery"
+  description="Your saved Satvastones jewellery pieces. Move anything straight to the bag, or pair 2+ pieces on prepaid to save 15% automatically."
   breadcrumbs={breadcrumbs}
   noindex={true}
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Saved Pieces"
       title="Your Wishlist"
-      lede="Pieces you saved on this device. Move anything straight to your bag, or add 2+ pieces for automatic 15% off."
+      lede="Pieces saved on this device. Move anything straight to your bag, or add 2+ pieces on prepaid for automatic 15% off."
       crumbs={breadcrumbs}
     />
 
     <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pb-20 lg:px-10">
       <div id="wishlist-container">
         <!-- Empty state -->
-        <div id="wishlist-empty" class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-14 text-center sm:py-20">
-          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#4a090c]" aria-hidden="true">
+        <div id="wishlist-empty" class="border border-[#D3C2C9] bg-[#F6F3F1] px-6 py-14 text-center sm:py-20">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center border border-[#D3C2C9] bg-[#FFFFFF] text-[#310924]" aria-hidden="true">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
           </span>
-          <h2 class="font-display mt-5 text-[26px] leading-tight sm:text-[32px]">Nothing saved yet</h2>
-          <p class="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
+          <h2 class="font-display mt-5 text-[28px] leading-tight text-[#1B1C1B] sm:text-[34px]">Nothing saved yet</h2>
+          <p class="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[#4F4349]">
             Tap the heart on any piece to keep it here. Your list stays on this device with no account needed.
           </p>
           <div class="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-            <a href="/shop" class="flex h-11 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+            <a href="/shop" class="flex h-11 items-center justify-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]">
               Shop All Pieces
             </a>
-            <a href="/collections/bestsellers" class="flex h-11 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+            <a href="/collections/bestsellers" class="flex h-11 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]">
               Shop Best Sellers
             </a>
           </div>
         </div>
 
         <!-- Move All to Bag bar -->
-        <div id="wishlist-bulk-bar" class="mb-6 hidden flex-col items-start justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-5 py-4 sm:flex-row sm:items-center">
+        <div id="wishlist-bulk-bar" class="mb-6 hidden flex-col items-start justify-between gap-3 border border-[#D3C2C9] bg-[#F6F3F1] px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Ready to Wear</p>
-            <p id="wishlist-bulk-summary" class="mt-0.5 text-[13.5px] font-medium text-[#121212]"></p>
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#855233]">Ready to Order</p>
+            <p id="wishlist-bulk-summary" class="mt-0.5 text-[13.5px] font-medium text-[#1B1C1B]"></p>
           </div>
           <button
             id="wishlist-move-all-btn"
             type="button"
-            class="min-h-[44px] w-full cursor-pointer rounded-lg bg-[#121212] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] sm:w-auto"
+            class="min-h-[44px] w-full cursor-pointer rounded-[2px] bg-[#310924] px-5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A] sm:w-auto"
           >
             Move All to Bag
           </button>
@@ -64,16 +64,16 @@ const breadcrumbs = [
         <div id="wishlist-grid" class="hidden grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"></div>
 
         <!-- Stack nudge -->
-        <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-xl bg-[#faf7f4] px-6 py-5 sm:flex-row sm:items-center">
+        <div class="mt-10 flex flex-col items-start justify-between gap-4 border border-[#D3C2C9] bg-[#F6F3F1] px-6 py-5 sm:flex-row sm:items-center">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#4a090c]">Save 15%</p>
-            <p class="font-display mt-1 text-[22px] leading-tight text-[#121212]">Save more when you stack.</p>
-            <p class="mt-1 text-[13px] leading-relaxed text-[#4a4a4a]">
-              Add any 2 or more pieces and 15% off applies automatically in your bag.
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#855233]">Save 15%</p>
+            <p class="font-display mt-1 text-[24px] leading-tight text-[#1B1C1B]">Save more when you stack.</p>
+            <p class="mt-1 text-[13px] leading-relaxed text-[#4F4349]">
+              Add any 2 or more pieces on prepaid and 15% off applies automatically in your bag.
             </p>
           </div>
-          <a href="/stack-builder" class="shrink-0 text-[13px] font-semibold text-[#121212] underline underline-offset-4">
-            Build Your Set
+          <a href="/stack-builder" class="shrink-0 font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#310924] underline underline-offset-4">
+            Build Your Set →
           </a>
         </div>
       </div>
@@ -179,16 +179,14 @@ const breadcrumbs = [
           (p) => {
             const soldOut = p.inStock === false;
             return `
-        <article class="group flex flex-col">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+        <article class="group flex flex-col border border-[#D3C2C9] bg-[#FFFFFF]">
+          <div class="relative aspect-[4/5] overflow-hidden bg-[#F0EDEB]">
             <a href="/products/${p.slug}" class="block h-full w-full" tabindex="-1" aria-hidden="true">
               <img src="${p.images[0]?.url}" alt="" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             </a>
-            <span class="absolute left-2.5 top-2.5 rounded-full ${soldOut ? 'bg-[#121212] text-white' : 'bg-white/95 text-[#121212]'} px-2.5 py-1 text-[11px] font-medium">
-              ${soldOut ? 'Sold Out' : 'Waterproof'}
-            </span>
+            ${soldOut ? `<span class="absolute left-2.5 top-2.5 bg-[#1B1C1B] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white">Sold Out</span>` : ''}
             <button
-              class="remove-wishlist-btn absolute right-2 top-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#121212] shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors hover:bg-[#121212] hover:text-white"
+              class="remove-wishlist-btn absolute right-2 top-2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:bg-[#310924] hover:text-white"
               data-id="${p.id}"
               title="Remove from wishlist"
               aria-label="Remove ${p.name} from wishlist"
@@ -199,19 +197,19 @@ const breadcrumbs = [
             </button>
           </div>
 
-          <div class="flex flex-1 flex-col justify-between gap-2.5 pt-3">
+          <div class="flex flex-1 flex-col justify-between gap-2.5 p-3.5">
             <div>
               <a href="/products/${p.slug}" class="block">
-                <h3 class="line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#121212] transition-colors hover:underline">${p.name}</h3>
+                <h3 class="line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#1B1C1B] transition-colors hover:text-[#310924]">${p.name}</h3>
               </a>
-              <p class="mt-1 text-[13px] font-medium text-[#121212]">${formatINR(p.pricePaise)}</p>
+              <p class="mt-1 font-mono text-[13px] font-medium tabular-nums text-[#1B1C1B]">${formatINR(p.pricePaise)}</p>
             </div>
 
             ${
               soldOut
-                ? `<button type="button" disabled class="flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-lg border border-[#dcdcdc] bg-[#f4f4f4] px-3 text-[12.5px] font-semibold text-[#6b6b6b]">Out of Stock</button>`
+                ? `<button type="button" disabled class="flex min-h-[42px] w-full cursor-not-allowed items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#F0EDEB] px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Out of Stock</button>`
                 : `<button
-              class="move-to-bag-btn flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="move-to-bag-btn flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
               data-id="${p.id}"
               data-name="${p.name}"
               data-slug="${p.slug}"

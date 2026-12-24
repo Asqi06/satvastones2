@@ -1,19 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import PromoPicture from '../components/PromoPicture.astro';
+import { PROMO_IMAGES } from '../data/promoImages';
+import MaterialsVerificationGrid from '../components/motion/MaterialsVerificationGrid';
+import MaterialsInteractiveComparison from '../components/motion/MaterialsInteractiveComparison';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Craft & Science', url: '/materials' }
+  { name: 'Materials & Workshop Trust', url: '/materials' }
 ];
 
 const articleSchema = {
   '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline:
-    'The Science of Anti-Tarnish Jewellery: Stainless Steel and 18K Gold Plating',
+  '@type': 'Article',
+  headline: 'Satvastones Materials, Vapi Workshop Checks & Honest Care Guide',
   description:
-    'Why stainless steel resists water, sweat, and green skin staining better than brass or copper alloy jewellery, plus how to protect plating from sprays.',
+    'How Satvastones Jewellery in Chala, Vapi checks and packs everyday fashion jewellery, transparent notes on finishes and care, and why we never make fake shine guarantees.',
   image: ['https://www.satvastones.in/satvastones-logo-clean.png'],
   author: { '@type': 'Person', name: 'Anirudh A Verma' },
   publisher: {
@@ -28,302 +30,267 @@ const articleSchema = {
   },
   mainEntityOfPage: 'https://www.satvastones.in/materials',
   datePublished: '2025-06-01',
-  dateModified: '2026-11-25'
+  dateModified: '2026-12-20'
 };
 
-const chapters = [
+const inspectionChecks = [
   {
-    number: '01',
-    kicker: 'Base metal foundation',
-    title: 'Nickel-free stainless steel',
-    body: 'Stainless steel does not contain copper or brass alloys that react with Indian humidity, handwashing, or sweat to leave green marks on skin. It stays rust-resistant and comfortable for daily wear.'
+    code: 'CHECK 01',
+    title: 'Surface & Tone Check',
+    body: 'We check every piece under bright bench light in Vapi for scratches, uneven plating spots, or loose stones before packing.'
   },
   {
-    number: '02',
-    kicker: 'Surface finish',
-    title: '18-karat gold anti-tarnish finish',
-    body: 'Rather than thin brass washes that flake off quickly, we pair stainless steel cores with durable 18K gold plating or waterproof silver finishes. Pieces handle everyday water splashes well; simply keep perfume, deodorant, and chemical sprays off the plating.'
+    code: 'CHECK 02',
+    title: 'Clasp & Hinge Tension',
+    body: 'Every hoop click-closure, lobster clasp, and bangle hinge is opened and closed by hand so it sits securely during daily commutes.'
+  },
+  {
+    code: 'CHECK 03',
+    title: 'Clean Pouch Packing',
+    body: 'Each item is wiped with a dry microfibre cloth, tucked into a sheer drawstring pouch, and paired with plain care instructions.'
+  },
+  {
+    code: 'CHECK 04',
+    title: '48h Transit Cover',
+    body: 'Parcels leave Vapi in cushioned mailers. If courier handling breaks anything, send a 360° unboxing video within 48 hours for a free replacement.'
   }
 ];
 
-const metals = [
+const buyerChecks = [
   {
-    title: 'Reactivity & oxidation',
-    body: 'Most fashion alloys (copper, zinc, and brass) react quickly with oxygen and sweat, leaving green stains or dark patches. Stainless steel forms a passive chromium-oxide layer that resists everyday water corrosion.'
+    title: 'Check the seller details first',
+    body: 'Always look for a real GSTIN, physical Indian workshop address, and working WhatsApp support instead of anonymous dropship pages.'
   },
   {
-    title: 'Skin comfort',
-    body: 'Cheap alloy posts and bands often cause redness, itching, and contact irritation. Nickel-free stainless steel stays gentle on sensitive earlobes and daily fingers.'
+    title: 'Be wary of "forever shine" promises',
+    body: 'No fashion jewellery coating is immune to perfume, deodorant, skin acidity, sweat, or friction. Honest brands tell you how to care for a piece rather than promising permanence.'
   },
   {
-    title: 'Everyday strength',
-    body: 'Soft brass bends easily under daily chores. Solid stainless steel holds ring shapes, bangle hinges, and earring posts straight through regular wear.'
-  }
-];
-
-const tests = [
-  {
-    title: 'Base metal honesty',
-    body: 'Look for disclosed stainless steel rather than vague “alloy” or “mixed copper” descriptions.'
+    title: 'Keep sprays and soaps off finishes',
+    body: 'Put on perfumes, lotions, and sanitizers first, let them dry on skin, and put your jewellery on last before stepping out.'
   },
   {
-    title: 'Spray & chemical realism',
-    body: 'Avoid sellers promising plating is invincible to perfume or deodorant. Even stainless steel plating loses colour when sprayed directly with harsh alcohol or chemical mists.'
-  },
-  {
-    title: 'Water splash wear',
-    body: 'True stainless steel handles handwashing and rain without rusting or flaking green residue.'
-  },
-  {
-    title: 'The green-mark check',
-    body: 'Copper and brass stains show up fast on damp palms. Stainless steel leaves zero green marks on skin.'
+    title: 'Wipe dry before storing',
+    body: 'A quick 5-second wipe with a soft dry cloth after a humid day keeps sweat salts from sitting on plated metal overnight.'
   }
 ];
 
 const comparison = [
-  { attribute: 'Water & sweat', us: 'Water-safe (keep perfume off)', plated: 'Tarnishes in days', silver: 'Tarnishes in air' },
-  { attribute: 'Green skin marks', us: 'None, nickel-free', plated: 'High risk', silver: 'Reacts to sulphur' },
-  { attribute: 'Core strength', us: 'Hard stainless steel', plated: 'Soft brass / zinc', silver: 'Soft, scratches' },
-  { attribute: 'Cost of ownership', us: 'Everyday value', plated: 'Throwaway', silver: 'High maintenance' }
+  { attribute: 'Everyday pricing', us: 'Honest pricing from ₹99', plated: 'Low upfront', silver: 'Higher ticket' },
+  { attribute: 'Care habit', us: 'Keep dry, sprays off, store in pouch', plated: 'Needs frequent replacing', silver: 'Needs silver polishing' },
+  { attribute: 'Colour / shine warranty', us: 'None (transparent upfront)', plated: 'Usually none', silver: 'Natural tarnish over time' },
+  { attribute: 'Buyer protection', us: '7-day size exchange + 48h transit cover', plated: 'Often no exchange', silver: 'Varies by jeweller' }
 ];
 ---
 
 <BaseLayout
-  title="Stainless Steel & Anti-Tarnish Jewellery Materials | Satvastones"
-  description="Learn how nickel-free stainless steel resists water, sweat, and green skin marks, plus honest care rules against perfume sprays."
+  title="Materials, Care & Vapi Workshop Trust | Satvastones Jewellery"
+  description="Honest guide to Satvastones jewellery finishes, our 4-step Chala, Vapi hand-inspection process, GSTIN 24DDAPV4074H1ZF details, and clear no-warranty transparency."
   schema={articleSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
-    <PageIntro
-      eyebrow="Craft & Metallurgy"
-      title="Why it does not tarnish."
-      lede="Zero cheap alloy bases, zero green marks, zero guesswork. The metallurgy behind jewellery that survives showers, workouts, and humid Indian weather."
-      crumbs={breadcrumbs}
-    >
-      <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
-        <span>By Anirudh A Verma</span>
-        <span aria-hidden="true">·</span>
-        <span>6 min read</span>
-        <span aria-hidden="true">·</span>
-        <span>Updated 2026</span>
-      </p>
-    </PageIntro>
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- Editorial Trust Manifesto Hero (Stitch MaterialsAndTrust parity) -->
+    <section class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F4349]">
+            <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-[#1B1C1B]">Materials &amp; Workshop</li>
+          </ol>
+        </nav>
 
-    <!-- Spec bar -->
-    <div class="border-y border-[#e6e6e6] bg-[#faf7f4]">
-      <dl class="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[#e6e6e6] sm:grid-cols-4 sm:divide-y-0">
-        {[
-          { term: 'Base Metal', value: 'Nickel-free stainless steel' },
-          { term: 'Finish', value: '18K gold plated / Silver steel' },
-          { term: 'Skin safety', value: 'Nickel-free, zero green marks' },
-          { term: 'Coverage', value: 'Transit replacement & size exchange' }
-        ].map((spec) => (
-          <div class="px-5 py-4">
-            <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">{spec.term}</dt>
-            <dd class="mt-1 text-[13px] font-semibold text-[#121212]">{spec.value}</dd>
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div class="flex flex-col gap-5 lg:col-span-7">
+            <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#051E00]">
+              Verified Indian Workshop · Chala, Vapi, Gujarat
+            </span>
+            <h1 class="font-display text-[36px] leading-[1.06] text-[#1B1C1B] sm:text-[52px]">
+              Honest fashion jewellery, checked by hand with <em class="italic text-[#310924]">zero</em> false promises.
+            </h1>
+            <p data-speakable class="max-w-2xl text-[14.5px] leading-relaxed text-[#4F4349]">
+              Every piece at Satvastones is inspected, cleaned, and packed by our own team in Chala, Vapi before dispatch. We focus on wearable everyday designs starting at ₹99, and we stay upfront about one thing many stores hide: we do not guarantee any material, colour, or shine. Good storage and simple care habits decide how long fashion finishes stay fresh.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <div class="border border-[#D3C2C9] bg-[#FFFFFF] px-4 py-3">
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#4F4349]">Registered GSTIN</p>
+                <p class="mt-0.5 font-mono text-[13.5px] font-semibold tabular-nums text-[#1B1C1B]">24DDAPV4074H1ZF</p>
+              </div>
+              <div class="border border-[#D3C2C9] bg-[#FFFFFF] px-4 py-3">
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#4F4349]">Workshop Address</p>
+                <p class="mt-0.5 text-[13.5px] font-semibold text-[#1B1C1B]">Chala, Vapi, Gujarat 396191</p>
+              </div>
+              <div class="border border-[#D3C2C9] bg-[#FFFFFF] px-4 py-3">
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#4F4349]">Direct WhatsApp</p>
+                <a href="https://wa.me/919016703180" target="_blank" rel="noopener noreferrer" class="mt-0.5 block font-mono text-[13.5px] font-semibold tabular-nums text-[#310924] hover:underline">
+                  +91 90167 03180
+                </a>
+              </div>
+            </div>
           </div>
-        ))}
-      </dl>
-    </div>
 
-    <!-- Chapters -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="materials-core-title">
-      <h2 id="materials-core-title" class="sr-only">The two materials we build with</h2>
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden border border-[#D3C2C9] bg-[#FFFFFF]">
+              <PromoPicture
+                src={PROMO_IMAGES.homeMaterials}
+                alt="Curated gold-tone chain, cuff, and rings photographed on warm stone surface at Satvastones"
+                width="768"
+                height="1024"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">The Build</p>
-          <p class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[36px]">
-            Two materials.<br />No filler.
-          </p>
-          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            Every piece uses a nickel-free stainless steel core with an anti-tarnish 18K gold or silver finish. No brass, no copper, and honest guidance on keeping sprays off plating.
-          </p>
-
-          <a href="/shop" class="mt-5 inline-flex text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-            Shop the collection
-          </a>
+    <!-- 4-Step Vapi Inspection Ledger -->
+    <section class="border-b border-[#D3C2C9] py-14 sm:py-16" aria-labelledby="inspection-title">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="mb-9">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Vapi Packing Ledger</p>
+          <h2 id="inspection-title" class="font-display mt-1.5 text-[30px] leading-tight text-[#1B1C1B] sm:text-[40px]">
+            Every parcel passes 4 hand-checks before sealing.
+          </h2>
         </div>
 
-        <div class="space-y-4 lg:col-span-8">
-          {chapters.map((chapter) => (
-            <article class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7 sm:px-8 sm:py-8">
-              <div class="flex items-baseline gap-4">
-                <span class="font-display text-[24px] leading-none text-[#4a090c]">{chapter.number}</span>
-                <div>
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">{chapter.kicker}</p>
-                  <h3 class="font-display mt-1 text-[22px] leading-tight text-[#121212] sm:text-[26px]">{chapter.title}</h3>
-                </div>
-              </div>
-              <p class="mt-4 max-w-2xl text-[13.5px] leading-relaxed text-[#444444]">{chapter.body}</p>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {inspectionChecks.map((check) => (
+            <article class="flex flex-col gap-3 border border-[#D3C2C9] bg-[#FFFFFF] p-6">
+              <span class="font-mono text-[10.5px] font-semibold tracking-[0.12em] text-[#855233]">{check.code}</span>
+              <h3 class="font-display text-[24px] leading-tight text-[#1B1C1B]">{check.title}</h3>
+              <p class="text-[13px] leading-relaxed text-[#4F4349]">{check.body}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Why so few metals -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="metals-title">
-      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
-        <div class="max-w-2xl">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Metallurgical Principles</p>
-          <h2 id="metals-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            Why only a handful of metals work.
+    <!-- Deep Plum Care Protocol & Honest Transparency Band -->
+    <section class="bg-[#4A1E3A] py-14 text-white sm:py-16" aria-labelledby="care-protocol-title">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
+        <div class="lg:col-span-5">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F4B4D7]">Plain Truth Policy</p>
+          <h2 id="care-protocol-title" class="font-display mt-2 text-[32px] leading-[1.08] text-white sm:text-[42px]">
+            No material, colour, or shine guarantee.
           </h2>
-          <p class="mt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
-            Of the 90-odd naturally occurring metals, only a few can hold up to skin, sweat, and daily wear. Three chemical principles decide the rest.
+          <p data-speakable class="mt-3 text-[13.5px] leading-relaxed text-[#F4B4D7]">
+            Indian weather, skin pH, sweat, soaps, perfumes, and storage all affect plated fashion jewellery differently. Rather than printing hollow lifetime claims, we keep prices fair from ₹99 and back every shipment with real delivery protection.
           </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="/jewellery-care" class="inline-flex h-11 items-center rounded-[2px] bg-[#FCF9F7] px-5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]">
+              Read Care Guide
+            </a>
+            <a href="/refund-policy" class="inline-flex h-11 items-center rounded-[2px] border border-white/30 px-5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white">
+              Exchange Policy
+            </a>
+          </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {metals.map((metal, i) => (
-            <div class="rounded-xl border border-[#e6e6e6] bg-white px-6 py-7">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">{metal.title}</h3>
-              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{metal.body}</p>
-            </div>
-          ))}
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div class="border border-[#D3C2C9] bg-[#FCF9F7] p-6 text-[#1B1C1B]">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#051E00]">What We Do Cover</p>
+            <ul class="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#1B1C1B]">
+              <li>✓ 48-hour free transit replacement (with unboxing video)</li>
+              <li>✓ 7-day size exchange on unused rings, bangles &amp; chains</li>
+              <li>✓ Official GST Tax Invoice on every single order</li>
+              <li>✓ Direct WhatsApp support from our Vapi desk</li>
+            </ul>
+          </div>
+          <div class="border border-[#D3C2C9] bg-[#FCF9F7] p-6 text-[#1B1C1B]">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#855233]">Simple Care Habits</p>
+            <ul class="mt-3 space-y-2.5 text-[13px] leading-relaxed text-[#4F4349]">
+              <li>• Spray perfume, deo, and hairspray before wearing</li>
+              <li>• Avoid soaps, sanitizers, pools, and harsh chemicals</li>
+              <li>• Wipe gently with a dry soft cloth after wear</li>
+              <li>• Store dry inside your sheer pouch or zip bag</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Verification tests (Missoma Deep Burgundy) -->
-    <section class="bg-[#4a090c] text-white" aria-labelledby="tests-title">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
+    <!-- Smart Buyer Checklist (Interactive Motion Spotlight Grid) -->
+    <section class="border-b border-[#D3C2C9] bg-[#310924] text-white" aria-labelledby="buyer-checks-title">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">Consumer Verification</p>
-          <h2 id="tests-title" class="font-display mt-2 text-[28px] leading-[1.08] text-white sm:text-[38px]">
-            Four tests you can run.
+          <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#F4B4D7]">Smart Shopping</p>
+          <h2 id="buyer-checks-title" class="font-display mt-2 text-[30px] leading-[1.08] text-white sm:text-[38px]">
+            Four habits for smarter online jewellery buying.
           </h2>
           <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-white/80">
-            Generic sellers label cheap copper and zinc as “tarnish-free”. These checks take an afternoon and settle it.
+            Whether you buy from Satvastones or anywhere else in India, these four checks save money and disappointment.
           </p>
-
-          <a
-            href="/jewellery-care"
-            class="mt-6 inline-flex text-[12px] font-semibold text-white underline underline-offset-4"
-          >
-            Read the care guide
-          </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
-          {tests.map((test, i) => (
-            <div class="rounded-xl border border-white/15 bg-white/5 px-5 py-6">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                Test {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 class="font-display mt-2 text-[20px] leading-tight text-white">{test.title}</h3>
-              <p class="mt-2 text-[12.5px] leading-relaxed text-white/80">{test.body}</p>
-            </div>
-          ))}
-        </div>
+        <MaterialsVerificationGrid client:visible tests={buyerChecks} />
       </div>
     </section>
 
-    <!-- Comparison -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="compare-title">
+    <!-- Interactive Comparison -->
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="compare-title">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Quality Comparison</p>
-          <h2 id="compare-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            How the finish compares.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Side-by-Side Overview</p>
+          <h2 id="compare-title" class="font-display mt-1.5 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[40px]">
+            How everyday jewellery options compare.
           </h2>
         </div>
-        <p class="max-w-xs text-[13px] leading-relaxed text-[#555555]">
-          Same wear pattern, three different material choices. Measured against how each actually behaves day to day.
+        <p class="max-w-xs text-[13px] leading-relaxed text-[#4F4349]">
+          A grounded look at price, upkeep, and expectations across common jewellery categories in India.
         </p>
       </div>
 
-      <div class="mt-8 overflow-x-auto rounded-xl border border-[#e6e6e6]">
+      <MaterialsInteractiveComparison client:visible />
+
+      <div class="mt-8 overflow-x-auto border border-[#D3C2C9]">
         <table class="w-full min-w-[640px] border-collapse text-left">
           <thead>
-            <tr class="border-b border-[#e6e6e6] bg-[#faf7f4]">
-              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Attribute</th>
-              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Satvastones · Stainless Steel</th>
-              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Gold-plated alloy</th>
-              <th scope="col" class="px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">925 sterling silver</th>
+            <tr class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+              <th scope="col" class="px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Factor</th>
+              <th scope="col" class="px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#310924]">Satvastones Curated Pieces</th>
+              <th scope="col" class="px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Typical Street Alloy</th>
+              <th scope="col" class="px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">925 Sterling Silver</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#ececec] bg-white">
+          <tbody class="divide-y divide-[#D3C2C9] bg-[#FFFFFF]">
             {comparison.map((row) => (
               <tr>
-                <th scope="row" class="px-4 py-3.5 text-[13px] font-semibold text-[#121212]">{row.attribute}</th>
-                <td class="px-4 py-3.5 text-[13px] font-semibold text-[#18603e]">{row.us}</td>
-                <td class="px-4 py-3.5 text-[13px] text-[#666666]">{row.plated}</td>
-                <td class="px-4 py-3.5 text-[13px] text-[#666666]">{row.silver}</td>
+                <th scope="row" class="px-4 py-3.5 text-[13px] font-semibold text-[#1B1C1B]">{row.attribute}</th>
+                <td class="px-4 py-3.5 text-[13px] font-medium text-[#051E00]">{row.us}</td>
+                <td class="px-4 py-3.5 text-[13px] text-[#4F4349]">{row.plated}</td>
+                <td class="px-4 py-3.5 text-[13px] text-[#4F4349]">{row.silver}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      <p class="mt-4 max-w-2xl text-[12px] leading-relaxed text-[#555555]">
-        No finish is invincible against chemicals. Ordinary water and sweat are fine, while spraying perfume, deodorant, hairspray, or harsh sanitizer directly onto plated stainless steel will fade its colour, which is why we do not issue a colour warranty and share plain care tips instead.
-      </p>
-      <div class="mt-6 max-w-2xl border-t border-[#e5e5e5] pt-5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#555555]">
-          Material &amp; Safety References
-        </p>
-        <ul class="mt-2.5 space-y-1.5 text-[12px] leading-relaxed text-[#4a4a4a]">
-          <li>
-            <a
-              href="https://en.wikipedia.org/wiki/Stainless_steel"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
-            >
-              Stainless Steel Corrosion Resistance Overview
-            </a>
-            : chromium-oxide passivation that resists water and sweat rusting.
-          </li>
-          <li>
-            <a
-              href="https://en.wikipedia.org/wiki/Physical_vapor_deposition"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
-            >
-              Physical Vapor Deposition (PVD) Thin-Film Process
-            </a>
-            : vacuum metal-bonding mechanism for durable gold surface finishes.
-          </li>
-          <li>
-            <a
-              href="https://echa.europa.eu/substances-restricted-under-reach/-/dis/name/818/max/val/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
-            >
-              EU REACH Annex XVII Entry 27 (Nickel Migration Standard)
-            </a>
-            : reference thresholds (&lt;0.5 &micro;g/cm&sup2;/week skin-contact limit) for sensitive-skin safety.
-          </li>
-        </ul>
-      </div>
     </section>
 
-    <!-- CTA -->
-    <section class="border-t border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="materials-cta-title">
-      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-10">
+    <!-- Bottom CTA -->
+    <section class="border-t border-[#D3C2C9] bg-[#F6F3F1]" aria-labelledby="materials-cta-title">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-10">
         <div class="lg:col-span-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Ready for Daily Wear</p>
-          <h2 id="materials-cta-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[40px]">
-            Wear it in the shower.<br class="hidden sm:block" /> We mean it.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Direct from Vapi</p>
+          <h2 id="materials-cta-title" class="font-display mt-1.5 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[42px]">
+            Browse everyday styles starting at ₹99.
           </h2>
-          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
-            Start with a best seller, or add any 2+ pieces and save 15% automatically in your bag.
+          <p class="mt-2.5 max-w-md text-[13.5px] leading-relaxed text-[#4F4349]">
+            Add any 2+ pieces to unlock an automatic 15% stack discount on prepaid orders, with free delivery at ₹799+.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]">
             Shop All Pieces
           </a>
-          <a href="/jewellery-care" class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
-            Jewellery Care Guide
+          <a href="/stack-builder" class="inline-flex h-12 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]">
+            Build a 3-Piece Stack
           </a>
         </div>
       </div>

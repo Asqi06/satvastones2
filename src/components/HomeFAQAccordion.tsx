@@ -9,13 +9,13 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
   {
     question: 'Will Satvastones jewellery really never turn my skin green or black?',
-    badge: 'Zero Green Skin',
+    badge: 'Everyday wearable finish.',
     answer:
       'No. Green marks come from cheap brass or copper alloys reacting with sweat. Satvastones uses nickel-free, lead-free stainless steel that never turns skin green.'
   },
   {
     question: 'Can I wear this jewellery in the daily shower, gym, or swimming pool?',
-    badge: '100% Waterproof',
+    badge: 'Everyday Wear',
     answer:
       'Yes! Our jewellery is engineered specifically for everyday Indian living. You can wear your chains, rings, and huggies into hot morning showers, heavy gym sweat sessions, and humid monsoon weather without ever taking them off. After swimming in chlorinated pools or the sea, simply rinse with tap water and pat dry.'
   },

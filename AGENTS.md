@@ -8,6 +8,14 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Deployment
+
+Whenever committing, pushing, or deploying changes, always ship to **both GitHub and Cloudflare at the same time**:
+
+1. Run `npm run build` and verify zero errors.
+2. Commit and push to GitHub (`git push origin main`).
+3. Deploy the built site + Worker to Cloudflare (`npx wrangler deploy`).
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

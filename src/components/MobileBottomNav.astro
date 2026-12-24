@@ -27,7 +27,7 @@ const items = [
 
 <nav
   id="mobile-bottom-nav"
-  class="fixed inset-x-0 bottom-0 z-40 border-t border-[#e9e5de] bg-white/96 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-[#D3C2C9] bg-[#FCF9F7] pb-[env(safe-area-inset-bottom)] lg:hidden"
   aria-label="Mobile navigation"
 >
   <div class="grid grid-cols-5">
@@ -35,13 +35,13 @@ const items = [
       <a
         href={item.href}
         rel={item.nofollow ? 'nofollow' : undefined}
-        class="group flex min-h-[56px] flex-col items-center justify-center gap-0.5 py-2 text-[#111110] transition-colors active:bg-[#f8f5f0]"
+        class="group flex min-h-[56px] flex-col items-center justify-center gap-0.5 py-2 text-[#1B1C1B] transition-colors active:bg-[#F0EDEB]"
         aria-label={item.label}
       >
-        <svg class="h-[18px] w-[18px] stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[18px] w-[18px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d={item.d} />
         </svg>
-        <span class="text-[10px] font-medium uppercase tracking-[0.08em] text-[#6b6760] group-active:text-[#111110]">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4F4349] group-active:text-[#310924]">
           {item.label}
         </span>
       </a>
@@ -51,21 +51,21 @@ const items = [
       id="mobile-dock-cart-btn"
       type="button"
       aria-label="Open shopping bag"
-      class="group relative flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 py-2 text-[#111110] transition-colors active:bg-[#f8f5f0]"
+      class="group relative flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 py-2 text-[#1B1C1B] transition-colors active:bg-[#F0EDEB]"
     >
       <span class="relative">
-        <svg class="h-[18px] w-[18px] stroke-[1.4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[18px] w-[18px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
         </svg>
         <span
           id="dock-cart-count-badge"
-          class="absolute -right-1.5 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#4a090c] px-1 text-[10px] font-semibold leading-none text-white"
+          class="absolute -right-1.5 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#310924] px-1 font-mono text-[10px] font-medium leading-none text-white"
           style="display:none"
         >
           0
         </span>
       </span>
-      <span class="text-[10px] font-medium uppercase tracking-[0.08em] text-[#6b6760] group-active:text-[#111110]">
+      <span class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4F4349] group-active:text-[#310924]">
         Bag
       </span>
     </button>

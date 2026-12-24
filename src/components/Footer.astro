@@ -1,71 +1,52 @@
 ---
-// Footer.astro — Exact Missoma soft off-white (#faf7f4) Sign Up + Accordion Footer
-const footerGroups = [
-  {
-    title: 'HELP',
-    links: [
-      { label: 'FAQs', href: '/faqs' },
-      { label: 'Shipping & Delivery', href: '/shipping-policy' },
-      { label: '7-Day Exchange & Returns', href: '/refund-policy' },
-      { label: 'Track Your Order', href: '/track-order', nofollow: true },
-      { label: 'Materials & Care Guide', href: '/materials' },
-      { label: 'Contact Us', href: '/contact' }
-    ]
-  },
-  {
-    title: 'SHOP',
-    links: [
-      { label: 'New In', href: '/collections/new-arrivals' },
-      { label: 'Best Sellers', href: '/collections/bestsellers' },
-      { label: 'Rings for Women (₹99)', href: '/collections/rings' },
-      { label: 'Adjustable Rings', href: '/collections/adjustable-rings-for-women' },
-      { label: 'Signet & Statement Rings', href: '/collections/signet-and-statement-rings' },
-      { label: 'Silver Rings for Girls', href: '/collections/silver-rings-for-girls' },
-      { label: 'Earrings Under ₹200', href: '/collections/earrings-under-200' },
-      { label: 'Bracelets Under ₹300', href: '/collections/bracelets-for-women-under-300' },
-      { label: 'Bangles & Cuffs', href: '/collections/bangles' },
-      { label: 'Mystery Jewellery Jar (₹599)', href: '/collections/mystery-jewellery-jar' }
-    ]
-  },
-  {
-    title: 'ABOUT US',
-    links: [
-      { label: 'About Satvastones', href: '/about' },
-      { label: 'The Journal', href: '/journal' },
-      { label: 'Privacy & Data Rights', href: '/privacy-policy' },
-      { label: 'Terms & Conditions', href: '/terms-and-conditions' },
-      { label: 'Grievance Redressal', href: '/grievance-redressal' }
-    ]
-  },
-  {
-    title: 'COLLECTIONS',
-    links: [
-      { label: 'Gifts & Hampers', href: '/collections/gifts' },
-      { label: 'Curated Gift Hampers', href: '/collections/gift-hampers' },
-      { label: 'Birthday Gift Hampers', href: '/collections/birthday-gift-hampers' },
-      { label: 'Korean Aesthetic Edit', href: '/collections/korean-jewellery' },
-      { label: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
-      { label: 'Build a Set (15% Off)', href: '/stack-builder' },
-      { label: 'Creator Portal', href: '/creator', nofollow: true }
-    ]
-  }
+// Footer.astro - Stitch Architectural Inverse Charcoal Footer (#30302F) with verified Vapi Atelier details
+const shopLinks = [
+  { label: 'Best Sellers', href: '/collections/bestsellers' },
+  { label: 'Rings From ₹99', href: '/collections/rings' },
+  { label: 'Earrings', href: '/collections/earrings' },
+  { label: 'Necklaces', href: '/collections/necklaces' },
+  { label: 'Bracelets & Cuffs', href: '/collections/bracelets' },
+  { label: 'Build a Set (15% Off)', href: '/stack-builder' },
+  { label: 'Mystery Jewellery Jar', href: '/collections/mystery-jewellery-jar' },
+  { label: 'Curated Gift Hampers', href: '/collections/gift-hampers' }
+];
+
+const protectionLinks = [
+  { label: '7-Day Size Exchange', href: '/refund-policy' },
+  { label: '48h Transit Replacement', href: '/refund-policy' },
+  { label: 'Shipping & Delivery', href: '/shipping-policy' },
+  { label: 'Track Your Order', href: '/track-order', nofollow: true },
+  { label: 'Materials & Care Guide', href: '/materials' },
+  { label: 'Jewellery Care Tips', href: '/jewellery-care' },
+  { label: 'FAQs', href: '/faqs' }
+];
+
+const houseLinks = [
+  { label: 'About Our Vapi Studio', href: '/about' },
+  { label: 'The Journal', href: '/journal' },
+  { label: 'Contact Support', href: '/contact' },
+  { label: 'Privacy & Data Rights', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Grievance Redressal', href: '/grievance-redressal' },
+  { label: 'Creator Portal', href: '/creator', nofollow: true }
 ];
 ---
 
-<footer class="border-t border-white/10 bg-[#141312] pb-24 text-[#faf8f5] lg:pb-14">
-  <div class="mx-auto max-w-[1440px] px-5 pt-14 sm:px-8 lg:px-10 lg:pt-18">
-    <!-- Obsidian Maison Newsletter & Navigation Grid -->
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
-      <div class="lg:col-span-4">
-        <p class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#d6ba80]">Private List</p>
-        <h2 class="font-display mt-2 text-[28px] font-medium leading-[1.12] text-white sm:text-[32px]">
-          Join the <em>Atelier</em>
+<footer class="border-t border-[#817379]/40 bg-[#30302F] pb-24 text-[#F3F0EE] lg:pb-10">
+  <div class="mx-auto max-w-[1440px] px-5 pt-14 sm:px-6 lg:px-12 lg:pt-16">
+    <!-- Top Grid -->
+    <div class="grid grid-cols-1 gap-10 border-b border-[#817379]/40 pb-12 md:grid-cols-12 lg:gap-10">
+      <!-- Newsletter -->
+      <div class="flex flex-col gap-4 md:col-span-4">
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#D3C2C9]">Private List</p>
+        <h2 class="font-display text-[32px] leading-[1.1] text-[#F3F0EE] sm:text-[38px]">
+          Join the <em class="italic text-[#F4B4D7]">Atelier</em>
         </h2>
-        <p class="mt-2.5 max-w-xs text-[13px] leading-relaxed text-[#b8b0a6]">
-          10% off your first order, early access to drops, and private set offers.
+        <p class="max-w-xs text-[13.5px] leading-relaxed text-[#D3C2C9]">
+          Get 10% off your first order above ₹199, early drop notes, and seasonal gifting edits.
         </p>
 
-        <form id="footer-signup-form" class="mt-6">
+        <form id="footer-signup-form" class="mt-1">
           <label for="footer-signup-email" class="sr-only">Enter your email address</label>
           <div class="flex flex-wrap items-stretch gap-2 sm:flex-nowrap">
             <input
@@ -74,175 +55,141 @@ const footerGroups = [
               required
               autocomplete="email"
               placeholder="Your email address"
-              class="min-h-[46px] w-full flex-1 rounded-[2px] border border-white/20 bg-white/[0.06] px-3.5 text-[13.5px] text-white placeholder:text-[#9c948a] focus:border-[#d6ba80] focus:outline-none"
+              class="min-h-[46px] w-full flex-1 rounded-[2px] border border-[#817379] bg-[#1B1C1B] px-3.5 text-[13.5px] text-[#F3F0EE] placeholder:text-[#D3C2C9]/70 focus:border-[#F4B4D7] focus:outline-none"
             />
             <button
               type="submit"
-              class="btn-atelier shrink-0 cursor-pointer bg-[#faf8f5] px-5 text-[#141312] hover:bg-white"
+              class="min-h-[46px] shrink-0 cursor-pointer rounded-[2px] bg-[#FCF9F7] px-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:bg-[#F0EDEB]"
             >
               Join · 10% Off
             </button>
           </div>
 
-          <label for="footer-signup-consent" class="mt-3 flex min-h-[44px] cursor-pointer items-center gap-2 text-[12px] leading-snug text-[#b8b0a6]">
+          <label for="footer-signup-consent" class="mt-2.5 flex min-h-[44px] cursor-pointer items-center gap-2 text-[12px] leading-snug text-[#D3C2C9]">
             <span class="relative -ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center">
               <input
                 id="footer-signup-consent"
                 type="checkbox"
                 required
-                aria-label="Agree to Security and Privacy policy"
-                class="h-5 w-5 cursor-pointer accent-[#d6ba80]"
+                aria-label="Agree to Privacy Policy"
+                class="h-4 w-4 cursor-pointer rounded-[2px] accent-[#F4B4D7]"
               />
             </span>
             <span>
               I agree to the <a href="/privacy-policy" class="inline-flex min-h-[44px] items-center text-white underline underline-offset-2">Privacy Policy</a>.*
             </span>
           </label>
-          <p id="footer-signup-status" class="mt-2 text-[12px] font-medium text-[#86efac]" role="status" aria-live="polite"></p>
+          <p id="footer-signup-status" class="mt-1 text-[12px] font-medium text-[#C9EDB3]" role="status" aria-live="polite"></p>
         </form>
       </div>
 
-      <!-- Single Responsive Navigation Grid (Accordions on mobile, 4 columns on lg+) -->
-      <div class="grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 lg:col-span-8 lg:grid-cols-4 lg:gap-8 lg:divide-y-0 lg:border-y-0">
-        {footerGroups.map((group) => (
-          <div class="footer-group">
-            <button
-              type="button"
-              data-footer-toggle
-              aria-expanded="false"
-              class="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#d6ba80] lg:pointer-events-none lg:min-h-0 lg:cursor-default lg:py-0"
-            >
-              <span>{group.title}</span>
-              <svg class="h-4 w-4 text-[#d6ba80] transition-transform duration-300 lg:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            <ul class="footer-group-list hidden space-y-1 pb-5 pt-1 text-[13px] text-[#c7bfb5] lg:mt-3.5 lg:block lg:space-y-1.5 lg:pb-0 lg:pt-0">
-              {group.links.map((link) => (
-                <li>
-                  <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="inline-flex min-h-[44px] items-center transition-colors hover:text-white hover:underline hover:underline-offset-4 lg:min-h-[30px]">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              {group.title === 'HELP' && (
-                <li>
-                  <button type="button" class="footer-ring-sizer-trigger inline-flex min-h-[44px] cursor-pointer items-center text-left transition-colors hover:text-white hover:underline hover:underline-offset-4 lg:min-h-[30px]">
-                    Ring Size Guide
-                  </button>
-                </li>
-              )}
-            </ul>
-          </div>
+      <!-- Shop Column -->
+      <div class="flex flex-col gap-2 md:col-span-2">
+        <p class="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D3C2C9]">Shop</p>
+        {shopLinks.map((link) => (
+          <a href={link.href} class="inline-flex min-h-[34px] items-center text-[13px] text-[#F3F0EE]/90 transition-colors hover:text-white hover:underline hover:underline-offset-4">
+            {link.label}
+          </a>
         ))}
       </div>
-    </div>
 
-    <!-- Country / Currency & Architectural Wordmark Base -->
-    <div class="mt-12 flex flex-col items-center gap-7 border-t border-white/10 pt-9">
-      <div class="flex w-full max-w-xs items-center justify-between rounded-[2px] border border-white/15 bg-white/[0.04] px-4 py-1 text-[12px] text-[#faf8f5]">
-        <span>India (INR ₹) · Pan-India Express</span>
-        <button type="button" id="footer-cookie-pref-btn" class="inline-flex min-h-[44px] cursor-pointer items-center px-2 text-[11px] text-[#d6ba80] underline underline-offset-2 hover:text-white">
-          Cookies
+      <!-- Buyer Protection Column -->
+      <div class="flex flex-col gap-2 md:col-span-3">
+        <p class="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D3C2C9]">Buyer Protection</p>
+        {protectionLinks.map((link) => (
+          <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="inline-flex min-h-[34px] items-center text-[13px] text-[#F3F0EE]/90 transition-colors hover:text-white hover:underline hover:underline-offset-4">
+            {link.label}
+          </a>
+        ))}
+        <button type="button" class="footer-ring-sizer-trigger inline-flex min-h-[34px] cursor-pointer items-center text-left text-[13px] text-[#F3F0EE]/90 transition-colors hover:text-white hover:underline hover:underline-offset-4">
+          Ring Size Guide
         </button>
       </div>
 
-      <!-- Payment Badges -->
-      <div class="flex flex-wrap items-center justify-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#c7bfb5]">
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">UPI</span>
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">GPay</span>
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">Visa</span>
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">Mastercard</span>
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">Razorpay</span>
-        <span class="rounded-[2px] border border-white/15 bg-white/[0.04] px-3 py-1.5">Partial COD</span>
-      </div>
+      <!-- Verified Atelier & Legal Links -->
+      <div class="flex flex-col gap-2.5 md:col-span-3">
+        <p class="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D3C2C9]">Verified Atelier</p>
+        <p class="font-mono text-[12.5px] text-[#F3F0EE]">GSTIN: 24DDAPV4074H1ZF</p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[13px] text-[#D3C2C9] underline underline-offset-4 hover:text-white"
+        >
+          Chala, Vapi, Gujarat 396191
+        </a>
+        <a href="tel:+919016703180" class="font-mono text-[12.5px] text-[#D3C2C9] hover:text-white">
+          WhatsApp: +91 90167 03180
+        </a>
 
-      <!-- Circular Social Icons -->
-      <div class="flex items-center justify-center gap-4">
-        <a
-          href="https://www.instagram.com/satvastonesjewellery/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Satvastones Instagram"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#faf8f5] transition-colors hover:border-[#d6ba80] hover:bg-[#d6ba80] hover:text-[#141312]"
-        >
-          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-        </a>
-        <a
-          href="https://in.pinterest.com/satvastones/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Satvastones Pinterest"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#faf8f5] transition-colors hover:border-[#d6ba80] hover:bg-[#d6ba80] hover:text-[#141312]"
-        >
-          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
-          </svg>
-        </a>
-        <a
-          href="https://wa.me/919016703180"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Satvastones WhatsApp"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#faf8f5] transition-colors hover:border-[#d6ba80] hover:bg-[#d6ba80] hover:text-[#141312]"
-        >
-          <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.031 2C6.498 2 2 6.498 2 12.031c0 1.771.463 3.499 1.341 5.016L2 22l5.093-1.335a9.98 9.98 0 004.938 1.304h.004c5.532 0 10.03-4.498 10.03-10.031C22.065 6.498 17.563 2 12.031 2zm5.847 14.172c-.246.693-1.441 1.326-1.992 1.409-.506.076-1.148.108-1.852-.116-.426-.135-.972-.317-1.671-.619-2.938-1.269-4.857-4.249-5.004-4.445-.147-.196-1.196-1.592-1.196-3.038 0-1.446.757-2.156 1.025-2.451.269-.294.587-.368.782-.368.195 0 .391.002.562.01.181.009.423-.069.662.505.246.588.832 2.034.906 2.181.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.635 2.033 1.124 1.002 2.072 1.313 2.366 1.46.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.195-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.489.22.562.343.074.122.074.71-.171 1.403z" />
-          </svg>
-        </a>
-        <a
-          href="https://share.google/5mu0zcTqwqz6VQZ3G"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Satvastones Google Profile"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#faf8f5] transition-colors hover:border-[#d6ba80] hover:bg-[#d6ba80] hover:text-[#141312]"
-        >
-          <svg class="h-[17px] w-[17px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
-          </svg>
-        </a>
-      </div>
+        <div class="mt-1 flex flex-wrap gap-1.5">
+          <span class="border border-[#817379] px-2 py-1 font-mono text-[10.5px] uppercase text-[#F3F0EE]">UPI</span>
+          <span class="border border-[#817379] px-2 py-1 font-mono text-[10.5px] uppercase text-[#F3F0EE]">Razorpay</span>
+          <span class="border border-[#817379] px-2 py-1 font-mono text-[10.5px] uppercase text-[#F3F0EE]">Partial COD</span>
+        </div>
 
-      <!-- Centered Copyright, Canonical NAP, GSTIN & Flagship Wordmark -->
-      <div class="w-full space-y-2 text-center text-[12px] text-[#9c948a]">
-        <p class="font-display select-none text-[clamp(2.25rem,7.5vw,5.75rem)] font-normal leading-none tracking-[0.24em] text-white/[0.07] uppercase" aria-hidden="true">
-          SATVASTONES
-        </p>
-        <p class="font-medium tracking-[0.18em] text-[#faf8f5] uppercase">Satvastones Jewellery</p>
-        <p class="flex flex-wrap items-center justify-center gap-x-1">
-          <span>© 2026 All Rights Reserved · Anirudh A Verma · GSTIN: 24DDAPV4074H1ZF ·</span>
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#817379]/40 pt-3">
+          {houseLinks.map((link) => (
+            <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="text-[12px] text-[#D3C2C9] hover:text-white hover:underline">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 py-6">
+      <div class="flex flex-wrap items-center gap-5">
+        <span class="font-display text-[32px] leading-none tracking-[-0.02em] text-[#D3C2C9]">SATVASTONES</span>
+        <div class="flex items-center gap-2.5">
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191"
+            href="https://www.instagram.com/satvastonesjewellery/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center px-1 text-[#c7bfb5] underline underline-offset-2 hover:text-white"
+            aria-label="Satvastones Instagram"
+            class="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#817379] text-[#F3F0EE] transition-colors hover:border-white hover:bg-[#FCF9F7] hover:text-[#1B1C1B]"
           >
-            Chala, Vapi, Gujarat 396191
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
           </a>
-          <span aria-hidden="true">·</span>
-          <a href="tel:+919016703180" class="inline-flex min-h-[44px] items-center px-1 text-[#c7bfb5] underline underline-offset-2 hover:text-white">+91 90167 03180</a>
-        </p>
+          <a
+            href="https://in.pinterest.com/satvastones/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Satvastones Pinterest"
+            class="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#817379] text-[#F3F0EE] transition-colors hover:border-white hover:bg-[#FCF9F7] hover:text-[#1B1C1B]"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/919016703180"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Satvastones WhatsApp"
+            class="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#817379] text-[#F3F0EE] transition-colors hover:border-white hover:bg-[#FCF9F7] hover:text-[#1B1C1B]"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2C6.498 2 2 6.498 2 12.031c0 1.771.463 3.499 1.341 5.016L2 22l5.093-1.335a9.98 9.98 0 004.938 1.304h.004c5.532 0 10.03-4.498 10.03-10.031C22.065 6.498 17.563 2 12.031 2zm5.847 14.172c-.246.693-1.441 1.326-1.992 1.409-.506.076-1.148.108-1.852-.116-.426-.135-.972-.317-1.671-.619-2.938-1.269-4.857-4.249-5.004-4.445-.147-.196-1.196-1.592-1.196-3.038 0-1.446.757-2.156 1.025-2.451.269-.294.587-.368.782-.368.195 0 .391.002.562.01.181.009.423-.069.662.505.246.588.832 2.034.906 2.181.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.635 2.033 1.124 1.002 2.072 1.313 2.366 1.46.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.195-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.489.22.562.343.074.122.074.71-.171 1.403z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#D3C2C9]">
+        <span>© 2026 Satvastones Jewellery · Anirudh A Verma · Pan-India Express</span>
+        <button type="button" id="footer-cookie-pref-btn" class="inline-flex min-h-[44px] cursor-pointer items-center underline underline-offset-2 hover:text-white">
+          Cookie Settings
+        </button>
       </div>
     </div>
   </div>
 </footer>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-footer-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (window.innerWidth >= 1024) return;
-      const list = btn.parentElement?.querySelector('.footer-group-list');
-      const icon = btn.querySelector('svg');
-      if (!list) return;
-      const isOpen = !list.classList.contains('hidden');
-      list.classList.toggle('hidden', isOpen);
-      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-      icon?.classList.toggle('rotate-180', !isOpen);
-    });
-  });
-
   document.querySelectorAll('.footer-ring-sizer-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
       window.dispatchEvent(new CustomEvent('satvastones:open_ring_sizer'));
@@ -263,13 +210,13 @@ const footerGroups = [
     const email = emailInput?.value.trim() || '';
     if (!email) return;
 
-    const prevLabel = submitBtn?.textContent || 'Unlock 10% Off';
+    const prevLabel = submitBtn?.textContent || 'Join · 10% Off';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Saving...';
     }
     if (signupStatus) {
-      signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#555555]';
+      signupStatus.className = 'mt-1 text-[12px] font-medium text-[#D3C2C9]';
       signupStatus.textContent = 'Saving your offer...';
     }
 
@@ -286,7 +233,7 @@ const footerGroups = [
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.success) {
         if (signupStatus) {
-          signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#a32626]';
+          signupStatus.className = 'mt-1 text-[12px] font-medium text-[#FFB4AB]';
           signupStatus.textContent = data?.error || 'Could not save signup. Please try again.';
         }
         return;
@@ -308,13 +255,13 @@ const footerGroups = [
       } catch {}
 
       if (signupStatus) {
-        signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#18603e]';
-        signupStatus.textContent = 'Unlocked! Code SATVA10 (10% off orders ₹199+) is saved to your bag.';
+        signupStatus.className = 'mt-1 text-[12px] font-medium text-[#C9EDB3]';
+        signupStatus.textContent = 'Saved. Code SATVA10 (10% off orders ₹199+) is applied to your bag.';
       }
       signupForm.reset();
     } catch {
       if (signupStatus) {
-        signupStatus.className = 'mt-2.5 text-[12px] font-medium text-[#a32626]';
+        signupStatus.className = 'mt-1 text-[12px] font-medium text-[#FFB4AB]';
         signupStatus.textContent = 'Network error. Please try again in a moment.';
       }
     } finally {

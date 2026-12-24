@@ -81,7 +81,7 @@ export const CATEGORIES: Category[] = [
     name: 'Mystery Jewellery Jar',
     slug: 'mystery-jewellery-jar',
     tagline: 'Curated Anti-Tarnish Keepsake Jar (₹599 · Free Express Delivery)',
-    description: 'The Satvastones Mystery Jewellery Jar experience. Hand-assembled at our Vapi workshop with curated waterproof stainless steel jewellery pieces.',
+    description: 'The Satvastones Mystery Jewellery Jar experience. Hand-assembled at our Vapi workshop with curated everyday stainless steel jewellery pieces.',
     image: '/images/promo/home-mystery-jar.jpg',
     itemCount: 1
   }

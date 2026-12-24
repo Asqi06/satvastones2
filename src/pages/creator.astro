@@ -18,25 +18,25 @@ import PageIntro from '../components/PageIntro.astro';
     ]}
   />
 
-  <section class="bg-white pb-16 pt-8 md:pb-24 md:pt-12">
+  <section class="bg-[#FCF9F7] pb-16 pt-8 md:pb-24 md:pt-12">
     <div class="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
       <!-- Loading Check State -->
-      <div id="creator-loading-state" class="mx-auto max-w-[460px] rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-8 text-center">
-        <p class="text-[13px] font-medium text-[#555555]">Checking your creator session...</p>
+      <div id="creator-loading-state" class="mx-auto max-w-[460px] border border-[#D3C2C9] bg-[#F6F3F1] p-8 text-center">
+        <p class="font-mono text-[12px] font-medium text-[#4F4349]">Checking your creator session...</p>
       </div>
 
       <!-- Sign-In View -->
       <div id="creator-login-view" class="mx-auto hidden max-w-[460px]">
-        <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-8">
-          <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#666666]">Partner Sign In</p>
-          <h2 class="mt-2 font-display text-[1.75rem] leading-tight text-[#121212]">Open your earnings ledger</h2>
-          <p class="mt-2 text-[13px] leading-relaxed text-[#555555]">
+        <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-6 sm:p-8">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#855233]">Partner Sign In</p>
+          <h2 class="mt-2 font-display text-[1.85rem] leading-tight text-[#1B1C1B]">Open your earnings ledger</h2>
+          <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">
             Enter the unique creator coupon code and PIN shared with you by Satvastones.
           </p>
 
           <form id="creator-login-form" class="mt-6 space-y-4" novalidate>
             <div>
-              <label for="creator-code-input" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#121212]">
+              <label for="creator-code-input" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">
                 Creator Coupon Code
               </label>
               <input
@@ -47,20 +47,20 @@ import PageIntro from '../components/PageIntro.astro';
                 autocomplete="username"
                 autocapitalize="characters"
                 placeholder="e.g. PRIYA10"
-                class="h-11 w-full rounded-lg border border-[#d6d0c7] bg-white px-3.5 font-mono text-[14px] uppercase tracking-[0.06em] text-[#121212] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-[#767676] focus:border-[#121212] focus:outline-none"
+                class="h-11 w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3.5 font-mono text-[14px] uppercase tracking-[0.06em] text-[#1B1C1B] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-[#817379] focus:border-[#310924] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div>
               <div class="mb-1.5 flex items-center justify-between">
-                <label for="creator-pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#121212]">
+                <label for="creator-pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">
                   Access PIN
                 </label>
                 <button
                   id="creator-pin-toggle"
                   type="button"
                   aria-pressed="false"
-                  class="min-h-[32px] px-2 text-[11px] font-medium text-[#555555] underline underline-offset-2 hover:text-[#121212]"
+                  class="min-h-[32px] px-2 text-[11px] font-medium text-[#4F4349] underline underline-offset-2 hover:text-[#310924]"
                 >
                   Show PIN
                 </button>
@@ -72,32 +72,32 @@ import PageIntro from '../components/PageIntro.astro';
                 required
                 autocomplete="current-password"
                 placeholder="Enter your PIN"
-                class="h-11 w-full rounded-lg border border-[#d6d0c7] bg-white px-3.5 text-[14px] tracking-[0.08em] text-[#121212] placeholder:tracking-normal placeholder:text-[#767676] focus:border-[#121212] focus:outline-none"
+                class="h-11 w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3.5 text-[14px] tracking-[0.08em] text-[#1B1C1B] placeholder:tracking-normal placeholder:text-[#817379] focus:border-[#310924] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
             <div
               id="creator-login-error"
               role="alert"
-              class="hidden rounded-lg border border-[#e7c4c4] bg-[#fdf2f2] px-3.5 py-2.5 text-[12.5px] font-medium text-[#8b1a1a]"
+              class="hidden border-l-2 border-[#310924] bg-[#F6F3F1] px-3.5 py-2.5 text-[12.5px] font-medium text-[#310924]"
             ></div>
 
             <button
               id="creator-login-btn"
               type="submit"
-              class="flex h-12 w-full items-center justify-center rounded-lg bg-[#121212] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2b2b2b] disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A] disabled:cursor-not-allowed disabled:opacity-60"
             >
               View Earnings Dashboard
             </button>
           </form>
 
-          <div class="mt-6 border-t border-[#e5dfd6] pt-4 text-[12.5px] leading-relaxed text-[#555555]">
+          <div class="mt-6 border-t border-[#D3C2C9] pt-4 text-[12.5px] leading-relaxed text-[#4F4349]">
             Need your creator code or forgot your PIN?
             <a
               href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20would%20like%20help%20with%20my%20Creator%20Partner%20code%20or%20PIN."
               target="_blank"
               rel="noopener noreferrer"
-              class="ml-1 font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]"
+              class="ml-1 font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]"
             >
               Message Satvastones on WhatsApp
             </a>
@@ -108,34 +108,34 @@ import PageIntro from '../components/PageIntro.astro';
       <!-- Authenticated Creator Dashboard View -->
       <div id="creator-dashboard-view" class="hidden space-y-6">
         <!-- Profile Header Card -->
-        <div class="flex flex-col justify-between gap-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6 md:flex-row md:items-center">
+        <div class="flex flex-col justify-between gap-4 border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-6 md:flex-row md:items-center">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#18603e]">
+              <span class="bg-[#18340C] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#C9EDB3]">
                 Active Partner
               </span>
-              <span id="dash-offer-pill" class="rounded-full border border-[#ded8cf] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#3a3a3a]">
+              <span id="dash-offer-pill" class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#4F4349]">
                 10% OFF on 2+ pcs · 20% profit share
               </span>
             </div>
-            <h2 id="dash-creator-name" class="mt-2 font-display text-[1.75rem] leading-tight text-[#121212] sm:text-[2rem]">
+            <h2 id="dash-creator-name" class="mt-2 font-display text-[1.85rem] leading-tight text-[#1B1C1B] sm:text-[2.1rem]">
               Creator Partner
             </h2>
-            <p id="dash-creator-meta" class="mt-1 text-[13px] text-[#555555]"></p>
+            <p id="dash-creator-meta" class="mt-1 text-[13px] text-[#4F4349]"></p>
           </div>
 
           <div class="flex shrink-0 flex-wrap items-center gap-2.5">
             <button
               id="dash-refresh-btn"
               type="button"
-              class="inline-flex h-11 items-center justify-center rounded-lg border border-[#d6d0c7] bg-white px-4 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+              class="inline-flex h-11 cursor-pointer items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-4 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
             >
               Refresh Data
             </button>
             <button
               id="dash-logout-btn"
               type="button"
-              class="inline-flex h-11 items-center justify-center rounded-lg border border-[#d6d0c7] bg-white px-4 text-[12px] font-medium text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
+              class="inline-flex h-11 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-4 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#4F4349] transition-colors hover:border-[#310924] hover:text-[#310924]"
             >
               Sign Out
             </button>
@@ -143,49 +143,49 @@ import PageIntro from '../components/PageIntro.astro';
         </div>
 
         <!-- Share Kit -->
-        <div class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-6">
+        <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-6">
           <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div class="min-w-0 max-w-[540px]">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Your Share Kit</p>
-              <h3 class="mt-1 font-display text-[1.35rem] text-[#121212]">Share with friends, family & followers</h3>
-              <p class="mt-1 text-[13px] leading-relaxed text-[#555555]">
+              <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Your Share Kit</p>
+              <h3 class="mt-1 font-display text-[1.45rem] text-[#1B1C1B]">Share with friends, family &amp; followers</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-[#4F4349]">
                 Opening your link automatically saves your code for followers. Their 10% discount activates when they have at least <span id="share-min-pieces">2</span> pieces in their bag.
               </p>
             </div>
 
             <div class="grid w-full min-w-0 gap-3 sm:grid-cols-3 lg:w-auto lg:min-w-[560px]">
-              <div class="min-w-0 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3">
-                <p class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#666666]">Coupon Code</p>
+              <div class="min-w-0 border border-[#D3C2C9] bg-[#F6F3F1] p-3">
+                <p class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">Coupon Code</p>
                 <div class="mt-1 flex min-w-0 items-center justify-between gap-2">
-                  <span id="share-code-display" class="min-w-0 flex-1 truncate font-mono text-[15px] font-semibold text-[#121212]">CODE</span>
+                  <span id="share-code-display" class="min-w-0 flex-1 truncate font-mono text-[15px] font-semibold text-[#1B1C1B]">CODE</span>
                   <button
                     id="copy-code-btn"
                     type="button"
-                    class="min-h-[36px] shrink-0 rounded border border-[#121212] bg-white px-2.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                    class="min-h-[36px] shrink-0 cursor-pointer rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-2.5 font-mono text-[10.5px] font-semibold uppercase text-[#1B1C1B] transition-colors hover:bg-[#1B1C1B] hover:text-white"
                   >
                     Copy
                   </button>
                 </div>
               </div>
 
-              <div class="min-w-0 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 sm:col-span-2">
-                <p class="text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#666666]">Auto-Apply Shopping Link</p>
+              <div class="min-w-0 border border-[#D3C2C9] bg-[#F6F3F1] p-3 sm:col-span-2">
+                <p class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">Auto-Apply Shopping Link</p>
                 <div class="mt-1.5 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <span id="share-link-display" class="block min-w-0 flex-1 truncate font-mono text-[12px] text-[#3a3a3a]">
+                  <span id="share-link-display" class="block min-w-0 flex-1 truncate font-mono text-[12px] text-[#1B1C1B]">
                     https://www.satvastones.in/?creator=CODE
                   </span>
                   <div class="flex shrink-0 flex-wrap items-center gap-1.5">
                     <button
                       id="copy-link-btn"
                       type="button"
-                      class="min-h-[36px] rounded bg-[#121212] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+                      class="min-h-[36px] cursor-pointer rounded-[2px] bg-[#310924] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
                     >
                       Copy Link
                     </button>
                     <button
                       id="copy-caption-btn"
                       type="button"
-                      class="min-h-[36px] rounded border border-[#d6d0c7] bg-white px-2.5 text-[11px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                      class="min-h-[36px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-2.5 text-[11px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924]"
                     >
                       Copy Caption
                     </button>
@@ -198,28 +198,28 @@ import PageIntro from '../components/PageIntro.astro';
 
         <!-- KPI Summary Grid -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-xl border border-[#cfe3d6] bg-[#f0f7f2] p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#18603e]">Confirmed Earnings</p>
-            <p id="kpi-confirmed" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
-            <p id="kpi-confirmed-sub" class="mt-2 text-[12px] text-[#3a5a49]">Paid online or delivered orders</p>
+          <div class="border border-[#18340C]/30 bg-[#F6F3F1] p-5">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#051E00]">Confirmed Earnings</p>
+            <p id="kpi-confirmed" class="mt-2 font-display text-[2rem] leading-none tabular-nums text-[#1B1C1B]">₹0</p>
+            <p id="kpi-confirmed-sub" class="mt-2 text-[12px] text-[#4F4349]">Paid online or delivered orders</p>
           </div>
 
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Pending Delivery / COD</p>
-            <p id="kpi-pending" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
-            <p class="mt-2 text-[12px] text-[#555555]">Confirms once COD order is delivered</p>
+          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-5">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Pending Delivery / COD</p>
+            <p id="kpi-pending" class="mt-2 font-display text-[2rem] leading-none tabular-nums text-[#1B1C1B]">₹0</p>
+            <p class="mt-2 text-[12px] text-[#4F4349]">Confirms once COD order is delivered</p>
           </div>
 
-          <div class="rounded-xl border border-[#e6e6e6] bg-white p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Payout Summary</p>
-            <p id="kpi-balance-due" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
-            <p id="kpi-paid-sub" class="mt-2 text-[12px] text-[#555555]">Balance due · ₹0 paid out</p>
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Payout Summary</p>
+            <p id="kpi-balance-due" class="mt-2 font-display text-[2rem] leading-none tabular-nums text-[#1B1C1B]">₹0</p>
+            <p id="kpi-paid-sub" class="mt-2 text-[12px] text-[#4F4349]">Balance due · ₹0 paid out</p>
           </div>
 
-          <div class="rounded-xl border border-[#e6e6e6] bg-white p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555555]">Attributed Sales</p>
-            <p id="kpi-sales" class="mt-2 font-display text-[2rem] leading-none text-[#121212]">₹0</p>
-            <p id="kpi-orders-sub" class="mt-2 text-[12px] text-[#555555]">0 orders · 0 pieces</p>
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5">
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Attributed Sales</p>
+            <p id="kpi-sales" class="mt-2 font-display text-[2rem] leading-none tabular-nums text-[#1B1C1B]">₹0</p>
+            <p id="kpi-orders-sub" class="mt-2 text-[12px] text-[#4F4349]">0 orders · 0 pieces</p>
           </div>
         </div>
 
@@ -227,9 +227,9 @@ import PageIntro from '../components/PageIntro.astro';
         <div
           id="profit-transparency-banner"
           role="note"
-          class="rounded-xl border border-[#e6dfd5] bg-[#faf7f4] px-5 py-4 text-[13px] leading-relaxed text-[#3a3a3a]"
+          class="border border-[#D3C2C9] bg-[#F6F3F1] px-5 py-4 text-[13px] leading-relaxed text-[#4F4349]"
         >
-          <span class="font-semibold text-[#121212]">How your share is calculated:</span>
+          <span class="font-semibold text-[#1B1C1B]">How your share is calculated:</span>
           <span id="profit-formula-text" class="ml-1">
             You earn 20% of order profit (Net Jewellery Subtotal after follower discount minus product cost, excluding shipping). Orders without recorded wholesale cost use our 50% estimated margin and are clearly labelled "Approx.".
           </span>
@@ -239,42 +239,42 @@ import PageIntro from '../components/PageIntro.astro';
         <div
           id="dash-error-banner"
           role="alert"
-          class="hidden items-center justify-between gap-3 rounded-xl border border-[#e7c4c4] bg-[#fdf2f2] px-4 py-3 text-[13px] text-[#8b1a1a]"
+          class="hidden items-center justify-between gap-3 border-l-2 border-[#310924] bg-[#F6F3F1] px-4 py-3 text-[13px] text-[#310924]"
         >
           <span id="dash-error-text">Unable to refresh ledger.</span>
           <button
             id="dash-retry-btn"
             type="button"
-            class="min-h-[36px] shrink-0 rounded border border-[#8b1a1a] px-3 text-[11px] font-semibold uppercase tracking-[0.08em]"
+            class="min-h-[36px] shrink-0 rounded-[2px] border border-[#310924] px-3 text-[11px] font-semibold uppercase tracking-[0.08em]"
           >
             Retry
           </button>
         </div>
 
         <!-- Order Breakdown Section -->
-        <div class="rounded-xl border border-[#e6e6e6] bg-white">
-          <div class="flex flex-col gap-3 border-b border-[#e6e6e6] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="border border-[#D3C2C9] bg-[#FFFFFF]">
+          <div class="flex flex-col gap-3 border-b border-[#D3C2C9] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 class="font-display text-[1.4rem] text-[#121212]">Order Earnings Ledger</h3>
-              <p class="mt-0.5 text-[12.5px] text-[#555555]">
+              <h3 class="font-display text-[1.5rem] text-[#1B1C1B]">Order Earnings Ledger</h3>
+              <p class="mt-0.5 text-[12.5px] text-[#4F4349]">
                 Customer personal details stay private. Every qualifying order appears here live.
               </p>
             </div>
 
             <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter creator orders">
-              <button type="button" data-filter="ALL" aria-pressed="true" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#121212] bg-[#121212] px-3 text-[11.5px] font-semibold text-white">
+              <button type="button" data-filter="ALL" aria-pressed="true" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#310924] bg-[#310924] px-3 font-mono text-[11px] font-semibold text-white">
                 All
               </button>
-              <button type="button" data-filter="CONFIRMED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+              <button type="button" data-filter="CONFIRMED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
                 Confirmed
               </button>
-              <button type="button" data-filter="PENDING" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+              <button type="button" data-filter="PENDING" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
                 Pending COD
               </button>
-              <button type="button" data-filter="PAID_OUT" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+              <button type="button" data-filter="PAID_OUT" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
                 Paid Out
               </button>
-              <button type="button" data-filter="CANCELLED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] rounded-lg border border-[#d8d8d8] bg-white px-3 text-[11.5px] font-medium text-[#3a3a3a]">
+              <button type="button" data-filter="CANCELLED" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
                 Cancelled
               </button>
             </div>
@@ -282,8 +282,8 @@ import PageIntro from '../components/PageIntro.astro';
 
           <!-- Empty State -->
           <div id="ledger-empty-state" class="hidden px-6 py-12 text-center">
-            <p class="font-display text-[1.35rem] text-[#121212]">No attributed orders yet</p>
-            <p id="ledger-empty-copy" class="mx-auto mt-2 max-w-[420px] text-[13px] leading-relaxed text-[#555555]">
+            <p class="font-display text-[1.45rem] text-[#1B1C1B]">No attributed orders yet</p>
+            <p id="ledger-empty-copy" class="mx-auto mt-2 max-w-[420px] text-[13px] leading-relaxed text-[#4F4349]">
               Share your link or coupon code above. Once someone orders 2 or more pieces using your code, the order and your 20% profit share appear here automatically.
             </p>
           </div>
@@ -291,13 +291,13 @@ import PageIntro from '../components/PageIntro.astro';
           <!-- Populated Ledger Area -->
           <div id="ledger-populated-wrap">
             <!-- Mobile Card List (< md) -->
-            <div id="ledger-mobile-list" class="divide-y divide-[#eeeeee] md:hidden"></div>
+            <div id="ledger-mobile-list" class="divide-y divide-[#D3C2C9] md:hidden"></div>
 
             <!-- Desktop Table (>= md) -->
             <div id="ledger-desktop-wrap" class="hidden overflow-x-auto md:block">
               <table class="w-full border-collapse text-left text-[13px]">
                 <thead>
-                  <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[11px] font-semibold uppercase tracking-[0.08em] text-[#555555]">
+                  <tr class="border-b border-[#D3C2C9] bg-[#F6F3F1] font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#4F4349]">
                     <th class="px-5 py-3.5">Order Ref</th>
                     <th class="px-4 py-3.5">Date & City</th>
                     <th class="px-4 py-3.5 text-right">Pieces</th>

@@ -22,11 +22,11 @@ interface Props {
 const { guide } = Astro.props;
 
 const siteUrl = 'https://www.satvastones.in';
-const title = guide?.seoTitle || (guide ? `${guide.title} | Satvastones` : 'Satvastones Journal | Anti-Tarnish Jewellery Guides');
+const title = guide?.seoTitle || (guide ? `${guide.title} | Satvastones` : 'Satvastones Journal | Everyday Jewellery Guides');
 const description =
   guide?.seoDescription ||
   guide?.excerpt ||
-  'Read styling guides, care advice, and craft notes on waterproof 18K gold plated stainless steel jewellery from Satvastones India.';
+  'Read practical styling guides, care advice, and gifting notes on everyday fashion jewellery from Satvastones in Vapi, Gujarat.';
 const canonicalUrl = guide ? `${siteUrl}/journal/${guide.slug}` : undefined;
 const ogImage = guide?.coverImage || `${siteUrl}/satvastones-logo.png`;
 const renderedBody = guide ? renderEditorialMarkdown(guide.content) : '';
@@ -100,16 +100,16 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
   schema={journalSchemas}
   breadcrumbs={breadcrumbs}
 >
-  <article class="bg-white text-[#121212]">
+  <article class="bg-[#FCF9F7] text-[#1B1C1B]">
     <!-- Breadcrumb -->
     <div class="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
       <nav aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-[#666666]">
-          <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
+        <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F4349]">
+          <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/journal" class="transition-colors hover:text-[#121212]">Journal</a></li>
+          <li><a href="/journal" class="transition-colors hover:text-[#310924]">Journal</a></li>
           <li aria-hidden="true">/</li>
-          <li data-blog-breadcrumb-title aria-current="page" class="max-w-[220px] truncate text-[#121212] sm:max-w-md">
+          <li data-blog-breadcrumb-title aria-current="page" class="max-w-[220px] truncate text-[#1B1C1B] sm:max-w-md">
             {guide?.title || 'Article'}
           </li>
         </ol>
@@ -118,43 +118,43 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
 
     <!-- Article Header -->
     <header class="mx-auto max-w-4xl px-4 pb-8 pt-6 sm:px-6 sm:pt-8">
-      <div class="flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
-        <span data-blog-category class="rounded-full bg-[#faf7f4] px-3 py-1 text-[#4a090c]">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
+        <span data-blog-category class="border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-1 text-[#855233]">
           {guide?.category || 'Styling Guide'}
         </span>
-        <span data-blog-readtime class="text-[#666666]">{guide?.readTimeMinutes || 4} min read</span>
+        <span data-blog-readtime class="text-[#4F4349]">{guide?.readTimeMinutes || 4} min read</span>
       </div>
 
       <h1
         data-blog-title
-        class="font-display mt-4 text-[30px] leading-[1.08] tracking-[-0.015em] text-[#121212] sm:text-[46px]"
+        class="font-display mt-4 text-[32px] leading-[1.08] tracking-[-0.015em] text-[#1B1C1B] sm:text-[48px]"
       >
         {guide?.title || 'Loading article…'}
       </h1>
 
-      <p data-blog-excerpt data-speakable class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4a4a4a] sm:text-[17px]">
+      <p data-blog-excerpt data-speakable class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4F4349] sm:text-[17px]">
         {guide?.excerpt || 'Practical jewellery guides from our Vapi workshop.'}
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#e6e6e6] py-4 text-[12px] text-[#555555]">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#D3C2C9] py-4 text-[12px] text-[#4F4349]">
         <div class="flex flex-wrap items-center gap-3">
-          <span>By <strong data-blog-author class="font-semibold text-[#121212]">{guide?.author || 'Satvastones Editorial'}</strong></span>
-          <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <time data-blog-date class="text-[#666666]">{publishedDisplay}</time>
+          <span>By <strong data-blog-author class="font-semibold text-[#1B1C1B]">{guide?.author || 'Satvastones Editorial'}</strong></span>
+          <span aria-hidden="true" class="text-[#D3C2C9]">·</span>
+          <time data-blog-date class="font-mono text-[#4F4349]">{publishedDisplay}</time>
         </div>
 
         <div class="flex items-center gap-2">
           <button
             id="blog-share-whatsapp"
             type="button"
-            class="cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-1.5 text-[11px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+            class="cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
           >
             Share on WhatsApp
           </button>
           <button
             id="blog-copy-link"
             type="button"
-            class="cursor-pointer rounded-lg border border-[#d8d8d8] bg-white px-3 py-1.5 text-[11px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+            class="cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
           >
             Copy link
           </button>
@@ -162,15 +162,15 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
       </div>
 
       <!-- High-intent visitor quick-shop bar (hydrated topic-specifically by Worker SSR) -->
-      <div id="journal-quick-bar" data-journal-quick-bar class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[12px] text-[#121212]">
+      <div id="journal-quick-bar" data-journal-quick-bar class="mt-5 flex flex-wrap items-center justify-between gap-3 border border-[#D3C2C9] bg-[#F6F3F1] px-4 py-3 text-[12px] text-[#1B1C1B]">
         <p class="leading-snug">
           {isMysteryJarGuide ? (
             <>
-              <strong class="font-semibold text-[#4a090c]">Mystery Jar ₹599:</strong> 3–4 waterproof pieces + Free Express Delivery. Use <strong>WELCOME15FREE</strong> + UPI for <strong>₹484</strong> on your first order.
+              <strong class="font-semibold text-[#310924]">Mystery Jar ₹599:</strong> Curated 3 to 4 everyday pieces in a keepsake glass jar. Auto 15% off on 2+ prepaid items &amp; free prepaid shipping ₹799+.
             </>
           ) : (
             <>
-              <strong class="font-semibold text-[#4a090c]">Quick shop:</strong> Waterproof stainless steel rings from <strong>₹99</strong> · 15% off 2+ pieces · Free shipping &gt; ₹499 &amp; COD.
+              <strong class="font-semibold text-[#310924]">Quick shop:</strong> Everyday rings from <strong class="font-mono">₹99</strong> · 15% off 2+ prepaid pieces · Free prepaid shipping ₹799+ &amp; Partial COD.
             </>
           )}
         </p>
@@ -180,32 +180,32 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
               <button
                 type="button"
                 data-add-to-bag="prod-1795778558126"
-                data-name="Anti-Tarnish Mystery Jewellery Jar, 3-4 Waterproof Steel Pieces"
+                data-name="Mystery Jewellery Jar Gift Set, 3-4 Curated Pieces"
                 data-slug="anti-tarnish-mystery-jewellery-jar-gift-set"
                 data-price="59900"
                 data-image="https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_400,c_limit/v1797164499/satvastones_catalog/nruiq1m2lulupi18qb0e.png"
-                class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-lg bg-[#000000] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                class="custom-add-to-bag min-h-[44px] cursor-pointer rounded-[2px] bg-[#310924] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
               >
                 + Add Classic Jar · ₹599
               </button>
               <a
                 href="/collections/gifts-for-girlfriend-under-500"
-                class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+                class="inline-flex min-h-[44px] items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
               >
-                Sets Under ₹500
+                Gifts Under ₹500
               </a>
             </>
           ) : (
             <>
               <a
                 href="#shop-this-guide"
-                class="inline-flex min-h-[44px] items-center rounded-lg bg-[#000000] px-3.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                class="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#310924] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
               >
                 Shop Pieces
               </a>
               <a
                 href="/stack-builder"
-                class="inline-flex min-h-[44px] items-center rounded-lg border border-[#121212] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+                class="inline-flex min-h-[44px] items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
               >
                 Stack &amp; Save 15%
               </a>
@@ -217,7 +217,7 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
 
     <!-- Cover image -->
     <figure data-blog-cover-figure class="mx-auto mb-10 max-w-5xl px-4 sm:px-6">
-      <div data-blog-cover-wrap class="aspect-[16/9] overflow-hidden rounded-2xl bg-[#f6f6f6]">
+      <div data-blog-cover-wrap class="aspect-[16/9] overflow-hidden border border-[#D3C2C9] bg-[#F0EDEB]">
         {guide?.coverImage && (
           <img
             src={guide.coverImage}
@@ -239,25 +239,25 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
       </div>
 
       <!-- Tags -->
-      <div data-blog-tags class="mt-10 flex flex-wrap gap-2 border-t border-[#e6e6e6] pt-6">
+      <div data-blog-tags class="mt-10 flex flex-wrap gap-2 border-t border-[#D3C2C9] pt-6">
         {(guide?.tags || []).map((tag) => (
-          <span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[11px] font-medium text-[#4a4a4a]">
+          <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-1 font-mono text-[10.5px] font-medium text-[#4F4349]">
             #{tag}
           </span>
         ))}
       </div>
 
       <!-- Shoppable Live Products Mentioned in This Guide (SSR hydrated by Worker) -->
-      <section id="shop-this-guide" class="mt-12 border-t border-[#e6e6e6] pt-10" aria-labelledby="journal-shop-heading">
+      <section id="shop-this-guide" class="mt-12 border-t border-[#D3C2C9] pt-10" aria-labelledby="journal-shop-heading">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Shop This Guide · Live Stock</p>
-            <h2 id="journal-shop-heading" class="font-display mt-1.5 text-[26px] text-[#121212] sm:text-[32px]">
-              Waterproof pieces from ₹99, ready to ship today.
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Shop This Guide · Live Stock</p>
+            <h2 id="journal-shop-heading" class="font-display mt-1.5 text-[28px] text-[#1B1C1B] sm:text-[34px]">
+              Everyday pieces from ₹99, ready to dispatch from Vapi.
             </h2>
           </div>
-          <a data-journal-shop-cta href={isMysteryJarGuide ? '/collections/mystery-jewellery-jar' : '/collections/rings'} class="text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-            {isMysteryJarGuide ? 'Shop Mystery Jars' : 'View All Rings'}
+          <a data-journal-shop-cta href={isMysteryJarGuide ? '/collections/mystery-jewellery-jar' : '/collections/rings'} class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
+            {isMysteryJarGuide ? 'Shop Mystery Jars →' : 'View All Rings →'}
           </a>
         </div>
         <div
@@ -268,43 +268,43 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
       </section>
 
       <!-- AI-Extractable Quick Answers / FAQs -->
-      <section class="mt-12 border-t border-[#e6e6e6] pt-10" aria-labelledby="journal-faq-heading">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Quick Answers</p>
-        <h2 id="journal-faq-heading" class="font-display mt-1.5 text-[26px] text-[#121212] sm:text-[32px]">
+      <section class="mt-12 border-t border-[#D3C2C9] pt-10" aria-labelledby="journal-faq-heading">
+        <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Quick Answers</p>
+        <h2 id="journal-faq-heading" class="font-display mt-1.5 text-[28px] text-[#1B1C1B] sm:text-[34px]">
           Frequently asked questions
         </h2>
-        <div data-blog-faqs-list class="mt-5 divide-y divide-[#e6e6e6] border-y border-[#e6e6e6]">
+        <div data-blog-faqs-list class="mt-5 divide-y divide-[#D3C2C9] border-y border-[#D3C2C9]">
           {guideFaqs.map((faq) => (
             <details open class="group py-4 [&_summary::-webkit-details-marker]:hidden">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <h3 class="font-display text-[1.08rem] leading-snug text-[#121212]">{faq.q}</h3>
-                <span class="text-base text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                <h3 class="font-display text-[1.15rem] leading-snug text-[#1B1C1B]">{faq.q}</h3>
+                <span class="text-base text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p data-speakable class="pt-2.5 text-[13px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
+              <p data-speakable class="pt-2.5 text-[13px] leading-relaxed text-[#4F4349]">{faq.a}</p>
             </details>
           ))}
         </div>
       </section>
 
       <!-- Shop-the-Story Banner -->
-      <div class="mt-12 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-9">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Wear It Every Day</p>
-        <h2 class="font-display mt-2 text-[26px] text-[#121212] sm:text-[32px]">
-          Waterproof stainless steel jewellery built for Indian weather.
+      <div class="mt-12 border border-[#D3C2C9] bg-[#F6F3F1] p-6 sm:p-9">
+        <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Packed in Chala, Vapi</p>
+        <h2 class="font-display mt-2 text-[28px] text-[#1B1C1B] sm:text-[34px]">
+          Honest everyday jewellery starting at ₹99.
         </h2>
-        <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#4a4a4a]">
-          Made from nickel-free stainless steel that never turns your skin green and handles daily water splashes and sweat cleanly (keep direct perfume and chemical sprays off plated finishes). Dispatched in 24–48 hours from Vapi.
+        <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#4F4349]">
+          Hand-checked before packing in a sheer drawstring pouch with a simple care card. Auto 15% off on 2+ prepaid pieces, free prepaid shipping ₹799+, and 24 to 48h dispatch from Vapi.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href="/shop"
-            class="inline-flex h-11 items-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+            class="inline-flex h-11 items-center rounded-[2px] bg-[#310924] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
           >
             Shop All Pieces
           </a>
           <a
             href="/journal"
-            class="inline-flex h-11 items-center rounded-lg border border-[#121212] bg-white px-6 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+            class="inline-flex h-11 items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
           >
             ← Back to Journal
           </a>
@@ -313,15 +313,15 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
     </div>
 
     <!-- Related Stories -->
-    <section id="blog-related-section" class="hidden border-t border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section id="blog-related-section" class="hidden border-t border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div class="mb-8 flex items-end justify-between">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Keep Reading</p>
-            <h2 class="font-display mt-1.5 text-[28px] text-[#121212]">More from the Journal</h2>
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Keep Reading</p>
+            <h2 class="font-display mt-1.5 text-[28px] text-[#1B1C1B]">More from the Journal</h2>
           </div>
-          <a href="/journal" class="text-[12px] font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-            View All
+          <a href="/journal" class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
+            View All →
           </a>
         </div>
         <div id="blog-related-grid" class="grid gap-5 md:grid-cols-3"></div>
@@ -400,7 +400,7 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
         tagsEl.innerHTML = blog.tags
           .map(
             (t) =>
-              `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[11px] font-medium text-[#4a4a4a]">#${esc(t)}</span>`
+              `<span class="border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-1 font-mono text-[10.5px] font-medium text-[#4F4349]">#${esc(t)}</span>`
           )
           .join('');
       }
@@ -437,10 +437,10 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
     grid.innerHTML = others
       .map(
         (b) => `
-          <a href="/journal/${encodeURIComponent(b.slug)}" class="group block rounded-xl border border-[#e6e6e6] bg-white p-5 transition-colors hover:border-[#121212]">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">${esc(b.category)} · ${b.readTimeMinutes} min</p>
-            <h3 class="font-display mt-2 text-[20px] leading-snug text-[#121212] group-hover:text-[#4a090c]">${esc(b.title)}</h3>
-            <p class="mt-2 line-clamp-2 text-[13px] text-[#4a4a4a]">${esc(b.excerpt)}</p>
+          <a href="/journal/${encodeURIComponent(b.slug)}" class="group block border border-[#D3C2C9] bg-[#FFFFFF] p-5 transition-colors hover:border-[#310924]">
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">${esc(b.category)} · ${b.readTimeMinutes} min</p>
+            <h3 class="font-display mt-2 text-[22px] leading-snug text-[#1B1C1B] group-hover:text-[#310924]">${esc(b.title)}</h3>
+            <p class="mt-2 line-clamp-2 text-[13px] text-[#4F4349]">${esc(b.excerpt)}</p>
           </a>
         `
       )

@@ -15,7 +15,7 @@ const aboutSchema = [
     '@type': 'AboutPage',
     name: 'About Satvastones Jewellery',
     description:
-      'The story behind Satvastones: anti-tarnish everyday jewellery on nickel-free stainless steel, hand-inspected and dispatched from Vapi, Gujarat.',
+      'The story behind Satvastones Jewellery: honest everyday fashion jewellery starting at ₹99, hand-checked and dispatched from Chala, Vapi, Gujarat.',
     url: 'https://www.satvastones.in/about',
     mainEntity: { '@id': 'https://www.satvastones.in/#store' }
   },
@@ -23,17 +23,17 @@ const aboutSchema = [
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: 'https://www.satvastones.in/about#founder',
-    name: 'Anirudh A Verma, Founder and Quality Lead at Satvastones Jewellery',
+    name: 'Anirudh A Verma, Founder at Satvastones Jewellery',
     mainEntity: {
       '@type': 'Person',
       '@id': 'https://www.satvastones.in/about#founder',
       name: 'Anirudh A Verma',
-      jobTitle: 'Founder, Proprietor & Quality Inspection Lead',
+      jobTitle: 'Founder, Proprietor & Workshop Lead',
       worksFor: { '@id': 'https://www.satvastones.in/#store' },
       knowsAbout: [
-        'Stainless steel anti-tarnish jewellery craftsmanship',
-        'Waterproof 18K gold plated everyday jewellery care',
-        'Nickel-free hypoallergenic jewellery standards'
+        'Everyday fashion jewellery curation in India',
+        'Jewellery packing, gifting hampers, and quality inspection',
+        'Transparent D2C e-commerce operations from Vapi, Gujarat'
       ]
     }
   }
@@ -41,38 +41,38 @@ const aboutSchema = [
 
 const pillars = [
   {
-    kicker: '01',
-    title: '18K gold & silver finish',
-    copy: 'Durable anti-tarnish 18K gold plated and waterproof silver finishes crafted for everyday wear without turning skin green.'
+    kicker: '01 · Fair Pricing',
+    title: 'Everyday designs from ₹99',
+    copy: 'Wearable rings, hoops, cuffs, pendants, and gift hampers priced honestly without inflated showroom markups.'
   },
   {
-    kicker: '02',
-    title: 'Skin-safe stainless steel',
-    copy: 'Nickel-free and lead-free stainless steel with zero brass or copper core, made for sensitive ears, active wrists, and Indian humidity.'
+    kicker: '02 · Plain Honesty',
+    title: 'No fake forever-shine claims',
+    copy: 'We tell you upfront that we do not guarantee material, colour, or shine, and share plain care habits that actually help.'
   },
   {
-    kicker: '03',
-    title: 'Direct from Vapi',
-    copy: 'Every piece is inspected by hand, cleaned, and packed at our Vapi workshop, then dispatched within 24–48 hours.'
+    kicker: '03 · Direct from Vapi',
+    title: 'Checked by hand before dispatch',
+    copy: 'Every clasp, finish, and gift pouch is checked at our Chala, Vapi desk and dispatched within 24 to 48 hours.'
   }
 ];
 ---
 
 <BaseLayout
-  title="About Satvastones | Anti-Tarnish Jewellery in Vapi, India"
-  description="Why Satvastones exists: waterproof stainless steel everyday jewellery for Indian summers. Nickel-free, hand-inspected in Vapi, Gujarat."
+  title="About Satvastones | Everyday Jewellery Workshop in Vapi, Gujarat"
+  description="Meet Satvastones Jewellery in Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Honest everyday fashion jewellery from ₹99, hand-checked and dispatched across India."
   schema={aboutSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Our Story"
-      title="Jewellery you never have to take off."
-      lede="Waterproof everyday pieces in nickel-free stainless steel with 18K gold plated or silver finishes, hand-inspected and dispatched directly from Chala, Vapi in Gujarat."
+      title="Honest everyday jewellery from a real workshop in Vapi."
+      lede="Curated rings, earrings, chains, bracelets, and gift hampers starting at ₹99. Hand-checked, packed in sheer pouches, and shipped across India from Chala, Vapi."
       crumbs={breadcrumbs}
     >
-      <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
-        <span>Since 2024</span>
+      <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#4F4349]">
+        <span>Est. 2024</span>
         <span aria-hidden="true">·</span>
         <span>Sole Proprietorship · Anirudh A Verma</span>
         <span aria-hidden="true">·</span>
@@ -80,85 +80,89 @@ const pillars = [
       </p>
     </PageIntro>
 
-    <!-- Full-bleed studio workbench image -->
-    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f6f6] sm:aspect-[21/9]">
-      <PromoPicture
-        src={PROMO_IMAGES.homeVapiWorkshop}
-        alt="Artisan inspecting and finishing 18K gold plated jewellery at the Satvastones Vapi workshop bench"
-        width="768"
-        height="1024"
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="h-full w-full object-cover object-center"
-      />
+    <!-- Editorial workshop image -->
+    <div class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10">
+        <div class="relative aspect-[16/9] w-full overflow-hidden border border-[#D3C2C9] bg-[#F0EDEB] sm:aspect-[21/8]">
+          <PromoPicture
+            src={PROMO_IMAGES.homeVapiWorkshop}
+            alt="Checking and packing everyday jewellery pieces at the Satvastones Chala, Vapi workshop bench"
+            width="768"
+            height="1024"
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="h-full w-full object-cover object-center"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- Mission -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="mission-title" data-reveal>
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="mission-title">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Our Mission</p>
-          <h2 id="mission-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            Why we<br class="hidden sm:block" /> started.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Why We Started</p>
+          <h2 id="mission-title" class="font-display mt-2 text-[32px] leading-[1.08] text-[#1B1C1B] sm:text-[42px]">
+            Built on straight talk, not hype.
           </h2>
         </div>
 
-        <div class="space-y-4 text-[14px] leading-relaxed text-[#444444] lg:col-span-8">
-          <p class="text-[16px] leading-relaxed text-[#121212]">
-            Everyday jewellery has always forced a choice: solid gold at a price that feels out of reach for daily wear, or fashion jewellery that turns your skin green in two weeks.
+        <div data-speakable class="space-y-4 text-[14px] leading-relaxed text-[#4F4349] lg:col-span-8">
+          <p class="text-[16px] leading-relaxed text-[#1B1C1B]">
+            Shopping for affordable jewellery online in India often feels like a gamble: noisy countdown timers, inflated MRP tags, vague seller names, and loud promises that pieces will shine forever.
           </p>
           <p>
-            Satvastones exists to remove that choice. We make pieces you can wear through a morning workout, a rushed commute, a shower, and a late dinner without taking them off first.
+            Satvastones started in Chala, Vapi to do the opposite. We put our full proprietor name, GSTIN, physical Gujarat address, and direct WhatsApp number right on the site, inspect every piece before it goes into a sheer drawstring pouch, and price everyday designs fairly from ₹99.
           </p>
           <p>
-            We will never claim that any plated jewellery is invincible against sprays or chemicals. What we do stand behind is honest quality: nickel-free stainless steel that resists ordinary water, handwashing, and sweat without leaving green skin marks, alongside honest advice to spray perfume, deodorant, and sanitizer before wearing so colour stays bright.
+            We never guarantee material, colour, or shine because fashion jewellery responds differently to every person's skin chemistry, local humidity, soaps, perfumes, and storage habits. Instead of empty warranties, we give honest care advice and real post-delivery support: a 7-day size exchange on unused rings, bracelets, bangles, and necklaces, plus a free 48-hour transit damage replacement with an unboxing video.
           </p>
           <p>
-            That honesty is the brand. No inflated fake prices, no made-up customer reviews, and no claims we cannot verify in our workshop. We personally test sample batches in warm saline water and humid South Gujarat wear conditions before listing them. Read our <a href="/policies/warranty" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">quality review &amp; editorial testing policy</a>, <a href="/grievance-redressal" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">consumer grievance standards</a>, and <a href="/refund-policy" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">replacement policy</a>.
+            Read our <a href="/materials" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">materials &amp; workshop ledger</a>, <a href="/policies/warranty" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">quality &amp; no-warranty disclosure</a>, <a href="/grievance-redressal" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">grievance desk</a>, and <a href="/refund-policy" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">exchange &amp; replacement policy</a>.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Pillars -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="pillars-title">
+    <section class="border-y border-[#D3C2C9] bg-[#F6F3F1]" aria-labelledby="pillars-title">
       <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">What We Stand On</p>
-            <h2 id="pillars-title" class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
-              Three non-negotiables.
+            <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">How We Work</p>
+            <h2 id="pillars-title" class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
+              Three simple rules we stick to.
             </h2>
           </div>
-          <a href="/materials" class="self-start text-[12px] font-semibold text-[#121212] underline underline-offset-4 sm:self-auto">
-            Read the material specs
+          <a href="/materials" class="self-start font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#310924] underline underline-offset-4 sm:self-auto">
+            See workshop checks →
           </a>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {pillars.map((pillar) => (
-            <div class="rounded-xl border border-[#e6e6e6] bg-white px-6 py-7">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">{pillar.kicker}</span>
-              <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">{pillar.title}</h3>
-              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{pillar.copy}</p>
+            <div class="border border-[#D3C2C9] bg-[#FFFFFF] px-6 py-7">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#855233]">{pillar.kicker}</span>
+              <h3 class="font-display mt-2 text-[24px] leading-tight text-[#1B1C1B]">{pillar.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">{pillar.copy}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Provenance (Missoma Burgundy Brand Band) -->
-    <section class="bg-[#4a090c] text-white" aria-labelledby="provenance-title">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
+    <!-- Provenance (Stitch Deep Plum Band) -->
+    <section class="bg-[#4A1E3A] text-white" aria-labelledby="provenance-title">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">Entity &amp; Provenance</p>
-          <h2 id="provenance-title" class="font-display mt-2 text-[28px] leading-[1.08] text-white sm:text-[38px]">
-            Nothing<br class="hidden sm:block" /> hidden.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#F4B4D7]">Entity &amp; Provenance</p>
+          <h2 id="provenance-title" class="font-display mt-2 text-[32px] leading-[1.08] text-white sm:text-[40px]">
+            Nothing hidden.
           </h2>
-          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-white/80">
-            The business details most stores hide in fine print. Ours are right up front.
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#F4B4D7]">
+            The business details many online stores bury in fine print. Ours stay right up front.
           </p>
         </div>
 
@@ -166,16 +170,16 @@ const pillars = [
           {[
             { term: 'Brand', value: 'Satvastones Jewellery' },
             { term: 'Legal entity', value: 'Sole proprietorship, Anirudh A Verma' },
-            { term: 'GSTIN', value: '24DDAPV4074H1ZF' },
+            { term: 'GSTIN', value: '24DDAPV4074H1ZF', mono: true },
             { term: 'Workshop', value: 'Chala, Vapi, Gujarat 396191, India' },
             { term: 'Support', value: 'support@satvastones.in', href: 'mailto:support@satvastones.in' },
-            { term: 'Grievance officer', value: 'Anirudh A Verma · +91 90167 03180' }
+            { term: 'Direct desk', value: 'Anirudh A Verma · +91 90167 03180', mono: true }
           ].map((row) => (
-            <div class="rounded-xl border border-white/15 bg-white/5 px-5 py-4">
-              <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">{row.term}</dt>
-              <dd class="mt-1 text-[13.5px] leading-relaxed text-white">
+            <div class="border border-white/15 bg-white/[0.04] px-5 py-4">
+              <dt class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4B4D7]">{row.term}</dt>
+              <dd class={`mt-1 text-[13.5px] leading-relaxed text-white ${row.mono ? 'font-mono' : ''}`}>
                 {row.href ? (
-                  <a href={row.href} class="underline underline-offset-4 hover:text-white/80">{row.value}</a>
+                  <a href={row.href} class="underline underline-offset-4 hover:text-[#F4B4D7]">{row.value}</a>
                 ) : (
                   row.value
                 )}
@@ -187,22 +191,22 @@ const pillars = [
     </section>
 
     <!-- CTA -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="about-cta-title" data-reveal>
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="about-cta-title">
       <div class="grid items-center gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Start Wearing Daily</p>
-          <h2 id="about-cta-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[40px]">
-            The everyday gold<br class="hidden sm:block" /> you will not take off.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Shop Satvastones</p>
+          <h2 id="about-cta-title" class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[42px]">
+            Explore everyday pieces &amp; curated gift jars.
           </h2>
-          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
-            Start with a best seller, or add any 2+ pieces and save 15% automatically in your bag.
+          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4F4349]">
+            Add any 2+ pieces on prepaid to save 15% automatically, with free express delivery at ₹799+.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
+          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]">
             Shop All Pieces
           </a>
-          <a href="/stack-builder" class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#faf7f4]">
+          <a href="/stack-builder" class="inline-flex h-12 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]">
             Build a Stack
           </a>
         </div>

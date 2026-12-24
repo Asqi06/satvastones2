@@ -582,6 +582,13 @@
       "source": "finsilabs/awesome-ecommerce-skills",
       "sourceType": "github"
     },
+    "motion-primitives": {
+      "commit": "ac1e79c3b79070a46f4816f3571fddadf75842b5",
+      "computedHash": "95347f5800e6c87ccb18646e335d892eb63ad85b08503fc2579c799841f07153",
+      "skillPath": ".claude/skills/motion-primitives/SKILL.md",
+      "source": "godfreya5/motion-primitives-skill",
+      "sourceType": "github"
+    },
     "multi-channel-selling": {
       "computedHash": "317d56f7151f10ef3bc3e9a44f71eae73069db316fe4ddb07a6033501727e65a",
       "skillPath": "skills/business-operations/multi-channel-selling/SKILL.md",

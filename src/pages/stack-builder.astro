@@ -24,68 +24,70 @@ const pageSchema = {
 };
 
 const steps = [
-  { key: 'necklace', label: 'Necklace', title: 'Choose your necklace', note: '18K gold plated', items: necklaces },
-  { key: 'ring', label: 'Ring', title: 'Choose your ring', note: 'Comfort-fit band', items: rings },
-  { key: 'earring', label: 'Earring', title: 'Choose your earrings', note: 'Zero ear irritation', items: earrings }
+  { key: 'necklace', label: 'Necklace', title: 'Choose your necklace', note: 'Gold or silver tone', items: necklaces },
+  { key: 'ring', label: 'Ring', title: 'Choose your ring', note: 'Everyday comfort band', items: rings },
+  { key: 'earring', label: 'Earring', title: 'Choose your earrings', note: 'Lightweight daily wear', items: earrings }
 ];
 ---
 
 <BaseLayout
-  title="Build a Set: 15% Off Custom Jewellery Set | Satvastones"
-  description="Build your own anti-tarnish jewellery set: pick a necklace, ring & earrings to save 15% instantly. Waterproof stainless steel, free delivery > ₹499."
+  title="Build Your 3-Piece Stack: Save 15% Automatically | Satvastones"
+  description="Build your own 3-piece stainless steel jewellery set from Satvastones Vapi: pick a necklace, ring, and earrings to save 15% automatically on Prepaid orders."
   schema={pageSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
-    <!-- Header -->
-    <header class="border-b border-[#e6e6e6] bg-white">
-      <div class="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-7 lg:px-10">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- Stitch Editorial Stack Builder Header -->
+    <header class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-8 lg:px-12">
         <nav aria-label="Breadcrumb" class="mb-5">
-          <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
-            <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
+          <ol class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
+            <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" class="text-[#121212]">Build a Set</li>
+            <li aria-current="page" class="text-[#310924]">Build a Set</li>
           </ol>
         </nav>
 
-        <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-8">
-            <p class="eyebrow text-[#6b6b6b]">Save With Sets</p>
-            <h1 class="font-display mt-2 text-[2.35rem] font-light leading-[1.04] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4.25rem]">
-              Build a Set. Save 15%.
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">House Stack Builder · Auto 15% Off</p>
+            <h1 class="font-display mt-2 text-[34px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[48px]">
+              Build your everyday <em class="italic text-[#310924]">3-piece</em> stack.
             </h1>
-          </div>
-          <div class="lg:col-span-4 lg:pb-1">
-            <p class="max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
-              Pick a necklace, a ring, and a pair of earrings. 15% off applies automatically with free express shipping over ₹499.
+            <p data-speakable class="aeo-answer mt-2.5 text-[15px] leading-relaxed text-[#4F4349]">
+              Pair any necklace, ring, and earrings. Your 15% set savings apply automatically on Prepaid orders, and every piece ships inside its own sheer drawstring pouch.
             </p>
+          </div>
+          <div class="border border-[#D3C2C9] bg-white px-5 py-3.5">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">7-Day Ring Size Exchange</p>
+            <p class="mt-0.5 font-mono text-[11px] text-[#4F4349]">Free Prepaid Delivery ₹799+ · Vapi Dispatch</p>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+    <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 lg:px-12">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <!-- Steps -->
-        <div class="space-y-4 lg:col-span-7">
+        <div class="space-y-6 lg:col-span-7">
           {steps.map((step, stepIndex) => (
             <section
-              class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-6"
+              class="border border-[#D3C2C9] bg-white p-5 sm:p-6"
               aria-labelledby={`stack-step-${step.key}`}
             >
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D3C2C9] pb-3">
                 <h2 id={`stack-step-${step.key}`} class="flex items-baseline gap-3">
-                  <span class="font-display text-[22px] leading-none text-[#4a090c]">
-                    {String(stepIndex + 1).padStart(2, '0')}
+                  <span class="font-mono text-[13px] font-semibold text-[#855233]">
+                    STEP {String(stepIndex + 1).padStart(2, '0')}
                   </span>
-                  <span class="font-display text-[20px] leading-none text-[#121212]">{step.title}</span>
+                  <span class="font-display text-[26px] leading-none text-[#1B1C1B]">{step.title}</span>
                 </h2>
-                <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">{step.note}</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">{step.note}</span>
               </div>
 
-              <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3" data-stack-group={step.key}>
+              <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" data-stack-group={step.key}>
                 {step.items.map((item, idx) => (
-                  <label class="stack-option-card group relative flex cursor-pointer flex-col rounded-xl border border-[#e6e6e6] bg-white p-2 transition-colors hover:border-[#121212] has-[:checked]:border-[#121212] has-[:checked]:bg-[#faf7f4]">
+                  <label class="stack-option-card group relative flex cursor-pointer flex-col border border-[#D3C2C9] bg-white p-2.5 transition-colors hover:border-[#310924] has-[:checked]:border-2 has-[:checked]:border-[#310924] has-[:checked]:bg-[#F6F3F1]">
                     <input
                       type="radio"
                       name={`stack-${step.key}`}
@@ -97,11 +99,11 @@ const steps = [
                       data-slug={item.slug}
                       data-metal={
                         /oxidized/i.test(`${item.name} ${item.material} ${item.finish}`)
-                          ? 'Oxidized Silver'
+                          ? 'Oxidized Tone'
                           : /silver/i.test(`${item.name} ${item.material} ${item.finish}`) &&
                               !/gold/i.test(`${item.name} ${item.material} ${item.finish}`)
-                            ? 'Waterproof Silver'
-                            : '18K Gold Plated'
+                            ? 'Silver Tone'
+                            : 'Gold Tone'
                       }
                       class="sr-only stack-radio"
                       aria-label={`${item.name}, ${formatPrice(item.pricePaise)}`}
@@ -113,14 +115,14 @@ const steps = [
                       height="300"
                       loading={stepIndex === 0 ? 'eager' : 'lazy'}
                       decoding="async"
-                      class="aspect-square w-full rounded-lg bg-[#f6f6f6] object-cover transition-opacity group-hover:opacity-90"
+                      class="aspect-square w-full border border-[#D3C2C9]/50 bg-[#F6F3F1] object-cover transition-opacity group-hover:opacity-90"
                     />
                     <div class="mt-2 min-w-0">
-                      <p class="line-clamp-1 text-[12px] font-medium leading-snug text-[#121212]">{item.name}</p>
-                      <p class="mt-0.5 text-[12px] font-semibold text-[#4a090c]">{formatPrice(item.pricePaise)}</p>
+                      <p class="line-clamp-1 text-[13px] font-semibold leading-snug text-[#1B1C1B]">{item.name}</p>
+                      <p class="mt-0.5 font-mono text-[12px] text-[#855233] tabular-nums">{formatPrice(item.pricePaise)}</p>
                     </div>
-                    <span class="selected-check absolute right-3 top-3 hidden h-5 w-5 items-center justify-center rounded-full bg-[#121212] text-white">
-                      <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <span class="selected-check absolute right-3 top-3 hidden h-6 w-6 items-center justify-center rounded-[2px] bg-[#310924] text-white">
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </span>
@@ -132,19 +134,17 @@ const steps = [
 
           <!-- Extra AOV: bracelets -->
           {bracelets.length > 0 && (
-            <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-labelledby="stack-bracelet-title">
+            <section class="border border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-6" aria-labelledby="stack-bracelet-title">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h2 id="stack-bracelet-title" class="font-display text-[22px] leading-tight text-[#121212]">
-                    Finish with a bracelet
-                  </h2>
-                </div>
-                <a href="/collections/bracelets" class="text-[12px] font-medium text-[#121212] underline underline-offset-4">
+                <h2 id="stack-bracelet-title" class="font-display text-[26px] leading-tight text-[#1B1C1B]">
+                  Add a matching bracelet
+                </h2>
+                <a href="/collections/bracelets" class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
                   All bracelets
                 </a>
               </div>
-              <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-[#4a4a4a]">
-                Add a bracelet to your set. Any 2 or more pieces in your bag save 15% automatically.
+              <p class="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-[#4F4349]">
+                Add any bracelet to your set. Every piece in your bag shares the 15% set discount on Prepaid.
               </p>
               <div data-stack-bracelets-grid data-catalog-grid="bracelets" data-catalog-limit="4" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {bracelets.map((item) => (
@@ -155,60 +155,58 @@ const steps = [
           )}
         </div>
 
-        <!-- Summary -->
-        <div class="lg:col-span-5 lg:sticky lg:top-20">
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6">
-            <div class="flex items-baseline justify-between gap-3 border-b border-[#e2ddd6] pb-3.5">
-              <div>
-                <h2 class="font-display text-[24px] leading-none text-[#121212]">Your 3-Piece Set</h2>
-              </div>
-              <span class="rounded-full bg-[#4a090c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-                Save 15%
+        <!-- Sticky Summary (Stitch Architectural Ledger) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="border border-[#D3C2C9] bg-white p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 border-b border-[#D3C2C9] pb-4">
+              <h2 class="font-display text-[28px] leading-none text-[#1B1C1B]">Your 3-Piece Stack</h2>
+              <span class="bg-[#18340C] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#C9EDB3]">
+                15% Off Unlocked
               </span>
             </div>
 
-            <div id="stack-summary-list" class="divide-y divide-[#e2ddd6] text-[12px]"></div>
+            <div id="stack-summary-list" class="divide-y divide-[#D3C2C9] text-[13px]"></div>
 
-            <div class="space-y-2 border-t border-[#e2ddd6] pt-4 text-[12px] text-[#4a4a4a]">
+            <div class="space-y-2 border-t border-[#D3C2C9] pt-4 text-[13px] text-[#4F4349]">
               <div class="flex justify-between">
-                <span>Individual value</span>
-                <span id="stack-raw-sum" class="text-[#8c8c8c] line-through">₹0</span>
+                <span>Combined Retail</span>
+                <span id="stack-raw-sum" class="font-mono text-[#817379] line-through tabular-nums">₹0</span>
               </div>
-              <div class="flex justify-between font-medium text-[#18603e]">
-                <span id="stack-savings-label">Set savings (15% off)</span>
-                <span id="stack-savings">− ₹0</span>
+              <div class="flex justify-between font-medium text-[#051E00]">
+                <span id="stack-savings-label">Auto 15% stack savings</span>
+                <span id="stack-savings" class="font-mono tabular-nums">− ₹0</span>
               </div>
-              <div class="flex items-baseline justify-between border-t border-[#e2ddd6] pt-3 text-[#121212]">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.1em]">Set price</span>
-                <span id="stack-final-price" class="font-display text-[28px] leading-none">₹0</span>
+              <div class="flex items-baseline justify-between border-t border-[#D3C2C9] pt-3 text-[#1B1C1B]">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.08em]">Stack Total</span>
+                <span id="stack-final-price" class="font-display text-[34px] leading-none tabular-nums">₹0</span>
               </div>
             </div>
 
             <button
               id="add-stack-to-bag-btn"
               type="button"
-              class="mt-4 flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="mt-5 flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-6 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
             >
-              <span id="add-stack-btn-text">Add Set to Bag (15% Off)</span>
+              <span id="add-stack-btn-text">Add All 3 to Bag (15% Off)</span>
             </button>
 
-            <p class="mt-2.5 text-center text-[11px] text-[#555555]">
-              Free delivery over ₹499 · Drawstring pouch · 7-day exchanges
+            <p class="mt-3 text-center font-mono text-[11px] text-[#4F4349]">
+              Free Prepaid delivery ₹799+ · 3 sheer pouches · 24-48h Vapi dispatch
             </p>
 
-            <ul class="mt-5 space-y-2.5 border-t border-[#e2ddd6] pt-4 text-[12px] leading-relaxed text-[#4a4a4a]">
-              <li><strong class="font-semibold text-[#121212]">Waterproof steel.</strong> Shower, gym, and monsoon safe without turning skin green.</li>
-              <li><strong class="font-semibold text-[#121212]">Gift-ready packing.</strong> Arrives in a sheer mesh drawstring pouch with care card.</li>
-              <li><strong class="font-semibold text-[#121212]">24–48h Vapi dispatch.</strong> Checked by hand with an official GST invoice.</li>
+            <ul class="mt-5 space-y-2 border-t border-[#D3C2C9] pt-4 text-[12.5px] leading-relaxed text-[#4F4349]">
+              <li><strong class="font-semibold text-[#1B1C1B]">Honest care note:</strong> Stainless steel base pieces; keep sprays and perfume off plating (no colour or shine warranty).</li>
+              <li><strong class="font-semibold text-[#1B1C1B]">Gift-ready packing:</strong> Packed in sheer drawstring pouches with care card.</li>
+              <li><strong class="font-semibold text-[#1B1C1B]">Vapi dispatch:</strong> Hand-checked in Chala, Vapi with an official GST invoice.</li>
             </ul>
           </div>
 
           <a
             href="/materials"
-            class="mt-3 flex items-center justify-between rounded-xl border border-[#e6e6e6] bg-white px-4 py-3 text-[12px] font-medium text-[#121212] transition-colors hover:border-[#121212]"
+            class="mt-3 flex min-h-[48px] items-center justify-between border border-[#D3C2C9] bg-[#F6F3F1] px-4 py-3 text-[12.5px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924]"
           >
-            <span>How stainless steel anti-tarnish works</span>
-            <span class="underline underline-offset-4">Read Guide</span>
+            <span>Read our materials &amp; care notes</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">Read Guide</span>
           </a>
         </div>
       </div>
@@ -251,7 +249,7 @@ const steps = [
       return Boolean(input) && (enabled.includes(input!.value) || enabled.includes(input!.dataset.slug || ''));
     };
     // Stale curation (IDs left over from an older catalogue) must never blank the
-    // builder — only hide un-curated cards when the list matches live products.
+    // builder: only hide un-curated cards when the list matches live products.
     if (!cards.some(isEnabled)) return;
     cards.forEach((card) => {
       const input = card.querySelector('.stack-radio') as HTMLInputElement | null;

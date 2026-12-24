@@ -121,7 +121,7 @@ export default function RingSizeModal() {
           <div className="space-y-6 p-5 text-center sm:p-6">
             <div>
               <p className="text-[9px] uppercase tracking-[0.18em] text-[#8d3f3d]">
-                Method 01 — direct screen matching
+                Method 01: direct screen matching
               </p>
               <p className="mx-auto mt-2 max-w-sm text-[11.5px] leading-relaxed text-[#5f5851]">
                 Place an existing ring flat on the screen, over the circle below. Drag until the gold

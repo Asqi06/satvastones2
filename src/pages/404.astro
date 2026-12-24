@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Page Not Found | Satvastones Anti-Tarnish Jewellery"
-  description="That page could not be found. Browse anti-tarnish 18K gold plated jewellery, or track an existing order."
+  title="Page Not Found | Satvastones Jewellery"
+  description="That page could not be found. Browse Satvastones everyday jewellery starting at ₹99, or track an existing Vapi dispatch."
   noindex={true}
 >
   <!-- Prevent 404 flash on /products/* while client fallback resolves (e.g. in local dev) -->
@@ -15,15 +15,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </script>
 
   <!-- Minimal loading state shown only while resolving a /products/* fallback -->
-  <div id="dynamic-product-loading" class="hidden min-h-[70vh] bg-white px-4 py-14 sm:px-6">
+  <div id="dynamic-product-loading" class="hidden min-h-[70vh] bg-[#FCF9F7] px-4 py-14 sm:px-6">
     <div class="mx-auto grid max-w-[1240px] animate-pulse gap-10 lg:grid-cols-12">
-      <div class="aspect-[4/5] rounded-2xl bg-[#f6f6f6] lg:col-span-7"></div>
+      <div class="aspect-[4/5] bg-[#F0EDEB] lg:col-span-7"></div>
       <div class="space-y-4 lg:col-span-5">
-        <div class="h-3 w-32 rounded bg-[#f6f6f6]"></div>
-        <div class="h-9 w-3/4 rounded bg-[#f6f6f6]"></div>
-        <div class="h-6 w-28 rounded bg-[#f6f6f6]"></div>
-        <div class="h-24 w-full rounded bg-[#f6f6f6]"></div>
-        <div class="h-12 w-full rounded-lg bg-[#ececec]"></div>
+        <div class="h-3 w-32 bg-[#F0EDEB]"></div>
+        <div class="h-9 w-3/4 bg-[#F0EDEB]"></div>
+        <div class="h-6 w-28 bg-[#F0EDEB]"></div>
+        <div class="h-24 w-full bg-[#F0EDEB]"></div>
+        <div class="h-12 w-full bg-[#E5E2E0]"></div>
       </div>
     </div>
   </div>
@@ -31,32 +31,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Standard 404 Display -->
   <section
     id="default-404-view"
-    class="relative flex min-h-[75vh] items-center bg-white px-4 py-16 text-[#121212] sm:px-6 sm:py-24"
+    class="relative flex min-h-[75vh] items-center bg-[#FCF9F7] px-4 py-16 text-[#1B1C1B] sm:px-6 sm:py-24"
     aria-labelledby="not-found-title"
   >
     <div class="relative mx-auto grid w-full max-w-[1440px] gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">Error 404 · Page Not Found</p>
-        <p class="font-display mt-3 text-[5rem] leading-[0.85] text-[#121212] sm:text-[8rem] lg:text-[10rem]">
+        <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#855233]">Error 404 · Page Not Found</p>
+        <p class="font-display mt-3 text-[5rem] leading-[0.85] text-[#310924] sm:text-[8rem] lg:text-[10rem]">
           404
         </p>
-        <h1 id="not-found-title" class="font-display mt-4 text-[28px] leading-[1.08] text-[#121212] sm:text-[42px]">
+        <h1 id="not-found-title" class="font-display mt-4 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[44px]">
           This page has moved<br class="hidden sm:block" /> or sold out.
         </h1>
-        <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
-          The page or piece you were looking for could not be found. Browse our live waterproof collection below or track an existing order.
+        <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4F4349]">
+          The page or piece you were looking for could not be found. Browse our live collection below or track an existing Vapi dispatch.
         </p>
 
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a
             href="/shop"
-            class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+            class="inline-flex h-12 items-center justify-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
           >
             Shop All Pieces
           </a>
           <a
             href="/collections/bestsellers"
-            class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#faf7f4]"
+            class="inline-flex h-12 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
           >
             Best Sellers
           </a>
@@ -64,30 +64,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
 
       <div class="lg:col-span-5 lg:self-end">
-        <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Common Next Steps</p>
-          <ul class="mt-3 divide-y divide-[#e2ddd6] border-y border-[#e2ddd6]">
+        <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-6">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Common Next Steps</p>
+          <ul class="mt-3 divide-y divide-[#D3C2C9] border-y border-[#D3C2C9]">
             {[
-              { href: '/track-order', label: 'Track an order or download a GST invoice' },
+              { href: '/track-order', label: 'Track an order or view a GST invoice' },
               { href: '/stack-builder', label: 'Build a three-piece set and save 15%' },
-              { href: '/materials', label: 'Read the metallurgy behind stainless steel' },
+              { href: '/materials', label: 'Read about our Vapi workshop & care guide' },
               { href: '/contact', label: 'Talk to a real person in Vapi' }
             ].map((link) => (
               <li>
                 <a
                   href={link.href}
-                  class="group flex items-center justify-between gap-4 py-3 text-[13px] font-medium leading-snug text-[#121212] transition-colors hover:text-[#4a090c]"
+                  class="group flex items-center justify-between gap-4 py-3 text-[13px] font-medium leading-snug text-[#1B1C1B] transition-colors hover:text-[#310924]"
                 >
                   <span>{link.label}</span>
-                  <span class="text-[#4a090c] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                  <span class="text-[#310924] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                     →
                   </span>
                 </a>
               </li>
             ))}
           </ul>
-          <p class="mt-4 text-[11.5px] leading-relaxed text-[#555555]">
-            Free express delivery over ₹499 · dispatched in 24–48 hours.
+          <p class="mt-4 font-mono text-[11px] leading-relaxed text-[#4F4349]">
+            Free prepaid express delivery ₹799+ · dispatched in 24 to 48 hours.
           </p>
         </div>
       </div>
@@ -406,8 +406,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <div class="flex items-center gap-3 p-3 bg-[#faf8f5] border border-[#eae4dc] rounded-[14px] text-xs text-[#171513]">
                 <span class="text-[#c5a059] text-base shrink-0">✦</span>
                 <div>
-                  <p class="font-bold text-[#171513]">FREE Pan-India Express Delivery on orders above ₹499</p>
-                  <p class="text-[11px] text-[#6e6863]">Hand-inspected & dispatched from Vapi atelier (Gujarat) in 24–48 hours</p>
+                  <p class="font-bold text-[#1B1C1B]">FREE Pan-India Express Delivery on prepaid orders ₹799+</p>
+                  <p class="text-[11px] text-[#4F4349]">Hand-checked &amp; dispatched from Chala, Vapi (Gujarat) in 24 to 48 hours</p>
                 </div>
               </div>
 
@@ -669,17 +669,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </summary>
           <div class="pt-4 text-xs sm:text-sm text-gray-600 border-t border-gray-100 mt-4 space-y-2">
             <ul class="space-y-1.5">
-              <li><strong class="text-gray-900">Core Metal:</strong> ${safeMaterial}</li>
-              <li><strong class="text-gray-900">Finish:</strong> ${safeFinish}</li>
-              <li><strong class="text-gray-900">Skin Compatibility:</strong> 100% Nickel-free, Lead-free, Hypoallergenic (Zero Green Skin)</li>
-              ${safeDimensions ? `<li><strong class="text-gray-900">Dimensions:</strong> ${safeDimensions}</li>` : ''}
-              ${product.weightGrams ? `<li><strong class="text-gray-900">Weight:</strong> ${esc(product.weightGrams)} g</li>` : ''}
-              <li><strong class="text-gray-900">Warranty Policy:</strong> ${safeWarranty}</li>
-              <li><strong class="text-gray-900">Water &amp; Spray Care:</strong> Water &amp; sweat safe (keep perfume and harsh chemical sprays off plating)</li>
+              <li><strong class="text-[#1B1C1B]">Base Material:</strong> ${safeMaterial}</li>
+              <li><strong class="text-[#1B1C1B]">Finish:</strong> ${safeFinish}</li>
+              ${safeDimensions ? `<li><strong class="text-[#1B1C1B]">Dimensions:</strong> ${safeDimensions}</li>` : ''}
+              ${product.weightGrams ? `<li><strong class="text-[#1B1C1B]">Weight:</strong> ${esc(product.weightGrams)} g</li>` : ''}
+              <li><strong class="text-[#1B1C1B]">Care Note:</strong> Keep perfume, deodorant, soaps, and sprays away; wipe dry after wear.</li>
             </ul>
-            ${safeCare.length ? `<ul class="mt-3 space-y-1 border-t border-gray-100 pt-3">${safeCare.map((line) => `<li>· ${line}</li>`).join('')}</ul>` : ''}
-            <div class="p-3 bg-[#f4efe7] border border-[#e5ded3] mt-3 text-xs text-[#5f5851]">
-              <strong>Honest Shine Policy:</strong> Stainless steel handles everyday water and sweat without turning skin green, while spraying perfume or chemicals directly on plated finishes will fade their colour. Because sprays cannot be controlled after delivery, there is no colour warranty; transit damage replacement and 7-day size exchange apply per policy.
+            ${safeCare.length ? `<ul class="mt-3 space-y-1 border-t border-[#D3C2C9] pt-3">${safeCare.map((line) => `<li>· ${line}</li>`).join('')}</ul>` : ''}
+            <div class="p-3 bg-[#F6F3F1] border border-[#D3C2C9] mt-3 text-xs text-[#4F4349]">
+              <strong>Honest Policy:</strong> Fashion jewellery wears differently depending on skin chemistry, sweat, humidity, soaps, and sprays. Satvastones does not offer any material, colour, or shine warranty; every order is covered by 48-hour transit damage replacement (with unboxing video) and 7-day size exchange on unused rings, bracelets, bangles, and necklaces.
             </div>
           </div>
         </details>
@@ -701,7 +699,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <strong>Dispatch from Vapi Store:</strong> All orders are received, quality-inspected, and dispatched directly from our <strong>Vapi store location (Gujarat, India)</strong> within <strong>24–48 hours</strong> via BlueDart, Delhivery, or Xpressbees.
             </p>
             <p>
-              <strong>Free Shipping:</strong> Shipping is completely free on all orders above <strong>₹499</strong> (nominal flat ₹49 on orders below ₹499).
+              <strong>Free Shipping:</strong> Free express shipping on prepaid orders of <strong>₹799+</strong> (flat ₹49 below ₹799 or on Partial COD).
             </p>
             <p>
               <strong>No Cash Refunds &amp; Damaged Goods Proof:</strong> We do not offer cash refunds. If your jewellery arrives in a damaged condition, you must provide an <strong>unedited 360-degree unboxing video proof</strong> showing the sealed parcel opening for an instant free replacement.

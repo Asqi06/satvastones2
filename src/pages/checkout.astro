@@ -4,78 +4,76 @@ import DPDPNotice from '../components/DPDPNotice';
 ---
 
 <BaseLayout
-  title="Secure Checkout | Satvastones Anti-Tarnish Jewellery"
-  description="Secure Razorpay checkout for Satvastones fine jewellery. Free express shipping on prepaid orders ₹799+, instant UPI rewards up to ₹200, and Partial COD on all orders."
+  title="Secure Checkout | Satvastones Jewellery"
+  description="Complete your Satvastones order via Razorpay UPI, cards, or Partial COD. Free express shipping on prepaid orders ₹799+, instant UPI rewards up to ₹200, dispatched from Vapi, Gujarat."
   noindex={true}
 >
   <!-- Razorpay Official Checkout SDK (loaded only on checkout) -->
   <script is:inline src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <!-- Checkout header with 3-step reassurance progress -->
-    <header class="border-b border-[#e9e5de] bg-[#f8f5f0]">
-      <div class="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-4 px-4 py-5 sm:px-6 sm:py-7">
+    <header class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-4 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
         <div>
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Verified GST Store · Vapi, Gujarat</p>
-          <h1 class="font-display mt-1.5 text-[26px] leading-tight text-[#111110] sm:text-[34px]">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#051E00]">Verified GST Store · Vapi, Gujarat · 24DDAPV4074H1ZF</p>
+          <h1 class="font-display mt-1.5 text-[30px] leading-tight text-[#1B1C1B] sm:text-[40px]">
             Complete your order
           </h1>
-          <ol class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#6b6760]" aria-label="Checkout progress">
-            <li class="inline-flex items-center gap-1.5 text-[#18603e]">
-              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#18603e] text-[9px] text-white" aria-hidden="true">✓</span>
-              Bag Verified
+          <ol class="mt-3 flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#4F4349]" aria-label="Checkout progress">
+            <li class="inline-flex items-center gap-1.5 text-[#051E00]">
+              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#18340C] text-[9px] text-[#C9EDB3]" aria-hidden="true">✓</span>
+              1. Bag Verified
             </li>
-            <li aria-hidden="true" class="text-[#dad5cc]">/</li>
-            <li class="inline-flex items-center gap-1.5 text-[#111110] font-semibold">
-              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-[#111110] text-[9px] text-white" aria-hidden="true">2</span>
-              Delivery &amp; Payment
+            <li aria-hidden="true" class="text-[#817379]">/</li>
+            <li class="inline-flex items-center gap-1.5 border border-[#310924]/30 bg-[#310924]/10 px-2.5 py-0.5 text-[#310924]">
+              2. Delivery &amp; Payment
             </li>
-            <li aria-hidden="true" class="text-[#dad5cc]">/</li>
-            <li class="inline-flex items-center gap-1.5">
-              <span class="flex h-4 w-4 items-center justify-center rounded-full border border-[#dad5cc] bg-white text-[9px] text-[#6b6760]" aria-hidden="true">3</span>
-              Priority Dispatch
+            <li aria-hidden="true" class="text-[#817379]">/</li>
+            <li class="inline-flex items-center gap-1.5 text-[#4F4349]">
+              3. Vapi Dispatch
             </li>
           </ol>
         </div>
         <div class="flex flex-col gap-2 sm:items-end">
-          <span class="inline-flex items-center gap-2 rounded-[2px] border border-[#e2ddd6] bg-white px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#3d3a36]">
-            <svg class="h-3.5 w-3.5 text-[#18603e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <span class="inline-flex items-center gap-2 border border-[#D3C2C9] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#1B1C1B]">
+            <svg class="h-3.5 w-3.5 text-[#051E00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
             </svg>
             256-bit SSL · Razorpay Protected
           </span>
-          <a href="/shop" class="text-[12px] font-medium text-[#111110] underline underline-offset-4 transition-colors hover:text-[#4a090c]">
+          <a href="/shop" class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#4F4349] underline underline-offset-4 transition-colors hover:text-[#310924]">
             ← Continue shopping
           </a>
         </div>
       </div>
     </header>
 
-    <div class="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 sm:py-10">
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+    <div class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <!-- Form column -->
-        <div class="space-y-5 lg:col-span-7">
+        <div class="space-y-6 lg:col-span-7">
           <!-- Inline validation -->
           <div
             id="checkout-form-error"
-            class="hidden rounded-lg border-l-2 border-[#4a090c] bg-[#fdf4f4] px-4 py-3 text-[12.5px] leading-relaxed text-[#4a090c]"
+            class="hidden border-l-2 border-[#310924] bg-[#F6F3F1] px-4 py-3 text-[12.5px] leading-relaxed text-[#310924]"
             role="alert"
             aria-live="polite"
           ></div>
 
           <!-- 01 Contact -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-7" aria-labelledby="checkout-contact-title">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
+          <section class="border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-7" aria-labelledby="checkout-contact-title">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D3C2C9] pb-3.5">
               <h2 id="checkout-contact-title" class="flex items-baseline gap-3">
-                <span class="font-display text-[20px] leading-none text-[#4a090c]">01</span>
-                <span class="font-display text-[20px] leading-none text-[#121212]">Contact details</span>
+                <span class="font-mono text-[14px] leading-none text-[#855233]">01</span>
+                <span class="font-display text-[24px] leading-none text-[#1B1C1B]">Contact details</span>
               </h2>
-              <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">SMS &amp; WhatsApp tracking</span>
+              <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">SMS &amp; WhatsApp tracking</span>
             </div>
 
             <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div class="sm:col-span-2">
-                <label for="checkout-name" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Full name *</label>
+                <label for="checkout-name" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Full name *</label>
                 <input
                   type="text"
                   required
@@ -86,7 +84,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 />
               </div>
               <div>
-                <label for="checkout-phone" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Mobile (WhatsApp) *</label>
+                <label for="checkout-phone" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Mobile (WhatsApp) *</label>
                 <input
                   type="tel"
                   required
@@ -94,11 +92,11 @@ import DPDPNotice from '../components/DPDPNotice';
                   inputmode="tel"
                   placeholder="+91 90167 03180"
                   id="checkout-phone"
-                  class="checkout-input"
+                  class="checkout-input font-mono"
                 />
               </div>
               <div>
-                <label for="checkout-email" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Email for GST invoice <span class="normal-case tracking-normal text-[#666666]">(optional)</span></label>
+                <label for="checkout-email" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Email for GST invoice <span class="normal-case tracking-normal text-[#817379]">(optional)</span></label>
                 <input
                   type="email"
                   autocomplete="email"
@@ -111,18 +109,18 @@ import DPDPNotice from '../components/DPDPNotice';
           </section>
 
           <!-- 02 Shipping -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-7" aria-labelledby="checkout-shipping-title">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
+          <section class="border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-7" aria-labelledby="checkout-shipping-title">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D3C2C9] pb-3.5">
               <h2 id="checkout-shipping-title" class="flex items-baseline gap-3">
-                <span class="font-display text-[20px] leading-none text-[#4a090c]">02</span>
-                <span class="font-display text-[20px] leading-none text-[#121212]">Shipping address</span>
+                <span class="font-mono text-[14px] leading-none text-[#855233]">02</span>
+                <span class="font-display text-[24px] leading-none text-[#1B1C1B]">Shipping address</span>
               </h2>
-              <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-[#666666]">Pan-India express air</span>
+              <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">Pan-India express air</span>
             </div>
 
             <div class="mt-5 space-y-4">
               <div>
-                <label for="checkout-addr1" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">House / flat / building *</label>
+                <label for="checkout-addr1" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">House / flat / building *</label>
                 <input
                   type="text"
                   required
@@ -133,7 +131,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 />
               </div>
               <div>
-                <label for="checkout-addr2" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Street / landmark / area</label>
+                <label for="checkout-addr2" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Street / landmark / area</label>
                 <input
                   type="text"
                   autocomplete="address-line2"
@@ -144,7 +142,7 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label for="checkout-pin" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">PIN code *</label>
+                  <label for="checkout-pin" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">PIN code *</label>
                   <input
                     type="text"
                     required
@@ -153,12 +151,12 @@ import DPDPNotice from '../components/DPDPNotice';
                     autocomplete="postal-code"
                     placeholder="396191"
                     id="checkout-pin"
-                    class="checkout-input"
+                    class="checkout-input font-mono tabular-nums"
                   />
-                  <p id="checkout-pin-status" class="mt-1 hidden text-[11px] text-[#555555]" aria-live="polite"></p>
+                  <p id="checkout-pin-status" class="mt-1 hidden text-[11px] text-[#4F4349]" aria-live="polite"></p>
                 </div>
                 <div>
-                  <label for="checkout-city" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">City *</label>
+                  <label for="checkout-city" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">City *</label>
                   <input
                     type="text"
                     required
@@ -169,13 +167,13 @@ import DPDPNotice from '../components/DPDPNotice';
                   />
                 </div>
                 <div>
-                  <label for="checkout-state" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">State *</label>
+                  <label for="checkout-state" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">State *</label>
                   <div class="relative">
                     <select
                       required
                       autocomplete="address-level1"
                       id="checkout-state"
-                      class="checkout-input appearance-none bg-white pr-9"
+                      class="checkout-input appearance-none bg-[#FCF9F7] pr-9"
                     >
                       <option value="">Select state</option>
                       <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -232,62 +230,62 @@ import DPDPNotice from '../components/DPDPNotice';
           </section>
 
           <!-- Packaging, Special Note & Optional Gift Wrap -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 space-y-4" aria-labelledby="checkout-gift-title">
+          <section class="space-y-4 border border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-6" aria-labelledby="checkout-gift-title">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 id="checkout-gift-title" class="text-[13.5px] font-semibold text-[#121212]">
+                <h2 id="checkout-gift-title" class="text-[14px] font-semibold text-[#1B1C1B]">
                   Special note &amp; gift options
                 </h2>
-                <span class="rounded-full border border-[#e2ddd6] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#4a4a4a]">
-                  Sheer drawstring pouch included
+                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#051E00]">
+                  Sheer pouch included free
                 </span>
               </div>
-              <p class="mt-1 text-[12px] leading-relaxed text-[#555555]">
-                Every order comes neatly packed in a sheer net drawstring pouch with a care card.
+              <p class="mt-1 text-[12px] leading-relaxed text-[#4F4349]">
+                Every order leaves Vapi tucked inside a sheer drawstring pouch with a simple printed care card.
               </p>
             </div>
 
             <div id="gift-message-box">
-              <label for="gift-note-input" class="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.08em] text-[#555555]">
-                Add a special note <span class="normal-case tracking-normal text-[#767676]">(optional · free)</span>
+              <label for="gift-note-input" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4F4349]">
+                Add a special note <span class="normal-case tracking-normal text-[#817379]">(optional · free)</span>
               </label>
               <input
                 type="text"
                 id="gift-note-input"
                 maxlength="240"
                 placeholder="Add a personal gift note (e.g. Happy Birthday Rhea!)"
-                class="checkout-input bg-white"
+                class="checkout-input bg-[#FFFFFF]"
               />
             </div>
 
-            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-[#e6e6e6] bg-white p-3.5 transition-colors hover:border-[#121212]">
+            <label class="flex cursor-pointer items-start gap-3 border border-[#D3C2C9] bg-[#FFFFFF] p-3.5 transition-colors hover:border-[#310924]">
               <input
                 type="checkbox"
                 id="gift-packaging-check"
-                class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
+                class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]"
               />
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[13px] font-semibold text-[#121212]">Add gift packaging</span>
-                  <span class="rounded-full border border-[#e2ddd6] bg-[#faf7f4] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#121212]">
+                  <span class="text-[13px] font-semibold text-[#1B1C1B]">Add gift presentation wrapping</span>
+                  <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1B1C1B]">
                     +₹25
                   </span>
                 </span>
-                <span class="mt-0.5 block text-[12px] leading-relaxed text-[#555555]">
-                  Sending this as a gift? We will pack your jewellery in gift-ready presentation wrapping on top of the drawstring pouch.
+                <span class="mt-0.5 block text-[12px] leading-relaxed text-[#4F4349]">
+                  Sending this as a gift? We wrap the drawstring pouch in gift-ready presentation paper before dispatch.
                 </span>
               </span>
             </label>
           </section>
 
           <!-- 03 Payment -->
-          <section class="rounded-xl border border-[#e6e6e6] bg-white p-5 sm:p-7" aria-labelledby="checkout-payment-title">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e6e6e6] pb-3">
+          <section class="border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-7" aria-labelledby="checkout-payment-title">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D3C2C9] pb-3.5">
               <h2 id="checkout-payment-title" class="flex items-baseline gap-3">
-                <span class="font-display text-[20px] leading-none text-[#4a090c]">03</span>
-                <span class="font-display text-[20px] leading-none text-[#121212]">Payment</span>
+                <span class="font-mono text-[14px] leading-none text-[#855233]">03</span>
+                <span class="font-display text-[24px] leading-none text-[#1B1C1B]">Payment</span>
               </h2>
-              <span class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#18603e]">
+              <span class="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#051E00]">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
@@ -296,27 +294,27 @@ import DPDPNotice from '../components/DPDPNotice';
             </div>
 
             <!-- Unlocked Prepaid UPI Reward Banner -->
-            <div id="prepaid-bonus-banner" class="mt-4 flex items-center justify-between gap-3 rounded-lg border border-[#cfe3d6] bg-[#f0f7f2] px-4 py-2.5 text-[12px] text-[#18603e]">
-              <p class="font-semibold">Instant UPI Reward: Save <span id="prepaid-banner-amount">₹0</span> Extra on Prepaid</p>
-              <span class="shrink-0 rounded-[2px] bg-[#18603e] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">Up to ₹200</span>
+            <div id="prepaid-bonus-banner" class="mt-4 flex items-center justify-between gap-3 bg-[#18340C] px-4 py-2.5 text-[12px] text-[#C9EDB3]">
+              <p class="font-medium tracking-[0.02em]">Instant UPI Reward: Save <span id="prepaid-banner-amount" class="font-mono font-semibold text-white">₹0</span> Extra on Prepaid</p>
+              <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C9EDB3]">Up to ₹200</span>
             </div>
 
             <div class="mt-4 space-y-3">
               <!-- Razorpay Prepaid (Recommended) -->
               <label
                 id="payment-card-razorpay"
-                class="pay-card is-selected flex cursor-pointer items-start gap-3.5 rounded-xl p-4"
+                class="pay-card is-selected flex cursor-pointer items-start gap-3.5 p-4"
               >
-                <input type="radio" name="payment-method" value="RAZORPAY" checked class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#141312]" />
+                <input type="radio" name="payment-method" value="RAZORPAY" checked class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#141312]">UPI, Cards &amp; Netbanking (Prepaid)</span>
-                    <span id="prepaid-perk-pill" class="rounded-full border border-[#cfe3d6] bg-[#f0f7f2] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#18603e]">
+                    <span class="text-[13.5px] font-semibold text-[#1B1C1B]">UPI, Cards &amp; Netbanking (Prepaid)</span>
+                    <span id="prepaid-perk-pill" class="font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#051E00]">
                       Instant UPI reward active
                     </span>
                   </span>
-                  <span class="mt-1 block text-[12px] text-[#433f3b]">
-                    Priority 24–48h dispatch · Free delivery ₹799+ · Full 15% / coupon savings.
+                  <span class="mt-1 block text-[12px] text-[#4F4349]">
+                    Priority 24 to 48h dispatch · Free delivery ₹799+ · Full 15% stack / coupon savings.
                   </span>
                 </span>
               </label>
@@ -324,26 +322,26 @@ import DPDPNotice from '../components/DPDPNotice';
               <!-- Partial COD (Available on ALL orders: 30% Advance via Razorpay + 70% on Delivery) -->
               <label
                 id="payment-card-cod"
-                class="pay-card flex cursor-pointer items-start gap-3.5 rounded-xl p-4"
+                class="pay-card flex cursor-pointer items-start gap-3.5 p-4"
               >
-                <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#141312]" />
+                <input type="radio" id="payment-radio-cod" name="payment-method" value="COD" class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-[13.5px] font-semibold text-[#141312]">Partial COD (30% Now + 70% on Delivery)</span>
-                    <span id="cod-availability-pill" class="rounded-full border border-[#e7e1d8] bg-[#faf8f5] px-2.5 py-0.5 text-[10px] font-medium text-[#433f3b]">
+                    <span class="text-[13.5px] font-semibold text-[#1B1C1B]">Partial COD (30% Now + 70% on Delivery)</span>
+                    <span id="cod-availability-pill" class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#4F4349]">
                       All Orders
                     </span>
                   </span>
-                  <span class="mt-1 block text-[12px] text-[#433f3b]">
+                  <span class="mt-1 block text-[12px] text-[#4F4349]">
                     30% confirmation advance via Razorpay; balance at doorstep. Flat ₹49 shipping · Max 5% discount.
                   </span>
-                  <span id="cod-policy-callout" class="mt-2 block rounded-lg border border-[#e7e1d8] bg-[#faf8f5] px-3 py-2 text-[11px] leading-relaxed text-[#6e6861]">
-                    <strong class="font-semibold text-[#141312]">Why 30%?</strong> Protects our small Vapi studio from fake COD returns so prices stay from ₹99.
+                  <span id="cod-policy-callout" class="mt-2 block border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-2 text-[11px] leading-relaxed text-[#4F4349]">
+                    <strong class="font-semibold text-[#855233]">Why 30%?</strong> Protects our small Vapi workshop from fake COD returns so prices stay honest from ₹99.
                   </span>
                   <button
                     type="button"
                     id="open-cod-compare-btn"
-                    class="mt-2 inline-flex cursor-pointer text-[11px] font-semibold text-[#4a090c] underline underline-offset-4 hover:text-[#141312]"
+                    class="mt-2 inline-flex cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#310924] underline underline-offset-4 hover:text-[#1B1C1B]"
                   >
                     Compare Prepaid vs Partial COD →
                   </button>
@@ -355,95 +353,95 @@ import DPDPNotice from '../components/DPDPNotice';
 
         <!-- Summary column -->
         <div class="lg:col-span-5">
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6 lg:sticky lg:top-24">
-            <div class="flex items-baseline justify-between gap-3 border-b border-[#e2ddd6] pb-3.5">
-              <h2 class="font-display text-[24px] leading-none text-[#121212]">Order summary</h2>
-              <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Vapi dispatch</span>
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5 sm:p-6 lg:sticky lg:top-24">
+            <div class="flex items-baseline justify-between gap-3 border-b border-[#D3C2C9] pb-3.5">
+              <h2 class="font-display text-[26px] leading-none text-[#1B1C1B]">Order summary</h2>
+              <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#855233]">Vapi dispatch</span>
             </div>
 
-            <div id="checkout-cart-items" class="divide-y divide-[#e2ddd6] text-[12.5px]">
-              <p class="py-4 text-[12px] text-[#555555]">Loading your bag…</p>
+            <div id="checkout-cart-items" class="divide-y divide-[#D3C2C9] text-[12.5px]">
+              <p class="py-4 text-[12px] text-[#4F4349]">Loading your bag…</p>
             </div>
 
-            <!-- In-checkout threshold bridge (unlock COD ₹349+, 15% stack, or Free Express Shipping ₹499+) -->
-            <div id="checkout-bridge-box" class="mt-3 hidden rounded-xl border border-[#e2ddd6] bg-white p-3.5" aria-live="polite">
+            <!-- In-checkout threshold bridge -->
+            <div id="checkout-bridge-box" class="mt-3 hidden border border-[#D3C2C9] bg-[#F6F3F1] p-3.5" aria-live="polite">
               <div class="flex items-center justify-between gap-2">
-                <p id="checkout-bridge-title" class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4a090c]">
+                <p id="checkout-bridge-title" class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#855233]">
                   Add a piece to unlock perks
                 </p>
-                <span class="text-[10.5px] font-medium text-[#555555]">1-tap add</span>
+                <span class="font-mono text-[10px] uppercase text-[#4F4349]">1-tap add</span>
               </div>
-              <p id="checkout-bridge-copy" class="mt-1 text-[12px] leading-relaxed text-[#4a4a4a]"></p>
+              <p id="checkout-bridge-copy" class="mt-1 text-[12px] leading-relaxed text-[#4F4349]"></p>
               <div id="checkout-bridge-list" class="mt-2.5 space-y-2"></div>
             </div>
 
-            <!-- Inline coupon input so shoppers can apply a promo code right at checkout -->
-            <form id="checkout-coupon-form" class="mt-3 flex gap-2 border-t border-[#e2ddd6] pt-3">
+            <!-- Inline coupon input -->
+            <form id="checkout-coupon-form" class="mt-4 flex gap-2 border-t border-[#D3C2C9] pt-4">
               <input
                 id="checkout-coupon-input"
                 type="text"
                 placeholder="Promo code (optional)"
                 aria-label="Promo code"
-                class="h-10 flex-1 rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12px] uppercase tracking-[0.06em] text-[#121212] placeholder:text-[#8c8c8c] placeholder:normal-case focus:border-[#121212] focus:outline-none"
+                class="h-10 flex-1 rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 font-mono text-[12px] uppercase tracking-[0.06em] text-[#1B1C1B] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-[#817379] focus:border-[#310924] focus:outline-none"
               />
               <button
                 type="submit"
-                class="h-10 cursor-pointer rounded-lg border border-[#121212] bg-white px-4 text-[12px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white"
+                class="h-10 cursor-pointer rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#1B1C1B] hover:text-white"
               >
                 Apply
               </button>
             </form>
             <p id="checkout-coupon-msg" class="mt-1.5 hidden text-[11.5px] font-medium" role="status"></p>
 
-            <div class="space-y-2 border-t border-[#e2ddd6] pt-4 text-[12.5px] text-[#4a4a4a]">
+            <div class="mt-4 space-y-2 border-t border-[#D3C2C9] pt-4 text-[12.5px] text-[#4F4349]">
               <div class="flex justify-between">
                 <span>Subtotal</span>
-                <span id="checkout-subtotal" class="font-medium text-[#121212]">₹0</span>
+                <span id="checkout-subtotal" class="font-mono font-medium tabular-nums text-[#1B1C1B]">₹0</span>
               </div>
               <div class="flex justify-between">
                 <span>Pan-India express shipping</span>
-                <span id="checkout-shipping" class="font-medium text-[#18603e]">FREE</span>
+                <span id="checkout-shipping" class="font-mono font-medium text-[#051E00]">FREE</span>
               </div>
 
               <div id="checkout-discount-row" class="hidden">
-                <div class="flex justify-between font-medium text-[#18603e]">
-                  <span>Discount (<span id="checkout-coupon-code"></span>)</span>
-                  <span id="checkout-discount">−₹0</span>
+                <div class="flex justify-between font-medium text-[#051E00]">
+                  <span>Discount (<span id="checkout-coupon-code" class="font-mono"></span>)</span>
+                  <span id="checkout-discount" class="font-mono tabular-nums">−₹0</span>
                 </div>
               </div>
 
               <div id="prepaid-discount-row" class="hidden">
-                <div class="flex justify-between font-medium text-[#18603e]">
+                <div class="flex justify-between font-medium text-[#051E00]">
                   <span>UPI / Prepaid lucky reward</span>
-                  <span id="checkout-prepaid-discount">−₹0</span>
+                  <span id="checkout-prepaid-discount" class="font-mono tabular-nums">−₹0</span>
                 </div>
               </div>
 
-              <div id="cod-cap-note-row" class="hidden rounded-lg border border-[#e9e5de] bg-white px-3 py-2 text-[11px] leading-snug text-[#4a090c]">
+              <div id="cod-cap-note-row" class="hidden border border-[#D3C2C9] bg-[#F6F3F1] px-3 py-2 text-[11px] leading-snug text-[#310924]">
                 Partial COD caps discounts at 5% and includes ₹49 shipping. Switch to Prepaid to unlock full savings + instant UPI reward.
               </div>
 
               <div id="gift-fee-row" class="hidden">
-                <div class="flex justify-between text-[#4a4a4a]">
+                <div class="flex justify-between text-[#4F4349]">
                   <span>Gift packaging</span>
-                  <span id="checkout-gift-fee" class="font-medium text-[#121212]">+₹25</span>
+                  <span id="checkout-gift-fee" class="font-mono font-medium tabular-nums text-[#1B1C1B]">+₹25</span>
                 </div>
               </div>
 
-              <div class="flex items-baseline justify-between border-t border-[#e2ddd6] pt-3 text-[#121212]">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.12em]">Order Total</span>
-                <span id="checkout-total" class="font-display text-[28px] leading-none">₹0</span>
+              <div class="flex items-baseline justify-between border-t border-[#D3C2C9] pt-3 text-[#1B1C1B]">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">Order Total</span>
+                <span id="checkout-total" class="font-display text-[30px] leading-none tabular-nums">₹0</span>
               </div>
 
               <!-- Partial COD 30/70 Split Breakdown -->
-              <div id="partial-cod-split-box" class="hidden space-y-1.5 rounded-lg border border-[#d8d0c4] bg-white p-3 text-[12px]">
-                <div class="flex items-center justify-between font-semibold text-[#111110]">
+              <div id="partial-cod-split-box" class="hidden space-y-1.5 border border-[#D3C2C9] bg-[#F6F3F1] p-3 text-[12px]">
+                <div class="flex items-center justify-between font-semibold text-[#1B1C1B]">
                   <span>Pay Now via Razorpay (30% Advance)</span>
-                  <span id="checkout-cod-advance" class="tabular-price text-[#4a090c]">₹0</span>
+                  <span id="checkout-cod-advance" class="font-mono tabular-nums text-[#310924]">₹0</span>
                 </div>
-                <div class="flex items-center justify-between text-[#3d3a36]">
+                <div class="flex items-center justify-between text-[#4F4349]">
                   <span>Pay on Delivery (70% Balance)</span>
-                  <span id="checkout-cod-balance" class="tabular-price font-medium">₹0</span>
+                  <span id="checkout-cod-balance" class="font-mono tabular-nums font-medium">₹0</span>
                 </div>
               </div>
             </div>
@@ -454,7 +452,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 type="button"
                 id="checkout-b2b-gst-toggle"
                 aria-expanded="false"
-                class="cursor-pointer text-[11.5px] font-medium text-[#555555] underline decoration-[#cfc7bc] underline-offset-2 transition-colors hover:text-[#121212]"
+                class="cursor-pointer text-[11.5px] font-medium text-[#4F4349] underline decoration-[#D3C2C9] underline-offset-4 transition-colors hover:text-[#310924]"
               >
                 + Add business GSTIN for tax invoice (optional)
               </button>
@@ -464,7 +462,7 @@ import DPDPNotice from '../components/DPDPNotice';
                   type="text"
                   maxlength="15"
                   placeholder="15-digit GSTIN (e.g. 24ABCDE1234F1Z5)"
-                  class="w-full rounded-lg border border-[#d8d8d8] bg-white px-3 py-2 text-[12px] uppercase tracking-[0.06em] text-[#121212] focus:border-[#121212] focus:outline-none"
+                  class="w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 py-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
                 />
               </div>
             </div>
@@ -472,7 +470,7 @@ import DPDPNotice from '../components/DPDPNotice';
             <button
               id="complete-order-btn"
               type="button"
-              class="mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#000000] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:pointer-events-none disabled:opacity-50"
+              class="mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A] disabled:pointer-events-none disabled:opacity-50"
             >
               <svg id="complete-btn-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
@@ -480,32 +478,32 @@ import DPDPNotice from '../components/DPDPNotice';
               <span id="complete-btn-text">Pay via Razorpay &amp; Confirm Order</span>
             </button>
 
-            <p class="mt-2.5 text-center text-[11px] leading-relaxed text-[#6b6b6b]">
+            <p class="mt-2.5 text-center text-[11px] leading-relaxed text-[#4F4349]">
               By placing your order, you agree to our{' '}
-              <a href="/terms-and-conditions" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Terms</a>,{' '}
-              <a href="/privacy-policy" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Privacy</a>, and{' '}
-              <a href="/refund-policy" target="_blank" class="underline decoration-[#cfc7bc] underline-offset-2 hover:text-[#121212]">Exchange Policy</a>.
+              <a href="/terms-and-conditions" target="_blank" class="underline decoration-[#D3C2C9] underline-offset-2 hover:text-[#310924]">Terms</a>,{' '}
+              <a href="/privacy-policy" target="_blank" class="underline decoration-[#D3C2C9] underline-offset-2 hover:text-[#310924]">Privacy</a>, and{' '}
+              <a href="/refund-policy" target="_blank" class="underline decoration-[#D3C2C9] underline-offset-2 hover:text-[#310924]">Exchange Policy</a>.
             </p>
 
-            <div class="mt-3.5 border-t border-[#e2ddd6] pt-3.5">
+            <div class="mt-3.5 border-t border-[#D3C2C9] pt-3.5">
               <DPDPNotice client:load context="checkout" />
             </div>
 
             <!-- Success -->
-            <div id="order-success-modal" class="mt-4 hidden rounded-xl border border-[#121212] bg-white p-6 text-center">
-              <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#eef6f0] text-[#18603e]">
+            <div id="order-success-modal" class="mt-4 hidden border border-[#310924] bg-[#FCF9F7] p-6 text-center">
+              <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#18340C] text-[#C9EDB3]">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
               </span>
 
               <div class="mt-3 space-y-1">
-                <h3 id="order-success-title" class="font-display text-[24px] leading-tight text-[#121212]">Order confirmed</h3>
-                <p id="order-number-display" class="text-[12px] font-semibold text-[#4a090c]"></p>
-                <p id="order-awb-display" class="text-[12px] text-[#4a4a4a]"></p>
-                <p id="order-payment-mode-display" class="text-[12px] font-medium text-[#18603e]"></p>
-                <p id="order-success-note" class="pt-1.5 text-[12px] leading-relaxed text-[#555555]">
-                  Payment authorised. Your order is scheduled for inspection and packing in a sheer drawstring pouch at our Vapi workshop within 24–48 hours.
+                <h3 id="order-success-title" class="font-display text-[26px] leading-tight text-[#1B1C1B]">Order confirmed</h3>
+                <p id="order-number-display" class="font-mono text-[12px] font-semibold text-[#310924]"></p>
+                <p id="order-awb-display" class="font-mono text-[12px] text-[#4F4349]"></p>
+                <p id="order-payment-mode-display" class="text-[12px] font-medium text-[#051E00]"></p>
+                <p id="order-success-note" class="pt-1.5 text-[12px] leading-relaxed text-[#4F4349]">
+                  Payment authorised. Your order is queued for hand inspection and packing in a sheer drawstring pouch at our Vapi workshop within 24 to 48 hours.
                 </p>
               </div>
 
@@ -513,7 +511,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 <button
                   id="checkout-view-invoice-btn"
                   type="button"
-                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#000000] text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#310924] text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
                 >
                   <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
@@ -524,7 +522,7 @@ import DPDPNotice from '../components/DPDPNotice';
                 <a
                   id="checkout-track-order-link"
                   href="/track-order"
-                  class="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#121212] text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+                  class="flex h-11 w-full items-center justify-center gap-2 rounded-[2px] border border-[#1B1C1B] text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
                 >
                   Track your shipment
                   <span aria-hidden="true">→</span>
@@ -533,12 +531,12 @@ import DPDPNotice from '../components/DPDPNotice';
             </div>
 
             <!-- Compact Risk-Reversal Trust Card -->
-            <div class="mt-4 rounded-xl border border-[#e7e1d8] bg-white p-4">
-              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Buyer Protection</p>
-              <ul class="mt-2 space-y-1.5 text-[11.5px] text-[#433f3b]">
-                <li>✓ Verified Vapi Studio · GSTIN 24DDAPV4074H1ZF</li>
-                <li>✓ 48h Transit Replacement · 7-Day Size Exchange</li>
-                <li>✓ Need help? <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20am%20on%20checkout%20and%20have%20a%20quick%20question." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#141312] underline underline-offset-2 hover:text-[#4a090c]">WhatsApp +91 90167 03180</a></li>
+            <div class="mt-4 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Buyer Protection</p>
+              <ul class="mt-2 space-y-1.5 text-[11.5px] text-[#4F4349]">
+                <li>✓ Verified Vapi Workshop · GSTIN <span class="font-mono text-[#1B1C1B]">24DDAPV4074H1ZF</span></li>
+                <li>✓ 48h Transit Replacement (unboxing video) · 7-Day Size Exchange</li>
+                <li>✓ Need help? <a href="https://wa.me/919016703180?text=Hi%20Satvastones!%20I%20am%20on%20checkout%20and%20have%20a%20quick%20question." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1B1C1B] underline underline-offset-2 hover:text-[#310924]">WhatsApp +91 90167 03180</a></li>
               </ul>
             </div>
           </div>
@@ -553,71 +551,71 @@ import DPDPNotice from '../components/DPDPNotice';
     role="dialog"
     aria-modal="true"
     aria-labelledby="cod-nudge-heading"
-    class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+    class="fixed inset-0 z-[10000] hidden items-center justify-center bg-[#1B1C1B]/75 p-4"
   >
-    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#e9e5de] bg-white p-5 text-[#111110] shadow-2xl sm:p-7">
+    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[#D3C2C9] bg-[#FCF9F7] p-5 text-[#1B1C1B] sm:p-7">
       <button
         type="button"
         id="cod-nudge-close-btn"
         aria-label="Close comparison"
-        class="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#e2ddd6] text-[#3d3a36] transition-colors hover:border-[#111110] hover:text-[#111110]"
+        class="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] text-[#4F4349] transition-colors hover:border-[#310924] hover:text-[#310924]"
       >
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+      <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">
         Before You Choose Partial COD
       </p>
-      <h2 id="cod-nudge-heading" class="font-display mt-1.5 text-[24px] leading-[1.15] text-[#111110] sm:text-[28px]">
-        Save <span id="cod-nudge-savings-highlight" class="text-[#18603e]">₹0</span> more &amp; get faster dispatch with Prepaid
+      <h2 id="cod-nudge-heading" class="font-display mt-1.5 text-[26px] leading-[1.12] text-[#1B1C1B] sm:text-[32px]">
+        Save <span id="cod-nudge-savings-highlight" class="text-[#051E00]">₹0</span> more &amp; get faster dispatch with Prepaid
       </h2>
 
       <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="rounded-lg border-2 border-[#18603e]/40 bg-[#f0f7f2] p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#18603e]">Prepaid (UPI / Cards)</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] text-[#111110]">
-            <li>✓ <strong>Extra <span id="cod-nudge-upi-bonus">₹0</span></strong> instant UPI reward (up to ₹200)</li>
+        <div class="border-2 border-[#18340C]/40 bg-[#FFFFFF] p-3.5">
+          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#051E00]">Prepaid (UPI / Cards)</p>
+          <ul class="mt-2 space-y-1.5 text-[12px] text-[#1B1C1B]">
+            <li>✓ <strong>Extra <span id="cod-nudge-upi-bonus" class="font-mono">₹0</span></strong> instant UPI reward (up to ₹200)</li>
             <li>✓ <strong>Free delivery</strong> on orders ₹799+</li>
             <li>✓ <strong>Full discount</strong> (15% set / email coupons)</li>
-            <li>✓ <strong>Priority dispatch</strong> in 24–48 hours</li>
+            <li>✓ <strong>Priority dispatch</strong> in 24 to 48 hours</li>
           </ul>
-          <p class="mt-2.5 border-t border-[#cfe3d6] pt-2 text-[12.5px] font-semibold text-[#18603e]">
+          <p class="mt-2.5 border-t border-[#D3C2C9] pt-2 font-mono text-[12.5px] font-semibold text-[#051E00]">
             Total: <span id="cod-nudge-prepaid-total">₹0</span>
           </p>
         </div>
 
-        <div class="rounded-lg border border-[#e2ddd6] bg-[#f8f5f0] p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6b6760]">Partial COD (30% + 70%)</p>
-          <ul class="mt-2 space-y-1.5 text-[12px] text-[#3d3a36]">
+        <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-3.5">
+          <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Partial COD (30% + 70%)</p>
+          <ul class="mt-2 space-y-1.5 text-[12px] text-[#4F4349]">
             <li>· No extra UPI reward</li>
             <li>· <strong>No free delivery</strong> (₹49 always applies)</li>
             <li>· Discounts capped at <strong>max 5%</strong></li>
-            <li>· Slower verification dispatch (2–4 days)</li>
+            <li>· Verification dispatch (2 to 4 days)</li>
           </ul>
-          <p class="mt-2.5 border-t border-[#e2ddd6] pt-2 text-[12px] font-medium text-[#111110]">
-            Total: <span id="cod-nudge-cod-total">₹0</span> <span class="text-[11px] text-[#6b6760]">(<span id="cod-nudge-advance">₹0</span> now + <span id="cod-nudge-balance">₹0</span> at door)</span>
+          <p class="mt-2.5 border-t border-[#D3C2C9] pt-2 font-mono text-[12px] font-medium text-[#1B1C1B]">
+            Total: <span id="cod-nudge-cod-total">₹0</span> <span class="text-[11px] text-[#4F4349]">(<span id="cod-nudge-advance">₹0</span> now + <span id="cod-nudge-balance">₹0</span> at door)</span>
           </p>
         </div>
       </div>
 
-      <p class="mt-4 rounded-lg border border-[#e9e5de] bg-[#f8f5f0] p-3 text-[11.5px] leading-relaxed text-[#3d3a36]">
-        <strong class="font-semibold text-[#111110]">A polite note from our Vapi workshop:</strong> Fake and refused COD parcels create heavy shipping losses for a small brand. Requesting a 30% Razorpay confirmation advance lets us protect our handcrafted jewellery and keep everyday pieces starting at ₹99.
+      <p class="mt-4 border border-[#D3C2C9] bg-[#FFFFFF] p-3 text-[11.5px] leading-relaxed text-[#4F4349]">
+        <strong class="font-semibold text-[#1B1C1B]">A quick note from our Vapi workshop:</strong> Refused COD parcels create heavy two-way courier losses for a small independent store. Asking for a 30% Razorpay advance keeps our everyday jewellery fairly priced from ₹99.
       </p>
 
       <div class="mt-5 space-y-2.5">
         <button
           type="button"
           id="cod-nudge-switch-prepaid-btn"
-          class="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#111110] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b2927]"
+          class="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
         >
           Switch to Prepaid &amp; Save More
         </button>
         <button
           type="button"
           id="cod-nudge-keep-cod-btn"
-          class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#dad5cc] bg-white px-4 text-[12px] font-medium text-[#3d3a36] transition-colors hover:border-[#111110] hover:text-[#111110]"
+          class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-4 text-[11.5px] font-medium text-[#4F4349] transition-colors hover:border-[#1B1C1B] hover:text-[#1B1C1B]"
         >
           Continue with Partial COD (30% Now + 70% on Delivery)
         </button>
@@ -626,25 +624,25 @@ import DPDPNotice from '../components/DPDPNotice';
   </div>
 
   <!-- Interactive UPI / card dialog (fallback when the live key is absent) -->
-  <div id="razorpay-interactive-modal" class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-md overflow-hidden rounded-xl border border-[#e6e6e6] bg-white shadow-2xl">
+  <div id="razorpay-interactive-modal" class="fixed inset-0 z-50 flex hidden items-center justify-center bg-[#1B1C1B]/75 p-4">
+    <div class="w-full max-w-md overflow-hidden border border-[#D3C2C9] bg-[#FFFFFF]">
       <!-- Header -->
-      <div class="flex items-start justify-between gap-4 bg-[#121212] p-5 text-white">
+      <div class="flex items-start justify-between gap-4 bg-[#310924] p-5 text-white">
         <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">Satvastones secure payment</p>
-          <h3 class="font-display mt-1 text-[22px] leading-none">Pay by UPI or card</h3>
+          <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4B4D7]">Satvastones secure payment</p>
+          <h3 class="font-display mt-1 text-[24px] leading-none">Pay by UPI or card</h3>
         </div>
         <div class="text-right">
-          <p class="text-[10px] uppercase tracking-[0.12em] text-white/60">Amount</p>
-          <p id="rzp-modal-amount" class="text-base font-semibold text-white">₹0</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-white/70">Amount</p>
+          <p id="rzp-modal-amount" class="font-mono text-base font-semibold text-white">₹0</p>
         </div>
       </div>
 
       <!-- Body -->
       <div class="space-y-4 p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-3 border-b border-[#e6e6e6] pb-3">
-          <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-[#555555]">Choose a UPI app</span>
-          <span class="flex items-center gap-1 text-[11px] font-medium text-[#18603e]">
+        <div class="flex items-center justify-between gap-3 border-b border-[#D3C2C9] pb-3">
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">Choose a UPI app</span>
+          <span class="flex items-center gap-1 text-[11px] font-medium text-[#051E00]">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -653,22 +651,22 @@ import DPDPNotice from '../components/DPDPNotice';
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
-          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border border-[#e6e6e6] p-3 transition-colors hover:border-[#121212]" data-app="Google Pay">
-            <span class="flex h-10 w-10 items-center justify-center rounded-md border border-[#e6e6e6] bg-[#faf7f4] text-[11px] font-semibold text-[#121212]">GPay</span>
-            <span class="text-[11px] text-[#121212]">Google Pay</span>
+          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-[2px] border border-[#D3C2C9] p-3 transition-colors hover:border-[#310924]" data-app="Google Pay">
+            <span class="flex h-10 w-10 items-center justify-center border border-[#D3C2C9] bg-[#F6F3F1] font-mono text-[11px] font-semibold text-[#1B1C1B]">GPay</span>
+            <span class="text-[11px] text-[#1B1C1B]">Google Pay</span>
           </button>
-          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border border-[#e6e6e6] p-3 transition-colors hover:border-[#121212]" data-app="PhonePe">
-            <span class="flex h-10 w-10 items-center justify-center rounded-md border border-[#e6e6e6] bg-[#faf7f4] text-[11px] font-semibold text-[#5f259f]">Pe</span>
-            <span class="text-[11px] text-[#121212]">PhonePe</span>
+          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-[2px] border border-[#D3C2C9] p-3 transition-colors hover:border-[#310924]" data-app="PhonePe">
+            <span class="flex h-10 w-10 items-center justify-center border border-[#D3C2C9] bg-[#F6F3F1] font-mono text-[11px] font-semibold text-[#310924]">Pe</span>
+            <span class="text-[11px] text-[#1B1C1B]">PhonePe</span>
           </button>
-          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border border-[#e6e6e6] p-3 transition-colors hover:border-[#121212]" data-app="Paytm UPI">
-            <span class="flex h-10 w-10 items-center justify-center rounded-md border border-[#e6e6e6] bg-[#faf7f4] text-[10px] font-semibold text-[#00a3d9]">Paytm</span>
-            <span class="text-[11px] text-[#121212]">Paytm UPI</span>
+          <button type="button" class="rzp-upi-app-btn group flex cursor-pointer flex-col items-center gap-1.5 rounded-[2px] border border-[#D3C2C9] p-3 transition-colors hover:border-[#310924]" data-app="Paytm UPI">
+            <span class="flex h-10 w-10 items-center justify-center border border-[#D3C2C9] bg-[#F6F3F1] font-mono text-[10px] font-semibold text-[#051E00]">Paytm</span>
+            <span class="text-[11px] text-[#1B1C1B]">Paytm UPI</span>
           </button>
         </div>
 
         <div class="space-y-1.5 pt-1">
-          <label for="rzp-upi-id-input" class="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#555555]">Or enter your UPI ID (VPA)</label>
+          <label for="rzp-upi-id-input" class="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">Or enter your UPI ID (VPA)</label>
           <div class="flex gap-2">
             <input
               id="rzp-upi-id-input"
@@ -679,35 +677,35 @@ import DPDPNotice from '../components/DPDPNotice';
             <button
               id="rzp-pay-upi-btn"
               type="button"
-              class="shrink-0 cursor-pointer rounded-lg bg-[#000000] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="shrink-0 cursor-pointer rounded-[2px] bg-[#310924] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#4A1E3A]"
             >
               Verify &amp; Pay
             </button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 border-t border-[#e6e6e6] pt-3">
+        <div class="flex items-center justify-between gap-2 border-t border-[#D3C2C9] pt-3">
           <button
             id="rzp-pay-cards-btn"
             type="button"
-            class="cursor-pointer text-[12px] font-medium text-[#121212] underline underline-offset-4"
+            class="cursor-pointer text-[12px] font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]"
           >
             Pay via card / netbanking
           </button>
           <button
             id="rzp-cancel-btn"
             type="button"
-            class="cursor-pointer text-[12px] text-[#666666] transition-colors hover:text-[#121212]"
+            class="cursor-pointer text-[12px] text-[#4F4349] transition-colors hover:text-[#1B1C1B]"
           >
             Cancel
           </button>
         </div>
 
-        <div id="rzp-processing-indicator" class="hidden rounded-lg border border-[#cfe3d6] bg-[#f0f7f2] p-3 text-center text-[12px] font-medium text-[#18603e]">
+        <div id="rzp-processing-indicator" class="hidden border border-[#18340C]/30 bg-[#F6F3F1] p-3 text-center text-[12px] font-medium text-[#051E00]">
           Authorising payment via the secure gateway…
         </div>
 
-        <p class="border-t border-[#e6e6e6] pt-3 text-center text-[10px] uppercase tracking-[0.1em] text-[#666666]">
+        <p class="border-t border-[#D3C2C9] pt-3 text-center font-mono text-[10px] uppercase tracking-[0.1em] text-[#4F4349]">
           PCI-DSS Level 1 · RBI licensed · 256-bit SSL
         </p>
       </div>
@@ -720,42 +718,42 @@ import DPDPNotice from '../components/DPDPNotice';
     role="dialog"
     aria-modal="true"
     aria-labelledby="exit-rescue-heading"
-    class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+    class="fixed inset-0 z-[10000] hidden items-center justify-center bg-[#1B1C1B]/75 p-4"
   >
-    <div class="relative w-full max-w-md rounded-xl border border-[#e6e6e6] bg-white p-6 text-[#121212] shadow-2xl sm:p-7">
+    <div class="relative w-full max-w-md border border-[#D3C2C9] bg-[#FCF9F7] p-6 text-[#1B1C1B] sm:p-7">
       <button
         type="button"
         id="exit-rescue-close-btn"
         aria-label="Close offer"
-        class="absolute right-3.5 top-3.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#e6e6e6] text-[#555555] transition-colors hover:border-[#121212] hover:text-[#121212]"
+        class="absolute right-3.5 top-3.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] text-[#4F4349] transition-colors hover:border-[#310924] hover:text-[#310924]"
       >
         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+      <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">
         Before you step away
       </p>
-      <h2 id="exit-rescue-heading" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212]">
+      <h2 id="exit-rescue-heading" class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B]">
         Take an instant 10% off right now.
       </h2>
-      <p id="exit-rescue-copy" class="mt-2.5 text-[13px] leading-relaxed text-[#4a4a4a]">
-        Your waterproof stainless steel pieces are reserved in checkout. Apply code <strong class="font-mono font-semibold text-[#121212]">STAY10</strong> now to save <strong id="exit-rescue-savings" class="font-semibold text-[#18603e]">10%</strong> instantly with 24–48h dispatch and COD available.
+      <p id="exit-rescue-copy" class="mt-2.5 text-[13px] leading-relaxed text-[#4F4349]">
+        Your selected pieces are still sitting in checkout. Apply code <strong class="font-mono font-semibold text-[#1B1C1B]">STAY10</strong> now to save <strong id="exit-rescue-savings" class="font-semibold text-[#051E00]">10%</strong> on prepaid orders with 24 to 48h Vapi dispatch.
       </p>
 
       <div class="mt-5 space-y-2.5">
         <button
           type="button"
           id="exit-rescue-apply-btn"
-          class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+          class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#310924] px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]"
         >
           Apply STAY10 (10% Off) &amp; Complete Order
         </button>
         <button
           type="button"
           id="exit-rescue-dismiss-btn"
-          class="block w-full cursor-pointer py-2 text-center text-[12px] text-[#666666] underline underline-offset-4 hover:text-[#121212]"
+          class="block w-full cursor-pointer py-2 text-center text-[12px] text-[#4F4349] underline underline-offset-4 hover:text-[#1B1C1B]"
         >
           No thanks, leave checkout
         </button>
@@ -769,23 +767,23 @@ import DPDPNotice from '../components/DPDPNotice';
     display: block;
     width: 100%;
     height: 2.75rem;
-    border: 1px solid #d8d8d8;
-    border-radius: 0.5rem;
-    background-color: #ffffff;
+    border: 1px solid #D3C2C9;
+    border-radius: 2px;
+    background-color: #FCF9F7;
     padding: 0 0.875rem;
     font-size: 13px;
-    color: #121212;
+    color: #1B1C1B;
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
   .checkout-input::placeholder {
-    color: #8c8c8c;
+    color: #817379;
   }
 
   .checkout-input:focus {
-    border-color: #121212;
-    background-color: #ffffff;
+    border-color: #310924;
+    background-color: #FFFFFF;
   }
 
   select.checkout-input {
@@ -804,18 +802,19 @@ import DPDPNotice from '../components/DPDPNotice';
   }
 
   .pay-card {
-    border: 1px solid #e6e6e6;
-    background-color: #ffffff;
+    border: 1px solid #D3C2C9;
+    background-color: #FFFFFF;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
   .pay-card:hover {
-    border-color: #999999;
+    border-color: #817379;
   }
 
   .pay-card.is-selected {
-    border-color: #121212;
-    background-color: #faf7f4;
+    border-width: 2px;
+    border-color: #310924;
+    background-color: #F6F3F1;
   }
 </style>
 

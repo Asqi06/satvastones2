@@ -4,38 +4,38 @@ import PageIntro from '../components/PageIntro.astro';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Anti-Tarnish Jewellery in Vapi', url: '/anti-tarnish-jewellery-vapi' }
+  { name: 'Jewellery Store in Vapi', url: '/anti-tarnish-jewellery-vapi' }
 ];
 
 const localAreas = [
-  { name: 'Chala & Vapi Town', eta: 'Same-day / 24h express dispatch from our Chala workshop' },
-  { name: 'Gunjan, GIDC Vapi & Imran Nagar', eta: 'Fast local courier delivery across all Vapi pin codes (396191, 396195)' },
-  { name: 'Daman & Silvassa (DNH)', eta: '1–2 business days express delivery across coastal & industrial belts' },
-  { name: 'Valsad, Pardi & Navsari', eta: '1–2 business days via BlueDart & Delhivery Air' },
-  { name: 'Surat, Bharuch & Vadodara', eta: '2 business days express shipping across South & Central Gujarat' },
+  { name: 'Chala & Vapi Town', eta: 'Fast 24h dispatch straight from our Chala workshop (396191)' },
+  { name: 'Gunjan, GIDC Vapi & Imran Nagar', eta: 'Quick local courier delivery across Vapi pin codes (396191, 396195)' },
+  { name: 'Daman & Silvassa (DNH)', eta: '1 to 2 business days express delivery across coastal & industrial belts' },
+  { name: 'Valsad, Pardi & Navsari', eta: '1 to 2 business days via BlueDart & Delhivery Air' },
+  { name: 'Surat, Bharuch & Vadodara', eta: '1 to 2 business days express shipping across South & Central Gujarat' },
   { name: 'Mumbai, Thane & Navi Mumbai', eta: '2 business days via direct NH-48 / air express corridor' }
 ];
 
 const vapiFaqs = [
   {
-    q: 'Which is the best affordable anti-tarnish or artificial jewellery shop in Vapi?',
-    a: 'Satvastones Jewellery (Chala, Vapi, Gujarat 396191) is Vapi’s dedicated anti-tarnish, waterproof everyday jewellery store. Unlike ordinary artificial brass jewellery that turns black in coastal humidity, Satvastones offers stainless steel rings from ₹99, nickel-free earrings from ₹99, bracelets from ₹179, and the ₹599 Mystery Jar.'
+    q: 'Where can I buy affordable everyday fashion jewellery in Vapi?',
+    a: 'Satvastones Jewellery operates its inspection and dispatch workshop right in Chala, Vapi, Gujarat 396191. Shoppers in Vapi, Gunjan, GIDC Vapi, Daman, Silvassa, and Valsad can order rings and earrings from ₹99, bracelets from ₹179, and the ₹599 Mystery Jewellery Jar online at www.satvastones.in.'
   },
   {
-    q: 'Why does anti-tarnish jewellery matter specifically in Vapi, Daman, and South Gujarat?',
-    a: 'Vapi, Daman, Silvassa, and Valsad sit close to the Arabian Sea coast, where high year-round humidity and monsoon moisture rapidly oxidize ordinary brass and copper fashion jewellery. Nickel-free stainless steel handles water splashes and coastal humidity without rusting or staining skin green (just apply perfume and deodorant before wearing so sprays do not fade the finish).'
+    q: 'How should I care for fashion jewellery in Vapi and Daman coastal humidity?',
+    a: 'Coastal humidity and summer sweat can dull any plated fashion jewellery over time, and we do not offer a material, colour, or shine warranty. To keep pieces looking fresh longer, spray perfume and deodorant before wearing, avoid soaps or pools, wipe dry with a soft cloth after wearing, and store pieces inside your pouch.'
   },
   {
     q: 'How fast is delivery in Vapi, Silvassa, Daman, and Surat?',
-    a: 'All orders are inspected by hand, sealed, and dispatched from our Chala, Vapi workshop within 24–48 hours. Deliveries within Vapi, Daman, Silvassa, Valsad, and Surat typically arrive in 1–2 business days, with free shipping on all orders above ₹499 and Cash on Delivery available.'
+    a: 'Every order is hand-checked and dispatched from our Chala, Vapi workshop within 24 to 48 hours. Deliveries across Vapi, Daman, Silvassa, Valsad, and Surat typically arrive in 1 to 2 business days, with free express shipping on prepaid orders ₹799+ and Partial COD available on all orders.'
   },
   {
-    q: 'Can I contact Satvastones Vapi on WhatsApp for ring sizing or gift sets?',
-    a: 'Yes. You can message our Vapi team directly on WhatsApp at +91 90167 03180 (Monday–Saturday, 10 AM to 7 PM IST) for ring sizing guidance, birthday or wedding gift boxes, and order assistance.'
+    q: 'Can I message Satvastones Vapi on WhatsApp for ring sizing or birthday hampers?',
+    a: 'Yes. Message our Vapi team directly on WhatsApp at +91 90167 03180 (Monday to Saturday, 10 AM to 7 PM IST) for ring sizing advice, birthday gift notes, Mystery Jar styling, or order tracking help.'
   },
   {
-    q: 'Is Satvastones a registered jewellery business in Gujarat?',
-    a: 'Yes. Satvastones Jewellery is a GST-registered sole proprietorship under Anirudh A Verma (GSTIN: 24DDAPV4074H1ZF), based in Chala, Vapi, Gujarat 396191. Every purchase includes an official GST tax invoice under HSN 7117.'
+    q: 'Is Satvastones a GST-registered jewellery business in Vapi, Gujarat?',
+    a: 'Yes. Satvastones Jewellery is a GST-registered sole proprietorship run by Anirudh A Verma (GSTIN: 24DDAPV4074H1ZF) in Chala, Vapi, Gujarat 396191. Every order comes with an official GST tax invoice under HSN 7117.'
   }
 ];
 
@@ -44,14 +44,14 @@ const localStoreSchema = {
   '@type': ['JewelryStore', 'LocalBusiness'],
   '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-vapi#localstore',
   name: 'Satvastones Jewellery',
-  alternateName: 'Satvastones Anti-Tarnish Jewellery Shop Vapi',
+  alternateName: 'Satvastones Everyday Jewellery Store Vapi',
   url: 'https://www.satvastones.in/anti-tarnish-jewellery-vapi',
   image: 'https://www.satvastones.in/images/og/og-home.jpg',
   telephone: '+91 90167 03180',
   email: 'support@satvastones.in',
   priceRange: '₹99 – ₹799',
   description:
-    'Affordable anti-tarnish and waterproof jewellery shop in Chala, Vapi, Gujarat (396191). 18K gold plated rings, bracelets, necklaces, earrings and gift sets on stainless steel with fast delivery across Vapi, Daman, Silvassa, Valsad, Surat and India.',
+    'Affordable everyday fashion jewellery store and dispatch workshop in Chala, Vapi, Gujarat (396191). Rings, bracelets, necklaces, earrings, and gift hampers with fast delivery across Vapi, Daman, Silvassa, Valsad, Surat, and India.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Chala',
@@ -91,6 +91,7 @@ const localStoreSchema = {
     }
   ]
 };
+
 const vapiFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -107,64 +108,64 @@ const vapiFaqSchema = {
 ---
 
 <BaseLayout
-  title="Anti-Tarnish Jewellery Shop in Vapi From ₹99 | Satvastones"
-  description="Shop waterproof anti-tarnish rings (₹99), nickel-free earrings & cuffs at Satvastones, Chala, Vapi 396191. Fast Vapi, Daman, Silvassa & Surat delivery."
+  title="Everyday Jewellery Shop in Vapi From ₹99 | Satvastones"
+  description="Shop affordable rings (₹99), earrings, cuffs & gift hampers from Satvastones in Chala, Vapi 396191. Fast delivery across Vapi, Daman, Silvassa, Valsad & Surat."
   ogImage="/images/og/og-home.jpg"
   schema={[localStoreSchema, vapiFaqSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Chala, Vapi, Gujarat, India"
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Chala, Vapi 396191 · Local Workshop & Dispatch"
-      title="Anti-tarnish & artificial jewellery in Vapi from ₹99."
-      lede="Made for South Gujarat’s coastal humidity and daily life. Waterproof stainless steel & 18K gold plated jewellery inspected and dispatched straight from Chala, Vapi."
+      title="Everyday jewellery in Vapi starting from ₹99."
+      lede="Hand-checked rings, earrings, cuffs, chains, and gift jars packed at our Chala, Vapi desk and dispatched quickly across Vapi, Daman, Silvassa, Valsad, and pan-India."
       crumbs={breadcrumbs}
     >
-      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666]">
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">
         <span>Chala, Vapi · 396191</span>
         <span aria-hidden="true">·</span>
         <span>Rings From ₹99</span>
         <span aria-hidden="true">·</span>
         <span>GSTIN 24DDAPV4074H1ZF</span>
         <span aria-hidden="true">·</span>
-        <span>Free delivery over ₹499</span>
+        <span>Free prepaid delivery ₹799+</span>
       </div>
     </PageIntro>
 
     <!-- Direct summary block for shoppers & search engines -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div class="lg:col-span-5">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Why Vapi Chooses Satvastones</p>
-          <h2 class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            Built for Vapi’s climate, priced for every day.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Why Vapi Orders Direct</p>
+          <h2 class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[40px]">
+            Packed right here in Chala, priced fairly for everyday wear.
           </h2>
         </div>
-        <div class="space-y-4 text-[14px] leading-relaxed text-[#444444] lg:col-span-7">
-          <h3 class="font-display text-[21px] leading-snug text-[#121212]">
-            Where can I buy waterproof anti-tarnish jewellery in Vapi?
+        <div class="space-y-4 text-[14px] leading-relaxed text-[#4F4349] lg:col-span-7">
+          <h3 class="font-display text-[23px] leading-snug text-[#1B1C1B]">
+            Where can I shop affordable everyday jewellery in Vapi?
           </h3>
-          <p data-speakable class="aeo-answer text-[15px] text-[#121212]">
-            <strong>Satvastones Jewellery</strong> in <strong>Chala, Vapi, Gujarat (396191)</strong> is Vapi’s local and online workshop for waterproof, anti-tarnish jewellery for women. Starting at ₹99 for stainless steel rings and nickel-free earrings, orders dispatch within 24 to 48 hours across Vapi, Daman, Silvassa, Valsad, and Surat.
+          <p data-speakable class="aeo-answer text-[15px] text-[#1B1C1B]">
+            <strong>Satvastones Jewellery</strong> in <strong>Chala, Vapi, Gujarat (396191)</strong> is our local dispatch workshop for everyday rings, earrings, bracelets, necklaces, and birthday hampers. Starting at ₹99, orders leave Vapi within 24 to 48 hours for Vapi, Daman, Silvassa, Valsad, and Surat.
           </p>
           <p>
-            Every ring, bracelet, herringbone chain, huggie earring, and kada bangle uses <strong>nickel-free stainless steel</strong> finished with <strong>18K gold plating or waterproof silver</strong>. Built for the Chala-Daman coastal humidity belt, Gunjan, and GIDC Vapi daily commutes, it resists water splashes and sweat without turning skin green (apply perfume before wearing).
+            Every order comes with a GST invoice, a sheer drawstring pouch, and honest care tips for coastal weather (we do not offer any material, colour, or shine warranty, and we back orders with 7-day size exchange and 48-hour transit replacement).
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <a
               href="/shop"
-              class="inline-flex h-11 items-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="inline-flex h-11 items-center rounded-[2px] bg-[#310924] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
             >
               Shop All Jewellery
             </a>
             <a
-              href="https://wa.me/919016703180?text=Hi%20Satvastones%20Vapi,%20I%20would%20like%20to%20explore%20your%20anti-tarnish%20jewellery"
+              href="https://wa.me/919016703180?text=Hi%20Satvastones%20Vapi,%20I%20would%20like%20to%20explore%20your%20jewellery%20collection"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-11 items-center rounded-lg border border-[#121212] bg-white px-6 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+              class="inline-flex h-11 items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
             >
-              WhatsApp Vapi Support
+              WhatsApp Vapi Desk
             </a>
           </div>
         </div>
@@ -172,39 +173,39 @@ const vapiFaqSchema = {
     </section>
 
     <!-- Local service areas -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
       <div class="max-w-2xl">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Local &amp; Regional Reach</p>
-        <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+        <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Local &amp; Regional Reach</p>
+        <h2 class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
           Fast delivery across Vapi, South Gujarat &amp; India.
         </h2>
-        <p class="mt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
-          Whether you are shopping from Chala, Gunjan, GIDC Vapi, Daman, Silvassa, Valsad, or Surat, every parcel is packed by hand at our Vapi workshop and dispatched within 24–48 hours.
+        <p class="mt-3 text-[13.5px] leading-relaxed text-[#4F4349]">
+          Whether you are ordering from Chala, Gunjan, GIDC Vapi, Daman, Silvassa, Valsad, or Surat, every parcel is packed by hand at our Vapi workshop and dispatched within 24 to 48 hours.
         </p>
       </div>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {localAreas.map((area) => (
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
-            <h3 class="font-display text-[20px] text-[#121212]">{area.name}</h3>
-            <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{area.eta}</p>
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5">
+            <h3 class="font-display text-[22px] text-[#1B1C1B]">{area.name}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">{area.eta}</p>
           </div>
         ))}
       </div>
     </section>
 
     <!-- Popular pieces -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section class="border-y border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Most Ordered in Vapi &amp; Gujarat</p>
-            <h2 class="font-display mt-1.5 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
-              Waterproof rings, bracelets &amp; chains.
+            <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Most Ordered in Vapi &amp; Gujarat</p>
+            <h2 class="font-display mt-1.5 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
+              Everyday rings, bracelets &amp; chains.
             </h2>
           </div>
-          <a href="/shop" class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-            Shop Full Catalog
+          <a href="/shop" class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#310924] underline underline-offset-4">
+            Shop Full Catalog →
           </a>
         </div>
 
@@ -213,7 +214,7 @@ const vapiFaqSchema = {
           data-live-products="featured"
           class="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6"
         >
-          <p class="col-span-full py-10 text-center text-xs uppercase tracking-[0.14em] text-[#666666]">
+          <p class="col-span-full py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-[#4F4349]">
             Loading live catalogue…
           </p>
         </div>
@@ -221,35 +222,35 @@ const vapiFaqSchema = {
     </section>
 
     <!-- Local Map, NAP & Google Business Profile Verification -->
-    <section class="border-b border-[#e6e6e6] bg-white py-12 sm:py-16" aria-labelledby="vapi-map-heading">
+    <section class="border-b border-[#D3C2C9] bg-[#FFFFFF] py-12 sm:py-16" aria-labelledby="vapi-map-heading">
       <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div class="lg:col-span-5">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Verified Local NAP · Pin 396191</p>
-          <h2 id="vapi-map-heading" class="font-display mt-2 text-[26px] leading-tight text-[#121212] sm:text-[34px]">
-            Chala, Vapi workshop &amp; local customer reviews.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Verified Local NAP · Pin 396191</p>
+          <h2 id="vapi-map-heading" class="font-display mt-2 text-[28px] leading-tight text-[#1B1C1B] sm:text-[36px]">
+            Chala, Vapi workshop &amp; official profile.
           </h2>
-          <dl class="mt-4 space-y-2.5 text-[13px] leading-relaxed text-[#444444]">
+          <dl class="mt-4 space-y-2.5 text-[13px] leading-relaxed text-[#4F4349]">
             <div>
-              <dt class="font-semibold text-[#121212]">Business Name &amp; GSTIN</dt>
-              <dd>Satvastones Jewellery (Anirudh A Verma) · GSTIN 24DDAPV4074H1ZF</dd>
+              <dt class="font-semibold text-[#1B1C1B]">Business Name &amp; GSTIN</dt>
+              <dd>Satvastones Jewellery (Anirudh A Verma) · <span class="font-mono text-[#1B1C1B]">24DDAPV4074H1ZF</span></dd>
             </div>
             <div>
-              <dt class="font-semibold text-[#121212]">Workshop Location</dt>
+              <dt class="font-semibold text-[#1B1C1B]">Workshop Location</dt>
               <dd>Chala (Daman Road Corridor), Vapi, Valsad District, Gujarat 396191, India</dd>
             </div>
             <div>
-              <dt class="font-semibold text-[#121212]">Phone, WhatsApp &amp; Hours</dt>
+              <dt class="font-semibold text-[#1B1C1B]">Phone, WhatsApp &amp; Hours</dt>
               <dd>
-                <a href="tel:+919016703180" class="font-medium text-[#121212] underline underline-offset-2">+91 90167 03180</a> · Mon–Sat, 10:00–19:00 IST
+                <a href="tel:+919016703180" class="font-mono font-medium text-[#1B1C1B] underline underline-offset-2">+91 90167 03180</a> · Mon to Sat, 10:00 to 19:00 IST
               </dd>
             </div>
           </dl>
-          <div class="mt-5 flex flex-wrap gap-3 text-[12px] font-semibold">
+          <div class="mt-5 flex flex-wrap gap-3 text-[11.5px] font-semibold uppercase tracking-[0.1em]">
             <a
               href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-10 items-center rounded-lg bg-[#121212] px-4 text-white transition-colors hover:bg-[#2a2a2a]"
+              class="inline-flex h-10 items-center rounded-[2px] bg-[#310924] px-4 text-white transition-colors hover:bg-[#4A1E3A]"
             >
               Open in Google Maps
             </a>
@@ -257,14 +258,14 @@ const vapiFaqSchema = {
               href="https://share.google/5mu0zcTqwqz6VQZ3G"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-10 items-center rounded-lg border border-[#121212] bg-white px-4 text-[#121212] transition-colors hover:bg-[#faf7f4]"
+              class="inline-flex h-10 items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-4 text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
             >
-              Read Verified Google Reviews
+              Google Business Profile
             </a>
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-xl border border-[#e6e6e6] bg-[#faf7f4] lg:col-span-7">
+        <div class="overflow-hidden border border-[#D3C2C9] bg-[#F6F3F1] lg:col-span-7">
           <iframe
             title="Satvastones Jewellery Chala Vapi Gujarat 396191 Map"
             src="https://www.google.com/maps?q=Chala,+Vapi,+Gujarat+396191&output=embed"
@@ -279,32 +280,32 @@ const vapiFaqSchema = {
     </section>
 
     <!-- Local FAQs -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
       <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Vapi Store FAQ</p>
-          <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Vapi Store FAQ</p>
+          <h2 class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
             Local questions, answered.
           </h2>
-          <p class="mt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+          <p class="mt-3 text-[13px] leading-relaxed text-[#4F4349]">
             Workshop address: Chala, Vapi, Gujarat 396191.<br />
-            Phone &amp; WhatsApp: <a href="tel:+919016703180" class="font-medium text-[#121212] underline underline-offset-4">+91 90167 03180</a><br />
-            Hours: Mon–Sat, 10:00–19:00 IST<br />
-            <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">View Satvastones on Google Business Profile</a>
+            Phone &amp; WhatsApp: <a href="tel:+919016703180" class="font-mono font-medium text-[#1B1C1B] underline underline-offset-4">+91 90167 03180</a><br />
+            Hours: Mon to Sat, 10:00 to 19:00 IST<br />
+            <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">View Satvastones on Google</a>
           </p>
           <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-medium">
-            <a href="/anti-tarnish-jewellery-gujarat" class="text-[#121212] underline underline-offset-4">Anti-tarnish jewellery in Gujarat</a>
-            <a href="/affordable-anti-tarnish-jewellery-india" class="text-[#121212] underline underline-offset-4">Pan-India buying guide</a>
-            <a href="/collections/rings" class="text-[#121212] underline underline-offset-4">18K gold plated rings</a>
-            <a href="/collections/bracelets" class="text-[#121212] underline underline-offset-4">Waterproof bracelets</a>
+            <a href="/anti-tarnish-jewellery-gujarat" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Jewellery across Gujarat</a>
+            <a href="/affordable-anti-tarnish-jewellery-india" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Pan-India buying guide</a>
+            <a href="/collections/rings" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Everyday rings</a>
+            <a href="/collections/bracelets" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Bracelets &amp; cuffs</a>
           </div>
         </div>
 
-        <div class="divide-y divide-[#e6e6e6] border-y border-[#e6e6e6] lg:col-span-8">
+        <div class="divide-y divide-[#D3C2C9] border-y border-[#D3C2C9] lg:col-span-8">
           {vapiFaqs.map((faq) => (
             <div class="py-5">
-              <h3 class="font-display text-[19px] leading-snug text-[#121212]">{faq.q}</h3>
-              <p data-speakable class="aeo-answer pt-2.5 text-[13.5px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
+              <h3 class="font-display text-[21px] leading-snug text-[#1B1C1B]">{faq.q}</h3>
+              <p data-speakable class="aeo-answer pt-2.5 text-[13.5px] leading-relaxed text-[#4F4349]">{faq.a}</p>
             </div>
           ))}
         </div>

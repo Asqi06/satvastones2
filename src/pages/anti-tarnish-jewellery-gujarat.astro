@@ -4,95 +4,95 @@ import PageIntro from '../components/PageIntro.astro';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Anti-Tarnish Jewellery in Gujarat', url: '/anti-tarnish-jewellery-gujarat' }
+  { name: 'Everyday Jewellery in Gujarat', url: '/anti-tarnish-jewellery-gujarat' }
 ];
 
 const gujaratCities = [
   {
     city: 'Ahmedabad & Gandhinagar',
-    eta: '1–2 business days express air delivery',
-    note: 'Sweat-proof 18K gold plated rings, bracelets & hoops built for 42°C Gujarat summers, Navratri Garba nights, and daily office wear.'
+    eta: '1 to 2 business days express air delivery',
+    note: 'Everyday gold-tone rings, bracelets, and earrings packed in Vapi for office wear, college, and festive Garba nights.'
   },
   {
     city: 'Surat, Navsari & Bharuch',
-    eta: '1–2 business days from our South Gujarat workshop',
-    note: 'Corrosion-resistant stainless steel that stands up to coastal humidity and monsoon moisture without turning green.'
+    eta: '1 to 2 business days from our South Gujarat workshop',
+    note: 'Quick dispatch straight from nearby Vapi with sheer drawstring pouches and printed care cards.'
   },
   {
     city: 'Vadodara & Anand',
-    eta: '1–2 business days via BlueDart & Delhivery Air',
-    note: 'Minimalist daily stacks, nickel-free Korean crystal earrings, and festive gold-plated bangles with Cash on Delivery.'
+    eta: '1 to 2 business days via BlueDart & Delhivery Air',
+    note: 'Minimal daily stacks, crystal earrings, and modern kada bangles with Prepaid UPI rewards and Partial COD.'
   },
   {
     city: 'Rajkot, Jamnagar & Saurashtra',
-    eta: '2–3 business days express pan-Gujarat shipping',
-    note: 'Direct-to-consumer 18K gold plated stainless steel, not thin wholesale brass plating that turns skin green in two weeks.'
+    eta: '2 to 3 business days express pan-Gujarat shipping',
+    note: 'Direct retail shopping starting at ₹99 with no wholesale minimum order quantity required.'
   },
   {
     city: 'Vapi, Valsad, Daman & Silvassa',
-    eta: 'Same-day / 24h dispatch from Chala, Vapi (396191)',
-    note: 'Dispatched directly from our registered Gujarat workshop with instant WhatsApp sizing and gift-box support.'
+    eta: 'Fast 24 to 48h dispatch from Chala, Vapi (396191)',
+    note: 'Packed by hand at our registered Gujarat workshop with direct WhatsApp sizing and gift hamper help.'
   },
   {
     city: 'Bhavnagar, Mehsana & Junagadh',
-    eta: '2–3 business days across all Gujarat pin codes',
-    note: 'Free express shipping above ₹499, UPI / Razorpay checkout, Cash on Delivery, and official 3% GST invoice.'
+    eta: '2 to 3 business days across all Gujarat pin codes',
+    note: 'Free express shipping on prepaid orders ₹799+, Razorpay UPI checkout, Partial COD, and official 3% GST invoice.'
   }
 ];
 
 const categoryHighlights = [
   {
-    title: '18K Gold Plated Rings',
+    title: 'Everyday Gold-Tone Rings',
     href: '/collections/rings',
-    copy: 'Waterproof dome bands, solitaires, and minimal daily rings that resist soap, sanitizer, and sweat without leaving green marks.'
+    copy: 'Dome bands, floral rings, and adjustable daily stacks starting at ₹99.'
   },
   {
-    title: 'Anti-Tarnish Bracelets & Cuffs',
+    title: 'Bracelets & Wrist Cuffs',
     href: '/collections/bracelets',
-    copy: 'Sweat-proof daisy cuffs, link chains, and everyday bracelets crafted in stainless steel with 18K gold plating.'
+    copy: 'Sleek link chains, daisy cuffs, and stackable bracelets easy to wear with everyday outfits.'
   },
   {
-    title: 'Nickel-Free Earrings & Bali Hoops',
+    title: 'Earrings, Studs & Jhumkas',
     href: '/collections/earrings',
-    copy: 'Featherlight hypoallergenic studs, crystal drops, and gold-plated bali hoops safe for sensitive ears.'
+    copy: 'Lightweight pearl studs, crystal drops, hoops, and oxidized jhumkas starting from ₹99.'
   },
   {
-    title: 'Waterproof Necklaces & Chains',
+    title: 'Necklaces & Pendants',
     href: '/collections/necklaces',
-    copy: 'Herringbone snake chains and minimal pendants engineered for humid weather and everyday Indian outfits.'
+    copy: 'Snake chains and dainty pendants curated for kurtis, workwear, and weekend plans.'
   },
   {
-    title: 'Anti-Tarnish Kada & Bangles',
+    title: 'Modern Kada & Bangles',
     href: '/collections/bangles',
-    copy: 'Modern gold-toned kadas that pair naturally with cotton kurtis, silk sarees, and office watches.'
+    copy: 'Clean gold-tone kadas that pair easily with cotton kurtis, silk sarees, and watches.'
   },
   {
     title: 'Gifts Under ₹500 & Mystery Jars',
     href: '/collections/gifts-for-girlfriend-under-500',
-    copy: 'Thoughtful waterproof birthday and festive gifts with automatic 15% Build a Set bundle savings.'
+    copy: 'Gift-ready birthday hampers and keepsake glass jars with free gift notes at checkout.'
   }
 ];
 
 const gujaratFaqs = [
   {
-    q: 'Where can I buy genuine anti-tarnish jewellery online in Gujarat?',
-    a: 'Satvastones Jewellery (www.satvastones.in) is a Gujarat-based direct-to-consumer brand operating from Chala, Vapi (GSTIN: 24DDAPV4074H1ZF). We craft waterproof, anti-tarnish 18K gold plated and silver rings, bracelets, necklaces, earrings, and bangles on nickel-free stainless steel, delivering in 1–2 business days across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, and all Gujarat pin codes.'
+    q: 'Where can I buy everyday fashion jewellery online in Gujarat from a local registered brand?',
+    a: 'Satvastones Jewellery (www.satvastones.in) operates directly from Chala, Vapi, Gujarat (GSTIN: 24DDAPV4074H1ZF). We ship single retail pieces from ₹99 across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, and all Gujarat pin codes within 1 to 3 business days after dispatch.'
   },
   {
-    q: 'How is Satvastones different from wholesale imitation jewellery in Ahmedabad (Kalupur) or Rajkot?',
-    a: 'Most local imitation and wholesale fashion jewellery sold in markets uses porous brass, copper, or zinc alloys with thin wet electroplating that turns black or leaves green marks after a few wears in Gujarat heat and coastal humidity. Satvastones uses solid nickel-free stainless steel that is rust-resistant and does not turn skin green.'
+    q: 'How is Satvastones different from wholesale jewellery hubs in Rajkot or Kalupur?',
+    a: 'Wholesale markets typically require bulk minimums (₹3,000 to ₹15,000+) and rarely offer retail exchanges. Satvastones lets you order even a single ₹99 ring online, get 15% off automatically when you pair 2+ pieces on prepaid, receive a GST invoice, and use our 7-day size exchange.'
   },
   {
-    q: 'How fast do you deliver anti-tarnish jewellery to Ahmedabad, Surat, Vadodara, and Rajkot?',
-    a: 'Every parcel is inspected by hand and dispatched from our Gujarat workshop within 24–48 hours via BlueDart, Delhivery, or Xpressbees. Orders to Surat, Vapi, Valsad, Ahmedabad, Gandhinagar, and Vadodara typically arrive in 1–2 business days, and Rajkot/Saurashtra in 2–3 business days. Shipping is free above ₹499 with Cash on Delivery available.'
+    q: 'How fast do you deliver to Ahmedabad, Surat, Vadodara, and Rajkot?',
+    a: 'Every parcel is checked by hand and dispatched from our Chala, Vapi workshop within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees. South and Central Gujarat cities usually receive parcels in 1 to 2 business days, and Saurashtra in 2 to 3 business days. Free express shipping applies on prepaid orders ₹799+.'
   },
   {
-    q: 'Is your 18K gold plated jewellery safe for Navratri Garba sweat and coastal Gujarat humidity?',
-    a: 'Yes. Stainless steel contains no copper or brass alloy, so it handles humid Surat monsoons, Ahmedabad summers, and Navratri Garba sweat without rusting or staining skin green. Just spray perfume or deodorant before putting jewellery on so harsh sprays stay off the plating.'
+    q: 'Do you guarantee the colour or shine in Gujarat heat and humidity?',
+    a: 'No. We never make fake lifetime shine claims. Like all fashion jewellery, wear depends on sweat, humidity, skin pH, soaps, and perfume sprays. Keep perfumes off your pieces, wipe them dry with a soft cloth after wearing, and store them in the included pouch.'
   },
   {
     q: 'Do you provide a GST invoice and size exchange across Gujarat?',
-    a: 'Yes. Every order includes an official GST tax invoice under HSN 7117 (GSTIN: 24DDAPV4074H1ZF) and a hassle-free 7-day size exchange window supported directly on WhatsApp at +91 90167 03180.'
+    a: 'Yes. Every order carries an official GST tax invoice under HSN 7117 (GSTIN: 24DDAPV4074H1ZF), plus a 7-day size exchange on unused rings, bracelets, bangles, and necklaces and 48-hour transit damage replacement with unboxing video.'
   }
 ];
 
@@ -101,14 +101,14 @@ const gujaratStoreSchema = {
   '@type': ['JewelryStore', 'LocalBusiness'],
   '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat#store',
   name: 'Satvastones Jewellery',
-  alternateName: 'Satvastones Anti-Tarnish Jewellery Gujarat',
+  alternateName: 'Satvastones Everyday Jewellery Gujarat',
   url: 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat',
   image: 'https://www.satvastones.in/images/og/og-gifts.jpg',
   telephone: '+91 90167 03180',
   email: 'support@satvastones.in',
   priceRange: '₹99 – ₹799',
   description:
-    'Gujarat-based anti-tarnish and waterproof 18K gold plated jewellery brand offering stainless steel rings, bracelets, necklaces, and nickel-free earrings with 1–2 day express delivery across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and Vapi.',
+    'Gujarat-based direct-to-consumer everyday fashion jewellery store in Chala, Vapi offering rings, bracelets, necklaces, earrings, and gift hampers with fast delivery across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, and Vapi.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Chala',
@@ -150,6 +150,7 @@ const gujaratStoreSchema = {
     { '@type': 'City', name: 'Bhavnagar' }
   ]
 };
+
 const gujaratFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -166,81 +167,76 @@ const gujaratFaqSchema = {
 ---
 
 <BaseLayout
-  title="Anti-Tarnish Jewellery in Gujarat From ₹99 | Satvastones"
-  description="Shop direct retail waterproof anti-tarnish rings (₹99), earrings & cuffs in Gujarat. 1–2 day delivery to Ahmedabad, Surat, Vadodara, Rajkot & Vapi."
+  title="Everyday Jewellery Online in Gujarat From ₹99 | Satvastones"
+  description="Shop direct retail everyday rings (₹99), earrings, cuffs & gift hampers in Gujarat. Fast dispatch from Vapi to Ahmedabad, Surat, Vadodara & Rajkot."
   ogImage="/images/og/og-gifts.jpg"
   schema={[gujaratStoreSchema, gujaratFaqSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Gujarat, India"
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Gujarat Direct Brand · Chala, Vapi"
-      title="Anti-tarnish & waterproof jewellery in Gujarat."
-      lede="18K gold plated stainless steel built for Gujarat heat, Navratri sweat, and coastal humidity. Starting at ₹99 and delivered in 1–2 days across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi."
+      title="Everyday jewellery shipped straight from Gujarat."
+      lede="Curated rings, earrings, cuffs, and gift hampers starting at ₹99. Hand-checked in Chala, Vapi and delivered quickly across Ahmedabad, Surat, Vadodara, Rajkot, and every Gujarat pin code."
       crumbs={breadcrumbs}
     >
-      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666]">
-        <span>1–2 Day Gujarat Express</span>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">
+        <span>1 to 2 Day Gujarat Express</span>
         <span aria-hidden="true">·</span>
         <span>Starting at ₹99</span>
         <span aria-hidden="true">·</span>
-        <span>15% Off on Any 2+</span>
+        <span>15% Off 2+ Prepaid</span>
         <span aria-hidden="true">·</span>
-        <span>COD &amp; GST Invoice</span>
+        <span>Partial COD &amp; GST Invoice</span>
       </div>
     </PageIntro>
 
     <!-- Core value proposition -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div class="lg:col-span-5">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Built for Gujarat Weather</p>
-          <h2 class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            Skip alloy plating that darkens in two weeks.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Direct Retail in Gujarat</p>
+          <h2 class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[40px]">
+            Single pieces from ₹99, no bulk minimum.
           </h2>
         </div>
-        <div class="space-y-4 text-[14px] leading-relaxed text-[#444444] lg:col-span-7">
-          <h3 class="font-display text-[21px] leading-snug text-[#121212]">
-            Why buy direct retail anti-tarnish jewellery in Gujarat?
+        <div class="space-y-4 text-[14px] leading-relaxed text-[#4F4349] lg:col-span-7">
+          <h3 class="font-display text-[23px] leading-snug text-[#1B1C1B]">
+            Why order direct from a Gujarat workshop?
           </h3>
-          <p data-speakable class="aeo-answer text-[15px] text-[#121212]">
-            <strong>Satvastones Jewellery</strong> in Chala, Vapi (GSTIN 24DDAPV4074H1ZF) is Gujarat’s direct-to-consumer retail brand for waterproof anti-tarnish jewellery. Unlike Rajkot or Kalupur wholesale hubs with bulk order minimums, Satvastones ships single pieces from ₹99 in 1 to 2 business days across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi.
+          <p data-speakable class="aeo-answer text-[15px] text-[#1B1C1B]">
+            <strong>Satvastones Jewellery</strong> in Chala, Vapi (GSTIN 24DDAPV4074H1ZF) ships retail fashion jewellery directly across Gujarat without bulk MOQ limits. Orders leave Vapi in 24 to 48 hours and typically reach Ahmedabad, Surat, Vadodara, and Valsad in 1 to 2 business days.
           </p>
           <p>
-            Built on corrosion-resistant <strong>nickel-free stainless steel</strong> with durable <strong>18K gold plated</strong> or waterproof silver finishes, every Satvastones ring, earring, bracelet, and necklace resists coastal Surat/Vapi humidity, 42°C Ahmedabad summers, and Navratri Garba sweat without turning skin green. (Apply perfume or body spray before wearing so chemicals stay off the plating.)
+            Every parcel includes a sheer drawstring pouch and plain care instructions. Because fashion jewellery wears differently in coastal humidity and summer heat, we do not offer a material, colour, or shine warranty; we back every parcel with 48-hour transit damage replacement and 7-day size exchange.
           </p>
-          <div class="overflow-x-auto rounded-xl border border-[#e6e6e6] bg-white">
+          <div class="overflow-x-auto border border-[#D3C2C9] bg-[#FFFFFF]">
             <table class="w-full min-w-[520px] border-collapse text-left text-[12.5px]">
-              <caption class="border-b border-[#e6e6e6] bg-[#faf7f4] px-4 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
-                Buying Anti-Tarnish Jewellery in Gujarat: Direct Retail vs Wholesale Hubs
+              <caption class="border-b border-[#D3C2C9] bg-[#F6F3F1] px-4 py-2.5 text-left font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">
+                Buying Jewellery in Gujarat: Direct Retail vs Wholesale Hubs
               </caption>
               <thead>
-                <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[10px] uppercase tracking-[0.1em] text-[#555555]">
+                <tr class="border-b border-[#D3C2C9] bg-[#F6F3F1] font-mono text-[10px] uppercase tracking-[0.1em] text-[#4F4349]">
                   <th class="px-4 py-2.5 font-semibold">Factor</th>
-                  <th class="bg-[#4a090c] px-4 py-2.5 font-semibold text-white">Satvastones (Gujarat D2C Retail)</th>
+                  <th class="bg-[#310924] px-4 py-2.5 font-semibold text-white">Satvastones (Gujarat D2C Retail)</th>
                   <th class="px-4 py-2.5 font-semibold">Rajkot / Kalupur Wholesale Markets</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#ececec] text-[#444444]">
+              <tbody class="divide-y divide-[#D3C2C9] text-[#4F4349]">
                 <tr>
-                  <td class="px-4 py-2.5 font-medium text-[#121212]">Order Minimum</td>
-                  <td class="bg-[#faf7f4] px-4 py-2.5 font-semibold text-[#121212]">1 piece (₹99+) · 15% off on 2+</td>
-                  <td class="px-4 py-2.5">Bulk MOQ (₹3,000–₹15,000+)</td>
+                  <td class="px-4 py-2.5 font-medium text-[#1B1C1B]">Order Minimum</td>
+                  <td class="bg-[#F6F3F1] px-4 py-2.5 font-mono font-semibold text-[#1B1C1B]">1 piece (₹99+) · 15% off 2+ prepaid</td>
+                  <td class="px-4 py-2.5">Bulk MOQ (₹3,000 to ₹15,000+)</td>
                 </tr>
                 <tr>
-                  <td class="px-4 py-2.5 font-medium text-[#121212]">Base Metal</td>
-                  <td class="bg-[#faf7f4] px-4 py-2.5 font-semibold text-[#121212]">Disclosed Stainless Steel</td>
-                  <td class="px-4 py-2.5">Mixed brass / zinc alloy &amp; steel</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2.5 font-medium text-[#121212]">Gujarat Delivery</td>
-                  <td class="bg-[#faf7f4] px-4 py-2.5 font-semibold text-[#121212]">1–2 days (Ahmedabad, Surat, Vadodara, Vapi)</td>
+                  <td class="px-4 py-2.5 font-medium text-[#1B1C1B]">Gujarat Delivery</td>
+                  <td class="bg-[#F6F3F1] px-4 py-2.5 font-semibold text-[#1B1C1B]">1 to 2 days (Ahmedabad, Surat, Vadodara, Vapi)</td>
                   <td class="px-4 py-2.5">In-person pickup or B2B transport</td>
                 </tr>
                 <tr>
-                  <td class="px-4 py-2.5 font-medium text-[#121212]">Buyer Protection</td>
-                  <td class="bg-[#faf7f4] px-4 py-2.5 font-semibold text-[#121212]">COD, 7-day size exchange &amp; GST invoice</td>
+                  <td class="px-4 py-2.5 font-medium text-[#1B1C1B]">Buyer Protection</td>
+                  <td class="bg-[#F6F3F1] px-4 py-2.5 font-semibold text-[#051E00]">Partial COD, 7-day size exchange &amp; GST invoice</td>
                   <td class="px-4 py-2.5">No retail returns or exchanges</td>
                 </tr>
               </tbody>
@@ -249,13 +245,13 @@ const gujaratFaqSchema = {
           <div class="flex flex-wrap gap-3 pt-2">
             <a
               href="/shop"
-              class="inline-flex h-11 items-center rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+              class="inline-flex h-11 items-center rounded-[2px] bg-[#310924] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
             >
-              Shop Anti-Tarnish Jewellery
+              Shop All Jewellery
             </a>
             <a
               href="/stack-builder"
-              class="inline-flex h-11 items-center rounded-lg border border-[#121212] bg-white px-6 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+              class="inline-flex h-11 items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
             >
               Build a Stack (Save 15%)
             </a>
@@ -265,35 +261,35 @@ const gujaratFaqSchema = {
     </section>
 
     <!-- Gujarat city coverage -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
       <div class="max-w-2xl">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Pan-Gujarat Express Coverage</p>
-        <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+        <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Pan-Gujarat Express Coverage</p>
+        <h2 class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
           Fast doorstep delivery across every major Gujarat city.
         </h2>
-        <p class="mt-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
-          Dispatched directly from our registered Gujarat hub within 24–48 hours via air and surface express couriers, with Cash on Delivery and official GST tax invoices.
+        <p class="mt-3 text-[13.5px] leading-relaxed text-[#4F4349]">
+          Dispatched from our Chala, Vapi workshop within 24 to 48 hours via air and surface express couriers, with Partial COD and official GST tax invoices.
         </p>
       </div>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {gujaratCities.map((item) => (
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
-            <h3 class="font-display text-[20px] text-[#121212]">{item.city}</h3>
-            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">{item.eta}</p>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-[#4a4a4a]">{item.note}</p>
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5">
+            <h3 class="font-display text-[22px] text-[#1B1C1B]">{item.city}</h3>
+            <p class="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#855233]">{item.eta}</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-[#4F4349]">{item.note}</p>
           </div>
         ))}
       </div>
     </section>
 
     <!-- Shop by category -->
-    <section class="border-y border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section class="border-y border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div class="max-w-2xl">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Shop Waterproof Categories</p>
-          <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
-            18K gold plated rings, bracelets, earrings &amp; chains.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Browse Categories</p>
+          <h2 class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
+            Everyday rings, bracelets, earrings &amp; chains.
           </h2>
         </div>
 
@@ -301,24 +297,24 @@ const gujaratFaqSchema = {
           {categoryHighlights.map((cat) => (
             <a
               href={cat.href}
-              class="group rounded-xl border border-[#e6e6e6] bg-white p-5 transition-colors hover:border-[#121212]"
+              class="group border border-[#D3C2C9] bg-[#FFFFFF] p-5 transition-colors hover:border-[#310924]"
             >
               <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display text-[20px] text-[#121212] group-hover:text-[#4a090c]">{cat.title}</h3>
-                <span class="text-[#666666] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                <h3 class="font-display text-[22px] text-[#1B1C1B] group-hover:text-[#310924]">{cat.title}</h3>
+                <span class="text-[#855233] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
               </div>
-              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{cat.copy}</p>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">{cat.copy}</p>
             </a>
           ))}
         </div>
 
         <div class="mt-14">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <h3 class="font-display text-[26px] leading-tight text-[#121212] sm:text-[32px]">
-              Popular anti-tarnish pieces in Gujarat
+            <h3 class="font-display text-[28px] leading-tight text-[#1B1C1B] sm:text-[34px]">
+              Popular picks across Gujarat
             </h3>
-            <a href="/shop" class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
-              Shop Full Catalog
+            <a href="/shop" class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#310924] underline underline-offset-4">
+              Shop Full Catalog →
             </a>
           </div>
           <div
@@ -326,7 +322,7 @@ const gujaratFaqSchema = {
             data-live-products="featured"
             class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6"
           >
-            <p class="col-span-full py-10 text-center text-xs uppercase tracking-[0.14em] text-[#666666]">
+            <p class="col-span-full py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-[#4F4349]">
               Loading live catalogue…
             </p>
           </div>
@@ -335,33 +331,33 @@ const gujaratFaqSchema = {
     </section>
 
     <!-- Gujarat FAQs -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
       <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Gujarat Shopper FAQ</p>
-          <h2 class="font-display mt-2 text-[28px] leading-tight text-[#121212] sm:text-[36px]">
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Gujarat Shopper FAQ</p>
+          <h2 class="font-display mt-2 text-[30px] leading-tight text-[#1B1C1B] sm:text-[38px]">
             Questions, answered.
           </h2>
-          <p class="mt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
-            GSTIN: 24DDAPV4074H1ZF · Registered Gujarat Proprietorship (Anirudh A Verma).<br />
-            Dispatch Hub: Chala, Vapi, Gujarat 396191 · Mon–Sat, 10:00–19:00 IST<br />
-            WhatsApp Support: <a href="tel:+919016703180" class="font-medium text-[#121212] underline underline-offset-4">+91 90167 03180</a><br />
-            <a href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Google Maps Location</a>
+          <p class="mt-3 text-[13px] leading-relaxed text-[#4F4349]">
+            GSTIN: <span class="font-mono text-[#1B1C1B]">24DDAPV4074H1ZF</span> · Registered Gujarat Proprietorship (Anirudh A Verma).<br />
+            Dispatch Hub: Chala, Vapi, Gujarat 396191 · Mon to Sat, 10:00 to 19:00 IST<br />
+            WhatsApp Support: <a href="tel:+919016703180" class="font-mono font-medium text-[#1B1C1B] underline underline-offset-4">+91 90167 03180</a><br />
+            <a href="https://www.google.com/maps/search/?api=1&query=Satvastones+Jewellery+Chala+Vapi+Gujarat+396191" target="_blank" rel="noopener noreferrer" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Google Maps Location</a>
             {' · '}
-            <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Verified Google Reviews</a>
+            <a href="https://share.google/5mu0zcTqwqz6VQZ3G" target="_blank" rel="noopener noreferrer" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Google Business Profile</a>
           </p>
           <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-medium">
-            <a href="/anti-tarnish-jewellery-vapi" class="text-[#121212] underline underline-offset-4">Vapi workshop</a>
-            <a href="/affordable-anti-tarnish-jewellery-india" class="text-[#121212] underline underline-offset-4">Pan-India buying guide</a>
-            <a href="/materials" class="text-[#121212] underline underline-offset-4">Stainless steel guide</a>
+            <a href="/anti-tarnish-jewellery-vapi" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Vapi workshop</a>
+            <a href="/affordable-anti-tarnish-jewellery-india" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Pan-India buying guide</a>
+            <a href="/materials" class="text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Workshop &amp; care notes</a>
           </div>
         </div>
 
-        <div class="divide-y divide-[#e6e6e6] border-y border-[#e6e6e6] lg:col-span-8">
+        <div class="divide-y divide-[#D3C2C9] border-y border-[#D3C2C9] lg:col-span-8">
           {gujaratFaqs.map((faq) => (
             <div class="py-5">
-              <h3 class="font-display text-[19px] leading-snug text-[#121212]">{faq.q}</h3>
-              <p data-speakable class="aeo-answer pt-2.5 text-[13.5px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
+              <h3 class="font-display text-[21px] leading-snug text-[#1B1C1B]">{faq.q}</h3>
+              <p data-speakable class="aeo-answer pt-2.5 text-[13.5px] leading-relaxed text-[#4F4349]">{faq.a}</p>
             </div>
           ))}
         </div>

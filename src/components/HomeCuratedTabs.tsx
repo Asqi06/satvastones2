@@ -138,7 +138,7 @@ export default function HomeCuratedTabs() {
             Engineered For Everyday Elegance
           </h2>
           <p className="text-xs sm:text-sm text-[#6e6863] mt-1 max-w-lg">
-            Waterproof, sweat-resistant stainless steel finished in 18K gold or silver tone. Zero green skin marks.
+            everyday fashion jewellery finished in 18K gold or silver tone. Everyday Wear Comfort.
           </p>
         </div>
 

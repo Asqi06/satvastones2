@@ -1,101 +1,126 @@
 ---
-// HeroVideo.astro — Architectural Split-Canvas Maison Hero (zero muddy text-over-photo clutter)
+// HeroVideo.astro - Stitch 7:5 Asymmetric Editorial Hero with eager high-priority LCP image + Mystery Jar Keepsake Stamp
 import { PROMO_IMAGES } from '../data/promoImages';
+import HeroEditorialCta from './motion/HeroEditorialCta';
 ---
 
-<section
-  class="hero relative grid w-full grid-cols-1 bg-[#faf8f5] text-[#141312] lg:min-h-[620px] lg:h-[82svh] lg:max-h-[820px] lg:grid-cols-12"
-  aria-label="Satvastones featured campaign"
->
-  <!-- Editorial Campaign Photography (top on mobile, right 7 columns on desktop — completely unobstructed) -->
-  <div class="relative aspect-[4/3.6] w-full overflow-hidden bg-[#ece6dd] lg:order-2 lg:col-span-7 lg:aspect-auto lg:h-full">
-    <picture class="contents">
-      <source
-        type="image/avif"
-        srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
-        sizes="(min-width: 1024px) 58vw, 100vw"
-      />
-      <source
-        type="image/webp"
-        srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
-        sizes="(min-width: 1024px) 58vw, 100vw"
-      />
-      <img
-        src={PROMO_IMAGES.heroPoster}
-        srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
-        sizes="(min-width: 1024px) 58vw, 100vw"
-        alt="Four Indian women wearing Satvastones waterproof 18K gold plated everyday rings, hoops, necklaces, and bangles"
-        width="1024"
-        height="576"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="hero-bg-img h-full w-full object-cover object-[50%_22%]"
-      />
-    </picture>
-  </div>
+<section class="border-b border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B]" aria-label="Satvastones featured campaign">
+  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-stretch lg:grid-cols-12">
+    <!-- Left 7 Columns: Editorial Typography, CTAs & Honest Trust Ledger -->
+    <div class="flex flex-col justify-between gap-8 border-b border-[#D3C2C9] px-4 py-8 sm:px-6 sm:py-12 lg:col-span-7 lg:gap-10 lg:border-b-0 lg:border-r lg:px-12 lg:py-16">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D3C2C9] pb-4">
+        <div class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 shrink-0 rounded-full bg-[#051E00]" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
+            Chala, Vapi Workshop · 24-48h Dispatch
+          </span>
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#855233] tabular-nums">
+          Pieces From ₹99
+        </span>
+      </div>
 
-  <!-- Sculptural Alabaster Typography Panel (below photo on mobile, left 5 columns on desktop) -->
-  <div class="flex flex-col justify-between border-b border-[#e7e1d8] px-5 py-9 sm:px-8 sm:py-12 lg:order-1 lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14 xl:px-16">
-    <div class="hero-fade flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
-      <span>Vapi Atelier · Est. 2024</span>
-      <span class="text-[#6e6861]">From ₹99</span>
-    </div>
+      <div class="flex max-w-2xl flex-col gap-5">
+        <h1 class="hero-fade font-display text-[38px] leading-[1.04] tracking-[-0.025em] text-[#1B1C1B] text-balance sm:text-[54px] lg:text-[68px]">
+          Everyday gold-tone <em class="italic text-[#310924]">pieces</em> packed in Vapi.
+        </h1>
+        <p data-speakable class="aeo-answer hero-fade hero-fade--delay max-w-prose text-[15px] leading-relaxed text-[#4F4349] sm:text-[16px]">
+          Stainless steel rings, hoops, chains, and gift hampers made for regular Indian wear. Every order is checked by hand at our Vapi workshop before dispatch, with clear care guidance and no exaggerated claims.
+        </p>
 
-    <div class="my-7 lg:my-auto">
-      <h1 class="hero-fade font-display text-[38px] font-medium leading-[1.03] tracking-[-0.03em] text-[#141312] sm:text-[50px] lg:text-[54px] xl:text-[62px]">
-        Gold that<br />never <em>fades.</em>
-      </h1>
-      <p class="hero-fade hero-fade--delay mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-[#433f3b] sm:text-[15.5px]">
-        Waterproof, nickel-free 18K gold-plated steel crafted for daily Indian wear.
-      </p>
+        <HeroEditorialCta client:idle />
+      </div>
 
-      <div class="hero-fade hero-fade--late mt-7 flex flex-wrap items-center gap-6">
-        <a
-          href="/collections/bestsellers"
-          class="btn-atelier bg-[#141312] px-8 text-[#faf8f5] hover:bg-[#4a090c]"
-        >
-          Shop Best Sellers
-        </a>
-        <a
-          href="/collections/mystery-jewellery-jar"
-          class="inline-flex min-h-[44px] items-center border-b border-[#141312]/45 pb-0.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#141312] transition-colors hover:border-[#4a090c] hover:text-[#4a090c]"
-        >
-          Mystery Jar · ₹599
-        </a>
+      <!-- Honest Hero Ledger (Zero invented ratings or material/shine guarantees) -->
+      <div class="grid grid-cols-2 gap-5 border-t border-[#D3C2C9] pt-6 sm:grid-cols-4 sm:gap-6 sm:pt-7">
+        <div>
+          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] tabular-nums sm:text-[28px]">From ₹99</p>
+          <p class="mt-0.5 text-[12px] text-[#4F4349]">Rings, studs &amp; daily stacks</p>
+        </div>
+        <div>
+          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[28px]">15% Off</p>
+          <p class="mt-0.5 text-[12px] text-[#4F4349]">Auto savings on 2+ pieces</p>
+        </div>
+        <div>
+          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] tabular-nums sm:text-[28px]">24-48h</p>
+          <p class="mt-0.5 text-[12px] text-[#4F4349]">Vapi priority dispatch</p>
+        </div>
+        <div>
+          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[28px]">7-Day</p>
+          <p class="mt-0.5 text-[12px] text-[#4F4349]">Size exchange &amp; 48h claim</p>
+        </div>
       </div>
     </div>
 
-    <div class="hero-fade hero-fade--late flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#e7e1d8] pt-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6e6861]">
-      <span>Waterproof Steel</span>
-      <span aria-hidden="true">·</span>
-      <span>Zero Green Skin</span>
-      <span aria-hidden="true">·</span>
-      <span>24–48h Dispatch</span>
+    <!-- Right 5 Columns: Campaign Photography + Floating Signature Keepsake Stamp -->
+    <div class="relative flex flex-col bg-[#F6F3F1] lg:col-span-5">
+      <div class="relative aspect-[4/4.6] flex-1 overflow-hidden lg:aspect-auto lg:min-h-[540px]">
+        <picture class="contents">
+          <source
+            type="image/avif"
+            srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
+          <img
+            src={PROMO_IMAGES.heroPoster}
+            srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
+            sizes="(min-width: 1024px) 42vw, 100vw"
+            alt="Indian women wearing Satvastones gold-tone everyday rings, hoops, necklaces, and bangles"
+            width="1024"
+            height="576"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="hero-bg-img h-full w-full object-cover object-[50%_22%]"
+          />
+        </picture>
+
+        <!-- Floating Linen Keepsake Card -->
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 border border-[#D3C2C9] bg-[#FCF9F7]/96 p-3.5 sm:bottom-5 sm:left-5 sm:right-5 sm:p-4">
+          <div class="min-w-0">
+            <p class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#855233]">Signature Keepsake</p>
+            <a href="/collections/mystery-jewellery-jar" class="block truncate text-[14.5px] font-semibold text-[#1B1C1B] hover:text-[#310924] hover:underline">
+              Mystery Jewellery Jar
+            </a>
+            <p class="truncate text-[12px] text-[#4F4349]">Hand-picked mix in a reusable glass jar</p>
+          </div>
+          <a
+            href="/collections/mystery-jewellery-jar"
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#310924] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#4A1E3A] tabular-nums"
+          >
+            ₹599 · View
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero-bg-img {
-    animation: hero-subtle-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-subtle-settle 0.9s cubic-bezier(0.2, 0, 0, 1) both;
   }
 
   .hero-fade {
-    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-rise 0.5s cubic-bezier(0.2, 0, 0, 1) both;
   }
 
   .hero-fade--delay {
-    animation-delay: 0.08s;
+    animation-delay: 0.06s;
   }
 
   .hero-fade--late {
-    animation-delay: 0.16s;
+    animation-delay: 0.12s;
   }
 
   @keyframes hero-subtle-settle {
     from {
-      transform: scale(1.035);
+      transform: scale(1.03);
     }
     to {
       transform: scale(1);
@@ -105,7 +130,7 @@ import { PROMO_IMAGES } from '../data/promoImages';
   @keyframes hero-rise {
     from {
       opacity: 0;
-      transform: translate3d(0, 10px, 0);
+      transform: translate3d(0, 8px, 0);
     }
     to {
       opacity: 1;

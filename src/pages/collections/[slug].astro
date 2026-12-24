@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromoPicture from '../../components/PromoPicture.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import MysteryJarVideoShowcase from '../../components/MysteryJarVideoShowcase.astro';
+import MysteryJarBuilder from '../../components/motion/MysteryJarBuilder';
+import HomeMotionFAQ from '../../components/motion/HomeMotionFAQ';
 import { PRODUCTS } from '../../data/products';
 import { CATEGORIES } from '../../data/categories';
 import { PROMO_IMAGES, OG_IMAGES } from '../../data/promoImages';
@@ -59,7 +61,7 @@ export function getStaticPaths() {
           slug: 'anti-tarnish-jewellery',
           tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
           description:
-            'Buy 100% waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic stainless steel necklaces, rings, bracelets, sets & earrings for daily use. Free prepaid delivery ₹799+, Partial COD & 7-day easy exchanges.',
+            'Buy everyday anti-tarnish jewellery online in India from ₹99. Hypoallergenic stainless steel necklaces, rings, bracelets, sets & earrings for daily use. Free prepaid delivery ₹799+, Partial COD & 7-day easy exchanges.',
           image: PROMO_IMAGES.homeBracelets,
           itemCount: 0
         },
@@ -171,7 +173,7 @@ export function getStaticPaths() {
           slug: 'adjustable-rings-for-women',
           tagline: 'Free-Size Open Bands · Gold & Silver · Starting at ₹99',
           description:
-            'Shop adjustable gold and silver rings for women and girls from ₹99. Easy free-size fit with heart, floral, snake, signet, and open-band designs in waterproof stainless steel. 15% off any 2+ pieces & COD.',
+            'Shop adjustable gold and silver rings for women and girls from ₹99. Easy free-size fit with heart, floral, snake, signet, and open-band designs in everyday stainless steel. 15% off any 2+ pieces & COD.',
           image: PROMO_IMAGES.homeRings,
           itemCount: 0
         },
@@ -203,7 +205,7 @@ export function getStaticPaths() {
           slug: 'earrings-under-200',
           tagline: 'Pearl Studs ₹99 · Floral Drops · Gold Hoops · Nickel-Free',
           description:
-            'Shop everyday earrings under ₹200 in India: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and heart studs made in skin-safe, waterproof stainless steel. 15% off 2+ & COD.',
+            'Shop everyday earrings under ₹200 in India: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and heart studs made in skin-safe, everyday stainless steel. 15% off 2+ & COD.',
           image: PROMO_IMAGES.homeEarrings,
           itemCount: 0
         },
@@ -219,7 +221,7 @@ export function getStaticPaths() {
           slug: 'bracelets-for-women-under-300',
           tagline: 'Clover Bangles · Daisy Cuffs · Tennis Bracelets · Waterproof',
           description:
-            'Shop gold and silver bracelets for women under ₹300: daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and double-layer charm chains in waterproof stainless steel. 15% off 2+ & COD.',
+            'Shop gold and silver bracelets for women under ₹300: daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and double-layer charm chains in everyday stainless steel. 15% off 2+ & COD.',
           image: PROMO_IMAGES.homeBracelets,
           itemCount: 0
         },
@@ -299,7 +301,7 @@ export function getStaticPaths() {
           slug: 'best-friend-gift-hampers',
           tagline: 'Aesthetic Jhumka, Claw Clip, Scrunchie & Jewellery Gift Boxes India',
           description:
-            'Shop aesthetic best friend gift hampers in India curated with jhumkas, floral claw clips, satin scrunchies, charm bracelets, and everyday waterproof jewellery — gift-boxed with ribbons and ready to unbox.',
+            'Shop aesthetic best friend gift hampers in India curated with jhumkas, floral claw clips, satin scrunchies, charm bracelets, and everyday waterproof jewellery: gift-boxed with ribbons and ready to unbox.',
           image: PROMO_IMAGES.homeGiftHampers,
           itemCount: 0
         },
@@ -321,14 +323,14 @@ const { category, products } = Astro.props;
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 // Combines normal buyer search intent (rings, earrings, bracelets, gifts, jar) with waterproof/anti-tarnish USP.
 const seoTitles: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery India From ₹99 — Waterproof Steel',
+  'anti-tarnish-jewellery': 'Anti-Tarnish Jewellery India From ₹99: Waterproof Steel',
   'anti-tarnish-jewellery-under-250': 'Waterproof Jewellery Under ₹250 (From ₹99) | Satvastones',
   'daily-wear-anti-tarnish-jewellery': 'Daily Wear Anti-Tarnish Jewellery From ₹99 | Satvastones',
-  'rings-under-100': 'Rings Under ₹100 — ₹99 Waterproof Steel Rings (Adjustable)',
+  'rings-under-100': 'Rings Under ₹100: ₹99 Waterproof Steel Rings (Adjustable)',
   'gifts-for-girlfriend-under-500': 'Jewellery Gifts for Girlfriend Under ₹500 | Satvastones',
   'anti-tarnish-minimal-rings': 'Minimal Anti-Tarnish Gold Rings From ₹99 | Satvastones',
   'korean-jewellery': 'Korean Anti-Tarnish Rings & Earrings ₹99+ | Satvastones',
-  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 — Waterproof Steel, No Junk',
+  'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599: Waterproof Steel, No Junk',
   'bracelets': 'Anti-Tarnish Gold Bracelets & Cuffs ₹179+ | Satvastones',
   'jewellery-set': 'Anti-Tarnish Gold Plated Jewellery Sets | Satvastones',
   'necklaces': 'Anti-Tarnish Gold Necklaces & Pendants ₹199+ | Satvastones',
@@ -338,44 +340,44 @@ const seoTitles: Record<string, string> = {
   'gift-hampers': 'Aesthetic Gift Hampers for Girls & Women India | Satvastones',
   'gifts': 'Gift Hampers & Mystery Jewellery Jar India | Satvastones',
   'birthday-gift-hampers': 'Birthday Gift Hampers for Girls & GF (Ready to Gift) India',
-  'best-friend-gift-hampers': 'Best Friend Gift Hampers — Jhumka & Jewellery Boxes India',
+  'best-friend-gift-hampers': 'Best Friend Gift Hampers: Jhumka & Jewellery Boxes India',
   'gift-sets': 'Anti-Tarnish Jewellery Gift Sets & Jar India | Satvastones',
-  'bestsellers': 'Bestselling Waterproof Jewellery From ₹99 — 15% Off 2+',
-  'new-arrivals': 'New Waterproof Jewellery Drops From ₹99 — 24h Dispatch',
+  'bestsellers': 'Bestselling Waterproof Jewellery From ₹99: 15% Off 2+',
+  'new-arrivals': 'New Waterproof Jewellery Drops From ₹99: 24h Dispatch',
   'adjustable-rings-for-women': 'Adjustable Anti-Tarnish Rings for Women ₹99+ | Satvastones',
   'signet-and-statement-rings': 'Gold Signet, Snake & Stackable Rings ₹99+ | Satvastones',
-  'earrings-under-200': 'Earrings Under ₹200 — ₹99 Nickel-Free Studs, Hoops & Drops',
-  'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+) — Anti-Tarnish Gold',
+  'earrings-under-200': 'Earrings Under ₹200: ₹99 Nickel-Free Studs, Hoops & Drops',
+  'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+): Anti-Tarnish Gold',
   'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹99+ | Satvastones',
   'silver-rings-for-girls': 'Anti-Tarnish Silver Rings for Girls From ₹99 | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
-  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish rings (₹99), nickel-free earrings & bracelets on stainless steel. Zero green skin. 15% off 2+, UPI bonus & Partial COD.',
-  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. Zero green skin, 15% off 2+ & Partial COD India.',
+  'anti-tarnish-jewellery': 'Buy waterproof anti-tarnish rings (₹99), nickel-free earrings & bracelets on stainless steel. Everyday wearable finish. 15% off 2+, UPI bonus & Partial COD.',
+  'anti-tarnish-jewellery-under-250': 'Shop waterproof anti-tarnish jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. Everyday wearable finish., 15% off 2+ & Partial COD India.',
   'daily-wear-anti-tarnish-jewellery': 'Shower-safe daily wear anti-tarnish jewellery from ₹99 for office, college & Indian humidity. Zero green marks. 15% off 2+ & Partial COD India.',
   'rings-under-100': 'Real stainless steel rings at ₹99 (not cheap brass!). Waterproof, adjustable & zero green fingers. Buy any 2+ rings for ₹84 each + Partial COD.',
   'gifts-for-girlfriend-under-500': 'Waterproof anti-tarnish jewellery gifts for girlfriend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 pendants & cuffs. 15% off 2+ & COD.',
   'anti-tarnish-minimal-rings': 'Simple waterproof gold & silver minimal rings for women from ₹99. Adjustable bands that never turn fingers green. Save 15% on 2+ & Partial COD.',
   'korean-jewellery': 'Shop waterproof Korean aesthetic rings (₹99), floral enamel drops, swan studs & heart pendants. Nickel-free steel, 15% off 2+ & Partial COD.',
   'mystery-jewellery-jar': 'Skip cheap alloy jars! Our ₹599 Mystery Jewellery Jar packs 3–5 waterproof anti-tarnish steel pieces in a ribbon glass jar. UPI bonus & Partial COD.',
-  'bracelets': 'Shop waterproof gold tennis bracelets, clover bangles & daisy cuffs from ₹179. Sweat-proof stainless steel, zero green wrists. 15% off 2+ & COD.',
+  'bracelets': 'Shop waterproof gold tennis bracelets, clover bangles & daisy cuffs from ₹179. Everyday stainless steel, zero green wrists. 15% off 2+ & COD.',
   'jewellery-set': 'Shop coordinated waterproof anti-tarnish jewellery sets on nickel-free stainless steel for office, sarees & gifting. 15% off 2+ & Partial COD.',
-  'necklaces': 'Shop dainty waterproof gold necklaces, clover & heart pendants from ₹199. Sweat-proof stainless steel that never dulls. Save 15% on 2+ & COD.',
+  'necklaces': 'Shop dainty waterproof gold necklaces, clover & heart pendants from ₹199. Everyday stainless steel that never dulls. Save 15% on 2+ & COD.',
   'rings': 'Shop waterproof anti-tarnish rings for women from ₹99: adjustable signet, snake, heart & floral bands. Zero green fingers. 15% off 2+ & COD.',
-  'earrings': 'Zero itch, zero nickel! Waterproof stainless steel earrings from ₹99: pearl studs, hoops & jhumkas for sensitive ears. 15% off 2+ & Partial COD.',
-  'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Sweat-proof stainless steel daily wear. 15% off 2+ & COD.',
+  'earrings': 'Zero itch, zero nickel! everyday stainless steel earrings from ₹99: pearl studs, hoops & jhumkas for sensitive ears. 15% off 2+ & Partial COD.',
+  'bangles': 'Shop waterproof gold plated openable bangles, clover kadas & crystal cuffs from ₹179. Everyday stainless steel daily wear. 15% off 2+ & COD.',
   'gift-hampers': 'Ready-to-gift aesthetic hampers for girls, girlfriends & best friends: fairy-light birthday boxes, jhumkas & scrunchies. 24–48h dispatch & COD.',
   'gifts': 'Shop ready-to-gift hampers, ₹599 Mystery Jewellery Jars & waterproof jewellery gifts for birthdays & best friends across India. Partial COD.',
   'birthday-gift-hampers': 'Ready-to-unbox birthday gift hampers for girlfriend & girls with LED fairy lights, jewellery, teddy & chocolates. Fast 24–48h dispatch & COD.',
   'best-friend-gift-hampers': 'Aesthetic best friend gift hampers packed with oxidized jhumkas, floral claw clips, satin scrunchies & waterproof jewellery. Gift-boxed + COD.',
   'gift-sets': 'Gift-ready waterproof anti-tarnish jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, UPI bonus & Partial COD.',
-  'bestsellers': 'Shop India’s most-loved waterproof rings (₹99), nickel-free earrings, clover cuffs & ₹599 Mystery Jar. Zero green skin, 15% off 2+ & Partial COD.',
+  'bestsellers': 'Shop India’s most-loved waterproof rings (₹99), nickel-free earrings, clover cuffs & ₹599 Mystery Jar. Everyday wearable finish., 15% off 2+ & Partial COD.',
   'new-arrivals': 'Just dropped: waterproof 18K gold & silver steel rings (₹99), floral studs & clover bangles. Dispatched in 24h from Vapi, 15% off 2+ & COD.',
-  'adjustable-rings-for-women': 'Shop free-size adjustable waterproof rings for women from ₹99: heart, signet, snake & floral bands in steel. Zero green skin. 15% off 2+ & COD.',
+  'adjustable-rings-for-women': 'Shop free-size adjustable waterproof rings for women from ₹99: heart, signet, snake & floral bands in steel. Everyday wearable finish. 15% off 2+ & COD.',
   'signet-and-statement-rings': 'Shop waterproof gold signet, snake, multi-band & sculptural statement rings from ₹99 on stainless steel. Save 15% on 2+ & Partial COD India.',
   'earrings-under-200': 'Waterproof nickel-free earrings under ₹200: ₹99 pearl studs, floral enamel drops, gold hoops & jhumkas. Zero ear itch, 15% off 2+ & Partial COD.',
-  'bracelets-for-women-under-300': 'Sweat-proof gold bracelets & cuffs under ₹300 (from ₹179): clover bangles, daisy cuffs & charm chains on steel. Zero green wrists + 15% off 2+.',
+  'bracelets-for-women-under-300': 'Everyday gold-tone bracelets & cuffs under ₹300 (from ₹179): clover bangles, daisy cuffs & charm chains on steel. Zero green wrists + 15% off 2+.',
   'floral-and-heart-jewellery': 'Shop waterproof heart rings, daisy cuffs, clover pendants & floral earrings from ₹99. Anti-tarnish everyday & gifting picks. 15% off 2+ & COD.',
   'silver-rings-for-girls': 'Shop waterproof silver rings for girls from ₹99, oxidized silver jhumkas & heart charm bracelets. Skin-safe steel that never darkens. 15% off 2+.'
 };
@@ -436,7 +438,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
     'Pick any 2 or more ₹99 rings and save 15% automatically in your bag (bringing each ₹99 ring down to ₹84). Prepaid orders ₹799+ unlock Free Express Pan-India delivery with instant UPI rewards and Partial COD.'
   ],
   'gifts-for-girlfriend-under-500': [
-    'If you want a birthday or everyday gift for your girlfriend or best friend under ₹500 that she can wear every day, start with waterproof stainless steel jewellery from ₹99 to ₹325.',
+    'If you want a birthday or everyday gift for your girlfriend or best friend under ₹500 that she can wear every day, start with everyday stainless steel jewellery from ₹99 to ₹325.',
     'Popular picks under ₹500 include ₹99 Korean adjustable heart and floral rings, ₹99–₹149 nickel-free pearl studs and crystal drops, ₹199 enamel heart pendants, and ₹299 heart charm bracelets. None of them turn skin green.',
     'Every piece comes in a protective pouch with care notes, and adding any 2 items saves 15% automatically in your bag. Want a ready-to-gift glass jar instead? Check our ₹599 Mystery Jewellery Jar.'
   ],
@@ -453,28 +455,28 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'anti-tarnish-minimal-rings': [
     'Minimalist gold rings take heavy daily wear from handwashing, desk friction, and Indian summer sweat that quickly strips conventional flash-plated brass rings down to dull copper.',
     'Satvastones anti-tarnish minimal rings for women use a solid stainless steel core finished with waterproof 18K gold plating or silver tone so they never leave green marks on your fingers. Spray perfume and apply hand sanitizer before wearing to preserve the surface glow.',
-    'Style a single smooth band for office wear, stack sculpted dome and solitaire rings for weekends, or pair them with our waterproof bracelets and necklaces. Use our built-in Ring Size Finder before ordering, enjoy 7-day size exchanges, Cash on Delivery, and free pan-India shipping above ₹499.'
+    'Style a single smooth band for office wear, stack sculpted dome and solitaire rings for weekends, or pair them with our waterproof bracelets and necklaces. Use our built-in Ring Size Finder before ordering, enjoy 7-day size exchanges, Cash on Delivery, and free pan-India prepaid shipping at ₹799+.'
   ],
   bracelets: [
     'Looking for 18K gold plated bracelets for women in India that survive sweat, handwashing, and daily commutes? Ordinary brass alloy bracelets darken quickly and turn wrists green in humid Indian weather.',
     'Satvastones waterproof anti-tarnish bracelets pair a nickel-free stainless steel core with durable 18K gold plating or silver finish. Choose from daisy solitaire cuffs, oval link chains, tennis bracelets, and everyday stackable cuffs.',
-    'Every bracelet is hand-inspected in Gujarat and dispatched within 24–48 hours across 19,000+ Indian pin codes with Cash on Delivery and free shipping above ₹499. Spray perfume on wrists and wait before clasping your bracelet, and bundle 2+ pieces for an automatic 15% discount.'
+    'Every bracelet is hand-inspected in Gujarat and dispatched within 24–48 hours across 19,000+ Indian pin codes with Cash on Delivery and free prepaid shipping at ₹799+. Spray perfume on wrists and wait before clasping your bracelet, and bundle 2+ pieces for an automatic 15% discount.'
   ],
   necklaces: [
     'Sweat and collarbone friction are the fastest ways cheap brass chains lose their colour. Satvastones 18K gold plated necklaces are crafted on solid stainless steel so you can wear them through daily commutes and humid weather without rusting or staining necklines green. Apply perfume on your collarbones before putting on your chain.',
     'Whether you prefer a liquid-gold herringbone snake chain, a dainty everyday pendant, or layered chains for festive sarees, our waterproof necklaces stay skin-safe and nickel-free across Indian summers.',
-    'Dispatched within 24–48 hours from Gujarat across India with Cash on Delivery, 7-day size exchanges, and free pan-India express shipping above ₹499.'
+    'Dispatched within 24–48 hours from Gujarat across India with Cash on Delivery, 7-day size exchanges, and free pan-India prepaid express shipping at ₹799+.'
   ],
   bangles: [
     'Traditional Indian wristwear built for everyday commutes. Our 18K gold plated kada bangles are crafted in stainless steel for the warm glow of daily gold bangles without worrying about water splashes or green wrist marks. Keep direct perfume and body spray off the plating to preserve shine.',
-    'Lightweight, nickel-free, and hinged to retain their shape, Satvastones openable kadas stack neatly beside watches for work or silk sarees for festive occasions. Shipped across Gujarat and pan-India with Cash on Delivery and free delivery over ₹499.'
+    'Lightweight, nickel-free, and hinged to retain their shape, Satvastones openable kadas stack neatly beside watches for work or silk sarees for festive occasions. Shipped across Gujarat and pan-India with Cash on Delivery and Free Prepaid Delivery ₹799+.'
   ],
   'jewellery-set': [
     'Coordinate your daily, festive, and saree looks with 18K gold plated, pearl, and American Diamond style anti-tarnish jewellery sets crafted for Indian skin and humidity on nickel-free stainless steel.',
-    'Unlike cheap brass alloy jewellery sets that turn green after a single festival, Satvastones stainless steel sets handle everyday wear cleanly, with free pan-India delivery over ₹499, official GST invoicing, and Cash on Delivery.'
+    'Unlike cheap brass alloy jewellery sets that turn green after a single festival, Satvastones stainless steel sets handle everyday wear cleanly, with free pan-India prepaid delivery at ₹799+, official GST invoicing, and Cash on Delivery.'
   ],
   'mystery-jewellery-jar': [
-    'The ₹599 Satvastones Zero-Junk Waterproof Mystery Jewellery Jar arrives inside a reusable hexagon glass keepsake jar tied with a red satin ribbon and a "For You" gift tag, packed with 3 to 4 wearable waterproof stainless steel pieces worth ₹750 to ₹950 individually (zero plastic fillers or brass trinkets).',
+    'The ₹599 Satvastones Curated Mystery Jewellery Jar arrives inside a reusable hexagon glass keepsake jar tied with a red satin ribbon and a "For You" gift tag, packed with 3 to 4 wearable everyday stainless steel pieces worth ₹750 to ₹950 individually (zero plastic fillers or brass trinkets).',
     'While lower-priced marketplace mystery jars often add ₹50–₹80 extra delivery charges and mix brass alloys that tarnish fast, Satvastones includes Free Express Pan-India Shipping and Cash on Delivery inside ₹599 with nickel-free stainless steel rings, earrings, bracelets, or pendants.',
     'Shopping strictly under ₹500? Build a custom waterproof gift bundle with any 3–4 ₹99 rings and ₹99–₹149 earrings (₹254–₹425 after our automatic 15% bundle discount on 2+ pieces), or add 2 Mystery Jars to unlock 15% off automatically.'
   ],
@@ -486,7 +488,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'signet-and-statement-rings': [
     'Shop bold gold signet rings, coiled snake rings, multi-band stackable rings, crater-textured open bands, and wavy sculptural rings built for everyday wear from ₹99.',
     'Each ring is crafted on corrosion-resistant stainless steel with an 18K gold plated finish so it holds its polish through office typing, handwashing, and humid Indian summers.',
-    'Stack a gold signet ring with a slim textured band and save 15% automatically on any 2+ pieces, with free express delivery above ₹499 and Cash on Delivery.'
+    'Stack a gold signet ring with a slim textured band and save 15% automatically on any 2+ pieces, with free prepaid express delivery at ₹799+ and Cash on Delivery.'
   ],
   'earrings-under-200': [
     'Find everyday earrings under ₹200 that feel light on your ears and stay comfortable after repeated wear: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and daily heart studs.',
@@ -496,7 +498,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'bracelets-for-women-under-300': [
     'Upgrade your wrist stack under ₹300 with waterproof daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and silver heart charm chains.',
     'Each piece sits cleanly alongside a wristwatch on nickel-free stainless steel that resists water splashes and sweat without staining your wrist green. Apply perfume before wearing.',
-    'Pick any 2 pieces to save 15% automatically in your bag, and cross ₹499 for free pan-India express shipping with Cash on Delivery.'
+    'Pick any 2 pieces to save 15% automatically in your bag, and reach ₹799+ on prepaid for free pan-India express shipping with Cash on Delivery.'
   ],
   'floral-and-heart-jewellery': [
     'Browse our heart rings, daisy cuffs, convertible clover heart necklaces, butterfly bangles, and floral drop earrings starting at ₹99.',
@@ -506,17 +508,17 @@ const collectionBuyingGuides: Record<string, string[]> = {
   'silver-rings-for-girls': [
     'Love cool-toned silver jewellery in humid weather? Shop waterproof silver-finish stainless steel rings from ₹99, oxidized silver crystal jhumka earrings, and silver heart paperclip bracelets.',
     'Stainless steel does not turn wrists or fingers green like brass alloys. Keep oxidized silver items dry and avoid chemical dips to maintain their vintage contrast, while polished silver steel handles everyday handwashing cleanly.',
-    'Mix any 2 silver or gold pieces to save 15% automatically in your bag, with Cash on Delivery and free delivery over ₹499.'
+    'Mix any 2 silver or gold pieces to save 15% automatically in your bag, with Cash on Delivery and Free Prepaid Delivery ₹799+.'
   ],
   'gifts': [
-    'Welcome to the Satvastones Gifts & Hampers Hub — curated gift hampers, ribbon-tied Mystery Jewellery Jars, and waterproof everyday jewellery gift sets built for birthdays, best friends, anniversaries, and festive surprises across India.',
+    'Welcome to the Satvastones Gifts & Hampers Hub: curated gift hampers, ribbon-tied Mystery Jewellery Jars, and waterproof everyday jewellery gift sets built for birthdays, best friends, anniversaries, and festive surprises across India.',
     'Every gift box and hamper is hand-packed at our Vapi, Gujarat studio with ribbons, shredded filler, protective pouches, and presentation boxes so it arrives completely ready to hand over or ship directly to your recipient.',
-    'Filter by occasion (Birthday, Best Friend, Luxury & Perfume, Aesthetic & Jhumka, or Mystery Jar) or budget bucket, with Free Express Pan-India Delivery on orders over ₹499 and Cash on Delivery across 19,000+ pin codes.'
+    'Filter by occasion (Birthday, Best Friend, Luxury & Perfume, Aesthetic & Jhumka, or Mystery Jar) or budget bucket, with Free Express Pan-India Delivery on prepaid orders ₹799+ and Cash on Delivery across 19,000+ pin codes.'
   ],
   'gift-hampers': [
     'Our curated Gift Hampers combine everyday wearable jewellery (jhumkas, waterproof necklaces, pearl studs, bangles, and charm bracelets) with aesthetic hair accessories (floral claw clips, satin scrunchies, pearl bows), perfumes, and sweet treats inside presentation gift boxes.',
     'Unlike generic marketplace gift boxes packed with low-grade fillers, every Satvastones hamper is hand-inspected and cushioned in Vapi, Gujarat so glass bottles, bangles, and fairy lights arrive intact.',
-    'Orders above ₹499 ship free across India with UPI and Cash on Delivery available — ideal for last-minute birthdays, best friend surprises, and sister gifts.'
+    'Prepaid orders of ₹799+ ship free across India with UPI and Cash on Delivery available: ideal for last-minute birthdays, best friend surprises, and sister gifts.'
   ],
   'birthday-gift-hampers': [
     'Make her birthday unboxing unforgettable with our curated Birthday Gift Hampers featuring warm LED fairy lights, birthday bunting, ribbon keepsake boxes, jewellery, bangles, plush keepsakes, hair accessories, and chocolates.',
@@ -524,7 +526,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
   ],
   'best-friend-gift-hampers': [
     'Celebrate your best friend with aesthetic, ready-to-gift hampers packed with traditional & trendy jhumkas, floral claw clips, satin scrunchies, beaded bracelets, lip gloss/oil, and keepsake cards.',
-    'Every hamper arrives neatly arranged in a gift box with satin bow detailing — zero extra gift-wrapping needed, with Free Express Shipping over ₹499 and COD.'
+    'Every hamper arrives neatly arranged in a gift box with satin bow detailing: zero extra gift-wrapping needed, with Free Prepaid Express Shipping ₹799+ and COD.'
   ]
 };
 
@@ -536,7 +538,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Which is the best affordable anti-tarnish jewellery in India?',
-      a: 'Satvastones offers accessible nickel-free stainless steel rings, earrings, bracelets, kada bangles, and necklaces starting at ₹99 with automatic 15% savings on 2+ items, free delivery over ₹499, Cash on Delivery, and official GST invoices.'
+      a: 'Satvastones offers accessible nickel-free stainless steel rings, earrings, bracelets, kada bangles, and necklaces starting at ₹99 with automatic 15% savings on 2+ items, Free Prepaid Delivery ₹799+, Cash on Delivery, and official GST invoices.'
     },
     {
       q: 'Can we wear anti-tarnish jewellery daily?',
@@ -546,11 +548,11 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'anti-tarnish-jewellery-under-250': [
     {
       q: 'Can you buy genuine stainless steel anti-tarnish jewellery under ₹250 in India?',
-      a: 'Yes. Satvastones offers nickel-free, waterproof stainless steel rings (₹99), earrings (₹99–₹199), and cuff bracelets (₹179–₹249) for everyday wear without turning skin green.'
+      a: 'Yes. Satvastones offers nickel-free, everyday stainless steel rings (₹99), earrings (₹99–₹199), and cuff bracelets (₹179–₹249) for everyday wear without turning skin green.'
     },
     {
       q: 'Is Cash on Delivery available on anti-tarnish jewellery under ₹250?',
-      a: 'Yes! Both UPI/Razorpay and Cash on Delivery are available across 19,000+ Indian pin codes. Orders above ₹499 get free express shipping, and bundling 2+ pieces automatically unlocks 15% off.'
+      a: 'Yes! Both UPI/Razorpay and Cash on Delivery are available across 19,000+ Indian pin codes. Prepaid orders of ₹799+ get free express shipping, and bundling 2+ pieces automatically unlocks 15% off.'
     }
   ],
   'daily-wear-anti-tarnish-jewellery': [
@@ -574,7 +576,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'How can I get free delivery and 15% off on rings under ₹100?',
-      a: 'Add any 2 or more rings to your bag to save 15% automatically (making each ₹99 ring ₹84). Orders above ₹499 unlock Free Express Pan-India delivery with UPI and Cash on Delivery available.'
+      a: 'Add any 2 or more rings to your bag to save 15% automatically (making each ₹99 ring ₹84). Prepaid orders of ₹799+ unlock Free Express Pan-India delivery with UPI and Cash on Delivery available.'
     }
   ],
   'korean-jewellery': [
@@ -594,7 +596,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Is Cash on Delivery and fast pan-India shipping available for gifts?',
-      a: 'Yes! Orders are dispatched from our Vapi, Gujarat workshop within 24–48 hours, arrive in 2–4 business days across India, and support both UPI/Razorpay and Cash on Delivery (free shipping above ₹499).'
+      a: 'Yes! Orders are dispatched from our Vapi, Gujarat workshop within 24–48 hours, arrive in 2–4 business days across India, and support both UPI/Razorpay and Cash on Delivery (free prepaid shipping at ₹799+).'
     }
   ],
   'anti-tarnish-minimal-rings': [
@@ -644,7 +646,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'signet-and-statement-rings': [
     {
       q: 'Can I wear gold signet and snake rings every day?',
-      a: 'Yes. Built on waterproof stainless steel with a durable 18K gold plated finish, our signet, snake, and multi-band rings handle daily handwashing and commutes cleanly.'
+      a: 'Yes. Built on everyday stainless steel with a durable 18K gold plated finish, our signet, snake, and multi-band rings handle daily handwashing and commutes cleanly.'
     }
   ],
   'earrings-under-200': [
@@ -674,7 +676,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'gift-sets': [
     {
       q: 'What are the best jewellery gifts for a girlfriend under ₹500 in India?',
-      a: 'Waterproof stainless steel earrings, daisy cuff bracelets, minimal rings, and pendants starting from ₹99–₹325 make thoughtful gifts under ₹500 that resist everyday water without turning skin green. You can also explore our Gifts Under ₹500 page or bundle 2+ items for 15% off.'
+      a: 'everyday stainless steel earrings, daisy cuff bracelets, minimal rings, and pendants starting from ₹99–₹325 make thoughtful gifts under ₹500 that resist everyday water without turning skin green. You can also explore our Gifts Under ₹500 page or bundle 2+ items for 15% off.'
     }
   ],
   'gifts': [
@@ -684,7 +686,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Do Satvastones gift hampers arrive ready to gift with pan-India COD?',
-      a: 'Yes. Every hamper is packed inside a presentation ribbon or kraft gift box with protective cushioning at our Vapi, Gujarat studio, dispatched in 24–48 hours with Free Express Delivery over ₹499 and Cash on Delivery across 19,000+ Indian pin codes.'
+      a: 'Yes. Every hamper is packed inside a presentation ribbon or kraft gift box with protective cushioning at our Vapi, Gujarat studio, dispatched in 24–48 hours with Free Prepaid Express Delivery ₹799+ and Cash on Delivery across 19,000+ Indian pin codes.'
     }
   ],
   'gift-hampers': [
@@ -694,7 +696,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Can I ship a gift hamper directly to my best friend or girlfriend in another city?',
-      a: 'Yes! Simply enter her delivery address and phone number at checkout. Every hamper ships safely cushioned in a presentation box from Vapi, Gujarat within 24–48 hours with Free Express Shipping on orders over ₹499.'
+      a: 'Yes! Simply enter her delivery address and phone number at checkout. Every hamper ships safely cushioned in a presentation box from Vapi, Gujarat within 24–48 hours with Free Prepaid Express Shipping on orders ₹799+.'
     }
   ],
   'birthday-gift-hampers': [
@@ -706,13 +708,13 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
   'best-friend-gift-hampers': [
     {
       q: 'Which Satvastones gift hamper is best for a best friend?',
-      a: 'Our "You Are My Best Friend" Gift Hamper and Aesthetic Jhumka & Hair Accessories Hamper are curated specifically for best friends — packed with jhumkas, satin scrunchies, floral claw clips, earrings, bracelets, and a satin bow.'
+      a: 'Our "You Are My Best Friend" Gift Hamper and Aesthetic Jhumka & Hair Accessories Hamper are curated specifically for best friends: packed with jhumkas, satin scrunchies, floral claw clips, earrings, bracelets, and a satin bow.'
     }
   ],
   'mystery-jewellery-jar': [
     {
-      q: 'What is inside the ₹599 Satvastones Zero-Junk Waterproof Mystery Jewellery Jar?',
-      a: 'Each ₹599 Satvastones Mystery Jewellery Jar arrives in a ribbon-tied hexagon glass keepsake jar packed with 3 to 4 wearable, waterproof stainless steel pieces (adjustable rings, nickel-free earrings, bracelets, or pendants) worth ₹750–₹950 individually, with Free Express Shipping included.'
+      q: 'What is inside the ₹599 Satvastones Curated Mystery Jewellery Jar?',
+      a: 'Each ₹599 Satvastones Mystery Jewellery Jar arrives in a ribbon-tied hexagon glass keepsake jar packed with 3 to 4 wearable, everyday stainless steel pieces (adjustable rings, nickel-free earrings, bracelets, or pendants) worth ₹750–₹950 individually, with Free Express Shipping included.'
     },
     {
       q: 'What is the best waterproof mystery jewellery jar or gift box under ₹500 to ₹600 in India?',
@@ -720,7 +722,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
     },
     {
       q: 'Can I order a big waterproof mystery jewellery jar under ₹1,000 in India?',
-      a: 'Yes! Add 2 Satvastones Mystery Jewellery Jars to your bag and our automatic 15% bundle discount drops the total to ₹1,018 with Free Express Delivery for 6–8 waterproof stainless steel pieces.'
+      a: 'Yes! Add 2 Satvastones Mystery Jewellery Jars to your bag and our automatic 15% bundle discount drops the total to ₹1,018 with Free Express Delivery for 6–8 everyday stainless steel pieces.'
     },
     {
       q: 'Does the Satvastones Mystery Jewellery Jar include free shipping and COD in India?',
@@ -753,7 +755,7 @@ const categoryFaqs = [
   },
   {
     q: `How fast is dispatch and delivery across India?`,
-    a: `Every piece is checked by hand, cleaned, and dispatched from our Vapi workshop in Gujarat within 24 to 48 hours. Express air delivery takes 2–3 business days for major Indian metro cities and 3–5 days for tier-2/3 pin codes. Shipping is free on orders above ₹499.`
+    a: `Every piece is checked by hand, cleaned, and dispatched from our Vapi workshop in Gujarat within 24 to 48 hours. Express air delivery takes 2–3 business days for major Indian metro cities and 3–5 days for tier-2/3 pin codes. Shipping is free on prepaid orders ₹799+.`
   }
 ];
 
@@ -838,14 +840,14 @@ const collectionH1s: Record<string, string> = {
 };
 
 const collectionHighlightPills: Record<string, string[]> = {
-  'anti-tarnish-jewellery': ['Starting at ₹99', '18K Gold Plated', 'Nickel-Free Steel', 'Free Delivery Over ₹499 · COD'],
+  'anti-tarnish-jewellery': ['Starting at ₹99', '18K Gold Plated', 'Nickel-Free Steel', 'Free Prepaid Delivery ₹799+ · COD'],
   'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹99', 'Waterproof & Anti-Tarnish', 'Nickel-Free', '15% Off 2+ Stack'],
-  'daily-wear-anti-tarnish-jewellery': ['Water & Sweat Safe', 'Zero Green Skin Marks', 'Hypoallergenic Steel', '7-Day Size Exchange'],
+  'daily-wear-anti-tarnish-jewellery': ['Water & Sweat Safe', 'Everyday Wear Comfort', 'Hypoallergenic Steel', '7-Day Size Exchange'],
   'gifts-for-girlfriend-under-500': ['Priced ₹99-₹499', '18K Gold Plated', 'Waterproof & Anti-Tarnish', 'COD Available'],
   'rings': ['Starting at ₹99', 'Adjustable & Band Rings', '18K Gold & Silver', 'Zero Green Marks'],
-  'korean-jewellery': ['Starting at ₹99', 'Seoul Minimal & Floral Styles', 'Waterproof Stainless Steel', '15% Off 2+ Stack'],
+  'korean-jewellery': ['Starting at ₹99', 'Seoul Minimal & Floral Styles', 'everyday stainless steel', '15% Off 2+ Stack'],
   'mystery-jewellery-jar': ['₹599 & ₹799 · Free Express Delivery', 'Ribbon Glass Keepsake Jar', 'Waterproof Anti-Tarnish Mix', 'COD Available'],
-  'bracelets': ['18K Gold Plated', 'Waterproof & Sweat-Proof', 'Stainless Steel', 'COD & Free Delivery > ₹499'],
+  'bracelets': ['18K Gold Plated', 'Everyday Styles', 'Stainless Steel', 'COD & Free Prepaid Delivery ₹799+'],
   'necklaces': ['18K Gold Plated', 'Water & Sweat Safe', 'Hypoallergenic Steel', 'Pan-India Express'],
   'bangles': ['18K Gold Plated Kada', 'Anti-Tarnish', 'Sweat & Humidity Proof', 'COD Available'],
   'anti-tarnish-minimal-rings': ['Starting at ₹99', '18K Gold & Silver', 'Stainless Steel', 'Zero Green Marks'],
@@ -894,56 +896,57 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
   schema={collectionSchemas}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
-    <!-- Missoma-style compact mobile-first collection header with visible eager editorial thumbnail for Google SERP -->
-    <header class="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-4">
-        <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b] scrollbar-none">
-          {breadcrumbs.map((crumb, idx) => (
-            <>
-              {idx > 0 && <li aria-hidden="true">/</li>}
-              {idx === breadcrumbs.length - 1 ? (
-                <li aria-current="page" class="text-[#121212]">{crumb.name}</li>
-              ) : (
-                <li><a href={crumb.url} class="transition-colors hover:text-[#121212]">{crumb.name}</a></li>
-              )}
-            </>
-          ))}
-        </ol>
-      </nav>
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- Stitch Editorial Collection Header -->
+    <header class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 sm:pt-8 lg:px-12">
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="flex items-center gap-2 overflow-x-auto whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349] scrollbar-none">
+            {breadcrumbs.map((crumb, idx) => (
+              <>
+                {idx > 0 && <li aria-hidden="true">/</li>}
+                {idx === breadcrumbs.length - 1 ? (
+                  <li aria-current="page" class="text-[#310924]">{crumb.name}</li>
+                ) : (
+                  <li><a href={crumb.url} class="transition-colors hover:text-[#310924]">{crumb.name}</a></li>
+                )}
+              </>
+            ))}
+          </ol>
+        </nav>
 
-      <div class="grid items-center gap-6 pb-6 sm:grid-cols-[1fr_210px] lg:grid-cols-[1fr_260px]">
-        <div>
-          <h1 id="collection-title" class="font-display text-[28px] font-medium leading-[1.12] tracking-[-0.02em] text-[#111110] sm:text-[36px]">
-            {displayH1}
-          </h1>
-          <p id="collection-desc" data-speakable class="mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-[#3d3a36]">
-            {category.description}
-          </p>
-          <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold text-[#4a090c]">
-            <span data-collection-starting-price>Starting at ₹99</span>
-            <span aria-hidden="true">·</span>
-            <span>Auto 15% Off 2+ Pieces</span>
-            <span aria-hidden="true">·</span>
-            <span>Free Delivery ₹499+</span>
-          </p>
-        </div>
+        <div class="grid items-center gap-6 pb-8 sm:grid-cols-[1fr_220px] lg:grid-cols-[1fr_320px]">
+          <div>
+            <h1 id="collection-title" class="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[46px]">
+              {displayH1}
+            </h1>
+            <p id="collection-desc" data-speakable class="aeo-answer mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4F4349]">
+              {category.description}
+            </p>
+            <p class="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] uppercase tracking-[0.08em]">
+              <span data-collection-starting-price class="text-[#855233]">Starting at ₹99</span>
+              <span class="text-[#817379]" aria-hidden="true">·</span>
+              <span class="text-[#051E00]">Auto 15% Off 2+ Pieces</span>
+              <span class="text-[#817379]" aria-hidden="true">·</span>
+              <span class="text-[#1B1C1B]">Free Delivery ₹799+ (Prepaid)</span>
+            </p>
+          </div>
 
-        <div class="overflow-hidden rounded-[2px] bg-[#f5f2ed] aspect-[16/9] sm:aspect-[4/3]">
-          <img
-            id="collection-hero-image"
-            data-collection-hero-image={category.slug}
-            src={heroImage}
-            alt={displayH1}
-            width="1200"
-            height="630"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="h-full w-full object-cover"
-          />
+          <div class="aspect-[16/9] overflow-hidden border border-[#D3C2C9] bg-white sm:aspect-[4/3]">
+            <img
+              id="collection-hero-image"
+              data-collection-hero-image={category.slug}
+              src={heroImage}
+              alt={displayH1}
+              width="1200"
+              height="630"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
         </div>
-      </div>
 
       <!-- Static Promotional Sub-Category Strip (files in public/images/promo/) -->
       {isGiftCluster ? (
@@ -1004,10 +1007,15 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           ))}
         </div>
       )}
+      </div>
     </header>
 
+    {category.slug === 'mystery-jewellery-jar' && (
+      <MysteryJarBuilder client:visible jarImage={PROMO_IMAGES.homeMysteryJar} />
+    )}
+
     <!-- Category rail (Internal SEO links) -->
-    <div class="border-y border-[#e6e6e6] bg-white">
+    <div class="border-b border-[#D3C2C9] bg-[#FCF9F7]">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div class="scrollbar-none flex items-center gap-5 overflow-x-auto py-3 text-[11px] font-medium uppercase tracking-[0.12em]">
           <a href="/shop" class="whitespace-nowrap pb-1 text-[#555555] hover:text-[#121212]">All Pieces</a>
@@ -1149,7 +1157,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     </div>
 
     <!-- Sticky Filter, Facets & Sort Toolbar -->
-    <div class="sticky top-[108px] z-30 border-b border-[#e9e5de] bg-white/95 backdrop-blur-md lg:top-[68px]">
+    <div class="sticky top-[106px] z-30 border-b border-[#D3C2C9] bg-[#FCF9F7] lg:top-[74px]">
       <div class="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:px-10">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <p id="collection-count-badge" class="tabular-price text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6760]">
@@ -1300,16 +1308,16 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         </button>
       </div>
 
-      <!-- High-AOV Stacking Nudge below grid -->
+      <!-- Stitch Deep Plum Stacking Nudge below grid -->
       <a
         href="/stack-builder"
-        class="group mt-10 flex flex-col justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-5 py-4 transition-colors hover:border-[#121212] sm:flex-row sm:items-center"
+        class="group mt-10 flex flex-col justify-between gap-4 bg-[#4A1E3A] p-6 text-white transition-colors hover:bg-[#310924] sm:flex-row sm:items-center sm:px-8"
       >
-        <div class="flex flex-wrap items-baseline gap-2.5">
-          <span class="rounded-full bg-[#4a090c] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">Save 15%</span>
-          <span class="text-[13px] text-[#121212]">Pair any 2+ pieces from this collection and save 15% automatically in your bag.</span>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <span class="bg-[#FCF9F7] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B]">Save 15%</span>
+          <span class="text-[14.5px] text-[#FCF9F7]">Pair any 2+ pieces from this collection and save 15% automatically on Prepaid orders, no code needed.</span>
         </div>
-        <span class="text-[12px] font-semibold text-[#121212] underline underline-offset-4">
+        <span class="shrink-0 rounded-[2px] bg-[#FCF9F7] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B]">
           Build Your Stack
         </span>
       </a>
@@ -1325,7 +1333,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
                 Waterproof anti-tarnish rings for ₹99, without green fingers.
               </h2>
               <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
-                Want a <strong>simple daily ring for women at a low price</strong>? All our waterproof stainless steel rings start at <strong data-collection-low-inline>₹99</strong>. You can wash your hands, commute, or travel without green marks, and adding any 2+ pieces gives you <strong>15% off automatically in your bag</strong>.
+                Want a <strong>simple daily ring for women at a low price</strong>? All our everyday stainless steel rings start at <strong data-collection-low-inline>₹99</strong>. You can wash your hands, commute, or travel without green marks, and adding any 2+ pieces gives you <strong>15% off automatically in your bag</strong>.
               </p>
             </div>
             <div class="overflow-x-auto lg:col-span-5">
@@ -1378,7 +1386,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
                   <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Rings</th><td class="px-3 py-2 text-[#555555]">₹99 · Adjustable open &amp; floral bands</td></tr>
                   <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Earrings</th><td class="px-3 py-2 text-[#555555]">₹149–₹325 · Nickel-free studs &amp; drops</td></tr>
                   <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Base Metal</th><td class="px-3 py-2 text-[#555555]">Stainless Steel · Waterproof</td></tr>
-                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Bundle Offer</th><td class="px-3 py-2 font-medium text-[#4a090c]">15% off 2+ pieces · Free shipping &gt; ₹499</td></tr>
+                  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Bundle Offer</th><td class="px-3 py-2 font-medium text-[#4a090c]">15% off 2+ pieces · Free prepaid shipping ₹799+</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1419,7 +1427,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="18K gold plated anti-tarnish bracelet guide">
           <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-8">
-              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Sweat-proof wristwear · Stainless Steel + 18K Gold</p>
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Everyday wristwear · Stainless Steel + 18K Gold</p>
               <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
                 18K Gold Plated Bracelets &amp; Cuffs That Never Turn Your Wrist Green.
               </h2>
@@ -1430,7 +1438,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
               <li>✓ <strong>18K Gold Plated</strong> (Anti-tarnish finish)</li>
               <li>✓ <strong>Water &amp; Sweat Safe</strong> (Spray perfume before wearing)</li>
-              <li>✓ <strong>15% Off on 2+ Stacks</strong> · Free delivery &gt; ₹499 &amp; COD</li>
+              <li>✓ <strong>15% Off on 2+ Stacks</strong> · Free prepaid delivery ₹799+ &amp; COD</li>
             </ul>
           </div>
         </aside>
@@ -1451,7 +1459,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
             <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
               <li>✓ <strong>Nickel-Free &amp; Hypoallergenic</strong> (Zero ear redness)</li>
               <li>✓ <strong>18K Gold-Plated Bali Hoops</strong> &amp; Crystal Drops</li>
-              <li>✓ <strong>Featherlight (&lt;6g)</strong> · Waterproof &amp; Sweat-Proof</li>
+              <li>✓ <strong>Featherlight (&lt;6g)</strong> · Waterproof &amp; everyday wearable</li>
             </ul>
           </div>
         </aside>
@@ -1495,16 +1503,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
           </div>
         </div>
 
-        <div class="border-t border-[#e6e6e6] lg:col-span-7">
-          {categoryFaqs.map((faq) => (
-            <details class="group border-b border-[#e6e6e6] py-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <h3 class="font-display text-[1.1rem] leading-snug text-[#121212]">{faq.q}</h3>
-                <span class="text-lg text-[#666666] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
-              </summary>
-              <p class="pt-3 text-[13px] leading-relaxed text-[#4a4a4a]">{faq.a}</p>
-            </details>
-          ))}
+        <div class="lg:col-span-7">
+          <HomeMotionFAQ client:visible faqs={categoryFaqs} defaultOpenFirst />
         </div>
       </section>
     </div>

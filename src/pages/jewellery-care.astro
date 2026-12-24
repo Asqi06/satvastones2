@@ -9,16 +9,15 @@ const breadcrumbs = [
   { name: 'Care Guide', url: '/jewellery-care' }
 ];
 
-// HowTo rich results were retired by Google in 2023, so this page uses Article markup.
 const careArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'How to Clean Gold and Anti-Tarnish Jewellery at Home',
+  headline: 'How to Care For and Clean Plated Fashion Jewellery at Home',
   description:
-    'A safe, step-by-step cleaning routine for 18K gold plated and stainless steel jewellery without abrasive scratching.',
+    'A simple, gentle home care routine for gold-tone, silver-tone, and everyday fashion jewellery from Satvastones in Vapi, Gujarat.',
   image: ['https://www.satvastones.in/images/og/og-home.jpg'],
   datePublished: '2025-06-01',
-  dateModified: '2026-11-25',
+  dateModified: '2026-12-20',
   author: {
     '@type': 'Person',
     '@id': 'https://www.satvastones.in/about#founder',
@@ -31,189 +30,192 @@ const careArticleSchema = {
 
 const steps = [
   {
-    title: 'Lukewarm soapy soak',
-    body: 'Mix lukewarm water with two or three drops of mild, ammonia-free dish soap or baby shampoo. Soak for 10–15 minutes to loosen daily oils, sweat and cosmetics.'
+    title: 'Gentle lukewarm wipe',
+    body: 'Dampen a soft lint-free cloth in lukewarm water with one drop of mild soap, then gently wipe away daily skin oils and dust.'
   },
   {
-    title: 'Soft-bristle clean',
-    body: 'Use an ultra-soft baby toothbrush to reach prong settings, clasps, and chain links. Gentle circles only, with no harsh scrubbing.'
+    title: 'Soft brush around clasps',
+    body: 'If lotion or dust sits near stone settings or chain clasps, use an ultra-soft dry or barely damp baby brush with light circles.'
   },
   {
-    title: 'Fresh water rinse',
-    body: 'Hold each piece under gentle running lukewarm water until every trace of soap film is gone. Cover the drain with a strainer first.'
+    title: 'Quick clean rinse',
+    body: 'Wipe away any soap residue with a clean cloth dampened in plain water. Keep soaking brief and avoid scrubbing plated edges.'
   },
   {
-    title: 'Microfibre pat dry',
-    body: 'Pat dry with a lint-free microfibre cloth. Make sure the piece is completely dry before you wear or store it in your drawstring pouch.'
+    title: 'Dry fully before storing',
+    body: 'Pat completely dry with a soft microfibre cloth and let pieces air-dry for a few minutes before putting them back in your pouch.'
   }
 ];
 
 const rules = [
   {
-    title: 'Last on, first off',
-    body: 'Spray perfume, deodorant, hairspray, and sanitiser before putting jewellery on. While stainless steel resists ordinary water, any chemical spray other than water can fade plated colour over time.'
+    title: 'Perfume first, jewellery last',
+    body: 'Apply perfume, deodorant, body mist, hairspray, sunscreen, and sanitizers first. Let them dry on your skin before putting your jewellery on.'
   },
   {
-    title: 'Rinse after pool or ocean',
-    body: 'Stainless steel handles everyday water and sweat well, but pool chlorine and sea salt leave dried mineral deposits. A quick fresh-water rinse and pat dry resets the finish.'
+    title: 'Take off before showers & pools',
+    body: 'Soaps, hard tap water, shampoos, sweat salts, and pool chlorine gradually dull plated finishes. Taking pieces off before bathing or swimming helps them look neat longer.'
   },
   {
-    title: 'Store it dry, separately',
-    body: 'Keep pieces in the pouch or a lined box, not loose in a bowl. Chains scratch against rings, and humidity trapped in a closed bathroom cabinet does nobody favours.'
+    title: 'Store dry and separated',
+    body: 'Keep each piece inside the sheer pouch or a dry zip bag away from humid bathroom shelves so chains do not rub against rings.'
   }
 ];
 ---
 
 <BaseLayout
-  title="How to Clean Gold & Anti-Tarnish Jewellery | Satvastones"
-  description="Learn how to clean stainless steel anti-tarnish jewellery at home with mild soap and microfibre, and how to avoid perfume spray fading."
+  title="Jewellery Care Guide | How to Look After Everyday Pieces | Satvastones"
+  description="Practical home care tips for Satvastones everyday jewellery: gentle wiping, perfume habits, dry pouch storage, and honest expectations with no fake warranties."
   schema={careArticleSchema}
   breadcrumbs={breadcrumbs}
 >
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
-      eyebrow="Longevity & Care"
-      title="Keep the finish, lose the upkeep."
-      lede="Nickel-free stainless steel in 18K gold plated, waterproof silver, or oxidized silver finishes. Fifteen minutes once a month keeps pieces clean."
+      eyebrow="Care & Storage"
+      title="Simple habits that keep pieces looking neat."
+      lede="Good habits matter far more than fancy cleaners. A dry wipe after wear and keeping sprays away go a long way."
       crumbs={breadcrumbs}
     >
-      <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
-        <span>15 minutes</span>
+      <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#4F4349]">
+        <span>5-minute routine</span>
         <span aria-hidden="true">·</span>
-        <span>4 simple steps</span>
+        <span>4 gentle steps</span>
         <span aria-hidden="true">·</span>
         <span>No harsh chemicals</span>
       </p>
     </PageIntro>
 
-    <!-- Full-bleed image -->
-    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f6f6] sm:aspect-[21/9]">
-      <PromoPicture
-        src={PROMO_IMAGES.homeMaterials}
-        alt="Waterproof 18K gold plated chain, cuff, and rings with water droplets on travertine stone"
-        width="768"
-        height="1024"
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="h-full w-full object-cover object-center"
-      />
+    <!-- Editorial Image -->
+    <div class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10">
+        <div class="relative aspect-[16/9] w-full overflow-hidden border border-[#D3C2C9] bg-[#F0EDEB] sm:aspect-[21/8]">
+          <PromoPicture
+            src={PROMO_IMAGES.homeMaterials}
+            alt="Gold-tone chain, cuff, and rings arranged on natural stone"
+            width="768"
+            height="1024"
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="h-full w-full object-cover object-center"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- The cleaning routine -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="ritual-title">
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="ritual-title">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Home Cleaning</p>
-          <h2 id="ritual-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-            Four steps,<br />once a month.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Home Cleaning</p>
+          <h2 id="ritual-title" class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[40px]">
+            Four gentle steps,<br />when pieces look dusty.
           </h2>
-          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            Safe for 18K gold plated finishes, solid gold, cubic zirconia, and stainless steel. Nothing here needs a jeweller.
+          <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4F4349]">
+            Works for gold-tone, silver-tone, and cubic zirconia fashion pieces. Keep oxidized silver, fabric, resin, and natural beads dry and wipe only with a dry cloth.
           </p>
-          <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">You will need</p>
-          <ul class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[#444444]">
-            <li>Lukewarm water</li>
-            <li>Mild, ammonia-free soap</li>
-            <li>An ultra-soft baby toothbrush</li>
-            <li>A soft lint-free microfibre cloth</li>
+          <p class="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4F4349]">What to keep handy</p>
+          <ul class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[#4F4349]">
+            <li>• A soft lint-free microfibre cloth</li>
+            <li>• Lukewarm water and 1 drop of mild soap</li>
+            <li>• A dry zip pouch or sheer drawstring bag</li>
           </ul>
         </div>
 
         <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
           {steps.map((step, i) => (
-            <li class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7">
-              <span class="font-display text-[24px] leading-none text-[#4a090c]">
-                {String(i + 1).padStart(2, '0')}
+            <li class="border border-[#D3C2C9] bg-[#FFFFFF] px-6 py-7">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#855233]">
+                Step {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 class="font-display mt-2 text-[20px] leading-tight text-[#121212]">{step.title}</h3>
-              <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{step.body}</p>
+              <h3 class="font-display mt-2 text-[24px] leading-tight text-[#1B1C1B]">{step.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">{step.body}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <!-- What not to use (Deep Burgundy) -->
-    <section class="bg-[#4a090c] text-white" aria-labelledby="avoid-title">
-      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:px-10">
+    <!-- What not to use (Stitch Deep Plum Container) -->
+    <section class="bg-[#4A1E3A] text-white" aria-labelledby="avoid-title">
+      <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div class="lg:col-span-4">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">Do Not Use</p>
-          <h2 id="avoid-title" class="font-display mt-2 text-[28px] leading-[1.08] text-white sm:text-[38px]">
-            Five things<br class="hidden sm:block" /> that dull gold.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#F4B4D7]">Skip These Cleaners</p>
+          <h2 id="avoid-title" class="font-display mt-2 text-[30px] leading-[1.08] text-white sm:text-[40px]">
+            Five household items<br class="hidden sm:block" /> that strip finishes.
           </h2>
         </div>
 
         <div class="lg:col-span-8">
           <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
-              'Toothpaste: abrasive micro-granules scratch the finish',
-              'Baking soda paste: mildly alkaline and dulls the sheen',
-              'Silver dip: formulated for silver, not gold plating',
-              'Vinegar and lemon: acidic and attacks the coating edge',
-              'Chlorine bleach: the fastest way to pit stainless steel'
+              'Toothpaste: fine grit scratches plated surfaces',
+              'Baking soda paste: abrasive and dulls tone quickly',
+              'Liquid silver dips: too harsh for plated coatings',
+              'Lemon juice or vinegar: acid eats into surface finishes',
+              'Bleach, sanitizer, or perfume sprays: discolour plating'
             ].map((item, i) => (
-              <li class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 px-5 py-4">
-                <span class="font-display text-[16px] leading-none text-white/75">
+              <li class="flex items-start gap-3 border border-white/15 bg-white/[0.05] px-5 py-4">
+                <span class="font-mono text-[11px] leading-none text-[#F4B4D7] pt-0.5">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span class="text-[13px] leading-relaxed text-white/90">{item}</span>
               </li>
             ))}
           </ul>
-          <p class="mt-4 max-w-xl text-[12.5px] leading-relaxed text-white/75">
-            Everything above strips either the protective seal or the gold plated surface layer. Warm water and mild soap clean just as well without damage.
+          <p class="mt-4 max-w-xl text-[12.5px] leading-relaxed text-[#F4B4D7]">
+            Skip DIY kitchen hacks. A clean dry cloth after wear does more for fashion jewellery than any chemical polish.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Habits -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-labelledby="habits-title">
+    <!-- Daily Habits -->
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="habits-title">
       <div class="max-w-2xl">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Daily Habits</p>
-        <h2 id="habits-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[38px]">
-          Three rules that do the most work.
+        <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Daily Habits</p>
+        <h2 id="habits-title" class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[40px]">
+          Three rules that make the biggest difference.
         </h2>
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {rules.map((rule, i) => (
-          <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-7">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
-              {String(i + 1).padStart(2, '0')}
+          <div class="border border-[#D3C2C9] bg-[#FFFFFF] px-6 py-7">
+            <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#855233]">
+              Habit {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 class="font-display mt-2 text-[22px] leading-tight text-[#121212]">{rule.title}</h3>
-            <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">{rule.body}</p>
+            <h3 class="font-display mt-2 text-[24px] leading-tight text-[#1B1C1B]">{rule.title}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-[#4F4349]">{rule.body}</p>
           </div>
         ))}
       </div>
     </section>
 
     <!-- Honest disclosure -->
-    <section class="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6 sm:pb-20 lg:px-10" aria-labelledby="fade-title">
-      <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 sm:p-9">
+    <section class="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6 sm:pb-16 lg:px-10" aria-labelledby="fade-title">
+      <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-6 sm:p-9">
         <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">The Honest Answer</p>
-            <h2 id="fade-title" class="font-display mt-2 text-[26px] leading-tight text-[#121212] sm:text-[32px]">
-              Does it fade?
+            <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Straight Answer</p>
+            <h2 id="fade-title" class="font-display mt-2 text-[28px] leading-tight text-[#1B1C1B] sm:text-[34px]">
+              Do finishes fade over time?
             </h2>
           </div>
-          <div class="space-y-3 text-[13.5px] leading-relaxed text-[#444444] lg:col-span-8">
+          <div data-speakable class="space-y-3 text-[13.5px] leading-relaxed text-[#4F4349] lg:col-span-8">
             <p>
-              Nickel-free stainless steel will never rust or turn skin green like copper or brass. Our anti-tarnish finishes handle ordinary water splashes and daily sweat well without tarnishing in normal water use.
+              Yes, any plated fashion jewellery can gradually lose brightness or shift tone over time depending on humidity, skin acidity, sweat, soaps, perfume sprays, and how pieces are stored.
             </p>
             <p>
-              However, no plated finish is invincible against sprays or chemicals: applying perfume, deodorant, hairspray, sanitizer, or harsh detergent directly onto jewellery will fade its colour. For that reason, Satvastones does not promise chemical immunity or offer a colour warranty, though every order is covered by our free transit damage replacement and 7-day size exchange policy.
+              Because everyday wear conditions are different for everyone, Satvastones does not offer any guarantee or warranty on material, colour, or shine. Instead, we keep prices fair from ₹99 and protect every shipment with our 48-hour transit damage replacement (with unboxing video) and 7-day size exchange on unused rings, bangles, bracelets, and necklaces.
             </p>
             <p>
-              <a href="/materials" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
-                Read about our materials
+              <a href="/materials" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">
+                Read our workshop &amp; materials page
               </a>{' '}
               or{' '}
-              <a href="/policies/warranty" class="font-medium text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">
+              <a href="/policies/warranty" class="font-medium text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">
                 see our quality and replacement policy
               </a>
               .
@@ -224,22 +226,22 @@ const rules = [
     </section>
 
     <!-- CTA -->
-    <section class="border-t border-[#e6e6e6] bg-[#faf7f4]" aria-labelledby="care-cta-title">
-      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-10">
+    <section class="border-t border-[#D3C2C9] bg-[#F6F3F1]" aria-labelledby="care-cta-title">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-10">
         <div class="lg:col-span-7">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Wear It Daily</p>
-          <h2 id="care-cta-title" class="font-display mt-2 text-[28px] leading-[1.08] text-[#121212] sm:text-[40px]">
-            Waterproof pieces,<br class="hidden sm:block" /> built for everyday life.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Packed in Vapi</p>
+          <h2 id="care-cta-title" class="font-display mt-2 text-[30px] leading-[1.08] text-[#1B1C1B] sm:text-[42px]">
+            Everyday styles, packed with a pouch &amp; care card.
           </h2>
-          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4a4a4a]">
-            Every piece ships in a sheer drawstring pouch with a care card. Start with a best seller, or add 2+ pieces to save 15%.
+          <p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#4F4349]">
+            Add any 2+ pieces on prepaid to save 15% automatically, with free express shipping on prepaid orders ₹799+.
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
-            Shop Waterproof Jewellery
+          <a href="/shop" class="inline-flex h-12 items-center justify-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]">
+            Shop All Jewellery
           </a>
-          <a href="/collections/anti-tarnish-jewellery" class="inline-flex h-12 items-center justify-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]">
+          <a href="/collections/bestsellers" class="inline-flex h-12 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]">
             Best Sellers
           </a>
         </div>

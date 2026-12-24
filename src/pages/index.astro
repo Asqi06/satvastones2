@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
 import HeroVideo from '../components/HeroVideo.astro';
 import PromoPicture from '../components/PromoPicture.astro';
 import Reviews from '../components/Reviews.astro';
+import MotionSectionHeading from '../components/motion/MotionSectionHeading';
+import HomeMostWanted from '../components/motion/HomeMostWanted';
+import HomeStackStudio from '../components/motion/HomeStackStudio';
+import HomeGiftingDiptych from '../components/motion/HomeGiftingDiptych';
+import HomeMotionFAQ from '../components/motion/HomeMotionFAQ';
+import HomeAtelierIndex from '../components/motion/HomeAtelierIndex';
 import { PRODUCTS } from '../data/products';
 import { PROMO_IMAGES, OG_IMAGES } from '../data/promoImages';
 
@@ -12,50 +17,46 @@ const bestsellers = [
   ...PRODUCTS.filter((product) => !product.isBestseller)
 ].slice(0, 8);
 
-const trustItems = [
-  'Waterproof Steel',
-  'Zero Green Skin',
-  'Priority 24–48h Dispatch',
-  '7-Day Exchanges'
-];
-
-// Asymmetric Editorial Category Lookbook (Rings featured left + 2x2 gallery right)
 const featuredCategory = {
   title: 'Rings',
   note: 'From ₹99',
   href: '/collections/rings',
   image: PROMO_IMAGES.homeRings,
-  alt: 'Waterproof 18K gold-plated everyday rings'
+  alt: 'Stacked gold-tone everyday rings from Satvastones'
 };
 
 const secondaryCategories = [
   {
     title: 'Earrings',
-    note: 'Nickel-free',
+    note: 'Everyday pairs',
+    priceNote: '₹99+',
     href: '/collections/earrings',
     image: PROMO_IMAGES.homeEarrings,
-    alt: 'Nickel-free everyday hoops and crystal drop earrings'
+    alt: 'Everyday hoop and crystal drop earrings from Satvastones'
   },
   {
     title: 'Necklaces',
-    note: 'Layerable',
+    note: 'Layerable chains',
+    priceNote: '₹199+',
     href: '/collections/necklaces',
     image: PROMO_IMAGES.homeNecklaces,
-    alt: 'Waterproof layered chains and dainty pendants'
+    alt: 'Layerable chains and dainty pendants from Satvastones'
   },
   {
     title: 'Bracelets',
     note: 'Everyday cuffs',
+    priceNote: '₹179+',
     href: '/collections/bracelets',
     image: PROMO_IMAGES.homeBracelets,
-    alt: 'Anti-tarnish everyday chain bracelets and cuffs'
+    alt: 'Everyday chain bracelets and cuffs from Satvastones'
   },
   {
     title: 'Gift Hampers',
     note: 'Ready to gift',
+    priceNote: '₹599+',
     href: '/collections/gift-hampers',
     image: PROMO_IMAGES.homeGiftHampers,
-    alt: 'Curated ready-to-gift jewellery boxes and hampers'
+    alt: 'Curated ready to gift jewellery hampers from Satvastones'
   }
 ];
 
@@ -68,24 +69,24 @@ const workshopLinks = [
 
 const FAQS = [
   {
-    q: 'Will it turn my skin green or black?',
-    a: 'No. Every piece is nickel-free stainless steel with an 18K gold-plated or waterproof silver finish. Spray perfume before wearing to protect the plating.'
+    q: 'What are Satvastones pieces made of, and do you offer a colour or shine warranty?',
+    a: 'Most pieces are made on a stainless steel base with gold-tone or silver-tone plating for regular wear. Because perfume, deodorant, sanitiser, and daily friction affect any plated jewellery differently, we do not offer a guarantee or warranty on material, colour, or shine. Keep sprays off your jewellery and wipe pieces dry after wear to help them last longer.'
   },
   {
-    q: 'Can I wear it in the shower, gym, or monsoon?',
-    a: 'Yes. Built for daily Indian water and sweat. Rinse gently after pools or seawater and pat dry.'
+    q: 'Can I wear these pieces daily in Indian weather?',
+    a: 'Yes, customers pick our stainless steel pieces for college, office, and everyday outings. Just put on perfume or lotion first, wait a moment, and store pieces dry inside the sheer pouch included with your order.'
   },
   {
     q: 'How do the 15% set discount and free delivery work?',
-    a: 'Any 2+ pieces get 15% off automatically on Prepaid. Free express delivery applies on Prepaid orders ₹799+ (flat ₹49 below).'
+    a: 'Add any 2 or more pieces to your bag and 15% off applies automatically on Prepaid orders. Prepaid orders of ₹799 or more ship free across India; below ₹799, flat express shipping is ₹49.'
   },
   {
     q: 'Is Cash on Delivery available?',
-    a: 'Yes. Partial COD is available on all orders (30% Razorpay advance + 70% on delivery; ₹49 shipping, max 5% discount). Prepaid gets priority 24–48h dispatch + a random UPI reward up to ₹200.'
+    a: 'Yes. Partial COD is available on every order: pay 30% confirmation advance via Razorpay and the remaining 70% at your doorstep (flat ₹49 shipping, max 5% discount). Prepaid orders get priority 24-48h dispatch from Vapi plus a random instant UPI reward up to ₹200.'
   },
   {
-    q: 'What if my ring size does not fit?',
-    a: '7-day easy ring size exchanges and 48-hour transit damage replacement are included.'
+    q: 'What if my ring size feels tight or loose, or a parcel arrives damaged?',
+    a: 'We offer a 7-day size exchange on unused rings and bangles in original packaging, plus a free 48-hour transit damage replacement when you share a continuous unboxing video on WhatsApp at +91 90167 03180.'
   }
 ];
 
@@ -93,7 +94,7 @@ const homeItemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   '@id': 'https://www.satvastones.in/#bestsellers',
-  name: 'Satvastones Most Wanted Waterproof Anti-Tarnish Jewellery',
+  name: 'Satvastones Most Wanted Everyday Jewellery India',
   numberOfItems: bestsellers.length,
   itemListElement: bestsellers.map((product, index) => ({
     '@type': 'ListItem',
@@ -120,105 +121,148 @@ const homeFaqSchema = {
 ---
 
 <BaseLayout
-  title="Anti-Tarnish Waterproof Jewellery India ₹99+ | Satvastones"
-  description="Shop waterproof anti-tarnish rings (₹99), nickel-free earrings, necklaces, cuffs & Mystery Jar. Stainless steel, zero green marks. 15% off 2+ & Partial COD."
+  title="Everyday Stainless Steel Jewellery India From ₹99 | Satvastones"
+  description="Shop gold-tone and silver-tone stainless steel rings from ₹99, earrings, necklaces, bracelets, Mystery Jewellery Jar, and birthday hampers packed in Vapi, Gujarat. Auto 15% off 2+ & Partial COD."
   ogImage={OG_IMAGES.home}
   schema={[homeItemListSchema, homeFaqSchema]}
 >
-  <div class="bg-[#faf8f5] text-[#141312]">
-    <!-- 1. Editorial Hero -->
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
+    <!-- 1. Stitch 7:5 Asymmetric Editorial Hero -->
     <HeroVideo />
 
-    <!-- 2. Dark Obsidian Editorial Statement Bar -->
-    <section class="bg-[#141312] text-[#faf8f5]" aria-label="Store standards">
-      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-3.5 text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#d6ba80] sm:px-6 lg:justify-between lg:px-10">
-        {trustItems.map((item) => (
-          <span>{item}</span>
-        ))}
+    <!-- 2. Stitch Verified Store Standards Strip -->
+    <section class="border-b border-[#D3C2C9] bg-[#F6F3F1]" aria-label="Verified store details">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-4 px-4 py-4 sm:px-6 lg:grid-cols-4 lg:px-12">
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.6] text-[#051E00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          <div>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Official GST Store</p>
+            <p class="font-mono text-[11px] text-[#4F4349] tabular-nums">24DDAPV4074H1ZF</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.6] text-[#855233]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+          <div>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Checked in Vapi</p>
+            <p class="text-[12px] text-[#4F4349]">Hand-packed in Chala, Gujarat</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.6] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+          </svg>
+          <div>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">48h Transit Cover</p>
+            <p class="text-[12px] text-[#4F4349]">Replacement with unboxing video</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.6] text-[#1B1C1B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+          </svg>
+          <div>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">UPI or Partial COD</p>
+            <p class="text-[12px] text-[#4F4349]">30% advance keeps prices low</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. Asymmetric 5:7 Editorial Category Lookbook (Floating Alabaster Gallery Plaques) -->
-    <section class="py-14 sm:py-18 lg:py-22" aria-label="Shop by category">
-      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div class="mb-7 flex items-baseline justify-between">
+    <!-- 3. Stitch Editorial Category Grid (4:8 desktop asymmetric anchor + 2-col mobile) -->
+    <section class="border-b border-[#D3C2C9] py-12 sm:py-16 lg:py-18" aria-label="Shop by category">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">Collections</p>
-            <h2 class="font-display mt-1 text-[28px] font-medium leading-none tracking-[-0.02em] text-[#141312] sm:text-[34px]">
-              Shop by Category
-            </h2>
+            <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">
+              Shop by Silhouette
+            </p>
+            <MotionSectionHeading
+              client:visible
+              text="Shop by Category"
+              as="h2"
+              className="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] sm:text-[46px]"
+            />
           </div>
           <a
             href="/shop"
-            class="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] underline underline-offset-4 hover:text-[#4a090c]"
+            class="inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#1B1C1B] pb-0.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
           >
-            View All
+            <span>View All Pieces</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <!-- Mobile Horizontal Filmstrip -->
-        <div class="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 lg:hidden">
-          {[featuredCategory, ...secondaryCategories].map((cat) => (
-            <a href={cat.href} class="group relative w-[64vw] shrink-0 snap-start aspect-[4/5] overflow-hidden bg-[#f3efe9]">
+        <div class="grid grid-cols-2 items-stretch gap-3 sm:gap-5 md:grid-cols-12">
+          <!-- Large Anchor: Rings -->
+          <a
+            id="rings"
+            href={featuredCategory.href}
+            data-reveal
+            class="group col-span-2 flex flex-col justify-between overflow-hidden border border-[#D3C2C9] bg-[#F6F3F1] md:col-span-4 md:min-h-[440px]"
+          >
+            <div class="aspect-[16/10] flex-1 overflow-hidden md:aspect-auto">
               <PromoPicture
-                src={cat.image}
-                alt={cat.alt}
-                width="420"
-                height="525"
-                sizes="64vw"
+                src={featuredCategory.image}
+                alt={featuredCategory.alt}
+                width="640"
+                height="800"
+                sizes="(min-width: 768px) 34vw, 100vw"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <div class="absolute bottom-3 left-3 bg-[#faf8f5]/95 px-3.5 py-2 backdrop-blur-xs">
-                <span class="font-display block text-[19px] font-medium leading-none text-[#141312]">{cat.title}</span>
-                <span class="mt-0.5 block text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#6e6861]">{cat.note}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <!-- Desktop 5:7 Asymmetric Gallery -->
-        <div class="hidden gap-4 lg:grid lg:grid-cols-12">
-          <a
-            href={featuredCategory.href}
-            class="group relative col-span-5 block min-h-[540px] overflow-hidden bg-[#f3efe9]"
-          >
-            <PromoPicture
-              src={featuredCategory.image}
-              alt={featuredCategory.alt}
-              width="640"
-              height="800"
-              sizes="42vw"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#faf8f5]">
+            </div>
+            <div class="flex items-center justify-between border-t border-[#D3C2C9] bg-white px-4 py-3.5 sm:px-5 sm:py-4">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">{featuredCategory.note}</span>
-                <span class="font-display mt-0.5 block text-[26px] font-medium leading-none text-[#141312]">{featuredCategory.title}</span>
+                <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#855233] tabular-nums">
+                  {featuredCategory.note}
+                </p>
+                <h3 class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[28px]">
+                  {featuredCategory.title}
+                </h3>
               </div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] underline underline-offset-4">Shop →</span>
+              <span class="text-[#1B1C1B] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">→</span>
             </div>
           </a>
 
-          <div class="col-span-7 grid grid-cols-2 gap-4">
-            {secondaryCategories.map((cat) => (
-              <a href={cat.href} class="group relative block aspect-[4/3.4] overflow-hidden bg-[#f3efe9]">
-                <PromoPicture
-                  src={cat.image}
-                  alt={cat.alt}
-                  width="480"
-                  height="400"
-                  sizes="29vw"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div class="absolute bottom-4 left-4 bg-[#faf8f5]/95 px-4 py-2.5 backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#faf8f5]">
-                  <span class="text-[9.5px] font-semibold uppercase tracking-[0.15em] text-[#6e6861]">{cat.note}</span>
-                  <span class="font-display mt-0.5 block text-[20px] font-medium leading-none text-[#141312]">{cat.title}</span>
+          <!-- Right 2x2 Category Cards -->
+          <div class="col-span-2 grid grid-cols-2 gap-3 sm:gap-5 md:col-span-8">
+            {secondaryCategories.map((cat, idx) => (
+              <a
+                href={cat.href}
+                data-reveal
+                style={`--reveal-delay: ${(idx + 1) * 55}ms`}
+                class="group flex flex-col overflow-hidden border border-[#D3C2C9] bg-white"
+              >
+                <div class="aspect-square overflow-hidden sm:aspect-[4/3]">
+                  <PromoPicture
+                    src={cat.image}
+                    alt={cat.alt}
+                    width="480"
+                    height="360"
+                    sizes="(min-width: 768px) 30vw, 48vw"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="flex items-center justify-between gap-2 border-t border-[#D3C2C9] px-3 py-3 sm:px-4 sm:py-3.5">
+                  <div class="min-w-0">
+                    <p class="hidden font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#4F4349] sm:block">
+                      {cat.note}
+                    </p>
+                    <h3 class="font-display truncate text-[22px] leading-tight text-[#1B1C1B] sm:text-[26px]">
+                      {cat.title}
+                    </h3>
+                  </div>
+                  <span class="shrink-0 font-mono text-[11.5px] text-[#855233] tabular-nums">{cat.priceNote}</span>
                 </div>
               </a>
             ))}
@@ -227,470 +271,160 @@ const homeFaqSchema = {
       </div>
     </section>
 
-    <!-- 4. Digital Vitrine Best Sellers ("Most Wanted") -->
-    <section id="live-catalog" class="border-t border-[#e7e1d8] bg-white py-14 sm:py-20">
-      <div class="mx-auto max-w-[1440px]">
-        <div class="flex items-end justify-between px-4 sm:px-6 lg:px-10">
-          <h2 class="font-display text-[28px] font-medium leading-none tracking-[-0.02em] text-[#141312] sm:text-[36px]">
-            Most Wanted
-          </h2>
-          <div class="flex items-center gap-1.5">
-            <button
-              id="carousel-prev"
-              type="button"
-              aria-label="Previous products"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#e7e1d8] text-[#141312] transition-colors hover:border-[#141312] hover:bg-[#faf8f5] active:scale-95"
-            >
-              <svg class="h-4 w-4 stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-              </svg>
-            </button>
-            <button
-              id="carousel-next"
-              type="button"
-              aria-label="Next products"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#e7e1d8] text-[#141312] transition-colors hover:border-[#141312] hover:bg-[#faf8f5] active:scale-95"
-            >
-              <svg class="h-4 w-4 stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-              </svg>
-            </button>
+    <!-- 4. Stitch Honest Material & Care Context Band (Zero guarantees on material, shine, or color) -->
+    <section id="proof" class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-12 sm:py-16 lg:py-18" aria-label="Material notes and care">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden border border-[#D3C2C9] bg-white">
+            <PromoPicture
+              src={PROMO_IMAGES.homeMaterials}
+              alt="Satvastones stainless steel everyday jewellery pieces prepared at our Vapi workshop"
+              width="768"
+              height="576"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover"
+            />
           </div>
         </div>
 
-        <!-- Clean Filter Tabs -->
-        <div id="home-catalog-filters" class="scrollbar-none mt-5 flex items-center gap-6 overflow-x-auto border-b border-[#e7e1d8] px-4 sm:px-6 lg:px-10" role="tablist">
-          {[
-            { key: 'bestsellers', label: 'Best Sellers' },
-            { key: 'rings', label: 'Rings' },
-            { key: 'earrings', label: 'Earrings' },
-            { key: 'necklaces', label: 'Necklaces' },
-            { key: 'bracelets', label: 'Bracelets' }
-          ].map((tab, i) => (
-            <button
-              type="button"
-              data-home-filter={tab.key}
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              class:list={[
-                'home-filter-pill -mb-px min-h-[44px] shrink-0 cursor-pointer border-b-[1.5px] px-0.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors',
-                i === 0 ? 'border-[#141312] text-[#141312]' : 'border-transparent text-[#6e6861] hover:text-[#141312]'
-              ]}
+        <div class="flex flex-col gap-5 lg:col-span-7">
+          <div>
+            <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#051E00]">
+              Plain Facts · Vapi Workshop
+            </p>
+            <h2 class="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[44px]">
+              How we pick and pack our everyday pieces.
+            </h2>
+            <p data-speakable class="aeo-answer mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-[#4F4349]">
+              Instead of making big claims about lifetime shine, we tell you upfront what you are buying: everyday fashion jewellery on a stainless steel base, hand-checked for smooth clasps and neat finish in Chala, Vapi. We do not offer any guarantee on material, colour, or shine.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto border border-[#D3C2C9] bg-white">
+            <div class="grid min-w-[460px] grid-cols-3 border-b border-[#D3C2C9] bg-[#F0EDEB] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.08em]">
+              <span class="text-[#4F4349]">Detail</span>
+              <span class="text-[#310924]">Satvastones</span>
+              <span class="text-[#4F4349]">Care Reminder</span>
+            </div>
+            <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
+              <span class="font-semibold text-[#1B1C1B]">Base &amp; Finish</span>
+              <span class="text-[#051E00]">Stainless steel with gold or silver plating</span>
+              <span class="text-[#4F4349]">Keep perfumes &amp; sprays away</span>
+            </div>
+            <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
+              <span class="font-semibold text-[#1B1C1B]">After Wear</span>
+              <span class="text-[#051E00]">Free sheer pouch with every parcel</span>
+              <span class="text-[#4F4349]">Pat dry and store separately</span>
+            </div>
+            <div class="grid min-w-[460px] grid-cols-3 items-center px-4 py-3.5 text-[13.5px]">
+              <span class="font-semibold text-[#1B1C1B]">Warranty Policy</span>
+              <span class="text-[#051E00]">7-day size exchange + 48h transit cover</span>
+              <span class="text-[#4F4349]">No colour, shine, or material warranty</span>
+            </div>
+          </div>
+
+          <div>
+            <a
+              href="/materials"
+              class="inline-flex min-h-[44px] items-center gap-2 border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]"
             >
-              {tab.label}
-            </button>
-          ))}
+              <span>Read Full Materials &amp; Care Notes</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Stitch Most Wanted Grid (Motion Primitives AnimatedBackground + TextMorph) -->
+    <HomeMostWanted client:visible initialProducts={PRODUCTS} />
+
+    <!-- 6. Stitch Deep Plum 3-Piece Stack Band (Spotlight + Tilt + SlidingNumber + Magnetic) -->
+    <HomeStackStudio client:visible initialItems={bestsellers.slice(0, 3)} />
+
+    <!-- 7. Stitch Dual Editorial Feature: Mystery Jar & Gift Hampers -->
+    <HomeGiftingDiptych
+      client:visible
+      mysteryJarImage={PROMO_IMAGES.homeMysteryJar}
+      giftHampersImage={PROMO_IMAGES.homeGiftHampers}
+    />
+
+    <!-- 8. Stitch Vapi Workshop Inspection & Common Answers Side-by-Side (5:7) -->
+    <section class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-18" aria-labelledby="home-answers-heading">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
+        <!-- Left 5 cols: Vapi Workshop Checks -->
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <div>
+            <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">
+              Chala, Vapi Workshop
+            </p>
+            <h2 class="font-display text-[32px] leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] sm:text-[42px]">
+              Checked by hand before dispatch.
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-4 border-t border-[#D3C2C9] pt-4">
+            <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clasp &amp; Hinge Check</span>
+              <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
+                Every hoop latch, chain lock, and band is checked before packing.
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clean Packing</span>
+              <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
+                Sealed in sheer drawstring pouches and cushioned mailers with a GST invoice.
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Transit &amp; Fit Support</span>
+              <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
+                48-hour transit damage replacement and 7-day size exchange on rings.
+              </span>
+            </div>
+          </div>
+
           <a
-            href="/shop"
-            class="ml-auto inline-flex min-h-[44px] shrink-0 items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] underline underline-offset-4 hover:text-[#4a090c]"
+            href="/about"
+            class="inline-flex min-h-[44px] w-fit items-center border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]"
           >
-            View All
+            About Our Vapi Studio →
           </a>
         </div>
 
-        <!-- Spacious Gallery Carousel -->
-        <div
-          id="home-products-grid"
-          class="scrollbar-none mt-8 grid snap-x snap-mandatory scroll-pl-4 auto-cols-[48%] grid-flow-col gap-4 overflow-x-auto px-4 pb-2 sm:scroll-pl-6 sm:auto-cols-[31%] sm:px-6 lg:scroll-pl-10 lg:auto-cols-[23.5%] lg:gap-6 lg:px-10"
-          data-catalog-grid="bestsellers"
-          data-catalog-limit="8"
-        >
-          {bestsellers.map((product) => (
-            <div class="snap-start">
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Signature Deep Oxblood (#4a090c) Editorial Stack Studio -->
-    <section class="bg-[#4a090c] py-16 text-[#faf8f5] sm:py-22" aria-label="The 3-Piece Stack">
-      <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
-        <div class="lg:col-span-4">
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#d6ba80]">
-            Auto 15% Off · House Edit
+        <!-- Right 7 cols: Common Answers (Motion Primitives Accordion) -->
+        <div class="lg:col-span-7">
+          <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">
+            Common Answers
           </p>
-          <h2 class="font-display mt-2.5 text-[32px] font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-[42px]">
-            The 3-Piece <em>Stack</em>
-          </h2>
-          <p class="mt-3 text-[13.5px] leading-relaxed text-[#faf8f5]/80">
-            One curated everyday pairing. Add all three together in a single tap.
-          </p>
+          <MotionSectionHeading
+            client:visible
+            id="home-answers-heading"
+            text="Clear answers, upfront."
+            as="h2"
+            className="font-display mb-5 text-[32px] leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] sm:text-[38px]"
+          />
 
-          <div class="mt-5 flex items-baseline gap-3">
-            <strong id="home-bundle-sale-price" class="tabular-price text-[24px] font-semibold text-white">₹550</strong>
-            <span id="home-bundle-mrp-price" class="tabular-price text-[14px] text-[#faf8f5]/55 line-through">₹647</span>
-          </div>
+          <HomeMotionFAQ client:visible faqs={FAQS} />
 
-          <div class="mt-6 flex flex-wrap items-center gap-5">
-            <button
-              id="home-add-bundle-btn"
-              type="button"
-              class="btn-atelier cursor-pointer bg-[#faf8f5] px-8 text-[#141312] hover:bg-white"
-            >
-              Add All 3 To Bag
-            </button>
+          <div class="mt-4">
             <a
-              href="/stack-builder"
-              class="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#faf8f5] underline underline-offset-4 hover:text-[#d6ba80]"
+              href="/faqs"
+              class="inline-flex min-h-[44px] items-center text-[12px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4 hover:text-[#855233]"
             >
-              Build Your Own
+              Read All FAQs →
             </a>
           </div>
-        </div>
-
-        <div
-          data-home-stack-thumbs
-          class="scrollbar-none -mx-4 grid snap-x snap-mandatory auto-cols-[62%] grid-flow-col gap-3.5 overflow-x-auto px-4 sm:mx-0 sm:auto-cols-[31%] sm:px-0 lg:col-span-8 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-3 lg:gap-5"
-        >
-          {bestsellers.slice(0, 3).map((item) => (
-            <a href={`/products/${item.slug}`} class="group snap-start block">
-              <div class="aspect-[4/5] overflow-hidden bg-[#3a0709]">
-                <img
-                  src={item.images[0]?.url}
-                  alt={item.name}
-                  width="400"
-                  height="500"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <div class="mt-2.5 flex items-baseline justify-between gap-2">
-                <span class="truncate text-[13px] font-medium text-[#faf8f5]">{item.name}</span>
-                <span class="tabular-price shrink-0 text-[13px] text-[#d6ba80]">₹{Math.round(item.pricePaise / 100)}</span>
-              </div>
-            </a>
-          ))}
         </div>
       </div>
     </section>
 
-    <!-- 6. Asymmetric 7:5 Gifting Diptych (Floating Alabaster Plaques) -->
-    <section class="bg-[#faf8f5] py-14 sm:py-20" aria-label="Featured gifting">
-      <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
-        <!-- Mystery Jewellery Jar -->
-        <div class="group relative flex min-h-[440px] flex-col justify-end overflow-hidden bg-[#ece6dd] p-4 sm:min-h-[520px] sm:p-6 lg:col-span-7">
-          <PromoPicture
-            src={PROMO_IMAGES.homeMysteryJar}
-            alt="Satvastones Mystery Jewellery Jar keepsake box with waterproof stainless steel jewellery"
-            width="800"
-            height="900"
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-          <div class="relative z-10 max-w-md bg-[#faf8f5]/96 p-5 text-[#141312] backdrop-blur-xs sm:p-7">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
-              Signature Keepsake
-            </p>
-            <h2 class="font-display mt-1.5 text-[26px] font-medium leading-[1.08] sm:text-[34px]">
-              Mystery Jewellery <em>Jar</em>
-            </h2>
-            <p id="home-jar-subtitle" class="mt-2 text-[13px] text-[#433f3b]">
-              <span id="home-jar-price-note">₹599</span> · Hand-curated waterproof pieces in a glass keepsake jar.
-            </p>
-            <div class="mt-5 flex flex-wrap items-center gap-5">
-              <button
-                id="home-add-jar-btn"
-                type="button"
-                data-jar-id=""
-                data-jar-name="The Mystery Jewellery Jar"
-                data-jar-slug="the-mystery-jewellery-jar"
-                data-jar-price="59900"
-                data-jar-image=""
-                class="btn-atelier cursor-pointer bg-[#141312] px-6 text-[#faf8f5] hover:bg-[#4a090c]"
-              >
-                Add Jar · ₹599
-              </button>
-              <a
-                href="/collections/mystery-jewellery-jar"
-                class="inline-flex min-h-[44px] items-center border-b border-[#141312]/45 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] hover:border-[#4a090c] hover:text-[#4a090c]"
-              >
-                Details
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Curated Gift Hampers -->
-        <a
-          href="/collections/gift-hampers"
-          class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden bg-[#ece6dd] p-4 sm:min-h-[520px] sm:p-6 lg:col-span-5"
-        >
-          <PromoPicture
-            src={PROMO_IMAGES.homeGiftHampers}
-            alt="Satvastones Curated Birthday and Best Friend Gift Hampers"
-            width="800"
-            height="900"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-          <div class="relative z-10 bg-[#faf8f5]/96 p-5 text-[#141312] backdrop-blur-xs transition-colors group-hover:bg-[#faf8f5] sm:p-7">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a090c]">
-              Ready to Gift
-            </p>
-            <h2 class="font-display mt-1.5 text-[26px] font-medium leading-[1.08] sm:text-[32px]">
-              Gift <em>Hampers</em>
-            </h2>
-            <p class="mt-2 text-[13px] text-[#433f3b]">
-              Curated boxes for birthdays &amp; best friends.
-            </p>
-            <span class="mt-4 inline-flex min-h-[44px] items-center border-b border-[#141312]/45 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] group-hover:border-[#4a090c] group-hover:text-[#4a090c]">
-              Shop Hampers →
-            </span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 7. Quiet Vapi Workshop Guarantee / Live D1 Reviews -->
+    <!-- Live Verified D1 Reviews (renders only when real verified reviews exist in Cloudflare D1) -->
     <Reviews />
 
-    <!-- 8. Concise Collapsible FAQs -->
-    <section class="border-t border-[#e7e1d8] bg-[#faf8f5] py-14 sm:py-16" aria-labelledby="home-answers-heading">
-      <div class="mx-auto grid max-w-[1440px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
-        <div class="lg:col-span-4">
-          <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
-            Questions
-          </p>
-          <h2 id="home-answers-heading" class="font-display mt-2 text-[26px] font-medium leading-[1.12] text-[#141312] sm:text-[32px]">
-            Common Answers
-          </h2>
-          <p data-speakable class="aeo-answer mt-3 text-[13.5px] leading-relaxed text-[#433f3b]">
-            Waterproof stainless steel jewellery, packed in Vapi, Gujarat.
-          </p>
-          <a href="/faqs" class="mt-4 inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141312] underline underline-offset-4 hover:text-[#4a090c]">
-            All FAQs
-          </a>
-        </div>
-
-        <div class="border-t border-[#ddd5ca] lg:col-span-8">
-          {FAQS.map((faq, idx) => (
-            <details open={idx === 0} class="group border-b border-[#ddd5ca] py-4 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                <h3 class="font-display text-[17px] font-medium leading-snug text-[#141312] sm:text-[18.5px]">{faq.q}</h3>
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center text-lg text-[#6e6861] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
-              </summary>
-              <p data-speakable class="aeo-answer max-w-[60ch] pt-2.5 text-[13.5px] leading-relaxed text-[#433f3b]">{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Minimal Editorial Index Bar (replaces heavy 4-photo grid) -->
-    <section class="border-t border-[#e7e1d8] bg-white" aria-label="Explore Satvastones">
-      <div class="mx-auto grid max-w-[1440px] grid-cols-2 divide-y divide-[#e7e1d8] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-        {workshopLinks.map((item) => (
-          <a
-            href={item.href}
-            class="group flex min-h-[64px] items-center justify-between px-5 py-4 text-[12px] font-medium uppercase tracking-[0.12em] text-[#141312] transition-colors hover:bg-[#faf8f5] hover:text-[#4a090c] lg:px-8"
-          >
-            <span>{item.title}</span>
-            <span class="text-[#6e6861] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-          </a>
-        ))}
-      </div>
-    </section>
+    <!-- 9. Minimal Editorial Index Bar (Motion Primitives AnimatedBackground) -->
+    <HomeAtelierIndex client:visible links={workshopLinks} />
   </div>
-
-  <script>
-    import { addToCart } from '../stores/cartStore';
-    import { ensureCatalog } from '../stores/catalogStore';
-    import { renderProductCard, bindProductCards } from '../scripts/catalog-cards';
-    import type { Product } from '../types/ecommerce';
-
-    const homeGrid = document.getElementById('home-products-grid');
-    document.getElementById('carousel-prev')?.addEventListener('click', () => {
-      homeGrid?.scrollBy({ left: -320, behavior: 'smooth' });
-    });
-    document.getElementById('carousel-next')?.addEventListener('click', () => {
-      homeGrid?.scrollBy({ left: 320, behavior: 'smooth' });
-    });
-
-    if (homeGrid && homeGrid.dataset.ssrAddBound !== 'true') {
-      homeGrid.dataset.ssrAddBound = 'true';
-      homeGrid.addEventListener('click', (event) => {
-        const btn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('.custom-add-to-bag');
-        if (!btn) return;
-        event.preventDefault();
-        event.stopPropagation();
-        addToCart({
-          productId: btn.dataset.addToBag || '',
-          name: btn.dataset.name || '',
-          slug: btn.dataset.slug || '',
-          pricePaise: parseInt(btn.dataset.price || '0', 10),
-          image: btn.dataset.image || '',
-          quantity: 1
-        });
-        btn.classList.add('bg-[#141312]', 'text-white');
-        setTimeout(() => btn.classList.remove('bg-[#141312]', 'text-white'), 900);
-      });
-    }
-
-    const filterContainer = document.getElementById('home-catalog-filters');
-    const jarAddBtn = document.getElementById('home-add-jar-btn') as HTMLButtonElement | null;
-    const stackThumbsEl = document.querySelector<HTMLElement>('[data-home-stack-thumbs]');
-    const bundleBtn = document.getElementById('home-add-bundle-btn') as HTMLButtonElement | null;
-    const bundleSaleEl = document.getElementById('home-bundle-sale-price');
-    const bundleMrpEl = document.getElementById('home-bundle-mrp-price');
-
-    let liveProducts: Product[] = [];
-    let bundlePicks: Product[] = [];
-
-    const applyHomeFilter = (filterKey: string) => {
-      if (!homeGrid || !liveProducts.length) return;
-      const inStock = liveProducts.filter((p) => p.inStock !== false);
-      let list: Product[] = inStock;
-      if (filterKey === 'bestsellers') {
-        const best = inStock.filter((p) => p.isBestseller);
-        const rest = inStock.filter((p) => !p.isBestseller);
-        list = [...best, ...rest].slice(0, 8);
-      } else if (filterKey === 'rings') {
-        list = inStock.filter((p) => p.category === 'rings').sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
-      } else if (filterKey === 'earrings') {
-        list = inStock.filter((p) => p.category === 'earrings').sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
-      } else if (filterKey === 'necklaces') {
-        list = inStock.filter((p) => p.category === 'necklaces').sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
-      } else if (filterKey === 'bracelets') {
-        list = inStock.filter((p) => p.category === 'bracelets' || p.category === 'bangles').sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 12);
-      }
-
-      homeGrid.innerHTML = list.length
-        ? list.map((product) => `<div class="snap-start" data-catalog-item>${renderProductCard(product)}</div>`).join('')
-        : '<p class="col-span-full py-10 text-center text-sm text-[#6e6861]">No pieces in this edit right now.</p>';
-      homeGrid.scrollTo({ left: 0, behavior: 'smooth' });
-      bindProductCards(homeGrid);
-    };
-
-    filterContainer?.addEventListener('click', async (event) => {
-      const btn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('.home-filter-pill');
-      if (!btn) return;
-      const filterKey = btn.dataset.homeFilter || 'bestsellers';
-      filterContainer.querySelectorAll<HTMLButtonElement>('.home-filter-pill').forEach((pill) => {
-        const active = pill === btn;
-        pill.setAttribute('aria-selected', String(active));
-        pill.classList.toggle('border-[#141312]', active);
-        pill.classList.toggle('text-[#141312]', active);
-        pill.classList.toggle('border-transparent', !active);
-        pill.classList.toggle('text-[#6e6861]', !active);
-      });
-      if (!liveProducts.length) {
-        try {
-          liveProducts = await ensureCatalog();
-        } catch {
-          return;
-        }
-      }
-      applyHomeFilter(filterKey);
-    });
-
-    ensureCatalog()
-      .then((products) => {
-        liveProducts = products;
-        const inStock = products.filter((p) => p.inStock !== false);
-
-        const jar = inStock
-          .filter(
-            (p) => p.category === 'mystery-jewellery-jar' || /mystery|jar/i.test(p.slug) || /mystery|jar/i.test(p.name)
-          )
-          .sort((a, b) => a.pricePaise - b.pricePaise)[0];
-        if (jar) {
-          const jarImg = jar.images?.[0]?.url || '';
-          const jarPriceText = `₹${Math.round(jar.pricePaise / 100).toLocaleString('en-IN')}`;
-          const jarNoteEl = document.getElementById('home-jar-price-note');
-          if (jarNoteEl) jarNoteEl.textContent = jarPriceText;
-          if (jarAddBtn) {
-            jarAddBtn.dataset.jarId = jar.id;
-            jarAddBtn.dataset.jarName = jar.name;
-            jarAddBtn.dataset.jarSlug = jar.slug;
-            jarAddBtn.dataset.jarPrice = String(jar.pricePaise);
-            jarAddBtn.dataset.jarImage = jarImg;
-            jarAddBtn.textContent = `Add Jar · ${jarPriceText}`;
-          }
-        }
-
-        if (inStock.length >= 3) {
-          const ring = inStock.find((p) => p.category === 'rings');
-          const earring = inStock.find((p) => p.category === 'earrings');
-          const third =
-            inStock.find((p) => p.category === 'necklaces' || p.category === 'bracelets') ||
-            inStock.find((p) => p !== ring && p !== earring);
-          bundlePicks = [ring, earring, third].filter((x): x is Product => Boolean(x)).slice(0, 3);
-
-          if (bundlePicks.length === 3) {
-            const totalPaise = bundlePicks.reduce((sum, item) => sum + item.pricePaise, 0);
-            const discountedPaise = Math.round(totalPaise * 0.85);
-            if (bundleMrpEl) bundleMrpEl.textContent = `₹${Math.round(totalPaise / 100).toLocaleString('en-IN')}`;
-            if (bundleSaleEl) bundleSaleEl.textContent = `₹${Math.round(discountedPaise / 100).toLocaleString('en-IN')}`;
-
-            if (stackThumbsEl) {
-              stackThumbsEl.innerHTML = bundlePicks
-                .map(
-                  (item) => `
-                <a href="/products/${encodeURIComponent(item.slug)}" class="group snap-start block">
-                  <div class="aspect-[4/5] overflow-hidden bg-[#3a0709]">
-                    <img src="${(item.images?.[0]?.url || '').replace(/"/g, '&quot;')}" alt="${item.name.replace(/"/g, '&quot;')}" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-                  </div>
-                  <div class="mt-2.5 flex items-baseline justify-between gap-2">
-                    <span class="truncate text-[13px] font-medium text-[#faf8f5]">${item.name.replace(/</g, '&lt;')}</span>
-                    <span class="tabular-price shrink-0 text-[13px] text-[#d6ba80]">₹${Math.round(item.pricePaise / 100)}</span>
-                  </div>
-                </a>`
-                )
-                .join('');
-            }
-          }
-        }
-      })
-      .catch(() => {});
-
-    bundleBtn?.addEventListener('click', () => {
-      if (!bundlePicks.length) {
-        window.location.href = '/stack-builder';
-        return;
-      }
-      bundlePicks.forEach((item) => {
-        addToCart({
-          productId: item.id,
-          name: item.name,
-          slug: item.slug,
-          pricePaise: item.pricePaise,
-          image: item.images?.[0]?.url || '',
-          quantity: 1
-        });
-      });
-      const prev = bundleBtn.textContent;
-      bundleBtn.textContent = '3-Piece Stack Added';
-      setTimeout(() => {
-        bundleBtn.textContent = prev || 'Add All 3 To Bag';
-      }, 1400);
-    });
-
-    jarAddBtn?.addEventListener('click', () => {
-      const id = jarAddBtn.dataset.jarId;
-      if (!id) {
-        window.location.href = '/collections/mystery-jewellery-jar';
-        return;
-      }
-      addToCart({
-        productId: id,
-        name: jarAddBtn.dataset.jarName || 'The Mystery Jewellery Jar',
-        slug: jarAddBtn.dataset.jarSlug || 'the-mystery-jewellery-jar',
-        pricePaise: parseInt(jarAddBtn.dataset.jarPrice || '59900', 10),
-        image: jarAddBtn.dataset.jarImage || '',
-        quantity: 1
-      });
-      const prev = jarAddBtn.textContent;
-      jarAddBtn.textContent = 'Added to Bag';
-      setTimeout(() => {
-        jarAddBtn.textContent = prev || 'Add Jar · ₹599';
-      }, 1400);
-    });
-  </script>
 </BaseLayout>

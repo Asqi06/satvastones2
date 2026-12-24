@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { BLOG_CATEGORIES } from '../../stores/blogStore';
 import { STATIC_JOURNAL_GUIDES } from '../../data/journalGuides';
 
-const title = 'Satvastones Journal | Anti-Tarnish Jewellery Guides India';
+const title = 'Satvastones Journal | Everyday Jewellery & Gifting Guides India';
 const description =
-  'Read guides on anti-tarnish 18K gold plated rings, bracelets & earrings, Gujarat buying tips, stainless steel care, and perfume spray precautions from Satvastones.';
+  'Read practical guides on everyday rings, bracelets, earrings, saree styling, gifting under ₹500, and jewellery care from Satvastones in Vapi, Gujarat.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -35,40 +35,42 @@ const formatStaticDate = (iso?: string) => {
 ---
 
 <BaseLayout title={title} description={description} schema={blogListSchema} breadcrumbs={breadcrumbs}>
-  <div class="bg-white text-[#121212]">
+  <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <!-- Editorial header -->
-    <header class="mx-auto max-w-[1440px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-7 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-5">
-        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6b6b6b]">
-          <li><a href="/" class="transition-colors hover:text-[#121212]">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-[#121212]">Journal</li>
-        </ol>
-      </nav>
+    <header class="border-b border-[#D3C2C9] bg-[#F6F3F1]">
+      <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-8 lg:px-10">
+        <nav aria-label="Breadcrumb" class="mb-5">
+          <ol class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F4349]">
+            <li><a href="/" class="transition-colors hover:text-[#310924]">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-[#1B1C1B]">Journal</li>
+          </ol>
+        </nav>
 
-      <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
-          <p class="eyebrow text-[#6b6b6b]">The Satvastones Journal</p>
-          <h1 class="font-display mt-2 text-[2.3rem] font-light leading-[1.04] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4.25rem]">
-            Buying guides, materials &amp; everyday styling.
-          </h1>
-        </div>
-        <div class="lg:col-span-4 lg:pb-1">
-          <p class="max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
-            Practical guides on waterproof stainless steel, 18K gold plated finishes, gifting under ₹500, and caring for everyday jewellery in Indian weather.
-          </p>
+        <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8">
+            <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">The Satvastones Journal</p>
+            <h1 class="font-display mt-2 text-[2.3rem] font-normal leading-[1.04] tracking-[-0.015em] text-[#1B1C1B] sm:text-[3.5rem] lg:text-[4.1rem]">
+              Buying guides, care notes &amp; everyday styling.
+            </h1>
+          </div>
+          <div class="lg:col-span-4 lg:pb-1">
+            <p class="max-w-sm text-[13px] leading-relaxed text-[#4F4349]">
+              Honest guides from our Chala, Vapi workshop on picking everyday rings and chains, gifting under ₹500, and looking after fashion finishes in Indian weather.
+            </p>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- Category filter & search rail -->
-    <div class="border-y border-[#e6e6e6] bg-[#faf7f4]">
+    <div class="border-b border-[#D3C2C9] bg-[#FFFFFF]">
       <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
-        <div id="journal-category-tabs" class="scrollbar-none flex items-center gap-6 overflow-x-auto text-[11px] font-semibold uppercase tracking-[0.12em]">
+        <div id="journal-category-tabs" class="scrollbar-none flex items-center gap-6 overflow-x-auto font-mono text-[11px] font-medium uppercase tracking-[0.12em]">
           <button
             type="button"
             data-cat="ALL"
-            class="journal-cat-btn cursor-pointer whitespace-nowrap border-b-2 border-[#121212] pb-0.5 text-[#121212] transition-colors"
+            class="journal-cat-btn cursor-pointer whitespace-nowrap border-b-2 border-[#310924] pb-0.5 text-[#310924] transition-colors"
           >
             All stories
           </button>
@@ -76,7 +78,7 @@ const formatStaticDate = (iso?: string) => {
             <button
               type="button"
               data-cat={cat}
-              class="journal-cat-btn cursor-pointer whitespace-nowrap border-b-2 border-transparent pb-0.5 text-[#666666] transition-colors hover:text-[#121212]"
+              class="journal-cat-btn cursor-pointer whitespace-nowrap border-b-2 border-transparent pb-0.5 text-[#4F4349] transition-colors hover:text-[#1B1C1B]"
             >
               {cat}
             </button>
@@ -90,7 +92,7 @@ const formatStaticDate = (iso?: string) => {
             type="search"
             aria-label="Search journal articles"
             placeholder="Search articles..."
-            class="w-full rounded-full border border-[#d8d8d8] bg-white px-4 py-2 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
+            class="w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3.5 py-2 text-[12.5px] text-[#1B1C1B] placeholder:text-[#817379] focus:border-[#310924] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
       </div>
@@ -101,11 +103,11 @@ const formatStaticDate = (iso?: string) => {
       <!-- Loading skeleton (hidden when static guides are pre-rendered) -->
       <div id="journal-loading" class="hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map(() => (
-          <div class="animate-pulse space-y-4 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5">
-            <div class="aspect-[16/10] rounded-lg bg-[#ececec]"></div>
-            <div class="h-3 w-24 rounded bg-[#ececec]"></div>
-            <div class="h-6 w-4/5 rounded bg-[#ececec]"></div>
-            <div class="h-4 w-full rounded bg-[#ececec]"></div>
+          <div class="animate-pulse space-y-4 border border-[#D3C2C9] bg-[#F6F3F1] p-5">
+            <div class="aspect-[16/10] bg-[#E5E2E0]"></div>
+            <div class="h-3 w-24 bg-[#E5E2E0]"></div>
+            <div class="h-6 w-4/5 bg-[#E5E2E0]"></div>
+            <div class="h-4 w-full bg-[#E5E2E0]"></div>
           </div>
         ))}
       </div>
@@ -116,8 +118,8 @@ const formatStaticDate = (iso?: string) => {
       <!-- Articles grid (pre-rendered for SEO & instant load, hydrated with D1) -->
       <section id="journal-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {STATIC_JOURNAL_GUIDES.map((b) => (
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-[#e6e6e6] bg-white transition-colors hover:border-[#121212]">
-            <a href={`/journal/${b.slug}`} class="block aspect-[16/10] overflow-hidden bg-[#f6f6f6]">
+          <article class="group flex flex-col overflow-hidden border border-[#D3C2C9] bg-[#FFFFFF] transition-colors hover:border-[#310924]">
+            <a href={`/journal/${b.slug}`} class="block aspect-[16/10] overflow-hidden bg-[#F0EDEB]">
               <img
                 src={b.coverImage}
                 alt={b.title}
@@ -128,21 +130,21 @@ const formatStaticDate = (iso?: string) => {
             </a>
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
-                <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
-                  <span class="text-[#4a090c]">{b.category}</span>
-                  <span class="text-[#cccccc]">·</span>
-                  <span class="text-[#666666]">{b.readTimeMinutes} min read</span>
+                <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
+                  <span class="text-[#855233]">{b.category}</span>
+                  <span class="text-[#D3C2C9]">·</span>
+                  <span class="text-[#4F4349]">{b.readTimeMinutes} min read</span>
                 </div>
-                <h2 class="font-display mt-2.5 text-[22px] leading-snug text-[#121212] transition-colors group-hover:text-[#4a090c]">
+                <h2 class="font-display mt-2.5 text-[24px] leading-snug text-[#1B1C1B] transition-colors group-hover:text-[#310924]">
                   <a href={`/journal/${b.slug}`}>{b.title}</a>
                 </h2>
-                <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+                <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#4F4349]">
                   {b.excerpt}
                 </p>
               </div>
-              <div class="mt-5 flex items-center justify-between border-t border-[#ececec] pt-3.5 text-[11px] text-[#666666]">
+              <div class="mt-5 flex items-center justify-between border-t border-[#D3C2C9] pt-3.5 font-mono text-[11px] text-[#4F4349]">
                 <span>{formatStaticDate(b.publishedAt)}</span>
-                <a href={`/journal/${b.slug}`} class="font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Read</a>
+                <a href={`/journal/${b.slug}`} class="font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">Read →</a>
               </div>
             </div>
           </article>
@@ -150,15 +152,15 @@ const formatStaticDate = (iso?: string) => {
       </section>
 
       <!-- Empty state -->
-      <section id="journal-empty" class="hidden rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-16 text-center">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Editorial Desk</p>
-        <h2 class="font-display mt-2 text-3xl text-[#121212] sm:text-4xl">Fresh guides coming soon.</h2>
-        <p id="journal-empty-msg" class="mx-auto mt-2.5 max-w-md text-[13px] leading-relaxed text-[#4a4a4a]">
-          We are adding styling guides, material breakdowns, and gifting notes from our Vapi workshop. In the meantime, browse our waterproof collection.
+      <section id="journal-empty" class="hidden border border-[#D3C2C9] bg-[#F6F3F1] px-6 py-16 text-center">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Editorial Desk</p>
+        <h2 class="font-display mt-2 text-3xl text-[#1B1C1B] sm:text-4xl">Fresh guides coming soon.</h2>
+        <p id="journal-empty-msg" class="mx-auto mt-2.5 max-w-md text-[13px] leading-relaxed text-[#4F4349]">
+          We are adding styling guides, care notes, and gifting ideas from our Vapi workshop. In the meantime, browse our everyday collection.
         </p>
         <a
           href="/shop"
-          class="mt-6 inline-flex h-11 items-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+          class="mt-6 inline-flex h-11 items-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
         >
           Shop All Pieces
         </a>
@@ -166,27 +168,27 @@ const formatStaticDate = (iso?: string) => {
     </main>
 
     <!-- Bottom Shop CTA -->
-    <section class="border-t border-[#e6e6e6] bg-[#faf7f4] py-14 sm:py-16">
+    <section class="border-t border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-16">
       <div class="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-10">
         <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Everyday Waterproof Gold</p>
-          <h2 class="font-display mt-1.5 text-[28px] text-[#121212] sm:text-[36px]">
-            Jewellery you never have to take off.
+          <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#855233]">Everyday Collection · Vapi Dispatch</p>
+          <h2 class="font-display mt-1.5 text-[30px] text-[#1B1C1B] sm:text-[38px]">
+            Wearable styles starting at ₹99.
           </h2>
-          <p class="mt-2 max-w-lg text-[13.5px] text-[#4a4a4a]">
-            Nickel-free stainless steel with durable 18K gold plated and silver finishes. Free express delivery across India over ₹499.
+          <p class="mt-2 max-w-lg text-[13.5px] text-[#4F4349]">
+            Hand-checked in Vapi and packed in a sheer drawstring pouch. Free express delivery across India on prepaid orders ₹799+.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a
             href="/shop"
-            class="inline-flex h-11 items-center rounded-lg bg-[#000000] px-7 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
+            class="inline-flex h-11 items-center rounded-[2px] bg-[#310924] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
           >
             Shop All Pieces
           </a>
           <a
             href="/stack-builder"
-            class="inline-flex h-11 items-center rounded-lg border border-[#121212] bg-white px-7 text-[13px] font-semibold text-[#121212] transition-colors hover:bg-[#f6f6f6]"
+            class="inline-flex h-11 items-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-7 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]"
           >
             Build a Stack (15% Off)
           </a>
@@ -250,7 +252,7 @@ const formatStaticDate = (iso?: string) => {
       if (emptyMsgEl) {
         emptyMsgEl.textContent = allBlogs.length
           ? 'No articles match your current filter. Try another category or clear your search.'
-          : 'We are adding styling guides, material breakdowns, and gifting notes from our Vapi workshop. In the meantime, browse our waterproof collection.';
+          : 'We are adding styling guides, care notes, and gifting ideas from our Vapi workshop. In the meantime, browse our everyday collection.';
       }
       return;
     }
@@ -264,28 +266,28 @@ const formatStaticDate = (iso?: string) => {
     if (featured && featuredEl) {
       const cover = featured.coverImage || '/satvastones-logo.png';
       featuredEl.innerHTML = `
-        <a href="/journal/${encodeURIComponent(featured.slug)}" class="group grid overflow-hidden rounded-xl border border-[#e6e6e6] bg-[#faf7f4] transition-colors hover:border-[#121212] lg:grid-cols-12">
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#f6f6f6] lg:col-span-7 lg:aspect-auto lg:min-h-[360px]">
+        <a href="/journal/${encodeURIComponent(featured.slug)}" class="group grid overflow-hidden border border-[#D3C2C9] bg-[#F6F3F1] transition-colors hover:border-[#310924] lg:grid-cols-12">
+          <div class="relative aspect-[16/10] overflow-hidden bg-[#F0EDEB] lg:col-span-7 lg:aspect-auto lg:min-h-[360px]">
             <img src="${esc(cover)}" alt="${esc(featured.title)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="eager" />
-            <span class="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-semibold text-[#121212]">Featured Guide</span>
+            <span class="absolute left-3.5 top-3.5 bg-[#310924] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white">Featured Guide</span>
           </div>
           <div class="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
             <div>
-              <div class="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">
                 <span>${esc(featured.category)}</span>
-                <span class="text-[#cccccc]">·</span>
-                <span class="text-[#666666]">${featured.readTimeMinutes} min read</span>
+                <span class="text-[#D3C2C9]">·</span>
+                <span class="text-[#4F4349]">${featured.readTimeMinutes} min read</span>
               </div>
-              <h2 class="font-display mt-3 text-[28px] leading-[1.1] text-[#121212] transition-colors group-hover:text-[#4a090c] sm:text-[34px]">
+              <h2 class="font-display mt-3 text-[28px] leading-[1.1] text-[#1B1C1B] transition-colors group-hover:text-[#310924] sm:text-[36px]">
                 ${esc(featured.title)}
               </h2>
-              <p class="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-[#4a4a4a]">
+              <p class="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-[#4F4349]">
                 ${esc(featured.excerpt)}
               </p>
             </div>
-            <div class="mt-6 flex items-center justify-between border-t border-[#e2ddd6] pt-4 text-[11px]">
-              <span class="text-[#666666]">${esc(featured.author)} · ${esc(formatDate(featured.publishedAt))}</span>
-              <span class="font-semibold text-[#121212] underline underline-offset-4">Read Guide</span>
+            <div class="mt-6 flex items-center justify-between border-t border-[#D3C2C9] pt-4 font-mono text-[11px]">
+              <span class="text-[#4F4349]">${esc(featured.author)} · ${esc(formatDate(featured.publishedAt))}</span>
+              <span class="font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">Read Guide →</span>
             </div>
           </div>
         </a>
@@ -303,27 +305,27 @@ const formatStaticDate = (iso?: string) => {
           .map((b) => {
             const cover = b.coverImage || '/satvastones-logo.png';
             return `
-              <article class="group flex flex-col overflow-hidden rounded-xl border border-[#e6e6e6] bg-white transition-colors hover:border-[#121212]">
-                <a href="/journal/${encodeURIComponent(b.slug)}" class="block aspect-[16/10] overflow-hidden bg-[#f6f6f6]">
+              <article class="group flex flex-col overflow-hidden border border-[#D3C2C9] bg-[#FFFFFF] transition-colors hover:border-[#310924]">
+                <a href="/journal/${encodeURIComponent(b.slug)}" class="block aspect-[16/10] overflow-hidden bg-[#F0EDEB]">
                   <img src="${esc(cover)}" alt="${esc(b.title)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
                 </a>
                 <div class="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
-                      <span class="text-[#4a090c]">${esc(b.category)}</span>
-                      <span class="text-[#cccccc]">·</span>
-                      <span class="text-[#666666]">${b.readTimeMinutes} min read</span>
+                    <div class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
+                      <span class="text-[#855233]">${esc(b.category)}</span>
+                      <span class="text-[#D3C2C9]">·</span>
+                      <span class="text-[#4F4349]">${b.readTimeMinutes} min read</span>
                     </div>
-                    <h3 class="font-display mt-2.5 text-[22px] leading-snug text-[#121212] transition-colors group-hover:text-[#4a090c]">
+                    <h3 class="font-display mt-2.5 text-[24px] leading-snug text-[#1B1C1B] transition-colors group-hover:text-[#310924]">
                       <a href="/journal/${encodeURIComponent(b.slug)}">${esc(b.title)}</a>
                     </h3>
-                    <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+                    <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#4F4349]">
                       ${esc(b.excerpt)}
                     </p>
                   </div>
-                  <div class="mt-5 flex items-center justify-between border-t border-[#ececec] pt-3.5 text-[11px] text-[#666666]">
+                  <div class="mt-5 flex items-center justify-between border-t border-[#D3C2C9] pt-3.5 font-mono text-[11px] text-[#4F4349]">
                     <span>${esc(formatDate(b.publishedAt))}</span>
-                    <a href="/journal/${encodeURIComponent(b.slug)}" class="font-semibold text-[#121212] underline underline-offset-4 hover:text-[#4a090c]">Read</a>
+                    <a href="/journal/${encodeURIComponent(b.slug)}" class="font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">Read →</a>
                   </div>
                 </div>
               </article>
@@ -339,11 +341,11 @@ const formatStaticDate = (iso?: string) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.cat || 'ALL';
       catButtons.forEach((b) => {
-        b.classList.remove('border-[#121212]', 'text-[#121212]');
-        b.classList.add('border-transparent', 'text-[#666666]');
+        b.classList.remove('border-[#310924]', 'text-[#310924]');
+        b.classList.add('border-transparent', 'text-[#4F4349]');
       });
-      btn.classList.add('border-[#121212]', 'text-[#121212]');
-      btn.classList.remove('border-transparent', 'text-[#666666]');
+      btn.classList.add('border-[#310924]', 'text-[#310924]');
+      btn.classList.remove('border-transparent', 'text-[#4F4349]');
       render();
     });
   });

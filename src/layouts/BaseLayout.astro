@@ -81,7 +81,7 @@ const isSensitiveRoute =
       }
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-[#111111] selection:bg-[#c5a059] selection:text-[#14110f]">
+  <body class="min-h-screen flex flex-col bg-[#FCF9F7] text-[#1B1C1B] selection:bg-[#310924] selection:text-white">
     <!-- Accessible Skip to Main Content Link for Screen Readers & Keyboard Users -->
     <a
       href="#main-content"
@@ -93,8 +93,8 @@ const isSensitiveRoute =
     <!-- Missoma Double Top Bar (shown on all public storefront routes including homepage) -->
     {!isSensitiveRoute && <AnnouncementBar />}
 
-    <!-- Solid White Sticky Header (Missoma-exact) -->
-    <Header />
+    <!-- Solid Alabaster Sticky Header -->
+    <Header showScrollProgress={!isSensitiveRoute} />
 
     <!-- Main Content Slot (with mobile dock clearance) -->
     <main id="main-content" class="flex-1" tabindex="-1">

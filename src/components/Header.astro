@@ -1,101 +1,114 @@
 ---
-// Header.astro — Missoma-exact solid white sticky header + mobile rounded pill Search bar
+// Header.astro - Stitch Architectural Linen Header + Deep Plum Bag CTA + ScrollProgress hairline
+import ReadingScrollProgress from './motion/ReadingScrollProgress';
+
 export interface Props {
   overlay?: boolean;
+  showScrollProgress?: boolean;
 }
 
-const leftNavLinks = [
-  { name: 'Rings', href: '/collections/rings' },
-  { name: 'Earrings', href: '/collections/earrings' },
-  { name: 'Necklaces', href: '/collections/necklaces' },
-  { name: 'Bracelets', href: '/collections/bracelets' }
-];
+const { showScrollProgress = true } = Astro.props;
 
-const rightNavLinks = [
-  { name: 'Best Sellers', href: '/collections/bestsellers' },
-  { name: 'Mystery Jar', href: '/collections/mystery-jewellery-jar' },
-  { name: 'Gifts', href: '/collections/gifts' },
-  { name: 'Build a Set', href: '/stack-builder' }
+const primaryNavLinks = [
+  { name: 'Rings', href: '/collections/rings', highlight: false },
+  { name: 'Earrings', href: '/collections/earrings', highlight: false },
+  { name: 'Necklaces', href: '/collections/necklaces', highlight: false },
+  { name: 'Bracelets', href: '/collections/bracelets', highlight: false },
+  { name: 'Gift Hampers', href: '/collections/gift-hampers', highlight: true }
 ];
 ---
 
-<header id="main-site-header" class="sticky top-0 z-40 w-full overflow-x-clip border-b border-[#141312]/[0.09] bg-[#faf8f5]/95 text-[#141312] backdrop-blur-md">
-  <!-- Row 1: Maison Centered-Wordmark Navigation Bar -->
-  <div class="mx-auto grid h-[58px] max-w-[1440px] grid-cols-3 items-center gap-2 px-3.5 sm:px-6 lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-10">
-    <!-- Left: Mobile Menu + Desktop Primary Categories -->
-    <div class="flex min-w-0 items-center gap-1">
+<header id="main-site-header" class="sticky top-0 z-40 w-full overflow-x-clip border-b border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B]">
+  <!-- Row 1: Editorial 3-Column Navigation Bar -->
+  <div class="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[74px] lg:gap-8 lg:px-12">
+    <!-- Left: Mobile Menu + Primary Category Links -->
+    <div class="flex min-w-0 items-center gap-2">
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="-ml-1.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#141312] transition-opacity hover:opacity-65 lg:hidden"
+        class="-ml-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[#1B1C1B] transition-colors hover:text-[#310924] lg:hidden"
         aria-label="Open navigation menu"
         aria-controls="mobile-nav-drawer"
         aria-expanded="false"
       >
-        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[20px] w-[20px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
         </svg>
       </button>
 
-      <nav class="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6" aria-label="Category navigation">
-        {leftNavLinks.map((link) => (
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center font-display text-[22px] leading-none tracking-[-0.02em] text-[#1B1C1B] uppercase lg:hidden"
+        aria-label="Satvastones Jewellery Homepage"
+      >
+        SATVASTONES
+      </a>
+
+      <nav class="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-7" aria-label="Primary categories">
+        {primaryNavLinks.map((link) => (
           <a
             href={link.href}
-            class="group/nav relative inline-flex min-h-[44px] items-center text-[12px] font-medium uppercase tracking-[0.12em] text-[#433f3b] transition-colors duration-200 hover:text-[#141312]"
+            class:list={[
+              'group/nav relative inline-flex min-h-[44px] items-center text-[12.5px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150',
+              link.highlight ? 'text-[#855233] hover:text-[#310924]' : 'text-[#1B1C1B] hover:text-[#310924]'
+            ]}
           >
             <span>{link.name}</span>
-            <span class="absolute bottom-2.5 left-0 right-0 h-[1px] origin-left scale-x-0 bg-[#4a090c] transition-transform duration-200 ease-out group-hover/nav:scale-x-100"></span>
+            <span class="absolute bottom-2.5 left-0 right-0 h-[1.5px] origin-left scale-x-0 bg-[#310924] transition-transform duration-150 ease-out group-hover/nav:scale-x-100"></span>
           </a>
         ))}
       </nav>
     </div>
 
-    <!-- Center: Sculptural Maison Wordmark -->
-    <div class="flex justify-center">
+    <!-- Center: Desktop Wordmark -->
+    <div class="hidden justify-center lg:flex">
       <a
         href="/"
-        class="inline-flex min-h-[44px] items-center font-display text-[19px] font-semibold leading-none tracking-[0.2em] text-[#141312] uppercase sm:text-[23px] lg:text-[25px]"
+        class="inline-flex min-h-[44px] items-center font-display text-[32px] leading-none tracking-[-0.015em] text-[#1B1C1B] uppercase"
         aria-label="Satvastones Jewellery Homepage"
       >
         SATVASTONES
       </a>
     </div>
 
-    <!-- Right: Editorial Links + Utilities -->
-    <div class="flex items-center justify-end gap-0.5 sm:gap-1.5 lg:gap-4">
-      <nav class="hidden items-center gap-4 whitespace-nowrap xl:flex xl:gap-5" aria-label="Featured navigation">
-        {rightNavLinks.map((link) => (
-          <a
-            href={link.href}
-            class="group/nav relative inline-flex min-h-[44px] items-center text-[12px] font-medium uppercase tracking-[0.12em] text-[#433f3b] transition-colors duration-200 hover:text-[#141312]"
-          >
-            <span>{link.name}</span>
-            <span class="absolute bottom-2.5 left-0 right-0 h-[1px] origin-left scale-x-0 bg-[#4a090c] transition-transform duration-200 ease-out group-hover/nav:scale-x-100"></span>
-          </a>
-        ))}
-      </nav>
-
-      <div class="flex items-center gap-0.5 sm:gap-1">
+    <!-- Right: Editorial Search Bar + Utility Icons + Signature Deep Plum Bag Button -->
+    <div class="flex items-center justify-end gap-1 sm:gap-2 lg:gap-3">
       <button
         id="desktop-search-btn"
         type="button"
-        class="hidden h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65 lg:flex"
+        class="group hidden min-h-[40px] cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 text-left transition-colors hover:border-[#310924] lg:inline-flex xl:w-[232px] xl:justify-between"
         aria-label="Search jewellery"
-        title="Search"
+        title="Search jewellery (Ctrl+K)"
       >
-        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-        </svg>
+        <span class="flex min-w-0 items-center gap-2">
+          <svg class="h-[15px] w-[15px] shrink-0 stroke-[1.7] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <span class="truncate text-[12px] text-[#4F4349] transition-colors group-hover:text-[#1B1C1B]">Search rings, jars...</span>
+        </span>
+        <kbd class="hidden shrink-0 rounded-[2px] border border-[#D3C2C9] bg-[#F6F3F1] px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-[#855233] xl:inline-block">
+          ⌘K
+        </kbd>
       </button>
+
+      <a
+        href="/materials"
+        class="hidden 2xl:inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[#D3C2C9] px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#051E00] transition-colors hover:border-[#051E00] hover:bg-[#F6F3F1]"
+      >
+        <svg class="h-3.5 w-3.5 stroke-[1.7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+        <span>Care &amp; Craft</span>
+      </a>
 
       <a
         href="/account"
         rel="nofollow"
-        class="flex h-11 w-11 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="hidden h-11 w-11 items-center justify-center text-[#1B1C1B] transition-colors hover:text-[#310924] sm:flex"
         aria-label="Account"
         title="Account"
       >
-        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[20px] w-[20px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
         </svg>
       </a>
@@ -103,16 +116,16 @@ const rightNavLinks = [
       <a
         href="/wishlist"
         rel="nofollow"
-        class="relative flex h-11 w-11 items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="relative flex h-11 w-11 items-center justify-center text-[#1B1C1B] transition-colors hover:text-[#310924]"
         aria-label="Saved Wishlist"
         title="Wishlist"
       >
-        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[20px] w-[20px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
         </svg>
         <span
           id="header-wishlist-count"
-          class="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#4a090c] px-1 text-[11px] font-semibold leading-none text-white opacity-0 transition-opacity"
+          class="absolute right-1 top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#310924] px-1 font-mono text-[10px] font-medium leading-none text-white opacity-0 transition-opacity"
         >
           0
         </span>
@@ -121,44 +134,45 @@ const rightNavLinks = [
       <button
         id="header-cart-toggle"
         type="button"
-        class="relative flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212] transition-opacity hover:opacity-65"
+        class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] bg-[#310924] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
         aria-label="Open Shopping Bag"
         title="Shopping Bag"
       >
-        <svg class="h-[20px] w-[20px] stroke-[1.35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="h-[17px] w-[17px] stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
         </svg>
-        <span
-          id="header-cart-count"
-          class="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#4a090c] px-1 text-[10.5px] font-semibold leading-none text-white opacity-0 transition-opacity"
-        >
-          0
-        </span>
+        <span id="header-cart-count" class="font-mono text-[12px] tabular-nums">0</span>
       </button>
-      </div>
     </div>
   </div>
 
-  <!-- Row 2 (Mobile-Only): Architectural alabaster search trigger -->
-  <div id="mobile-pill-search-wrap" class="px-3.5 pb-2.5 lg:hidden">
+  <!-- Mobile Editorial Search Strip -->
+  <div id="mobile-pill-search-wrap" class="border-t border-[#D3C2C9] bg-[#F6F3F1] px-4 py-2 lg:hidden">
     <button
       id="mobile-search-btn"
       type="button"
-      class="flex h-10 w-full cursor-pointer items-center justify-between rounded-[2px] border border-[#111110]/15 bg-[#f8f5f0] px-3.5 text-left text-[12.5px] text-[#474440] transition-colors hover:border-[#111110]/40"
+      class="group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] pl-3 pr-2 text-left transition-colors hover:border-[#310924]"
       aria-label="Search rings, earrings, necklaces, gift hampers"
     >
-      <span>Search rings, earrings, gift hampers...</span>
-      <svg class="h-[17px] w-[17px] stroke-[1.35] text-[#111110]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-      </svg>
+      <span class="flex min-w-0 items-center gap-2.5">
+        <svg class="h-[16px] w-[16px] shrink-0 stroke-[1.7] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <span class="truncate text-[12.5px] text-[#4F4349]">Search rings ₹99, hoops, Mystery Jar...</span>
+      </span>
+      <span class="shrink-0 rounded-[2px] border border-[#D3C2C9] bg-[#F6F3F1] px-2 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-[#855233]">
+        Search
+      </span>
     </button>
   </div>
+
+  {showScrollProgress && <ReadingScrollProgress client:idle />}
 </header>
 
 <!-- Mobile Slide-Over Drawer -->
 <div
   id="mobile-drawer-overlay"
-  class="pointer-events-none fixed inset-0 z-[99998] bg-[#111110]/55 opacity-0 transition-opacity duration-300"
+  class="pointer-events-none fixed inset-0 z-[99998] bg-[#1B1C1B]/50 opacity-0 transition-opacity duration-200"
   aria-hidden="true"
 ></div>
 
@@ -169,15 +183,14 @@ const rightNavLinks = [
   aria-label="Site navigation"
   aria-hidden="true"
   inert
-  class="fixed inset-y-0 left-0 z-[99999] flex w-[88vw] max-w-[360px] -translate-x-full flex-col bg-white text-[#111110] shadow-2xl transition-transform duration-300 ease-out"
-  style="background-color: #ffffff !important; opacity: 1 !important;"
+  class="fixed inset-y-0 left-0 z-[99999] flex w-[88vw] max-w-[360px] -translate-x-full flex-col border-r border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B] transition-transform duration-250 ease-out"
 >
-  <div class="flex h-14 items-center justify-between border-b border-[#e9e5de] px-5">
-    <span class="font-display text-[20px] font-medium tracking-[0.16em] text-[#111110] uppercase">SATVASTONES</span>
+  <div class="flex h-15 items-center justify-between border-b border-[#D3C2C9] px-5">
+    <span class="font-display text-[24px] tracking-[-0.015em] text-[#1B1C1B] uppercase">SATVASTONES</span>
     <button
       id="close-mobile-drawer"
       type="button"
-      class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#121212]"
+      class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] text-[#1B1C1B] hover:bg-[#F0EDEB]"
       aria-label="Close navigation menu"
     >
       <svg class="h-5 w-5 stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -186,59 +199,57 @@ const rightNavLinks = [
     </button>
   </div>
 
-  <div data-lenis-prevent class="flex-1 overflow-y-auto overscroll-contain bg-white px-4 py-4">
-    <div class="divide-y divide-[#efefef]">
+  <div data-lenis-prevent class="flex-1 overflow-y-auto overscroll-contain bg-[#FCF9F7] px-5 py-4">
+    <div class="divide-y divide-[#D3C2C9]/70">
       {[
         { name: 'Best Sellers', href: '/collections/bestsellers' },
         { name: 'New In', href: '/collections/new-arrivals' },
-        { name: 'Rings', href: '/collections/rings' },
+        { name: 'Rings (From ₹99)', href: '/collections/rings' },
         { name: 'Earrings', href: '/collections/earrings' },
         { name: 'Necklaces', href: '/collections/necklaces' },
         { name: 'Bracelets', href: '/collections/bracelets' },
         { name: 'Mystery Jewellery Jar', href: '/collections/mystery-jewellery-jar' },
-        { name: 'Gifts & Hampers', href: '/collections/gifts' },
         { name: 'Gift Hampers', href: '/collections/gift-hampers' },
         { name: 'Birthday Gift Hampers', href: '/collections/birthday-gift-hampers' },
-        { name: 'Best Friend Gift Hampers', href: '/collections/best-friend-gift-hampers' },
-        { name: 'Build a Set (Save 15%)', href: '/stack-builder' },
+        { name: 'Build a 3-Piece Stack (15% Off)', href: '/stack-builder' },
         { name: 'Korean Edit', href: '/collections/korean-jewellery' },
         { name: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
-        { name: 'Shop All', href: '/shop' }
+        { name: 'Shop All Pieces', href: '/shop' }
       ].map((item) => (
         <a
           href={item.href}
-          class="flex min-h-[48px] items-center justify-between py-2.5 text-[14px] font-medium text-[#121212]"
+          class="flex min-h-[48px] items-center justify-between py-2.5 text-[14px] font-medium text-[#1B1C1B] hover:text-[#310924]"
         >
           <span>{item.name}</span>
-          <svg class="h-4 w-4 text-[#767676]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <svg class="h-4 w-4 text-[#817379]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </a>
       ))}
     </div>
 
-    <div class="mt-6 space-y-2.5 border-t border-[#e8e8e8] pt-5 text-[13px] text-[#3a3a3a]">
-      <button id="mobile-ring-sizer-trigger" type="button" class="flex min-h-[40px] w-full cursor-pointer items-center justify-between">
+    <div class="mt-6 space-y-2 border-t border-[#D3C2C9] pt-5 text-[13px] text-[#4F4349]">
+      <button id="mobile-ring-sizer-trigger" type="button" class="flex min-h-[44px] w-full cursor-pointer items-center justify-between hover:text-[#310924]">
         <span>Ring Size Guide</span>
-        <span class="text-[#767676]">Open</span>
+        <span class="font-mono text-[11px] uppercase text-[#855233]">Open</span>
       </button>
-      <a href="/track-order" rel="nofollow" class="flex min-h-[40px] items-center justify-between">
+      <a href="/track-order" rel="nofollow" class="flex min-h-[44px] items-center justify-between hover:text-[#310924]">
         <span>Track Your Order</span>
-        <span class="text-[#767676]">Track</span>
+        <span class="font-mono text-[11px] uppercase text-[#855233]">Track</span>
       </a>
-      <a href="/materials" class="flex min-h-[40px] items-center justify-between">
+      <a href="/materials" class="flex min-h-[44px] items-center justify-between hover:text-[#310924]">
         <span>Materials &amp; Care</span>
-        <span class="text-[#767676]">Read</span>
+        <span class="font-mono text-[11px] uppercase text-[#855233]">Read</span>
       </a>
-      <a href="/journal" class="flex min-h-[40px] items-center justify-between">
+      <a href="/journal" class="flex min-h-[44px] items-center justify-between hover:text-[#310924]">
         <span>The Journal</span>
-        <span class="text-[#767676]">Explore</span>
+        <span class="font-mono text-[11px] uppercase text-[#855233]">Read</span>
       </a>
     </div>
   </div>
 
-  <div class="border-t border-[#e8e8e8] bg-[#faf7f4] p-4">
-    <a href="/account" rel="nofollow" class="flex h-11 w-full items-center justify-center rounded-lg bg-[#121212] text-[13px] font-semibold text-white">
+  <div class="border-t border-[#D3C2C9] bg-[#F6F3F1] p-4">
+    <a href="/account" rel="nofollow" class="flex min-h-[44px] w-full items-center justify-center rounded-[2px] bg-[#310924] text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#4A1E3A]">
       My Account
     </a>
   </div>
@@ -305,7 +316,6 @@ const rightNavLinks = [
     const totalQty = getCartItems().reduce((acc, cur) => acc + cur.quantity, 0);
     if (cartCount) {
       cartCount.textContent = String(totalQty);
-      cartCount.classList.toggle('opacity-0', totalQty === 0);
     }
     const wLen = getWishlistItems().length;
     if (wishlistCount) {

@@ -1,29 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-pink: #121212;
-  --color-brand-pink-hover: #2d2d2d;
-  --color-brand-mauve: #8f6b32;
-  --color-brand-gold: #b69352;
-  --color-brand-gold-hover: #9a7a3e;
-  --color-blush-tint: #f6f6f5;
-  --color-promo-bg: #f6f6f5;
-  --color-urgency-bg: #eef7f2;
-  --color-urgency-text: #18603e;
-  --color-marquee-bg: #121212;
-  
-  --color-canvas: #faf8f5;
-  --color-surface: #f3efe9;
-  --color-surface-hover: #eae4dc;
-  --color-text-main: #141312;
-  --color-text-body: #433f3b;
-  --color-text-muted: #6e6861;
-  --color-price-old: #8a837b;
-  --color-border-subtle: #e7e1d8;
-  --color-border-light: #d9d1c5;
+  --color-rose-bronze: #b87d5b;
+  --color-atelier-gold: #c59b38;
+  --color-light-primary: #310924;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #4a1e3a;
+  --color-light-on-primary-container: #f4b4d7;
+  --color-light-secondary: #855233;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #feba94;
+  --color-light-on-secondary-container: #4e250a;
+  --color-light-tertiary: #051e00;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #18340c;
+  --color-light-on-tertiary-container: #c9edb3;
+  --color-light-error: #ba1a1a;
+  --color-light-surface: #fcf9f7;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f6f3f1;
+  --color-light-surface-container: #f0edeb;
+  --color-light-surface-container-high: #eae8e6;
+  --color-light-surface-container-highest: #e5e2e0;
+  --color-light-on-surface: #1b1c1b;
+  --color-light-on-surface-variant: #4f4349;
+  --color-light-outline: #817379;
+  --color-light-outline-variant: #d3c2c9;
+  --color-light-inverse-surface: #30302f;
+  --color-light-inverse-on-surface: #f3f0ee;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+  --color-brand-pink: #310924;
+  --color-brand-pink-hover: #4a1e3a;
+  --color-brand-mauve: #855233;
+  --color-brand-gold: #c59b38;
+  --color-brand-gold-hover: #855233;
+  --color-blush-tint: #f6f3f1;
+  --color-promo-bg: #f6f3f1;
+  --color-urgency-bg: #eef7f2;
+  --color-urgency-text: #18340c;
+  --color-marquee-bg: #310924;
+
+  --color-canvas: #fcf9f7;
+  --color-surface: #f6f3f1;
+  --color-surface-hover: #f0edeb;
+  --color-text-main: #1b1c1b;
+  --color-text-body: #4f4349;
+  --color-text-muted: #6e6067;
+  --color-price-old: #817379;
+  --color-border-subtle: #d3c2c9;
+  --color-border-light: #e5e2e0;
+
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, "Times New Roman", serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --max-w-standard: 1280px;
   --max-w-luxury: 1440px;
@@ -31,28 +60,28 @@
 
 @layer base {
   :root {
-    --color-primary: #111110;
-    --color-primary-hover: #2b2927;
-    --color-accent: #4a090c;
-    --color-badge-sale: #111110;
-    --color-card-tint: #f5f2ed;
-    --color-promo-bg: #f8f5f0;
+    --color-primary: #310924;
+    --color-primary-hover: #4a1e3a;
+    --color-accent: #310924;
+    --color-badge-sale: #310924;
+    --color-card-tint: #f6f3f1;
+    --color-promo-bg: #f6f3f1;
     --color-urgency-bg: #eef7f2;
-    --color-urgency-text: #18603e;
-    --color-text-main: #111110;
-    --color-text-body: #3d3a36;
-    --color-text-muted: #6b6760;
-    --color-price-old: #8a857e;
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --color-urgency-text: #18340c;
+    --color-text-main: #1b1c1b;
+    --color-text-body: #4f4349;
+    --color-text-muted: #6e6067;
+    --color-price-old: #817379;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-luxury: cubic-bezier(0.2, 0, 0, 1);
   }
 
   html {
     font-size: 100%;
     font-family: var(--font-sans);
-    background-color: #faf8f5;
-    color: #141312;
+    background-color: #fcf9f7;
+    color: #1b1c1b;
     scroll-behavior: auto;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -62,10 +91,12 @@
 
   body {
     overflow-x: clip;
+    background-color: #fcf9f7;
+    color: #1b1c1b;
   }
 
   ::selection {
-    background-color: #4a090c;
+    background-color: #310924;
     color: #ffffff;
   }
 
@@ -265,26 +296,30 @@ details summary::marker {
    ============================================================ */
 
 :root {
-  --ink: #111110;
-  --ink-soft: #474440;
-  --cream: #f8f5f0;
-  --cream-deep: #efece6;
-  --gold: #b5945b;
-  --gold-light: #d6ba80;
-  --line: rgba(17, 17, 16, 0.1);
+  --ink: #1b1c1b;
+  --ink-soft: #4f4349;
+  --cream: #fcf9f7;
+  --cream-deep: #f6f3f1;
+  --gold: #855233;
+  --gold-light: #c59b38;
+  --line: #d3c2c9;
   --line-light: rgba(255, 255, 255, 0.18);
 }
 
 .font-display {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
 
 .font-display em,
 .font-display i {
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 .eyebrow {
@@ -521,10 +556,10 @@ details summary::marker {
   background-size: 7px 7px;
 }
 
-/* Custom focus ring that matches the brand */
+/* Custom focus ring that matches the Stitch brand */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 1.5px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid #855233;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -629,9 +664,9 @@ img[data-parallax] {
    ============================================================ */
 
 .policy-body {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.75;
-  color: #444444;
+  color: #4f4349;
 }
 
 .policy-body section {
@@ -645,12 +680,12 @@ img[data-parallax] {
 .policy-body h2 {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  color: #121212;
-  border-bottom: 1px solid #e6e6e6;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #1b1c1b;
+  border-bottom: 1px solid #d3c2c9;
   padding-bottom: 0.55rem;
   margin-bottom: 0.85rem;
 }
@@ -663,15 +698,15 @@ img[data-parallax] {
 .policy-body h3 {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #121212;
+  color: #1b1c1b;
   margin-top: 1.25rem;
 }
 
 .policy-body p,
 .policy-body li {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.75;
-  color: #444444;
+  color: #4f4349;
 }
 
 .policy-body ul,
@@ -694,78 +729,79 @@ img[data-parallax] {
 }
 
 .policy-body li::marker {
-  color: #4a090c;
+  color: #310924;
 }
 
 .policy-body strong,
 .policy-body b {
   font-weight: 600;
-  color: #121212;
+  color: #1b1c1b;
 }
 
 .policy-body a {
-  color: #121212;
+  color: #310924;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #cccccc;
+  text-decoration-color: #d3c2c9;
   text-underline-offset: 3px;
   transition: color 0.15s ease;
 }
 
 .policy-body a:hover {
-  color: #4a090c;
+  color: #855233;
 }
 
 .policy-body code {
-  background: #faf7f4;
-  border: 1px solid #e6e6e6;
-  border-radius: 4px;
+  background: #f6f3f1;
+  border: 1px solid #d3c2c9;
+  border-radius: 2px;
   padding: 0.05rem 0.35rem;
+  font-family: var(--font-mono);
   font-size: 0.88em;
-  color: #121212;
+  color: #1b1c1b;
 }
 
 .policy-body table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 13px;
   margin-top: 0.75rem;
 }
 
 .policy-body th {
-  background: #faf7f4;
-  border: 1px solid #e6e6e6;
-  padding: 0.6rem 0.75rem;
+  background: #f6f3f1;
+  border: 1px solid #d3c2c9;
+  padding: 0.65rem 0.85rem;
   text-align: left;
   font-weight: 600;
-  color: #121212;
+  color: #1b1c1b;
 }
 
 .policy-body td {
-  border: 1px solid #e6e6e6;
-  padding: 0.6rem 0.75rem;
-  color: #444444;
+  border: 1px solid #d3c2c9;
+  padding: 0.65rem 0.85rem;
+  color: #4f4349;
 }
 
 .policy-body hr {
   border: 0;
-  border-top: 1px solid #e6e6e6;
+  border-top: 1px solid #d3c2c9;
   margin: 1.75rem 0;
 }
 
 .policy-body .grid > div {
-  border-radius: 0.75rem;
+  border-radius: 2px;
 }
 
 /* Keep emphasis blocks clean */
 .policy-body section[class*='bg-gray-50'],
 .policy-body section[class*='bg-rose-50'],
 .policy-body section[class*='bg-amber-50'] {
-  border-left: 2px solid #4a090c;
+  border-left: 2px solid #310924;
   padding-left: 1.1rem;
 }
 
-/* Clean Missoma rounded controls for DPDP request forms */
+/* Crisp Stitch architectural controls for DPDP request forms */
 .policy-body input[type='text'],
 .policy-body input[type='email'],
 .policy-body input[type='tel'],
@@ -773,26 +809,26 @@ img[data-parallax] {
 .policy-body select,
 .policy-body textarea {
   width: 100%;
-  border: 1px solid #d8d8d8;
-  border-radius: 0.5rem;
-  background-color: #ffffff;
+  border: 1px solid #d3c2c9;
+  border-radius: 2px;
+  background-color: #fcf9f7;
   padding: 0.65rem 0.85rem;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: #121212;
+  color: #1b1c1b;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.15s ease;
 }
 
 .policy-body input::placeholder,
 .policy-body textarea::placeholder {
-  color: #8c8c8c;
+  color: #817379;
 }
 
 .policy-body input:focus,
 .policy-body select:focus,
 .policy-body textarea:focus {
-  border-color: #121212;
+  border-color: #310924;
 }
 
 .policy-body label {

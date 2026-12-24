@@ -129,7 +129,7 @@ export default function QuickViewModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[72] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[72] flex items-end justify-center bg-[#1B1C1B]/60 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={product ? `Quick view for ${product.name}` : 'Product quick view'}
@@ -137,16 +137,16 @@ export default function QuickViewModal() {
     >
       <div
         ref={modalRef}
-        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white text-[#121212] shadow-2xl sm:rounded-2xl"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto border border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e6e6e6] bg-white px-5 py-3.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a090c]">Quick View</p>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D3C2C9] bg-[#FCF9F7] px-5 py-3.5">
+          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Quick View</p>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close quick view"
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#e6e6e6] text-[#121212] transition-colors hover:border-[#121212]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -156,14 +156,14 @@ export default function QuickViewModal() {
 
         <div className="p-5 sm:p-6">
           {loading ? (
-            <div className="py-12 text-center text-[13px] text-[#555555]">Loading piece details…</div>
+            <div className="py-12 text-center font-mono text-[12px] text-[#4F4349]">Loading piece details…</div>
           ) : error ? (
-            <div className="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-6 text-center">
-              <p className="text-[13px] text-[#4a090c]">{error}</p>
+            <div className="border border-[#D3C2C9] bg-[#F6F3F1] p-6 text-center">
+              <p className="text-[13px] text-[#310924]">{error}</p>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="mt-4 min-h-[44px] cursor-pointer rounded-lg bg-[#121212] px-5 text-[12px] font-semibold text-white"
+                className="mt-4 min-h-[44px] cursor-pointer rounded-[2px] bg-[#310924] px-5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white"
               >
                 Close
               </button>
@@ -171,7 +171,7 @@ export default function QuickViewModal() {
           ) : product ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
               <div className="sm:col-span-5">
-                <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#f6f6f6]">
+                <div className="aspect-[4/5] overflow-hidden border border-[#D3C2C9] bg-[#F0EDEB]">
                   <img
                     src={activeImg?.url || '/satvastones-logo.png'}
                     alt={activeImg?.alt || product.name}
@@ -188,8 +188,8 @@ export default function QuickViewModal() {
                         type="button"
                         onClick={() => setActiveImageIdx(idx)}
                         aria-label={`Preview photo ${idx + 1}`}
-                        className={`h-14 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 ${
-                          idx === activeImageIdx ? 'border-[#121212]' : 'border-transparent opacity-70 hover:opacity-100'
+                        className={`h-14 w-12 shrink-0 cursor-pointer overflow-hidden border ${
+                          idx === activeImageIdx ? 'border-[#310924]' : 'border-[#D3C2C9] opacity-70 hover:opacity-100'
                         }`}
                       >
                         <img src={img.url} alt="" width="64" height="80" className="h-full w-full object-cover" />
@@ -201,60 +201,60 @@ export default function QuickViewModal() {
 
               <div className="flex flex-col justify-between sm:col-span-7">
                 <div>
-                  <span className="inline-block rounded-full bg-[#faf7f4] px-3 py-1 text-[11px] font-medium text-[#4a090c]">
-                    {product.finish || '18K Gold Plated · Anti-Tarnish'}
+                  <span className="inline-block border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#855233]">
+                    {product.finish || 'Everyday Fashion Finish'}
                   </span>
 
-                  <h2 className="font-display mt-2.5 text-[24px] leading-tight text-[#121212]">
+                  <h2 className="font-display mt-2.5 text-[26px] leading-tight text-[#1B1C1B]">
                     {product.name}
                   </h2>
 
                   <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
-                    <span className="text-[22px] font-semibold text-[#121212]">
+                    <span className="font-mono text-[22px] font-semibold tabular-nums text-[#1B1C1B]">
                       {formatPrice(product.pricePaise)}
                     </span>
                     {hasCompare && product.compareAtPricePaise && (
-                      <span className="text-[13px] text-[#6b6b6b] line-through">
+                      <span className="font-mono text-[13px] text-[#817379] line-through tabular-nums">
                         {formatPrice(product.compareAtPricePaise)}
                       </span>
                     )}
                     {discountPct > 0 && (
-                      <span className="rounded-full bg-[#f0f7f2] px-2.5 py-0.5 text-[11px] font-semibold text-[#18603e]">
+                      <span className="bg-[#18340C] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#C9EDB3]">
                         Save {discountPct}%
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-3 text-[13px] leading-relaxed text-[#4a4a4a]">
+                  <p className="mt-3 text-[13px] leading-relaxed text-[#4F4349]">
                     {product.headline}
                   </p>
 
-                  <ul className="mt-4 space-y-1.5 border-y border-[#e6e6e6] py-3 text-[12px] text-[#4a4a4a]">
-                    <li>· {product.material || 'Nickel-free stainless steel'} (sweat &amp; water safe)</li>
-                    <li>· 15% off automatically on any 2+ pieces</li>
-                    <li>· Extra ₹25 off on UPI prepaid (orders ₹199+)</li>
+                  <ul className="mt-4 space-y-1.5 border-y border-[#D3C2C9] py-3 text-[12px] text-[#4F4349]">
+                    <li>· Hand-checked &amp; packed in a sheer drawstring pouch in Vapi</li>
+                    <li>· 15% off automatically on any 2+ pieces (Prepaid)</li>
+                    <li>· Free prepaid express shipping ₹799+ · Partial COD available</li>
                   </ul>
                 </div>
 
                 <div className="mt-5 space-y-2.5">
                   <div className="flex items-stretch gap-2.5">
-                    <div className="flex items-center rounded-lg border border-[#d8d8d8] bg-white">
+                    <div className="flex items-center rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF]">
                       <button
                         type="button"
                         onClick={() => setQty((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="flex h-11 w-11 cursor-pointer items-center justify-center text-base text-[#121212] hover:bg-[#f6f6f6]"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center text-base text-[#1B1C1B] hover:bg-[#F6F3F1]"
                       >
                         −
                       </button>
-                      <span className="w-7 text-center text-[13px] font-medium" aria-live="polite">
+                      <span className="w-7 text-center font-mono text-[13px] font-medium tabular-nums" aria-live="polite">
                         {qty}
                       </span>
                       <button
                         type="button"
                         onClick={() => setQty((q) => Math.min(10, q + 1))}
                         aria-label="Increase quantity"
-                        className="flex h-11 w-11 cursor-pointer items-center justify-center text-base text-[#121212] hover:bg-[#f6f6f6]"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center text-base text-[#1B1C1B] hover:bg-[#F6F3F1]"
                       >
                         +
                       </button>
@@ -274,7 +274,7 @@ export default function QuickViewModal() {
                         });
                         setIsOpen(false);
                       }}
-                      className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-lg bg-[#121212] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {product.inStock ? 'Add to Bag' : 'Out of Stock'}
                     </button>
@@ -283,7 +283,7 @@ export default function QuickViewModal() {
                   <a
                     href={`/products/${product.slug}`}
                     onClick={() => setIsOpen(false)}
-                    className="flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#121212] bg-white px-4 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-[#faf7f4]"
+                    className="flex min-h-[44px] w-full items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-4 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
                   >
                     View Full Details &amp; Size Guide
                   </a>

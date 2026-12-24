@@ -32,7 +32,7 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
     updatedAt: '2026-12-03T00:00:00.000Z',
     content: `## What Is Anti-Tarnish Jewellery?
 
-**Anti-tarnish jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with durable 18K gold plating or waterproof finishes so pieces resist everyday water, sweat, and Indian humidity without turning skin green. (Note: even waterproof stainless steel plating loses colour if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
+**Anti-tarnish jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with durable 18K gold plating or waterproof finishes so pieces resist everyday water, sweat, and Indian humidity without turning skin green. (Note: even everyday stainless steel plating loses colour if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
 
 Not every brand in India uses the same base metal, plating method, or price tier. Below is an objective 2026 side-by-side comparison of popular waterproof and demi-fine jewellery brands in India ordered alphabetically by price bracket so you can choose based on material and budget.
 
@@ -53,58 +53,58 @@ Not every brand in India uses the same base metal, plating method, or price tier
 
 ## Breakdown by Metal Tier & Brand (Alphabetical)
 
-### Under ₹300 — Budget Stainless Steel & Alloy Daily Wear
+### Under ₹300: Budget Stainless Steel & Alloy Daily Wear
 
-#### Aferando — Budget 18K Gold Plated Stainless Steel Basics
+#### Aferando: Budget 18K Gold Plated Stainless Steel Basics
 - **Base Metal & Finish:** Stainless steel with 18K gold plating
 - **Typical Price Range:** ₹149 – ₹1,000
 - **Best For:** Simple everyday studs, minimal rings, and classic gold-toned chains.
 
-#### Estailo Fashion — Pocket-Friendly Korean & Minimal Styles
+#### Estailo Fashion: Pocket-Friendly Korean & Minimal Styles
 - **Base Metal & Finish:** Mixed stainless steel and coated fashion alloys
 - **Typical Price Range:** ₹150 – ₹850
 - **Best For:** Affordable Korean earrings, hoops, and casual college jewellery sets.
 
-#### Satvastones — Direct-from-Vapi Waterproof Stainless Steel
+#### Satvastones: Direct-from-Vapi everyday stainless steel
 - **Base Metal & Finish:** Nickel-free stainless steel with 18K gold plated, waterproof silver, or oxidized silver finish
 - **Typical Price Range:** ₹99–₹599 (waterproof [anti-tarnish rings from ₹99](/collections/rings), [nickel-free earrings from ₹99](/collections/earrings), [under ₹250 waterproof picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
-- **Best For:** Budget waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [sweat-proof bracelets](/collections/bracelets), and gifts under ₹500; inspected and dispatched in 24–48h from Chala, Vapi, Gujarat with COD and GST invoices.
+- **Best For:** Budget waterproof [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [everyday wearable bracelets](/collections/bracelets), and gifts under ₹500; inspected and dispatched in 24–48h from Chala, Vapi, Gujarat with COD and GST invoices.
 
-### ₹300 to ₹1,000 — Demi-Fine & Statement Fashion Labels
+### ₹300 to ₹1,000: Demi-Fine & Statement Fashion Labels
 
-#### Nuyug — Gold-Plated Brass with Anti-Tarnish E-Coat
+#### Nuyug: Gold-Plated Brass with Anti-Tarnish E-Coat
 - **Base Metal & Finish:** Brass with 18K gold plating and protective e-coating
 - **Typical Price Range:** ₹500 – ₹2,200
 - **Best For:** Artistic and ethnic-fusion silhouettes where an e-coat helps extend brass polish life.
 
-#### Palmonas — Popular Demi-Fine Everyday Staples
+#### Palmonas: Popular Demi-Fine Everyday Staples
 - **Base Metal & Finish:** Stainless steel & 925 sterling silver with 18K gold tone plating
 - **Typical Price Range:** ₹700 – ₹4,500+
 - **Best For:** Minimalist chains, modern mangalsutras, and celebrity-backed demi-fine office wear.
 
-#### Rubans — Ethnic & Festive Fashion Jewellery
+#### Rubans: Ethnic & Festive Fashion Jewellery
 - **Base Metal & Finish:** Coated brass/alloy festive and everyday lines
 - **Typical Price Range:** ₹400 – ₹3,500
 - **Best For:** Heavy wedding-guest sets, Kundan, and traditional festive wear.
 
-#### Salty — Trendy Gen-Z Layering & Charms
+#### Salty: Trendy Gen-Z Layering & Charms
 - **Base Metal & Finish:** Stainless steel and alloy fashion collections (check each SKU's base metal)
 - **Typical Price Range:** ₹300 – ₹1,200
 - **Best For:** Trend-driven charm necklaces, tennis bracelets, and playful everyday accessories.
 
-#### Swashaa — Waterproof Everyday Gold & Silver Plated Rings
+#### Swashaa: Waterproof Everyday Gold & Silver Plated Rings
 - **Base Metal & Finish:** Stainless steel and silver-base plated pieces
 - **Typical Price Range:** ₹500 – ₹2,000
 - **Best For:** Minimalist daily finger rings and slim stacking bands.
 
-#### Zaisha — Contemporary Demi-Fine Rings & Bracelets
+#### Zaisha: Contemporary Demi-Fine Rings & Bracelets
 - **Base Metal & Finish:** Stainless steel with 18K gold plating
 - **Typical Price Range:** ₹600 – ₹2,500
 - **Best For:** Sculptural zircon rings, geometric cuffs, and modern statement styles.
 
-### ₹1,200+ — Certified 925 Sterling Silver
+### ₹1,200+: Certified 925 Sterling Silver
 
-#### GIVA — Certified 925 Sterling Silver
+#### GIVA: Certified 925 Sterling Silver
 - **Base Metal & Finish:** 925 sterling silver with rhodium or gold plating
 - **Typical Price Range:** ₹1,200 – ₹6,000+
 - **Best For:** Shoppers who specifically want precious sterling silver gifting with certification (note: silver can still naturally oxidize in humidity over time and needs periodic polishing).
@@ -118,14 +118,14 @@ Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water 
 Yes. Stainless steel [daily-wear anti-tarnish jewellery](/collections/anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly without turning skin green. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
 
 ### How do I start without overspending?
-Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250) — backed by free prepaid shipping on ₹799+, Partial COD, and a 7-day size exchange.`
+Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Anti-Tarnish Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free prepaid shipping on ₹799+, Partial COD, and a 7-day size exchange.`
   },
   {
     id: 'guide-gujarat-anti-tarnish',
     title: 'Anti-Tarnish Jewellery in Gujarat: Buyer Guide for Ahmedabad, Surat, Vadodara & Rajkot',
     slug: 'anti-tarnish-jewellery-in-gujarat-buyer-guide',
     excerpt:
-      'Why ordinary brass imitation jewellery fails in Gujarat’s coastal humidity and 42°C summers, and how to choose waterproof stainless steel jewellery across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi.',
+      'Why ordinary brass imitation jewellery fails in Gujarat’s coastal humidity and 42°C summers, and how to choose everyday stainless steel jewellery across Ahmedabad, Surat, Vadodara, Rajkot, and Vapi.',
     category: 'Materials & Craft',
     tags: ['anti-tarnish jewellery gujarat', 'ahmedabad', 'surat', 'vadodara', 'rajkot', 'vapi', '18k gold pvd'],
     author: 'Satvastones Editorial',
@@ -140,7 +140,7 @@ Explore our complete [Anti-Tarnish Jewellery collection](/collections/anti-tarni
     updatedAt: '2026-11-28T09:00:00.000Z',
     content: `## Why Regular Fashion Jewellery Tarnishes So Quickly in Gujarat
 
-Gujarat has two tough climates for everyday jewellery: **high coastal humidity** across Surat, Vapi, Valsad, and Navsari, and **intense dry heat and sweat** across Ahmedabad, Gandhinagar, Vadodara, and Rajkot. When ordinary brass, copper, or zinc-alloy imitation jewellery meets salty perspiration and humid monsoon air, copper chloride forms within days — leaving dark streaks on the piece and green marks on your fingers and wrists.
+Gujarat has two tough climates for everyday jewellery: **high coastal humidity** across Surat, Vapi, Valsad, and Navsari, and **intense dry heat and sweat** across Ahmedabad, Gandhinagar, Vadodara, and Rajkot. When ordinary brass, copper, or zinc-alloy imitation jewellery meets salty perspiration and humid monsoon air, copper chloride forms within days: leaving dark streaks on the piece and green marks on your fingers and wrists.
 
 That is why shoppers across Gujarat are switching from short-lived market imitation pieces to **nickel-free stainless steel with durable 18K gold plating**.
 
@@ -157,7 +157,7 @@ Before ordering online or buying locally, verify these practical details:
 ## Best Everyday Anti-Tarnish Categories for Gujarat Shoppers
 
 1. **[18K Gold Plated Anti-Tarnish Rings](/collections/rings):** Built to survive constant handwashing, soap, and desk friction without turning fingers green.
-2. **[Waterproof 18K Gold Plated Bracelets](/collections/bracelets):** Sweat-proof daisy cuffs and link bracelets that pair neatly with office watches and kurtis.
+2. **[Waterproof 18K Gold Plated Bracelets](/collections/bracelets):** everyday wearable daisy cuffs and link bracelets that pair neatly with office watches and kurtis.
 3. **[Nickel-Free Hypoallergenic Earrings](/collections/earrings):** Lightweight daily hoops, Bali styles, and crystal studs under 6 grams for sensitive ears.
 4. **[Waterproof Necklaces & Chains](/collections/necklaces):** Liquid-gold herringbone chains and dainty pendants that hold their shine on your collarbone through summer commutes.
 
@@ -176,7 +176,7 @@ Ready to build a lasting daily rotation? Explore our [full waterproof collection
     title: '18K Gold Plated Rings for Women in India: Price, Durability & Buying Guide',
     slug: '18k-gold-plated-rings-for-women-india-buying-guide',
     excerpt:
-      'Everything you need to know before buying 18K gold plated anti-tarnish rings online in India — realistic prices, why brass rings turn fingers green, and how to pick the right daily-wear band.',
+      'Everything you need to know before buying 18K gold plated anti-tarnish rings online in India: realistic prices, why brass rings turn fingers green, and how to pick the right daily-wear band.',
     category: 'Materials & Craft',
     tags: ['gold plated rings', 'anti-tarnish rings india', '18k gold plated rings', 'waterproof rings', 'daily wear rings'],
     author: 'Satvastones Editorial',
@@ -191,7 +191,7 @@ Ready to build a lasting daily rotation? Explore our [full waterproof collection
     updatedAt: '2026-11-28T09:00:00.000Z',
     content: `## Why Rings Are the Hardest Test for Anti-Tarnish Jewellery
 
-Out of every piece of jewellery you own, **finger rings take the most daily abuse**. You wash your hands 8–10 times a day with soap, use alcohol sanitizer, apply hand cream, type on a laptop, and carry bags. If a ring is made from cheap plated brass, the gold color rubs off the underside of the band within two weeks — and copper oxidation leaves a green line around your finger.
+Out of every piece of jewellery you own, **finger rings take the most daily abuse**. You wash your hands 8–10 times a day with soap, use alcohol sanitizer, apply hand cream, type on a laptop, and carry bags. If a ring is made from cheap plated brass, the gold color rubs off the underside of the band within two weeks: and copper oxidation leaves a green line around your finger.
 
 ## 18K Gold Plated Ring Prices in India: What You Actually Get
 
@@ -222,7 +222,7 @@ Browse our [18K Gold Plated Anti-Tarnish Rings collection](/collections/rings) o
     title: 'Best 18K Gold Plated Anti-Tarnish Bracelets for Daily Wear in India',
     slug: 'best-18k-gold-plated-anti-tarnish-bracelets-daily-wear-india',
     excerpt:
-      'From minimal daisy cuffs to chunky link chains and kada bangles — how to choose sweat-proof, waterproof 18K gold plated bracelets that survive Indian summers and office desks.',
+      'From minimal daisy cuffs to chunky link chains and kada bangles: how to choose everyday 18K gold plated bracelets that survive Indian summers and office desks.',
     category: 'Styling Guide',
     tags: ['gold plated bracelets', 'anti-tarnish bracelets', 'waterproof bracelets india', 'kada bangles', 'wrist stack'],
     author: 'Satvastones Editorial',
@@ -250,7 +250,7 @@ Slim open cuffs (such as daisy solitaire cuffs) slide on in two seconds, adjust 
 A medium-weight oval link bracelet gives clean polish to white shirts, linen co-ords, and festive kurtis. Look for solid lobster clasps and a 3 cm extender chain so you can wear it snug or relaxed.
 
 ### 3. Modern Minimalist Kada Bangles
-Inspired by traditional Indian kadas, [anti-tarnish 18K gold plated bangles](/collections/bangles) transition straight from weekday office meetings to wedding receptions and silk sarees — without needing polishing cloths or bank lockers.
+Inspired by traditional Indian kadas, [anti-tarnish 18K gold plated bangles](/collections/bangles) transition straight from weekday office meetings to wedding receptions and silk sarees: without needing polishing cloths or bank lockers.
 
 ## How to Build a Balanced Wrist Stack
 
@@ -288,13 +288,13 @@ Brass is made of copper and zinc. When dipped in a thin wet electroplating bath 
 
 ## 2. 925 Sterling Silver & Gold Vermeil
 
-925 sterling silver (92.5% silver + 7.5% copper) is a genuine precious metal and safe for sensitive skin, but silver naturally reacts with sulphur compounds in humid air and sweat — meaning it darkens over time and needs frequent polishing. It also sits at a higher price bracket (₹1,500–₹6,000+ per piece).
+925 sterling silver (92.5% silver + 7.5% copper) is a genuine precious metal and safe for sensitive skin, but silver naturally reacts with sulphur compounds in humid air and sweat: meaning it darkens over time and needs frequent polishing. It also sits at a higher price bracket (₹1,500–₹6,000+ per piece).
 
 ## 3. Stainless Steel + 18K Gold Anti-Tarnish Finish
 
 **Stainless steel** contains no copper or brass base alloy, so it does not turn skin green in damp hands or monsoon sweat:
 
-- Zero copper or brass base means **zero green skin marks**
+- Zero copper or brass base means **Everyday Wear Comfort**
 - Resists **everyday water splashes, handwashing, and sweat** without rusting
 - **Honest chemical care rule:** spraying perfume, deodorant, or alcohol sanitizer directly on plated metal will fade colour over time, so apply sprays before wearing
 
@@ -340,7 +340,7 @@ Trustworthy brands tell you the truth: stainless steel handles ordinary water an
 Always look for a transparent Indian business address, GSTIN, real support contact, and a clear 7-day size exchange or transit-damage replacement policy.
 
 ### 6. Start With One Daily Staple
-Test a brand with a high-wear item — a [minimal 18K gold plated ring](/collections/rings), an everyday [waterproof bracelet](/collections/bracelets), or [nickel-free earrings](/collections/earrings) — and wear it daily for a month.
+Test a brand with a high-wear item: a [minimal 18K gold plated ring](/collections/rings), an everyday [waterproof bracelet](/collections/bracelets), or [nickel-free earrings](/collections/earrings): and wear it daily for a month.
 
 Compare brands and materials in our [Affordable Anti-Tarnish Jewellery in India Buyer's Guide](/affordable-anti-tarnish-jewellery-india).`
   },
@@ -374,7 +374,7 @@ If your ears start burning, itching, or weeping within two hours of wearing arti
 
 Heavy statement jhumkas stretch piercings and worsen sensitivity. For daily Indian office, college, and festive wear, look for featherlight designs under 6 grams:
 
-- **18K Gold-Plated Bali Hoops & Huggies:** Classic everyday *sona bali* gold look without the ₹10,000+ solid-gold price tag — secure click-lock hinges that never poke behind your ear.
+- **18K Gold-Plated Bali Hoops & Huggies:** Classic everyday *sona bali* gold look without the ₹10,000+ solid-gold price tag: secure click-lock hinges that never poke behind your ear.
 - **Korean Crystal Studs & Floral Drops:** Polished enamel and pavé crystal accents mounted on hypoallergenic steel posts for weddings, brunches, and gifting.
 - **Waterproof Daily Studs:** Small sculptural gold studs you can wear straight through summer humidity and showers.
 
@@ -391,7 +391,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
     title: 'Best Anti-Tarnish Jewellery Gifts for Girlfriend Under ₹500 in India',
     slug: 'best-anti-tarnish-jewellery-gifts-for-girlfriend-under-500-india',
     excerpt:
-      'Thoughtful, waterproof 18K gold plated birthday and anniversary jewellery gifts under ₹500 in India that she will actually wear every day — no ring-size guesswork required.',
+      'Thoughtful, waterproof 18K gold plated birthday and anniversary jewellery gifts under ₹500 in India that she will actually wear every day: no ring-size guesswork required.',
     category: 'Gifting',
     tags: ['gifts for girlfriend under 500', 'jewellery gifts india', 'birthday gift under 500', 'mystery jewellery jar', 'anti-tarnish gifts'],
     author: 'Satvastones Editorial',
@@ -406,7 +406,7 @@ Shop our complete [Nickel-Free & Hypoallergenic Anti-Tarnish Earrings collection
     updatedAt: '2026-11-28T09:00:00.000Z',
     content: `## Why Waterproof Jewellery Beats Generic ₹500 Gifts
 
-When shopping for a birthday, anniversary, or surprise gift for your girlfriend under ₹500 in India, most novelty items end up forgotten in a drawer — and cheap market jewellery turns black before the month ends.
+When shopping for a birthday, anniversary, or surprise gift for your girlfriend under ₹500 in India, most novelty items end up forgotten in a drawer: and cheap market jewellery turns black before the month ends.
 
 **Waterproof 18K gold plated anti-tarnish jewellery** on stainless steel feels substantial, arrives in a pouch ready to gift, and resists everyday water splashes without turning skin green.
 
@@ -415,13 +415,13 @@ When shopping for a birthday, anniversary, or surprise gift for your girlfriend 
 If you don't know her exact finger size, stick to foolproof size-free styles:
 
 1. **Nickel-Free Korean Crystal & Floral Drop Earrings (₹149 – ₹325):** Lightweight, hypoallergenic, and instantly photogenic for both western dresses and kurtis. Browse [hypoallergenic earrings](/collections/earrings).
-2. **Adjustable Daisy & Minimalist Cuff Bracelets (from ₹179):** Gently flexes to fit almost any wrist size while staying sweat-proof and shower-safe. Browse [waterproof bracelets](/collections/bracelets).
-3. **Minimalist 18K Gold Plated Rings:** Pair with a quick check on our built-in ring sizer — plus every order includes a **7-day size exchange** if needed.
-4. **Upgrade Option — The Mystery Jewellery Jar (₹599):** Want a viral unboxing moment? Our curated [Mystery Jewellery Jar](/collections/mystery-jewellery-jar) packs surprise waterproof keepsake pieces in a ribbon-tied glass jar.
+2. **Adjustable Daisy & Minimalist Cuff Bracelets (from ₹179):** Gently flexes to fit almost any wrist size while staying everyday wearable and shower-safe. Browse [waterproof bracelets](/collections/bracelets).
+3. **Minimalist 18K Gold Plated Rings:** Pair with a quick check on our built-in ring sizer: plus every order includes a **7-day size exchange** if needed.
+4. **Upgrade Option: The Mystery Jewellery Jar (₹599):** Want a viral unboxing moment? Our curated [Mystery Jewellery Jar](/collections/mystery-jewellery-jar) packs surprise waterproof keepsake pieces in a ribbon-tied glass jar.
 
 ## Pro Tip: Save 15% + Unlock Free Express Shipping
 
-Add any **2 pieces under ₹500** together in [Build a Set](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India express shipping above ₹499** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI and Cash on Delivery.
+Add any **2 pieces under ₹500** together in [Build a Set](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India prepaid express shipping at ₹799+** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI and Cash on Delivery.
 
 Shop all curated budget picks directly on our [Gifts for Girlfriend Under ₹500 page](/collections/gifts-for-girlfriend-under-500).`
   },
@@ -451,7 +451,7 @@ The convenience of **18K gold plated stainless steel jewellery** is versatility:
 
 - **Ears:** Pair featherlight [nickel-free huggie hoops or crystal studs](/collections/earrings) that stay comfortable through back-to-back calls.
 - **Hands:** Anchor one sculptural [18K gold plated ring](/collections/rings) on your index or middle finger and balance it with a slim solitaire band on the opposite hand.
-- **Wrist:** Stack one slim [anti-tarnish cuff or link bracelet](/collections/bracelets) beside your watch — sweat-proof all day.
+- **Wrist:** Stack one slim [anti-tarnish cuff or link bracelet](/collections/bracelets) beside your watch: everyday wearable all day.
 
 ## Formula 2: Organza, Chiffon & Linen Sarees
 
@@ -467,7 +467,7 @@ Airy sarees shine brightest with fluid, luminous gold rather than heavy costume 
 - Layer a 40 cm choker-length chain with a 45 cm pendant so the two necklaces sit cleanly above the blouse neckline without tangling.
 - Because 18K vacuum PVD resists sweat and monsoon humidity, you won't come home from a wedding or Garba night with tarnished patches on your collarbone.
 
-Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy **15% off automatically** plus free shipping above ₹499.`
+Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy **15% off automatically** plus free prepaid shipping at ₹799+.`
   },
   {
     id: 'guide-korean-aesthetic-anti-tarnish-india',
@@ -482,7 +482,7 @@ Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy
       'korean earrings under 200',
       'adjustable anti-tarnish rings',
       'rings under 100 india',
-      'waterproof stainless steel'
+      'everyday stainless steel'
     ],
     author: 'Satvastones Editorial',
     status: 'published',
@@ -496,7 +496,7 @@ Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy
     updatedAt: '2026-12-03T00:00:00.000Z',
     content: `## Why Most Korean Aesthetic Jewellery in India Tarnishes in a Week
 
-Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty floral enamel drops, pavé swan studs, and butterfly statement rings — is India’s fastest-growing everyday aesthetic. The problem? Most ₹79–₹199 street-market and marketplace Korean jewellery uses hollow zinc or brass alloy that oxidizes after two handwashes and turns fingers green in Indian humidity.
+Korean-inspired jewellery: open heart rings, olive laurel wrap bands, dainty floral enamel drops, pavé swan studs, and butterfly statement rings: is India’s fastest-growing everyday aesthetic. The problem? Most ₹79–₹199 street-market and marketplace Korean jewellery uses hollow zinc or brass alloy that oxidizes after two handwashes and turns fingers green in Indian humidity.
 
 **Satvastones solves this with waterproof Korean aesthetic jewellery starting at ₹99:** every piece uses a corrosion-resistant **stainless steel** core with **18K gold plated** or silver finish, so you get the minimalist silhouette without green fingers.
 
@@ -511,14 +511,14 @@ Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty 
 
 - **Check the base metal:** Look clearly for **stainless steel** (not "mixed alloy", "fashion metal", or unsealed brass).
 - **Prefer adjustable open bands for gifting:** Adjustable Korean rings eliminate sizing guesswork and still include a **7-day easy exchange** at Satvastones.
-- **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Anti-Tarnish edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount** — or build a 5-piece ₹99 ring + earring bundle to unlock **Free Pan-India Express Delivery over ₹499** with UPI & Cash on Delivery.`
+- **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Anti-Tarnish edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount**: or build a 5-piece ₹99 ring + earring bundle to unlock **Free Prepaid Express Delivery ₹799+** with UPI & Cash on Delivery.`
   },
   {
     id: 'guide-mystery-jewellery-jar-india',
     title: 'Mystery Jewellery Jar in India (₹599): What’s Inside, Real Value & Gifting Guide',
     slug: 'mystery-jewellery-jar-india-whats-inside-guide',
     excerpt:
-      'Everything you need to know about the viral Satvastones Mystery Jewellery Jar in India — what waterproof anti-tarnish pieces come inside, total retail value, gift readiness, and COD delivery.',
+      'Everything you need to know about the viral Satvastones Mystery Jewellery Jar in India: what waterproof anti-tarnish pieces come inside, total retail value, gift readiness, and COD delivery.',
     category: 'Gifting Guide',
     tags: [
       'mystery jewellery jar india',
@@ -539,22 +539,22 @@ Korean-inspired jewellery — open heart rings, olive laurel wrap bands, dainty 
     updatedAt: '2026-12-03T00:00:00.000Z',
     content: `## What Is Inside the Satvastones Mystery Jewellery Jar (₹599)?
 
-Unlike generic mystery boxes filled with leftover plastic or tarnishing brass trinkets, the **[Satvastones Mystery Jewellery Jar (₹599)](/collections/mystery-jewellery-jar)** is a hand-curated keepsake hexagonal glass jar tied with a red satin ribbon and a "For You" gift tag — packed with **wearable, waterproof, anti-tarnish everyday jewellery**.
+Unlike generic mystery boxes filled with leftover plastic or tarnishing brass trinkets, the **[Satvastones Mystery Jewellery Jar (₹599)](/collections/mystery-jewellery-jar)** is a hand-curated keepsake hexagonal glass jar tied with a red satin ribbon and a "For You" gift tag: packed with **wearable, waterproof, anti-tarnish everyday jewellery**.
 
 ### Quick Comparison: Satvastones ₹599 Zero-Junk Jar vs Typical Sub-₹500 Alloy Jars
 
 | Feature | Satvastones Mystery Jewellery Jar (₹599) | Typical ₹300–₹449 Marketplace Alloy Jars |
 | :--- | :--- | :--- |
-| **Material** | 100% Waterproof Stainless Steel | Mixed brass/zinc alloy + plastic fillers |
+| **Material** | Curated Stainless Steel & Fashion Finishes | Mixed brass/zinc alloy + plastic fillers |
 | **Pieces Inside** | 3–4 wearable jewellery pieces (₹750–₹950 value) | High piece count padded with hair ties/scrunchies |
 | **Shipping Cost** | **Free Express Pan-India Shipping Included** | Often ₹50–₹80 extra shipping at checkout |
 | **Skin Safety** | Nickel-free, hypoallergenic, zero green marks | Frequently causes earlobe itch or green fingers |
-| **Under-₹500 Option** | Build a custom 3–4 piece waterproof bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
+| **Under-₹500 Option** | build a custom 3 to 4 piece gift bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
 
 ### Quick Breakdown of Your ₹599 Zero-Junk Mystery Jar
-- **Curated Surprise Mix:** A balanced hand-picked assortment of everyday minimal & Korean-aesthetic jewellery (such as adjustable rings, dainty studs/drops, bracelets, or charm accents — no random junk fillers).
-- **Guaranteed Higher Retail Value:** Total individual piece value exceeds the ₹599 jar price, plus UPI prepaid orders unlock a surprise instant bonus (up to ₹200 off) and free express shipping on prepaid carts ₹799+.
-- **Zero Extra Gift Wrapping Needed:** Arrives inside a reusable hexagonal glass keepsake jar with satin ribbon and protective cushioning — ready to hand straight to your girlfriend, sister, or best friend.
+- **Curated Surprise Mix:** A balanced hand-picked assortment of everyday minimal & Korean-aesthetic jewellery (such as adjustable rings, dainty studs/drops, bracelets, or charm accents: no random junk fillers).
+- **Curated Multi-Piece Value:** Total individual piece value exceeds the ₹599 jar price, plus UPI prepaid orders unlock a surprise instant bonus (up to ₹200 off) and free express shipping on prepaid carts ₹799+.
+- **Zero Extra Gift Wrapping Needed:** Arrives inside a reusable hexagonal glass keepsake jar with satin ribbon and protective cushioning: ready to hand straight to your girlfriend, sister, or best friend.
 - **Waterproof & Skin-Safe:** Crafted for real Indian daily wear with nickel-free, hypoallergenic finishes that resist sweat and monsoon humidity.
 
 ## Who Is the Mystery Jewellery Jar Best For?
@@ -563,9 +563,9 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 2. **Secret Santa, Return Gifts & Best Friend Hampers:** Looks twice as expensive as a standard jewellery pouch and doubles as a dressing-table organizer after unboxing.
 3. **Self-Gifting & Jewellery Stack Starters:** Instant capsule wardrobe refresh in one order.
 
-## Delivery, COD & Unboxing Guarantee
+## Delivery, COD & Unboxing Video Policy
 
-Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees — with **Free Express Shipping** and **Cash on Delivery (COD)** included.
+Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees: with **Free Express Shipping** and **Cash on Delivery (COD)** included.
 
 Order directly from our [Mystery Jewellery Jar collection](/collections/mystery-jewellery-jar) or explore [Gifts for Girlfriend Under ₹500](/collections/gifts-for-girlfriend-under-500).`
   }
@@ -616,7 +616,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
     },
     {
       q: 'Is the Mystery Jewellery Jar gift-ready for birthdays and anniversaries?',
-      a: 'Yes. It ships in a ribbon-tied hexagonal glass keepsake jar with a "For You" gift tag inside protective packaging — ready to gift straight out of the shipping box.'
+      a: 'Yes. It ships in a ribbon-tied hexagonal glass keepsake jar with a "For You" gift tag inside protective packaging: ready to gift straight out of the shipping box.'
     }
   ]
 };
@@ -634,7 +634,7 @@ export function getJournalGuideFaqs(slug: string, title: string, category: strin
     },
     {
       q: `How quickly are orders featured in "${title}" dispatched across India?`,
-      a: 'Every order is hand-inspected at our Chala, Vapi (Gujarat) atelier and dispatched within 24–48 hours via BlueDart, Delhivery, or Xpressbees — reaching Gujarat cities in 1–2 days and 19,000+ Indian pin codes in 2–4 business days.'
+      a: 'Every order is hand-inspected at our Chala, Vapi (Gujarat) atelier and dispatched within 24–48 hours via BlueDart, Delhivery, or Xpressbees: reaching Gujarat cities in 1–2 days and 19,000+ Indian pin codes in 2–4 business days.'
     }
   ];
 }
