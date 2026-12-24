@@ -414,7 +414,15 @@ const DEFAULT_COUPONS: AdminCoupon[] = [
     discountPercent: 10,
     minOrderPaise: 0,
     isActive: true,
-    description: 'Instant 10% OFF Checkout Save Privilege'
+    description: 'Instant 10% OFF Checkout Save Privilege (Prepaid)'
+  },
+  {
+    id: 'coup-stay-5',
+    code: 'STAY5',
+    discountPercent: 5,
+    minOrderPaise: 0,
+    isActive: true,
+    description: '5% OFF Cart Recovery Offer (Max COD Abandonment Cap)'
   }
 ];
 

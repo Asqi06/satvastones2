@@ -630,7 +630,7 @@ export function getJournalGuideFaqs(slug: string, title: string, category: strin
     },
     {
       q: 'What is the starting price and shipping policy at Satvastones India?',
-      a: 'Rings start at ₹99, earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Prepaid orders ₹799+ get Free Express Pan-India delivery (flat ₹49 below ₹799 or on COD via WhatsApp), with 15% off automatically when you bundle 2+ pieces on Prepaid.'
+      a: 'Rings start at ₹99, earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Prepaid orders ₹799+ get Free Express delivery (₹49 below ₹799) plus 15% off 2+ pieces. COD via WhatsApp carries ₹89 shipping and no discounts.'
     },
     {
       q: `How quickly are orders featured in "${title}" dispatched across India?`,

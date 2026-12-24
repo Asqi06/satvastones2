@@ -371,9 +371,12 @@ export function buildBagSavedStep1Email(opts: {
   items: EmailCartItem[];
   subtotalPaise: number;
   couponCode?: string;
+  discountPercent?: number;
+  isCodAbandoner?: boolean;
 }): EmailRenderOutput {
   const firstName = (opts.name || 'there').trim() || 'there';
-  const code = opts.couponCode || 'STAY10';
+  const pct = opts.isCodAbandoner ? Math.min(5, opts.discountPercent || 5) : opts.discountPercent || 10;
+  const code = opts.isCodAbandoner ? 'STAY5' : opts.couponCode || 'STAY10';
   const subject = 'Saved in your Satvastones bag';
   const preheader = 'Kept your pieces together whenever you are ready.';
   const html = renderSatvaEmailHtml({
@@ -386,12 +389,14 @@ export function buildBagSavedStep1Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Whenever you feel like picking these up, code ${code} takes 10% off your order. Picking any 2+ pieces applies 15% off automatically on Prepaid.`
+      opts.isCodAbandoner
+        ? `Quick note: COD orders carry ₹89 shipping and zero discounts. Switch to Prepaid with code ${code} to unlock ${pct}% off (or pick 2+ pieces on Prepaid for 15% off + free delivery ₹799+).`
+        : `Whenever you feel like picking these up, code ${code} takes ${pct}% off on Prepaid. Picking any 2+ pieces applies 15% off automatically on Prepaid.`
     ],
     couponCard: {
-      label: 'SAVED BAG CODE (10% OFF)',
+      label: `SAVED BAG CODE (${pct}% OFF · PREPAID)`,
       code,
-      detail: 'Extra ₹25 off applies automatically on UPI orders of ₹199+.'
+      detail: 'Applies on Prepaid checkout (UPI / Cards). COD orders carry ₹89 shipping with no discounts.'
     },
     showFavorites: true,
     favoritesHeading: 'OFTEN PAIRED FOR 15% OFF',
@@ -401,7 +406,7 @@ export function buildBagSavedStep1Email(opts: {
       href: `${SITE_URL}/stack-builder`
     },
     showProofCards: true,
-    proofHeading: 'FOUR THINGS ABOUT OUR STEEL',
+    proofHeading: 'FOUR THINGS ABOUT OUR VAPI STUDIO',
     bottomCta: {
       headline: 'READY WHEN YOU ARE',
       subline: 'Your bag stays saved here with zero pressure.',
@@ -409,43 +414,46 @@ export function buildBagSavedStep1Email(opts: {
       href: `${SITE_URL}/checkout`
     }
   });
-  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes 10% off anytime, or any 2+ pieces get 15% off automatically.`;
+  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes ${pct}% off on Prepaid (COD carries ₹89 shipping with no discounts).`;
   return { subject, preheader, html, text };
 }
 
-/** Step 2 (6h): Answers fit & water-exposure questions cleanly with 4 proof cards. */
+/** Step 2 (6h): Answers fit & care questions cleanly. */
 export function buildFitAndCareStep2Email(opts: {
   name: string;
   items: EmailCartItem[];
   subtotalPaise: number;
   couponCode?: string;
+  discountPercent?: number;
+  isCodAbandoner?: boolean;
 }): EmailRenderOutput {
   const firstName = (opts.name || 'there').trim() || 'there';
-  const code = opts.couponCode || 'STAY10';
-  const subject = 'A quick note on sizing & daily wear';
+  const pct = opts.isCodAbandoner ? Math.min(5, opts.discountPercent || 5) : opts.discountPercent || 10;
+  const code = opts.isCodAbandoner ? 'STAY5' : opts.couponCode || 'STAY10';
+  const subject = 'A quick note on sizing & care';
   const preheader = 'Two things most shoppers check before ordering.';
   const html = renderSatvaEmailHtml({
     preheader,
     heroTitle: 'FIT & CARE NOTES',
-    heroSubtitle: 'Most shoppers pause over two questions: ring sizing and whether colour holds up in Indian humidity.',
+    heroSubtitle: 'Most shoppers pause over two questions: ring sizing and simple care habits.',
     heroCta: { label: 'OPEN MY BAG', href: `${SITE_URL}/checkout` },
     spotlightHeading: 'STILL IN YOUR BAG',
     greetingLine: `Hi ${firstName},`,
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
-    calmNoteParagraphs: ['Here is the honest workshop summary before you decide:'],
+    calmNoteParagraphs: ['Here is the honest Vapi workshop summary before you decide:'],
     bulletNotes: [
       'Adjustable open rings fit most Indian fingers comfortably, with a 7-day size exchange included.',
-      'Solid stainless steel handles water and sweat without green marks (spray perfume before wearing).'
+      'Keep perfumes and sprays off plated finishes and wipe dry after wear (no colour or shine warranty).'
     ],
     couponCard: {
-      label: 'STILL ACTIVE',
+      label: `STILL ACTIVE (${pct}% OFF · PREPAID)`,
       code,
-      detail: '10% off anytime, plus Cash on Delivery above ₹349.'
+      detail: `${pct}% off on Prepaid checkout (free delivery ₹799+). COD is open on WhatsApp at ₹89 shipping (no discounts).`
     },
     showFavorites: false,
     showProofCards: true,
-    proofHeading: 'HOW OUR JEWELLERY HOLDS UP',
+    proofHeading: 'CHECKED BY HAND IN VAPI',
     bottomCta: {
       headline: 'NEED HELP WITH A RING SIZE?',
       subline: 'Reply to this email or message us directly on WhatsApp.',
@@ -453,7 +461,7 @@ export function buildFitAndCareStep2Email(opts: {
       href: `${SITE_URL}/checkout`
     }
   });
-  const text = `Hi ${firstName},\n\nQuick answers:\n- Adjustable fit + 7-day size exchange\n- Nickel-free stainless steel (water & sweat safe, zero green marks; spray perfume first)\n\nBag & ${code}: ${SITE_URL}/checkout`;
+  const text = `Hi ${firstName},\n\nQuick answers:\n- Adjustable fit + 7-day size exchange\n- Keep perfumes off plating and store dry in the included pouch\n\nBag & ${code} (${pct}% off on Prepaid): ${SITE_URL}/checkout`;
   return { subject, preheader, html, text };
 }
 
@@ -463,9 +471,12 @@ export function buildRespectfulCloseStep3Email(opts: {
   items: EmailCartItem[];
   subtotalPaise: number;
   couponCode?: string;
+  discountPercent?: number;
+  isCodAbandoner?: boolean;
 }): EmailRenderOutput {
   const firstName = (opts.name || 'there').trim() || 'there';
-  const code = opts.couponCode || 'STAY10';
+  const pct = opts.isCodAbandoner ? Math.min(5, opts.discountPercent || 5) : opts.discountPercent || 10;
+  const code = opts.isCodAbandoner ? 'STAY5' : opts.couponCode || 'STAY10';
   const subject = 'Leaving this here if you still want it';
   const preheader = 'Last note from us on your saved bag.';
   const html = renderSatvaEmailHtml({
@@ -478,10 +489,10 @@ export function buildRespectfulCloseStep3Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Code ${code} (10% off) remains active if you decide to pick these up later this week. And if you chose to skip for now, thank you for spending time browsing our store.`
+      `Code ${code} (${pct}% off on Prepaid) remains active if you decide to pick these up later this week. COD is also available via WhatsApp at ₹89 shipping (no discounts).`
     ],
     showFavorites: true,
-    favoritesHeading: 'OR EXPLORE UNDER ₹349',
+    favoritesHeading: 'OR EXPLORE UNDER ₹250',
     favoritesCta: {
       headline: 'EVERYDAY STAPLES STARTING AT ₹99.',
       label: 'BROWSE ALL PIECES',
@@ -489,7 +500,7 @@ export function buildRespectfulCloseStep3Email(opts: {
     },
     showProofCards: false
   });
-  const text = `Hi ${firstName},\n\nLast note from us — we will not follow up again on this bag. Code ${code} stays active if you want it later: ${SITE_URL}/checkout`;
+  const text = `Hi ${firstName},\n\nLast note from us. Code ${code} (${pct}% off on Prepaid) stays active if you want it later: ${SITE_URL}/checkout`;
   return { subject, preheader, html, text };
 }
 

@@ -38,8 +38,8 @@ const canonicalUrl =
     : rawCanonical;
 
 const {
-  title = 'Everyday Anti-Tarnish Jewellery India ₹99+ | Satvastones',
-  description = 'Shop everyday stainless steel rings from ₹99, earrings, necklaces, bracelets, Mystery Jewellery Jar, and gift hampers from Vapi, Gujarat. 15% off 2+ Prepaid & COD via WhatsApp.',
+  title = 'Everyday Stainless Steel Jewellery ₹99+ | Satvastones',
+  description = 'Shop everyday rings from ₹99, earrings, necklaces, bracelets, Mystery Jar, and gift hampers from Vapi, Gujarat. 15% off 2+ Prepaid & COD via WhatsApp.',
   ogImage = 'https://www.satvastones.in/images/og/og-home.jpg',
   type = 'website',
   schema,
@@ -140,33 +140,32 @@ const organizationSchema = {
   ],
   ...(OFFICIAL_SAME_AS.length > 0 ? { 'sameAs': OFFICIAL_SAME_AS } : {}),
   'knowsAbout': [
-    'Anti-tarnish jewellery for women',
-    'Waterproof jewellery in India',
-    'Affordable non-tarnish jewellery under ₹500',
-    'Minimal 18K gold plated rings and everyday stainless steel bracelets',
-    'Nickel-free hypoallergenic Korean crystal earrings for sensitive ears',
+    'Everyday stainless steel jewellery for women in India',
+    'Affordable everyday jewellery under ₹500',
+    'Gold-tone and silver-tone rings from ₹99',
+    'Lightweight everyday earrings and hoops for daily wear',
     'Jewellery gifts for girlfriend under ₹500 in India',
     'Mystery jewellery jar India',
-    'Stainless steel everyday jewellery',
-    'Anti-tarnish jewellery shop in Vapi, Gujarat'
+    'Curated birthday and best friend gift hampers',
+    'Jewellery workshop in Chala, Vapi, Gujarat'
   ],
   'hasOfferCatalog': {
     '@type': 'OfferCatalog',
-    'name': 'Satvastones Anti-Tarnish & Waterproof Jewellery Catalog',
+    'name': 'Satvastones Everyday Jewellery & Gifting Catalog',
     'itemListElement': [
-      { '@type': 'OfferCatalog', 'name': 'Anti-Tarnish Jewellery Online India', 'url': `${siteUrl}/collections/anti-tarnish-jewellery` },
-      { '@type': 'OfferCatalog', 'name': '18K Gold Plated Anti-Tarnish Rings', 'url': `${siteUrl}/collections/rings` },
-      { '@type': 'OfferCatalog', 'name': 'Waterproof Anti-Tarnish Bracelets', 'url': `${siteUrl}/collections/bracelets` },
-      { '@type': 'OfferCatalog', 'name': 'Waterproof Anti-Tarnish Necklaces', 'url': `${siteUrl}/collections/necklaces` },
-      { '@type': 'OfferCatalog', 'name': 'Hypoallergenic Anti-Tarnish Earrings', 'url': `${siteUrl}/collections/earrings` },
-      { '@type': 'OfferCatalog', 'name': 'Anti-Tarnish Kada Bangles', 'url': `${siteUrl}/collections/bangles` },
-      { '@type': 'OfferCatalog', 'name': 'Anti-Tarnish Mystery Jewellery Jars & Gift Sets', 'url': `${siteUrl}/collections/mystery-jewellery-jar` }
+      { '@type': 'OfferCatalog', 'name': 'Everyday Jewellery Online India', 'url': `${siteUrl}/collections/anti-tarnish-jewellery` },
+      { '@type': 'OfferCatalog', 'name': 'Everyday Rings From ₹99', 'url': `${siteUrl}/collections/rings` },
+      { '@type': 'OfferCatalog', 'name': 'Bracelets & Cuffs', 'url': `${siteUrl}/collections/bracelets` },
+      { '@type': 'OfferCatalog', 'name': 'Necklaces & Chains', 'url': `${siteUrl}/collections/necklaces` },
+      { '@type': 'OfferCatalog', 'name': 'Everyday Earrings & Hoops', 'url': `${siteUrl}/collections/earrings` },
+      { '@type': 'OfferCatalog', 'name': 'Kada Bangles', 'url': `${siteUrl}/collections/bangles` },
+      { '@type': 'OfferCatalog', 'name': 'Mystery Jewellery Jars & Gift Hampers', 'url': `${siteUrl}/collections/mystery-jewellery-jar` }
     ]
   },
   'hasShippingService': [
     {
       '@type': 'ShippingService',
-      'name': 'Free Express Shipping Over ₹799 on Prepaid (PAN India)',
+      'name': 'Prepaid Express Shipping (Free ₹799+, ₹49 Below ₹799 · Pan India)',
       'fulfillmentType': 'https://schema.org/FulfillmentTypeDelivery',
       'shippingConditions': [
         {
@@ -222,6 +221,37 @@ const organizationSchema = {
         'maxValue': 2,
         'unitCode': 'DAY'
       }
+    },
+    {
+      '@type': 'ShippingService',
+      'name': 'Cash on Delivery (COD via WhatsApp · Flat ₹89 · Pan India)',
+      'fulfillmentType': 'https://schema.org/FulfillmentTypeDelivery',
+      'shippingConditions': [
+        {
+          '@type': 'ShippingConditions',
+          'shippingDestination': {
+            '@type': 'DefinedRegion',
+            'addressCountry': 'IN'
+          },
+          'shippingRate': {
+            '@type': 'MonetaryAmount',
+            'value': 89,
+            'currency': 'INR'
+          },
+          'transitTime': {
+            '@type': 'QuantitativeValue',
+            'minValue': 2,
+            'maxValue': 5,
+            'unitCode': 'DAY'
+          }
+        }
+      ],
+      'handlingTime': {
+        '@type': 'QuantitativeValue',
+        'minValue': 1,
+        'maxValue': 2,
+        'unitCode': 'DAY'
+      }
     }
   ],
   'hasMerchantReturnPolicy': {
@@ -244,7 +274,7 @@ const websiteSchema = {
   'url': siteUrl,
   'name': 'Satvastones Jewellery',
   'inLanguage': 'en-IN',
-  'description': 'Affordable Anti-Tarnish and Waterproof 18K Gold Plated Stainless Steel Jewellery in India',
+  'description': 'Everyday stainless steel rings from ₹99, earrings, necklaces, bracelets, Mystery Jars, and gift hampers packed by hand in Vapi, Gujarat.',
   'publisher': {
     '@id': `${siteUrl}/#store`
   },
@@ -267,6 +297,14 @@ const webPageSchema = !noindex ? {
   'name': title,
   'description': description,
   'inLanguage': 'en-IN',
+  'dateModified': '2026-12-24',
+  'publisher': { '@id': `${siteUrl}/#store` },
+  'author': {
+    '@type': 'Person',
+    '@id': `${siteUrl}/about#founder`,
+    'name': 'Anirudh A Verma',
+    'url': `${siteUrl}/about`
+  },
   'isPartOf': {
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,

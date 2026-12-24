@@ -2216,7 +2216,7 @@ export default {
                 name: `What is the price, COD availability & delivery time for ${rawName} in India?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: `${rawName} is priced at ${priceText}. Dispatched from Vapi, Gujarat in 24–48 hours (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 79900 ? 'Free Express Shipping is included on Prepaid' : 'Free Express Shipping on Prepaid orders ₹799+ (flat ₹49 below ₹799 or on COD)'}, with UPI rewards online and Cash on Delivery via WhatsApp.`
+                  text: `${rawName} is priced at ${priceText}. Dispatched from Vapi, Gujarat in 24–48 hours (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 79900 ? 'Free Express Shipping is included on Prepaid' : 'Free Express Shipping on Prepaid orders ₹799+ (₹49 below ₹799)'}, with UPI rewards online. Cash on Delivery via WhatsApp carries ₹89 shipping and no discounts.`
                 }
               },
               {

@@ -134,7 +134,14 @@ export async function onRequestPost(context: { request: Request; env: any; waitU
           : items.reduce((sum: number, it: any) => sum + it.pricePaise * it.quantity, 0) || valuePaise;
 
       let nextStage = 'CART_ACTIVE';
-      if (eventType === 'checkout_started' || eventType === 'checkout_field_filled' || eventType === 'exit_offer_shown' || eventType === 'exit_offer_accepted') {
+      if (
+        eventType === 'checkout_started' ||
+        eventType === 'checkout_field_filled' ||
+        eventType === 'cod_selected' ||
+        eventType === 'cod_nudge_switched_prepaid' ||
+        eventType === 'exit_offer_shown' ||
+        eventType === 'exit_offer_accepted'
+      ) {
         nextStage = 'CHECKOUT_STARTED';
       } else if (eventType === 'checkout_abandoned') {
         nextStage = 'CHECKOUT_ABANDONED';
@@ -144,7 +151,34 @@ export async function onRequestPost(context: { request: Request; env: any; waitU
 
       const exitShown = eventType === 'exit_offer_shown' || eventType === 'exit_offer_accepted' ? 1 : 0;
       const exitAccepted = eventType === 'exit_offer_accepted' ? 1 : 0;
-      const fieldsJson = data.checkoutFields ? JSON.stringify(data.checkoutFields).slice(0, 500) : null;
+      const paymentPref =
+        eventType === 'cod_selected'
+          ? 'COD'
+          : eventType === 'cod_nudge_switched_prepaid'
+            ? 'PREPAID'
+            : data.metadata?.paymentPreference === 'COD'
+              ? 'COD'
+              : data.metadata?.paymentPreference === 'PREPAID'
+                ? 'PREPAID'
+                : undefined;
+
+      let existingFields: Record<string, any> = {};
+      try {
+        const prevRow: any = await db
+          .prepare('SELECT checkout_fields_json FROM abandoned_carts WHERE session_id = ? LIMIT 1')
+          .bind(sessionId)
+          .first();
+        if (prevRow?.checkout_fields_json) {
+          existingFields = JSON.parse(prevRow.checkout_fields_json) || {};
+        }
+      } catch {}
+
+      const mergedFields: Record<string, any> = {
+        ...existingFields,
+        ...(data.checkoutFields && typeof data.checkoutFields === 'object' ? data.checkoutFields : {}),
+        ...(paymentPref ? { paymentPreference: paymentPref } : {})
+      };
+      const fieldsJson = Object.keys(mergedFields).length > 0 ? JSON.stringify(mergedFields).slice(0, 600) : null;
       const orderRef = data.orderNumber ? String(data.orderNumber).slice(0, 64) : null;
 
       await db

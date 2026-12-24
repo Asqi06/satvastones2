@@ -323,12 +323,12 @@ import DPDPNotice from '../components/DPDPNotice';
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] text-[#4F4349]">
-                    Pay full amount at delivery (flat ₹49 shipping). Confirm directly on WhatsApp.
+                    ₹89 shipping &amp; no discounts apply on COD. Switch to Prepaid for discounts &amp; free delivery ₹799+.
                   </span>
 
                   <span id="cod-whatsapp-panel" class="mt-3 hidden block border border-[#18340C]/25 bg-[#F4F9F2] p-3.5">
                     <span class="block text-[12px] leading-snug text-[#1B1C1B]">
-                      Tap below to send your full bag &amp; address directly to our WhatsApp desk (<strong class="font-mono">+91 90167 03180</strong>) for instant COD confirmation.
+                      COD orders carry <strong class="font-semibold">₹89 shipping</strong> with <strong class="font-semibold">no discounts</strong>. Tap below to send your order on WhatsApp (<strong class="font-mono">+91 90167 03180</strong>) for COD confirmation.
                     </span>
                     <button
                       type="button"
@@ -414,7 +414,7 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
 
               <div id="cod-whatsapp-summary-note" class="hidden border border-[#18340C]/25 bg-[#F4F9F2] px-3 py-2.5 text-[11.5px] leading-snug text-[#18340C]">
-                <strong class="font-semibold">Cash on Delivery:</strong> Pay full amount at delivery. Your order will open in WhatsApp for quick confirmation.
+                <strong class="font-semibold">Cash on Delivery:</strong> ₹89 shipping applies and no discounts are valid on COD. Switch to Prepaid for discounts &amp; free delivery ₹799+.
               </div>
 
               <div id="gift-fee-row" class="hidden">
@@ -1419,8 +1419,9 @@ import DPDPNotice from '../components/DPDPNotice';
       }
     });
 
-    // Compute Prepaid vs Open COD totals (no Partial COD advance split)
+    // Compute Prepaid vs Open COD totals (COD = ₹89 shipping, 0 discounts)
     function computePaymentComparison() {
+      const COD_SHIPPING_PAISE = 8900; // ₹89 flat COD delivery fee
       const cfg = readPricingSettings();
       const prepaidNet = Math.max(0, subtotalPaise - rawDiscountPaise);
       const maxAllowedBonus = Math.min(20000, Math.floor((prepaidNet * 0.35) / 100) * 100);
@@ -1428,10 +1429,10 @@ import DPDPNotice from '../components/DPDPNotice';
       const prepaidShip = couponFreeShipping || postStackSubtotalPaise >= cfg.freeThreshold ? 0 : cfg.shipCharge;
       const prepaidTotal = Math.max(0, prepaidNet - effectiveUpiBonus + prepaidShip + giftPackagingPaise);
 
-      // Open COD via WhatsApp: flat ₹49 shipping, manual coupon discount if applied, full amount paid on delivery
-      const codDiscount = couponIsEligible ? couponDiscountPaise : 0;
-      const codNet = Math.max(0, subtotalPaise - codDiscount);
-      const codShip = cfg.shipCharge;
+      // Open COD via WhatsApp: ₹89 shipping, zero discounts apply, full amount paid on delivery
+      const codDiscount = 0;
+      const codNet = subtotalPaise;
+      const codShip = COD_SHIPPING_PAISE;
       const codTotal = Math.max(0, codNet + codShip + giftPackagingPaise);
       const extraPrepaidSavings = Math.max(0, codTotal - prepaidTotal);
 
@@ -1554,7 +1555,17 @@ import DPDPNotice from '../components/DPDPNotice';
             pagePath: '/checkout',
             subtotalPaise,
             valuePaise: baseTotalPaise,
-            items
+            items,
+            metadata: { paymentPreference: 'COD' }
+          });
+        } else {
+          trackFunnelEvent({
+            eventType: 'cod_nudge_switched_prepaid',
+            pagePath: '/checkout',
+            subtotalPaise,
+            valuePaise: baseTotalPaise,
+            items,
+            metadata: { paymentPreference: 'PREPAID' }
           });
         }
       });
@@ -1606,8 +1617,12 @@ import DPDPNotice from '../components/DPDPNotice';
           fullName: contact.fullName,
           email: contact.email,
           phone: contact.phone,
-          checkoutFields: contact.checkoutFields,
-          items
+          checkoutFields: {
+            ...contact.checkoutFields,
+            paymentPreference: isCodSelected ? 'COD' : 'PREPAID'
+          } as any,
+          items,
+          metadata: { paymentPreference: isCodSelected ? 'COD' : 'PREPAID' }
         },
         useBeacon
       );
@@ -1628,18 +1643,32 @@ import DPDPNotice from '../components/DPDPNotice';
       if (orderCompleted || exitModalShown || !exitModal) return;
       exitModalShown = true;
 
-      const tenPercentPaise = Math.round(subtotalPaise * 0.1);
-      const alreadyHasBetterOffer = discountPaise >= tenPercentPaise;
-
-      if (alreadyHasBetterOffer) {
-        const offerName = appliedCouponCode || '15% Stack Savings';
-        if (exitHeading) exitHeading.textContent = `Your ${offerName} savings are active.`;
+      if (isCodSelected) {
+        // Strict 5% max recovery cap for shoppers abandoning after selecting COD
+        const fivePercentPaise = Math.round(subtotalPaise * 0.05);
+        if (exitHeading) exitHeading.textContent = 'Switch to Prepaid & save 5%.';
         if (exitCopy) {
-          exitCopy.innerHTML = `You already unlocked <strong class="font-medium text-[#2f7d5a]">${formatINR(discountPaise)} OFF${couponFreeShipping ? ' + Free Express Delivery' : ''}</strong> on this order. Complete your order before leaving.`;
+          exitCopy.innerHTML = `COD orders have ₹89 shipping and zero discounts. Switch to Prepaid with code <strong class="font-mono font-semibold text-[#1B1C1B]">STAY5</strong> for <strong class="font-semibold text-[#051E00]">${formatINR(fivePercentPaise)} (5% OFF)</strong> + lower shipping.`;
         }
-        if (exitApplyBtn) exitApplyBtn.textContent = 'Stay & Complete My Order →';
+        if (exitApplyBtn) exitApplyBtn.textContent = 'Switch to Prepaid & Apply STAY5 (5% Off)';
       } else {
-        if (exitSavingsEl) exitSavingsEl.textContent = `${formatINR(tenPercentPaise)} (10% OFF)`;
+        const tenPercentPaise = Math.round(subtotalPaise * 0.1);
+        const alreadyHasBetterOffer = discountPaise >= tenPercentPaise;
+
+        if (alreadyHasBetterOffer) {
+          const offerName = appliedCouponCode || '15% Stack Savings';
+          if (exitHeading) exitHeading.textContent = `Your ${offerName} savings are active.`;
+          if (exitCopy) {
+            exitCopy.innerHTML = `You already unlocked <strong class="font-medium text-[#2f7d5a]">${formatINR(discountPaise)} OFF${couponFreeShipping ? ' + Free Express Delivery' : ''}</strong> on this order. Complete your order before leaving.`;
+          }
+          if (exitApplyBtn) exitApplyBtn.textContent = 'Stay & Complete My Order →';
+        } else {
+          if (exitHeading) exitHeading.textContent = 'Take an instant 10% off right now.';
+          if (exitCopy) {
+            exitCopy.innerHTML = `Your pieces are waiting. Apply code <strong class="font-mono font-semibold text-[#1B1C1B]">STAY10</strong> now to save <strong id="exit-rescue-savings" class="font-semibold text-[#051E00]">${formatINR(tenPercentPaise)} (10% OFF)</strong> on Prepaid.`;
+          }
+          if (exitApplyBtn) exitApplyBtn.textContent = 'Apply STAY10 (10% Off) & Complete Order';
+        }
       }
 
       exitModal.classList.remove('hidden');
@@ -1657,24 +1686,45 @@ import DPDPNotice from '../components/DPDPNotice';
     };
 
     exitApplyBtn?.addEventListener('click', () => {
-      const tenPercentPaise = Math.round(subtotalPaise * 0.1);
-      if (discountPaise < tenPercentPaise) {
-        appliedCouponCode = 'STAY10';
-        couponDiscountPaise = tenPercentPaise;
+      if (isCodSelected) {
+        const fivePercentPaise = Math.round(subtotalPaise * 0.05);
+        const rzpRadioInput = document.querySelector<HTMLInputElement>('input[name="payment-method"][value="RAZORPAY"]');
+        if (rzpRadioInput) rzpRadioInput.checked = true;
+        appliedCouponCode = 'STAY5';
+        couponDiscountPaise = fivePercentPaise;
         try {
           localStorage.setItem(
             'satvastones_applied_coupon',
             JSON.stringify({
-              code: 'STAY10',
-              discountPaise: tenPercentPaise,
-              discountPercent: 10,
-              freeShipping: couponFreeShipping,
-              description: 'Instant 10% OFF Checkout Save Privilege'
+              code: 'STAY5',
+              discountPaise: fivePercentPaise,
+              discountPercent: 5,
+              freeShipping: false,
+              description: '5% OFF Recovery Offer (COD Abandonment Cap)'
             })
           );
         } catch {}
-
         recomputeCheckoutTotals();
+      } else {
+        const tenPercentPaise = Math.round(subtotalPaise * 0.1);
+        if (discountPaise < tenPercentPaise) {
+          appliedCouponCode = 'STAY10';
+          couponDiscountPaise = tenPercentPaise;
+          try {
+            localStorage.setItem(
+              'satvastones_applied_coupon',
+              JSON.stringify({
+                code: 'STAY10',
+                discountPaise: tenPercentPaise,
+                discountPercent: 10,
+                freeShipping: couponFreeShipping,
+                description: 'Instant 10% OFF Checkout Save Privilege'
+              })
+            );
+          } catch {}
+
+          recomputeCheckoutTotals();
+        }
       }
       emitCheckoutEvent('exit_offer_accepted');
       closeExitRescueModal(false);

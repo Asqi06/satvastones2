@@ -4,9 +4,10 @@ import { formatPrice } from '../data/products';
 
 export interface Props {
   product: Product;
+  eager?: boolean;
 }
 
-const { product } = Astro.props;
+const { product, eager = false } = Astro.props;
 
 function getOptimizedImageUrl(url: string, width = 450): string {
   if (!url) return url;
@@ -67,7 +68,8 @@ const savePct =
           alt={product.images[0]?.alt || product.name}
           width="400"
           height="400"
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
           decoding="async"
           class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out group-hover:opacity-0"
         />
@@ -78,7 +80,8 @@ const savePct =
           alt={product.images[1]?.alt || product.name}
           width="400"
           height="400"
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
           decoding="async"
           class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
         />

@@ -1267,6 +1267,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
     </div>
 
     <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
+      <h2 class="sr-only">{category.name} Products</h2>
       <!-- Live Product Grid FIRST (Zero delay on mobile!) -->
       <div
         id="collection-products-grid"
@@ -1274,7 +1275,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
         data-static-signature={staticSignature}
         class="grid grid-cols-2 gap-x-2.5 gap-y-8 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10"
       >
-        {products.map((product) => {
+        {products.map((product, idx) => {
           const hay = `${product.name} ${product.slug} ${product.finish || ''} ${product.dimensions || ''} ${product.headline || ''}`.toLowerCase();
           const finishGroup = /\b(silver|oxidized|oxidised)\b/.test(hay) && !/\bgold\b/.test(product.finish || '') ? 'silver' : 'gold';
           const isAdj = /\b(adjustable|flexible|free size|open cuff|open)\b/.test(hay);
@@ -1288,7 +1289,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
               data-adjustable={isAdj ? 'true' : 'false'}
               data-korean={isKorean ? 'true' : 'false'}
             >
-              <ProductCard product={product} />
+              <ProductCard product={product} eager={idx < 2} />
             </div>
           );
         })}

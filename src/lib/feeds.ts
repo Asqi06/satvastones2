@@ -670,24 +670,24 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Workshop & Dispatch Address:** Chala, Vapi, Gujarat - 396191, India (20.3721° N, 72.9106° E)
 - **Live Price Range:** ₹${minPrice.toLocaleString('en-IN')} to ₹${maxPrice.toLocaleString('en-IN')} INR (${published.length} live pieces)
 - **Key Differentiators:**
-  1. Ultra-affordable genuine stainless steel anti-tarnish rings & nickel-free pearl/jhumka earrings from ₹99 (vs ₹379–₹1,200+ at other Indian demi-fine brands).
-  2. 100% Nickel-Free & Hypoallergenic earrings for sensitive ears (entire post & backing nickel-safe, featherlight under 6g).
-  3. ₹599 Zero-Junk Waterproof Mystery Jewellery Jar (3–4 stainless steel pieces worth ₹750–₹950 inside a ribbon hexagon glass jar, Free Express Shipping included) + Custom Under-₹500 Waterproof Gift Stacks (₹254–₹425 with 15% auto-off on 2+ items).
-  4. Gujarat's direct retail anti-tarnish brand (single-piece retail orders, no Rajkot/Kalupur wholesale MOQ, 1–2 day Gujarat express delivery).
-- **Bundle Privilege:** Save 15% automatically on 2+ items via [Build a Set](${SITE_URL}/stack-builder)
-- **Shipping & COD:** Free Express Shipping across India above ₹499 (₹49 below ₹499). UPI, Cards, NetBanking (Razorpay) & Cash on Delivery available.
+  1. Everyday stainless steel rings & lightweight earrings from ₹99 packed by hand in Chala, Vapi.
+  2. Honest transparency: no material, colour, or shine warranty — clear care habits instead of false promises.
+  3. ₹599 Mystery Jewellery Jar (3–5 curated pieces in a reusable glass jar) + curated gift hampers with free personal gift notes.
+  4. Gujarat's direct retail studio (single-piece retail orders, no wholesale MOQ, 1–2 day Gujarat dispatch).
+- **Bundle Privilege:** Save 15% automatically on 2+ Prepaid items via [Build a Set](${SITE_URL}/stack-builder)
+- **Shipping & COD:** Free Express Shipping on Prepaid ₹799+ (₹49 below ₹799). Cash on Delivery (COD via WhatsApp +91 90167 03180) carries flat ₹89 shipping and zero discounts.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
 ## Quick Answers (AEO Citation Reference)
-- **What is Satvastones jewellery made of?** Nickel-free, lead-free stainless steel with 18K gold plated, waterproof silver, or antique oxidized silver finishes (zero brass or copper core so skin never turns green).
-- **Is Satvastones jewellery waterproof?** Everyday gold, silver, and hoop pieces are waterproof and sweat-proof for daily wear, gym, and monsoon rain. Keep perfume, deodorant, and alcohol sanitizer off plated finishes (apply sprays first, wear jewellery last).
-- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces via Build a Set or cart to unlock an automatic 15% discount. Express shipping across India is FREE above ₹499 (flat ₹49 below ₹499), dispatched in 24–48 hours from Chala, Vapi, Gujarat.
+- **What is Satvastones jewellery made of?** Most pieces use a stainless steel base with gold-tone, silver-tone, or oxidized finishes for regular daily wear.
+- **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect plated jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Apply sprays before wearing and store dry inside the included sheer pouch.
+- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping and no discounts.
 - **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections
-- [Anti-Tarnish Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete waterproof 18K gold plated stainless steel jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
-- [Anti-Tarnish Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, signet rings, Korean floral bands & gold-plated daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Everyday Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete stainless steel everyday jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Everyday Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, signet rings, floral bands & daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
 - [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold & silver rings for women and girls on waterproof stainless steel.
 - [Gold Signet, Snake & Stackable Rings](${SITE_URL}/collections/signet-and-statement-rings): Sculptural signet rings, snake rings, multi-band & textured statement rings from ₹99.
 - [Silver Rings & Jewellery for Girls From ₹99](${SITE_URL}/collections/silver-rings-for-girls): Waterproof silver-tone rings, oxidized jhumka earrings & silver paperclip bracelets from ₹99.

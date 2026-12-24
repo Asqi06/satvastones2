@@ -43,9 +43,10 @@ Powered by `motion` (`motion/react`) with full `useReducedMotion()` support:
 - **Strictly NO material, colour, or shine guarantees anywhere:** Never promise "100% waterproof", "never fades", "lifetime shine", "zero green skin guarantee", or colour warranties. Always explain clearly that fashion jewellery wear depends on skin chemistry, sweat, humidity, soaps, perfumes, and storage habits.
 - **Humanized Indian English:** Warm, direct, scannable copy with zero AI clichés and zero em dashes (`—`).
 - **Business Rules (Consistent Site-Wide):**
-  - Free Express Delivery: `₹799+` on **Prepaid orders only** (`₹49` below ₹799 or on COD).
+  - Free Express Delivery: `₹799+` on **Prepaid orders only** (`₹49` below ₹799 on Prepaid).
   - Auto Stack Savings: `15% off` any `2+` pieces on Prepaid.
   - Prepaid UPI Reward: Instant random reward up to `₹200` (standard Razorpay checkout, no WhatsApp step).
-  - Open COD via WhatsApp: Cash on Delivery is open on all orders — choosing COD on `/checkout` opens a direct option to send the complete order to WhatsApp (`+91 90167 03180`) for confirmation and pay full amount on delivery (flat `₹49` shipping, no Partial COD advance).
+  - Open COD via WhatsApp: Cash on Delivery is open on all orders — choosing COD on `/checkout` opens a direct option to send the complete order to WhatsApp (`+91 90167 03180`) for confirmation and pay full amount on delivery. COD carries flat `₹89` shipping and **no discounts apply on COD**.
+  - COD Cart Abandonment Cap: Shoppers who abandon checkout after selecting COD receive a **maximum 5% discount recovery offer (`STAY5`)** (usable on Prepaid), never 10%.
   - Buyer Protection: `7-day size exchange` on unused rings, bracelets, bangles, and necklaces + `48-hour transit damage replacement` with continuous 360° unboxing video.
   - Verified Entity: Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191 · GSTIN `24DDAPV4074H1ZF` · WhatsApp `+91 90167 03180`.

@@ -1,0 +1,52 @@
+{
+  "ucp": {
+    "version": "2026-08-25",
+    "merchant": {
+      "name": "Satvastones Jewellery",
+      "legal_name": "Satvastones Jewellery (Proprietor: Anirudh A Verma)",
+      "url": "https://www.satvastones.in",
+      "country": "IN",
+      "currency": "INR",
+      "tax_id": "24DDAPV4074H1ZF",
+      "support_email": "support@satvastones.in",
+      "support_phone": "+91 90167 03180",
+      "location": "Chala, Vapi, Gujarat 396191, India"
+    },
+    "feeds": {
+      "google_merchant_xml": "https://www.satvastones.in/feeds/google-merchant.xml",
+      "sitemap_xml": "https://www.satvastones.in/sitemap.xml",
+      "llms_txt": "https://www.satvastones.in/llms.txt"
+    },
+    "policies": {
+      "shipping": "https://www.satvastones.in/shipping-policy",
+      "returns": "https://www.satvastones.in/refund-policy",
+      "privacy": "https://www.satvastones.in/privacy-policy",
+      "terms": "https://www.satvastones.in/terms-and-conditions"
+    },
+    "capabilities": [
+      {
+        "id": "dev.ucp.shopping.checkout",
+        "mode": "hosted",
+        "endpoint": "https://www.satvastones.in/checkout",
+        "payment_methods": ["UPI", "CARD", "NETBANKING", "RAZORPAY", "COD_WHATSAPP"]
+      },
+      {
+        "id": "dev.ucp.shopping.fulfillment",
+        "origin": "Chala, Vapi, Gujarat 396191, India",
+        "handling_days": [1, 2],
+        "transit_days_in": [2, 5],
+        "rates_inr": {
+          "prepaid_free_threshold": 799,
+          "prepaid_below_threshold": 49,
+          "cod_whatsapp": 89
+        }
+      },
+      {
+        "id": "dev.ucp.shopping.discount",
+        "auto_stack_prepaid_percent": 15,
+        "auto_stack_min_items": 2,
+        "cod_discounts_allowed": false
+      }
+    ]
+  }
+}

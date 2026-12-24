@@ -1499,6 +1499,30 @@ export async function runAutonomousGrowthCycle(
 
     if (!canSendCustomerNow) continue;
 
+    // Detect whether shopper abandoned after choosing COD (strictly cap recovery offer to 5% max: STAY5)
+    let isCodAbandoner = false;
+    try {
+      const parsedFields = cart.checkout_fields_json ? JSON.parse(String(cart.checkout_fields_json)) : null;
+      if (parsedFields?.paymentPreference === 'COD') {
+        isCodAbandoner = true;
+      } else if (parsedFields?.paymentPreference !== 'PREPAID') {
+        const lastPayEvent: any = await db
+          .prepare(
+            `SELECT event_type FROM funnel_events
+             WHERE session_id = ? AND event_type IN ('cod_selected', 'cod_nudge_switched_prepaid')
+             ORDER BY datetime(created_at) DESC LIMIT 1`
+          )
+          .bind(cart.session_id)
+          .first();
+        if (lastPayEvent?.event_type === 'cod_selected') {
+          isCodAbandoner = true;
+        }
+      }
+    } catch {}
+
+    const recoveryCode = isCodAbandoner ? 'STAY5' : config.exitOfferCouponCode || 'STAY10';
+    const recoveryPct = isCodAbandoner ? 5 : 10;
+
     // Determine which recovery step is due (Step 1: 10–15m, Step 2: 6h, Step 3: 24h)
     let nextStep = 0;
     let triggerType = '';
@@ -1509,23 +1533,46 @@ export async function runAutonomousGrowthCycle(
     if (step === 0 && ageMins >= delayStep1) {
       nextStep = 1;
       triggerType = isCheckout ? 'checkout_abandon_10m' : 'cart_abandon_15m';
-      couponCode = config.exitOfferCouponCode || 'STAY10';
-      waText = isCheckout
-        ? `Hi ${name} ✨ You left *${leadItemName}${extraCount}* (${formatRupees(subtotalPaise)}) in your Satvastones checkout! Use code *${couponCode}* for an instant *10% OFF* and finish in 30 seconds: ${SITE_URL}/checkout`
-        : `Hi ${name} ✨ Your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Use *${couponCode}* for *10% OFF* waterproof 18K gold PVD jewellery: ${SITE_URL}/checkout`;
-      emailPayload = buildBagSavedStep1Email({ name, items, subtotalPaise, couponCode });
+      couponCode = recoveryCode;
+      waText = isCodAbandoner
+        ? `Hi ${name}, your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Note: COD has ₹89 shipping & no discounts. Switch to Prepaid with *${couponCode}* for *${recoveryPct}% OFF* + lower shipping: ${SITE_URL}/checkout`
+        : isCheckout
+          ? `Hi ${name}, you left *${leadItemName}${extraCount}* (${formatRupees(subtotalPaise)}) in your Satvastones checkout! Use code *${couponCode}* for *${recoveryPct}% OFF* on Prepaid: ${SITE_URL}/checkout`
+          : `Hi ${name}, your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Use *${couponCode}* for *${recoveryPct}% OFF* on Prepaid: ${SITE_URL}/checkout`;
+      emailPayload = buildBagSavedStep1Email({
+        name,
+        items,
+        subtotalPaise,
+        couponCode,
+        discountPercent: recoveryPct,
+        isCodAbandoner
+      });
     } else if (step === 1 && ageMins >= 360 && minsSinceReminder >= 300) {
       nextStep = 2;
       triggerType = 'cart_abandon_6h';
-      couponCode = config.exitOfferCouponCode || 'STAY10';
-      waText = `Hi ${name}, quick reminder from Satvastones Vapi 💛 Your *${leadItemName}${extraCount}* is waterproof, nickel-free stainless steel & dispatches in 24-48h. Code *${couponCode}* (10% OFF) is still active: ${SITE_URL}/checkout`;
-      emailPayload = buildFitAndCareStep2Email({ name, items, subtotalPaise, couponCode });
+      couponCode = recoveryCode;
+      waText = `Hi ${name}, quick reminder from Satvastones Vapi: your *${leadItemName}${extraCount}* dispatches in 24-48h with 7-day size exchange. Code *${couponCode}* (${recoveryPct}% OFF on Prepaid) is still active: ${SITE_URL}/checkout`;
+      emailPayload = buildFitAndCareStep2Email({
+        name,
+        items,
+        subtotalPaise,
+        couponCode,
+        discountPercent: recoveryPct,
+        isCodAbandoner
+      });
     } else if (step === 2 && ageMins >= 1440 && minsSinceReminder >= 720) {
       nextStep = 3;
       triggerType = 'cart_abandon_24h';
-      couponCode = config.exitOfferCouponCode || 'STAY10';
-      waText = `Last gentle reminder, ${name} ✨ We’ll release your reserved bag (*${leadItemName}${extraCount}*) soon. Grab *10% OFF* with *${couponCode}* before it goes: ${SITE_URL}/checkout`;
-      emailPayload = buildRespectfulCloseStep3Email({ name, items, subtotalPaise, couponCode });
+      couponCode = recoveryCode;
+      waText = `Last gentle reminder, ${name}: your saved bag (*${leadItemName}${extraCount}*) is still here. Use *${couponCode}* for *${recoveryPct}% OFF* on Prepaid: ${SITE_URL}/checkout`;
+      emailPayload = buildRespectfulCloseStep3Email({
+        name,
+        items,
+        subtotalPaise,
+        couponCode,
+        discountPercent: recoveryPct,
+        isCodAbandoner
+      });
     }
 
     if (nextStep === 0) continue;
