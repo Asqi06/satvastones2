@@ -205,9 +205,9 @@ import PageIntro from '../components/PageIntro.astro';
           </div>
 
           <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-5">
-            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Pending Delivery / COD</p>
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F4349]">Pending Delivery</p>
             <p id="kpi-pending" class="mt-2 font-display text-[2rem] leading-none tabular-nums text-[#1B1C1B]">₹0</p>
-            <p class="mt-2 text-[12px] text-[#4F4349]">Confirms once COD order is delivered</p>
+            <p class="mt-2 text-[12px] text-[#4F4349]">Confirms once order is delivered</p>
           </div>
 
           <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-5">
@@ -269,7 +269,7 @@ import PageIntro from '../components/PageIntro.astro';
                 Confirmed
               </button>
               <button type="button" data-filter="PENDING" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
-                Pending COD
+                Pending Delivery
               </button>
               <button type="button" data-filter="PAID_OUT" aria-pressed="false" class="ledger-filter-btn min-h-[38px] cursor-pointer rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 font-mono text-[11px] font-medium text-[#4F4349]">
                 Paid Out
@@ -415,8 +415,8 @@ import PageIntro from '../components/PageIntro.astro';
       };
     }
     return {
-      label: 'Pending COD Delivery',
-      html: '<span class="inline-block rounded-full border border-[#e2d4b8] bg-[#fdf8ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#6e4c14]">Pending COD</span>'
+      label: 'Pending Delivery',
+      html: '<span class="inline-block rounded-full border border-[#e2d4b8] bg-[#fdf8ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#6e4c14]">Pending</span>'
     };
   }
 

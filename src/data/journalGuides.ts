@@ -118,7 +118,7 @@ Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water 
 Yes. Stainless steel [daily-wear everyday jewellery](/collections/anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly with honest dry care. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
 
 ### How do I start without overspending?
-Explore our complete [Everyday Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Everyday Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free prepaid shipping on ₹799+, UPI & Razorpay via WhatsApp, and a 7-day size exchange.`
+Explore our complete [Everyday Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Everyday Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free standard shipping on ₹799+ (after discounts), UPI Only & Razorpay checkout, and a 7-day size exchange.`
  },
  {
  id: 'guide-gujarat-anti-tarnish',
@@ -167,7 +167,7 @@ Satvastones operates directly from our GST-registered atelier in **Chala, Vapi, 
 
 - **1–2 business days** delivery to Surat, Vapi, Valsad, Navsari, Ahmedabad, Gandhinagar, and Vadodara
 - **2–3 business days** delivery to Rajkot, Jamnagar, Bhavnagar, and Saurashtra
-- **Free express shipping on prepaid orders ₹799+**, UPI & Razorpay via WhatsApp, and an official GST tax invoice on every order
+- **Free standard shipping on orders ₹799+ (after discounts)**, optional ₹69 Fast Air courier when needed within 1 week, UPI Only & Razorpay checkout, and an official GST tax invoice on every order
 
 Ready to build a lasting daily rotation? Explore our [full everyday collection](/shop) or combine any 2+ pieces in [Build a Set](/stack-builder) for an automatic 15% discount.`
  },
@@ -384,7 +384,7 @@ Heavy statement jhumkas stretch piercings and worsen sensitivity. For daily Indi
 2. Keep hairspray and perfume away from earring backs.
 3. Choose lightweight everyday posts for fresh or second/third lobe piercings.
 
-Shop our complete [Everyday Earrings collection](/collections/earrings) starting at ₹99 with UPI & Razorpay via WhatsApp and free pan-India prepaid delivery on ₹799+.`
+Shop our complete [Everyday Earrings collection](/collections/earrings) starting at ₹99 with UPI Only & Razorpay checkout and free pan-India standard delivery on ₹799+ (after discounts).`
  },
  {
  id: 'guide-gifts-under-500-india',
@@ -421,7 +421,7 @@ If you don't know her exact finger size, stick to foolproof size-free styles:
 
 ## Pro Tip: Save 15% + Unlock Free Express Shipping
 
-Add any **2 pieces under ₹500** together in [Build a Set](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India prepaid express shipping at ₹799+** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI and UPI & Razorpay.
+Add any **2 pieces under ₹500** together in [Build a Set](/stack-builder) to unlock an **automatic 15% bundle discount**, plus **free pan-India standard shipping at ₹799+ after discounts** (2–4 business days across 19,000+ pin codes, 1–2 days across Gujarat) with UPI Only or Razorpay.
 
 Shop all curated budget picks directly on our [Gifts for Girlfriend Under ₹500 page](/collections/gifts-for-girlfriend-under-500).`
  },
@@ -547,7 +547,7 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 | :--- | :--- | :--- |
 | **Material** | Curated Stainless Steel & Fashion Finishes | Mixed brass/zinc alloy + plastic fillers |
 | **Pieces Inside** | **5+ curated pieces** (₹599 Classic) / **7+ curated pieces** (₹799 Deluxe) | High piece count padded with hair ties/scrunchies |
-| **Shipping Cost** | **₹49 Prepaid (Free ₹799+ after discounts) / ₹89 Prepaid** | Often ₹50–₹80 extra shipping at checkout |
+| **Shipping Cost** | **₹49 Standard (Free ₹799+ after discounts) / ₹69 Fast Air (optional, within 1 week)** | Often ₹50–₹80 extra shipping at checkout |
 | **Skin Safety** | everyday, polished everyday finish | Frequently causes earlobe itch or green fingers |
 | **Under-₹500 Option** | build a custom 3 to 4 piece gift bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
 
@@ -565,7 +565,7 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 
 ## Delivery, UPI & Razorpay & Unboxing Video Policy
 
-Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat studio and dispatched within **24–48 hours** across India (**Free Prepaid shipping on orders ₹799+ after discounts**, **₹49 below ₹799**; **UPI & Razorpay** carries flat ₹89 shipping, no discounts, and full payment on delivery).
+Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat studio and dispatched within **24–48 hours** across India (**Free standard shipping on orders ₹799+ after discounts**, **₹49 below ₹799**, or optional **₹69 Fast Air courier** when delivery is requested within 1 week; pay via **UPI Only** or **Razorpay**).
 
 Order directly from our [Mystery Jewellery Jar collection](/collections/mystery-jewellery-jar) or explore [Gifts for Girlfriend Under ₹500](/collections/gifts-for-girlfriend-under-500).`
  }
@@ -594,7 +594,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
  'korean-aesthetic-everyday-rings-earrings-india-guide': [
  {
  q: 'Where can I buy affordable Korean aesthetic everyday rings in India?',
- a: 'You can buy Korean aesthetic adjustable rings, open heart enamel bands, olive leaf wraps, and floral rings online at Satvastones starting at ₹99 with UPI & Razorpay via WhatsApp and free pan-India prepaid shipping on ₹799+.'
+ a: 'You can buy Korean aesthetic adjustable rings, open heart enamel bands, olive leaf wraps, and floral rings online at Satvastones starting at ₹99 with UPI Only or Razorpay checkout and free pan-India standard shipping on ₹799+ (after discounts).'
  },
  {
  q: 'Are ₹99 everyday Korean rings actually everyday?',
@@ -611,8 +611,8 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
  a: 'Each hexagonal glass keepsake jar is tied with a red satin ribbon and packed with a hand-curated mix of wearable, everyday, everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or pendants) whose combined value exceeds ₹599.'
  },
  {
- q: 'Does the Mystery Jewellery Jar qualify for free delivery and Prepaid in India?',
- a: 'Yes! You can order with UPI Prepaid (with an instant reward up to ₹200 and free shipping on prepaid carts ₹799+) or choose UPI & Razorpay directly on WhatsApp (+91 90167 03180) and pay the full amount at delivery.'
+ q: 'Does the Mystery Jewellery Jar qualify for free delivery in India?',
+ a: 'Yes! Standard delivery is free on orders ₹799+ (after discounts), ₹49 below ₹799, or choose optional ₹69 Fast Air courier if needed within 1 week. Pay via UPI Only (with an instant reward up to ₹200) or Razorpay.'
  },
  {
  q: 'Is the Mystery Jewellery Jar gift-ready for birthdays and anniversaries?',
@@ -630,7 +630,7 @@ export function getJournalGuideFaqs(slug: string, title: string, category: strin
  },
  {
  q: 'What is the starting price and shipping policy at Satvastones India?',
- a: 'Rings start at ₹99, earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Prepaid orders ₹799+ get Free Express delivery (₹49 below ₹799) plus 15% off 2+ pieces. UPI & Razorpay carries ₹89 shipping and no discounts.'
+ a: 'Rings start at ₹99, earrings from ₹99, bracelets from ₹179, and the Mystery Jewellery Jar is ₹599. Standard delivery is free at ₹799+ after discounts (₹49 below ₹799), optional Fast Air courier is ₹69 flat within 1 week, plus 15% off 2+ pieces via UPI Only or Razorpay.'
  },
  {
  q: `How quickly are orders featured in "${title}" dispatched across India?`,

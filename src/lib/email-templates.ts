@@ -390,13 +390,13 @@ export function buildBagSavedStep1Email(opts: {
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
       opts.isCodAbandoner
-        ? `Quick note: online orders carry ₹89 shipping and zero discounts. Switch to Prepaid with code ${code} to unlock ${pct}% off (or pick 2+ pieces on Prepaid for 15% off + free delivery ₹799+).`
-        : `Whenever you feel like picking these up, code ${code} takes ${pct}% off on Prepaid. Picking any 2+ pieces applies 15% off automatically on Prepaid.`
+        ? `Switch to UPI Only or Razorpay with code ${code} to unlock ${pct}% off (or pick 2+ pieces for 15% off + free standard delivery ₹799+ after discounts).`
+        : `Whenever you feel like picking these up, code ${code} takes ${pct}% off on UPI Only or Razorpay. Picking any 2+ pieces applies 15% off automatically.`
     ],
     couponCard: {
       label: `SAVED BAG CODE (${pct}% OFF · PREPAID)`,
       code,
-      detail: 'Applies on Prepaid checkout (UPI / Cards). online orders carry ₹89 shipping with no discounts.'
+      detail: 'Applies on UPI Only and Razorpay checkout. Free standard delivery ₹799+ after discounts (optional ₹69 Fast Air courier within 1 week).'
     },
     showFavorites: true,
     favoritesHeading: 'OFTEN PAIRED FOR 15% OFF',
@@ -414,7 +414,7 @@ export function buildBagSavedStep1Email(opts: {
       href: `${SITE_URL}/checkout`
     }
   });
-  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes ${pct}% off on Prepaid (Prepaid carries ₹89 shipping with no discounts).`;
+  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes ${pct}% off on UPI Only or Razorpay (free standard delivery ₹799+ after discounts; optional ₹69 Fast Air courier within 1 week).`;
   return { subject, preheader, html, text };
 }
 
@@ -449,7 +449,7 @@ export function buildFitAndCareStep2Email(opts: {
     couponCard: {
       label: `STILL ACTIVE (${pct}% OFF · PREPAID)`,
       code,
-      detail: `${pct}% off on Prepaid checkout (free delivery ₹799+). Prepaid is open on WhatsApp at ₹89 shipping (no discounts).`
+      detail: `${pct}% off on UPI Only or Razorpay checkout (free standard delivery ₹799+ after discounts; optional ₹69 Fast Air courier within 1 week).`
     },
     showFavorites: false,
     showProofCards: true,
@@ -489,7 +489,7 @@ export function buildRespectfulCloseStep3Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Code ${code} (${pct}% off on Prepaid) remains active if you decide to pick these up later this week. Prepaid is also available via WhatsApp at ₹89 shipping (no discounts).`
+      `Code ${code} (${pct}% off on UPI Only or Razorpay) remains active if you decide to pick these up later this week.`
     ],
     showFavorites: true,
     favoritesHeading: 'OR EXPLORE UNDER ₹250',

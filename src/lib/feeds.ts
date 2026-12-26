@@ -797,7 +797,7 @@ ${detailedProducts}
 No. We prefer honesty over hype: these are good everyday jewellery pieces crafted to keep your look polished and bright, not dull — but sweat, skin chemistry, humidity, water, soap, and perfume affect every piece differently, so we do not give any guarantee or warranty on material, colour, or shine.
 
 ### Q: What are the best jewellery gifts for a girlfriend under ₹500 in India?
-Everyday gold-tone and silver-tone earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make thoughtful birthday and anniversary gifts. They ship inside a keepsake sheer pouch with optional gift notes, Prepaid 15% off on 2+ pieces, and UPI & Razorpay via WhatsApp (₹89 shipping).
+Everyday gold-tone and silver-tone earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make thoughtful birthday and anniversary gifts. They ship inside a keepsake sheer pouch with optional gift notes, 15% off on 2+ pieces, and optional ₹69 Fast Air courier when needed within 1 week via UPI Only or Razorpay.
 
 ### Q: How to care for everyday fashion jewellery at home?
 Apply perfume, deodorant, body mist, and sanitizer first and wait until dry before wearing jewellery. Keep pieces away from water, showers, and heavy workouts. Wipe gently with a soft dry cloth after wear and store inside the included sheer pouch. Avoid toothpaste, baking soda, bleach, or chemical dips.
@@ -807,11 +807,11 @@ Apply perfume, deodorant, body mist, and sanitizer first and wait until dry befo
 - **Chiffon, Georgette & Organza Sarees:** Choose lightweight Korean crystal fringe/floral earrings, dainty pendants, and slim cuff bracelets.
 - **Office, College & Western Wear:** Stack minimal rings, everyday huggies/studs, and clean cuff bracelets.
 
-### Q: Shipping, UPI & Razorpay, GST Invoice & Return Policy
+### Q: Shipping, Payments, GST Invoice & Return Policy
 - **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.
 - **Delivery Time:** 1-2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2-3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3-5 business days across 19,000+ pin codes.
-- **Shipping Fee:** Free express shipping on Prepaid orders ₹799+; flat ₹49 below ₹799.
-- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (auto 15% off on 2+ pieces Prepaid), plus UPI & Razorpay online payments only (Cards, NetBanking, Wallets).
+- **Shipping Fee:** Free standard shipping on orders ₹799+ after discounts; flat ₹49 below ₹799. Optional Fast Air courier is flat ₹69 (no free delivery) when delivery is requested within 1 week.
+- **Payments:** UPI Only (Google Pay, PhonePe, Paytm) or Razorpay (Cards, NetBanking, Wallets, UPI) with auto 15% off on 2+ pieces.
 - **Returns & Transit Damage:** 7-day size exchange on rings, bracelets, bangles, and necklaces; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video (final sale on earrings for hygiene). Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
 
 ---

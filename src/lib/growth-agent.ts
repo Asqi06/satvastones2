@@ -1211,7 +1211,7 @@ export async function buildAnalyticsSnapshot(db: any, days = 7) {
   const paidOrders = Number(ordersRes?.count) || 0;
   if (checkoutStarts >= 5 && paidOrders / checkoutStarts < 0.35) {
     managerInsights.push(
-      `Checkout completion is ${Math.round((paidOrders / checkoutStarts) * 100)}% (${paidOrders}/${checkoutStarts}) — ensure Razorpay & COD options load smoothly.`
+      `Checkout completion is ${Math.round((paidOrders / checkoutStarts) * 100)}% (${paidOrders}/${checkoutStarts}) — ensure UPI Only & Razorpay options load smoothly.`
     );
   }
   if (managerInsights.length === 0) {
@@ -1535,7 +1535,7 @@ export async function runAutonomousGrowthCycle(
       triggerType = isCheckout ? 'checkout_abandon_10m' : 'cart_abandon_15m';
       couponCode = recoveryCode;
       waText = isCodAbandoner
-        ? `Hi ${name}, your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Note: COD has ₹89 shipping & no discounts. Switch to Prepaid with *${couponCode}* for *${recoveryPct}% OFF* + lower shipping: ${SITE_URL}/checkout`
+        ? `Hi ${name}, your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Complete checkout via UPI Only or Razorpay with *${couponCode}* for *${recoveryPct}% OFF*: ${SITE_URL}/checkout`
         : isCheckout
           ? `Hi ${name}, you left *${leadItemName}${extraCount}* (${formatRupees(subtotalPaise)}) in your Satvastones checkout! Use code *${couponCode}* for *${recoveryPct}% OFF* on Prepaid: ${SITE_URL}/checkout`
           : `Hi ${name}, your Satvastones bag (*${leadItemName}${extraCount}*, ${formatRupees(subtotalPaise)}) is saved! Use *${couponCode}* for *${recoveryPct}% OFF* on Prepaid: ${SITE_URL}/checkout`;

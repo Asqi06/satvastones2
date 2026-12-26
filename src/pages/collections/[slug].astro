@@ -61,7 +61,7 @@ export function getStaticPaths() {
  slug: 'anti-tarnish-jewellery',
  tagline: 'Gold-Tone · Everyday Stainless Steel · Starting at ₹99',
  description:
- 'Everyday rings, earrings, necklaces, bracelets, and sets from ₹99 packed in Vapi. Free prepaid delivery ₹799+, UPI & Razorpay via WhatsApp & 7-day size exchange.',
+ 'Everyday rings, earrings, necklaces, bracelets, and sets from ₹99 packed in Vapi. Free standard delivery ₹799+, optional ₹69 Fast Air courier & 7-day size exchange.',
  image: PROMO_IMAGES.homeBracelets,
  itemCount: 0
  },
@@ -471,7 +471,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
  ],
  'mystery-jewellery-jar': [
  'The ₹599 Satvastones Mystery Jewellery Jar arrives inside a reusable hexagon glass keepsake jar tied with satin ribbon and a "For You" gift tag, packed with 5+ curated everyday pieces. Upgrade to the ₹799 Deluxe Jar for 7+ curated pieces.',
- 'Free prepaid express shipping applies on orders ₹799+ checked on the total after discounts (flat ₹49 below ₹799). UPI & Razorpay via WhatsApp carries flat ₹89 shipping, no discounts, and full payment on delivery.',
+ 'Free standard delivery applies on orders ₹799+ checked on the total after discounts (flat ₹49 below ₹799). Optional Fast Air courier is ₹69 flat when delivery is requested within 1 week. Pay securely via UPI Only or Razorpay.',
  'Shopping strictly under ₹500? Build a custom gift bundle with ₹99 rings and ₹99–₹149 earrings with our automatic 15% stack discount on 2+ pieces (Prepaid only).'
  ],
  'adjustable-rings-for-women': [
@@ -487,7 +487,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
  'earrings-under-200': [
  'Find everyday earrings under ₹200 that feel light on your ears and stay comfortable after repeated wear: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and daily heart studs.',
  'All posts and clasps are stainless steel and safe for sensitive ears, so you can wear them through college lectures, workdays, and evening outings without irritation.',
- 'Pair any 2 earrings or rings for an automatic 15% discount in your bag, with UPI and UPI & Razorpay across 19,000+ Indian pin codes.'
+ 'Pair any 2 earrings or rings for an automatic 15% discount in your bag, with UPI & Razorpay delivery across 19,000+ Indian pin codes.'
  ],
  'bracelets-for-women-under-300': [
  'Upgrade your wrist stack under ₹300 with everyday daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and silver heart charm chains.',
@@ -512,7 +512,7 @@ const collectionBuyingGuides: Record<string, string[]> = {
  'gift-hampers': [
  'Our curated Gift Hampers combine everyday wearable jewellery (jhumkas, everyday necklaces, pearl studs, bangles, and charm bracelets) with aesthetic hair accessories (floral claw clips, satin scrunchies, pearl bows), perfumes, and sweet treats inside presentation gift boxes.',
  'Unlike generic marketplace gift boxes packed with low-grade fillers, every Satvastones hamper is hand-inspected and cushioned in Vapi, Gujarat so glass bottles, bangles, and fairy lights arrive intact.',
- 'Prepaid orders of ₹799+ ship free across India with UPI and UPI & Razorpay available: ideal for last-minute birthdays, best friend surprises, and sister gifts.'
+ 'Orders of ₹799+ (after discounts) ship free across India with UPI Only or Razorpay: ideal for last-minute birthdays, best friend surprises, and sister gifts.'
  ],
  'birthday-gift-hampers': [
  'Make her birthday unboxing unforgettable with our curated Birthday Gift Hampers featuring warm LED fairy lights, birthday bunting, ribbon keepsake boxes, jewellery, bangles, plush keepsakes, hair accessories, and chocolates.',
@@ -570,7 +570,7 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
  },
  {
  q: 'How can I get free delivery and 15% off on rings under ₹100?',
- a: 'Add any 2 or more rings to your bag to save 15% automatically (making each ₹99 ring ₹84). Prepaid orders of ₹799+ unlock Free Express Pan-India delivery with UPI and UPI & Razorpay available.'
+ a: 'Add any 2 or more rings to your bag to save 15% automatically (making each ₹99 ring ₹84). Orders of ₹799+ (after discounts) unlock Free Standard Pan-India delivery with UPI Only or Razorpay (optional ₹69 Fast Air courier within 1 week).'
  }
  ],
  'korean-jewellery': [
@@ -719,8 +719,8 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
  a: 'Yes! Add 2 ₹599 Mystery Jewellery Jars (₹1,198) to your bag on Prepaid and the automatic 15% set discount drops the total to ₹1,018 with Free Prepaid Express Delivery for 10+ everyday pieces.'
  },
  {
- q: 'Does the Satvastones Mystery Jewellery Jar include free shipping and Prepaid in India?',
- a: 'Prepaid orders of ₹799+ checked on the total after discounts unlock Free Express Pan-India delivery (₹49 below ₹799, 24–48h dispatch from Vapi, Gujarat). UPI & Razorpay via WhatsApp carries flat ₹89 shipping, no discounts, and full payment on delivery.'
+ q: 'Does the Satvastones Mystery Jewellery Jar include free shipping in India?',
+ a: 'Standard delivery is free on orders ₹799+ checked on the total after discounts (flat ₹49 below ₹799, 24–48h dispatch from Vapi, Gujarat). Optional Fast Air courier is ₹69 flat when you need delivery within 1 week. Pay securely via UPI Only or Razorpay.'
  }
  ],
  bracelets: [
@@ -841,7 +841,7 @@ const collectionHighlightPills: Record<string, string[]> = {
  'rings': ['Starting at ₹99', 'Adjustable & Band Rings', 'Gold-Tone & Silver', 'Everyday Finish'],
  'korean-jewellery': ['Starting at ₹99', 'Seoul Minimal & Floral Styles', 'Everyday Stainless Steel', '15% Off 2+ Stack'],
  'mystery-jewellery-jar': ['₹599 & ₹799 Editions', 'Ribbon Glass Keepsake Jar', 'Custom Stacks Under ₹500', 'UPI & Razorpay'],
- 'bracelets': ['Gold-Tone', 'Everyday Styles', 'Stainless Steel', 'Prepaid & Free Prepaid Delivery ₹799+'],
+ 'bracelets': ['Gold-Tone', 'Everyday Styles', 'Stainless Steel', 'UPI & Razorpay · Free Delivery ₹799+'],
  'necklaces': ['Gold-Tone', 'Water & Sweat Safe', 'Everyday Steel', 'Pan-India Express'],
  'bangles': ['Gold-Tone Kada', 'Everyday', 'Sweat & Humidity Proof', 'Prepaid Available'],
  'anti-tarnish-minimal-rings': ['Starting at ₹99', 'Gold-Tone & Silver', 'Stainless Steel', 'Everyday Finish'],
