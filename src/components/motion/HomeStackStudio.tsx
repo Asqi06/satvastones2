@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import type { Product } from '@/types/ecommerce';
 import { addToCart } from '@/stores/cartStore';
 import { ensureCatalog } from '@/stores/catalogStore';
+import { DEFAULT_PRICING_CONFIG, roundToWholeRupeePaise } from '@/lib/pricing';
 import { InView } from '@/components/motion-primitives/in-view';
 import { Magnetic } from '@/components/motion-primitives/magnetic';
 import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
@@ -12,9 +13,13 @@ import { Tilt } from '@/components/motion-primitives/tilt';
 
 export interface HomeStackStudioProps {
   initialItems: Product[];
+  stackDiscountPercent?: number;
 }
 
-export default function HomeStackStudio({ initialItems }: HomeStackStudioProps) {
+export default function HomeStackStudio({
+  initialItems,
+  stackDiscountPercent = DEFAULT_PRICING_CONFIG.stackDiscountPercent
+}: HomeStackStudioProps) {
   const [bundlePicks, setBundlePicks] = useState<Product[]>(initialItems.slice(0, 3));
   const [added, setAdded] = useState(false);
 
@@ -40,7 +45,11 @@ export default function HomeStackStudio({ initialItems }: HomeStackStudioProps) 
   }, []);
 
   const totalPaise = bundlePicks.reduce((sum, item) => sum + item.pricePaise, 0);
-  const discountedRupees = Math.round((totalPaise * 0.85) / 100);
+  const discountPaise =
+    bundlePicks.length >= 2
+      ? roundToWholeRupeePaise((totalPaise * stackDiscountPercent) / 100)
+      : 0;
+  const discountedRupees = Math.round((totalPaise - discountPaise) / 100);
   const mrpRupees = Math.round(totalPaise / 100);
 
   const handleAddBundle = () => {
@@ -79,56 +88,67 @@ export default function HomeStackStudio({ initialItems }: HomeStackStudioProps) 
           once
         >
           <span className='font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#F4B4D7]'>
-            Auto 15% Off · House Edit
+            Auto {stackDiscountPercent}% Off · House Edit
           </span>
           <h2 className='font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-white sm:text-[50px]'>
             The 3-Piece <em className='italic text-[#F4B4D7]'>Stack</em>
           </h2>
           <p className='text-[14.5px] leading-relaxed text-[#F4B4D7]/90'>
-            Three ready-to-wear picks from Vapi. Add all three in one tap for 15% off on Prepaid.
+            Three ready-to-wear picks from Vapi. Add all three in one tap for {stackDiscountPercent}% off on Prepaid.
           </p>
 
-          <div className='flex flex-wrap items-baseline gap-3 pt-1'>
-            <strong
-              id='home-bundle-sale-price'
-              className='font-display inline-flex items-baseline text-[38px] leading-none text-white tabular-nums'
-            >
-              <span>₹</span>
-              <SlidingNumber value={discountedRupees} useIndianGrouping />
-            </strong>
-            <span
-              id='home-bundle-mrp-price'
-              className='font-mono inline-flex items-baseline text-[14px] text-[#F4B4D7] line-through tabular-nums'
-            >
-              <span>₹</span>
-              <SlidingNumber value={mrpRupees} useIndianGrouping />
-            </span>
-            <span className='bg-[#18340C] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#C9EDB3]'>
-              Save 15%
-            </span>
-          </div>
+          {bundlePicks.length >= 3 && (
+            <div className='flex flex-wrap items-baseline gap-3 pt-1'>
+              <strong
+                id='home-bundle-sale-price'
+                className='font-display inline-flex items-baseline text-[38px] leading-none text-white tabular-nums'
+              >
+                <span>₹</span>
+                <SlidingNumber value={discountedRupees} useIndianGrouping />
+              </strong>
+              <span
+                id='home-bundle-mrp-price'
+                className='font-mono inline-flex items-baseline text-[14px] text-[#F4B4D7] line-through tabular-nums'
+              >
+                <span>₹</span>
+                <SlidingNumber value={mrpRupees} useIndianGrouping />
+              </span>
+              <span className='bg-[#18340C] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#C9EDB3]'>
+                Save {stackDiscountPercent}%
+              </span>
+            </div>
+          )}
 
           <div className='flex flex-wrap items-center gap-4 pt-2'>
-            <Magnetic
-              intensity={0.16}
-              range={80}
-              springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
-            >
-              <button
-                id='home-add-bundle-btn'
-                type='button'
-                onClick={handleAddBundle}
-                className={`min-h-[48px] cursor-pointer rounded-[2px] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
-                  added
-                    ? 'bg-[#18340C] text-[#C9EDB3]'
-                    : 'bg-[#FCF9F7] text-[#1B1C1B] hover:bg-[#F0EDEB]'
-                }`}
+            {bundlePicks.length >= 3 ? (
+              <Magnetic
+                intensity={0.16}
+                range={80}
+                springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
               >
-                <TextMorph as='span'>
-                  {added ? '3-Piece Stack Added' : `Add All 3 · ₹${discountedRupees}`}
-                </TextMorph>
-              </button>
-            </Magnetic>
+                <button
+                  id='home-add-bundle-btn'
+                  type='button'
+                  onClick={handleAddBundle}
+                  className={`min-h-[48px] cursor-pointer rounded-[2px] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                    added
+                      ? 'bg-[#18340C] text-[#C9EDB3]'
+                      : 'bg-[#FCF9F7] text-[#1B1C1B] hover:bg-[#F0EDEB]'
+                  }`}
+                >
+                  <TextMorph as='span'>
+                    {added ? '3-Piece Stack Added' : `Add All 3 · ₹${discountedRupees}`}
+                  </TextMorph>
+                </button>
+              </Magnetic>
+            ) : (
+              <a
+                href='/stack-builder'
+                className='inline-flex min-h-[48px] items-center rounded-[2px] bg-[#FCF9F7] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:bg-[#F0EDEB]'
+              >
+                Open Stack Builder
+              </a>
+            )}
             <a
               href='/stack-builder'
               className='inline-flex min-h-[44px] items-center border-b border-[#F4B4D7] pb-0.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:text-[#F4B4D7]'

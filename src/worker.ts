@@ -2763,40 +2763,83 @@ export default {
               ? url.pathname.replace('/collections/', '').replace(/\/$/, '').trim()
               : '';
 
-            // Promotional preview banners stay static in /public/images/promo/ (never overwritten by product cutouts).
-            // Only hydrate the live Mystery Jar quick-add button metadata (id, price, cart thumb) from D1.
+            // Hydrate homepage React island props directly from live published in-stock D1 products
+            // so initial SSR HTML, React hydration, button labels, prices, and thumbnails share ONE source.
             if (normalizedPath === '/') {
-              const liveJar = allProducts
-                .filter(
-                  (p) =>
-                    p.inStock &&
-                    (p.category === 'mystery-jewellery-jar' || /mystery|jar/i.test(p.slug) || /mystery|jar/i.test(p.name))
-                )
-                .sort((a, b) => a.pricePaise - b.pricePaise)[0];
-              if (liveJar?.imageUrl) {
-                const safeJarImg = escapeHtml(optimizeSsrImage(liveJar.imageUrl, 640));
-                const jarPriceLabel = `₹${Math.round(liveJar.pricePaise / 100).toLocaleString('en-IN')}`;
-                html = html.replace(
-                  /<span([^>]*id="home-jar-price-note"[^>]*)>[\s\S]*?<\/span>/,
-                  `<span$1>${jarPriceLabel}</span>`
-                );
-                html = html.replace(
-                  /<button([^>]*id="home-add-jar-btn"[^>]*)>[\s\S]*?<\/button>/,
-                  (_m, attrs: string) => {
-                    const updatedAttrs = attrs
-                      .replace(/\bdata-jar-id="[^"]*"/, `data-jar-id="${escapeHtml(liveJar.id)}"`)
-                      .replace(/\bdata-jar-name="[^"]*"/, `data-jar-name="${escapeHtml(liveJar.name)}"`)
-                      .replace(/\bdata-jar-slug="[^"]*"/, `data-jar-slug="${escapeHtml(liveJar.slug)}"`)
-                      .replace(/\bdata-jar-price="[^"]*"/, `data-jar-price="${liveJar.pricePaise}"`)
-                      .replace(/\bdata-jar-image="[^"]*"/, `data-jar-image="${safeJarImg}"`);
-                    return `<button${updatedAttrs}>Add Jar · ${jarPriceLabel}</button>`;
+              const livePricingConfig = await loadLivePricingConfig(env.DB, env);
+              const liveInStock = allProducts.filter((p) => p.inStock && p.isPublished !== false);
+              const encodeAstroValue = (val: any): any => {
+                if (Array.isArray(val)) return [1, val.map(encodeAstroValue)];
+                if (val && typeof val === 'object') {
+                  const obj: Record<string, any> = {};
+                  for (const [k, v] of Object.entries(val)) {
+                    if (v !== undefined) obj[k] = encodeAstroValue(v);
+                  }
+                  return [0, obj];
+                }
+                return [0, val];
+              };
+              const feedToIslandProduct = (p: FeedProduct) => {
+                const imgs = [
+                  { url: optimizeSsrImage(p.imageUrl, 600), alt: p.name, isPrimary: true },
+                  ...(p.gallery || [])
+                    .filter((g) => g?.url && g.url !== p.imageUrl)
+                    .slice(0, 2)
+                    .map((g) => ({ url: optimizeSsrImage(g.url, 600), alt: g.alt || p.name }))
+                ];
+                return {
+                  id: p.id,
+                  name: p.name,
+                  slug: p.slug,
+                  sku: p.sku,
+                  category: p.category,
+                  collection: 'atelier-curations',
+                  headline: p.headline || p.name,
+                  description: p.description || p.headline || p.name,
+                  material: p.material || 'Stainless Steel',
+                  finish: p.finish || 'Gold-Tone',
+                  dimensions: p.dimensions || '',
+                  careInstructions: [],
+                  warranty: 'Free Transit Replacement & 7-Day Size Exchange',
+                  pricePaise: p.pricePaise,
+                  compareAtPricePaise: p.compareAtPricePaise ?? undefined,
+                  rating: 0,
+                  reviewCount: 0,
+                  isBestseller: Boolean(p.isBestseller),
+                  isNewArrival: Boolean(p.isNewArrival),
+                  inStock: true,
+                  images: imgs
+                };
+              };
+              const updateIslandProps = (
+                inputHtml: string,
+                componentName: string,
+                updater: (props: Record<string, any>) => void
+              ): string =>
+                inputHtml.replace(
+                  new RegExp(`(component-url="[^"]*${componentName}[^"]*"[^>]*props=")([^"]*)(")`),
+                  (_m, before: string, rawProps: string, after: string) => {
+                    try {
+                      const decoded = rawProps
+                        .replace(/&quot;/g, '"')
+                        .replace(/&amp;/g, '&')
+                        .replace(/&#39;/g, "'")
+                        .replace(/&lt;/g, '<')
+                        .replace(/&gt;/g, '>');
+                      const parsed = JSON.parse(decoded);
+                      updater(parsed);
+                      return `${before}${escapeHtml(JSON.stringify(parsed))}${after}`;
+                    } catch {
+                      return `${before}${rawProps}${after}`;
+                    }
                   }
                 );
-              }
 
-              // Replace the static placeholder "Inspiration Station" picks (build-time sample products that
-              // 301 on the live site) with real in-stock D1 products so every homepage link returns 200.
-              const liveInStock = allProducts.filter((p) => p.inStock);
+              const serializedLive = liveInStock.slice(0, 24).map(feedToIslandProduct);
+              html = updateIslandProps(html, 'HomeMostWanted', (parsed) => {
+                parsed.initialProducts = encodeAstroValue(serializedLive);
+              });
+
               const ringPick = liveInStock.find((p) => p.category === 'rings');
               const earringPick = liveInStock.find((p) => p.category === 'earrings');
               const thirdPick =
@@ -2804,24 +2847,28 @@ export default {
                 liveInStock.find((p) => p !== ringPick && p !== earringPick);
               const stackPicks = [ringPick, earringPick, thirdPick].filter((p): p is FeedProduct => Boolean(p));
               if (stackPicks.length === 3) {
-                const stackMarkup = stackPicks
-                  .map((item) => {
-                    const img = escapeHtml(optimizeSsrImage(item.imageUrl, 400));
-                    return `<a href="/products/${encodeURIComponent(item.slug)}" class="group snap-center block"><div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-[#f5f2ed]"><img src="${img}" alt="${escapeHtml(item.name)}" width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" /></div><div class="mt-3 flex items-baseline justify-between gap-3 border-b border-[#e9e5de] pb-2.5"><span class="truncate text-[13px] font-medium text-[#111110]">${escapeHtml(item.name)}</span><span class="tabular-price shrink-0 text-[13px] font-medium text-[#111110]">₹${Math.round(item.pricePaise / 100).toLocaleString('en-IN')}</span></div></a>`;
-                  })
-                  .join('');
-                html = replaceBalancedDiv(html, /<div[^>]*data-home-stack-thumbs[^>]*>/, stackMarkup, 'data-ssr-hydrated="true"');
-                const stackTotal = stackPicks.reduce((sum, item) => sum + item.pricePaise, 0);
-                const stackSale = Math.round(stackTotal * 0.85);
-                html = html.replace(
-                  /(<strong[^>]*id="home-bundle-sale-price"[^>]*>)[\s\S]*?(<\/strong>)/,
-                  (_m, o: string, c: string) => `${o}₹${Math.round(stackSale / 100).toLocaleString('en-IN')}${c}`
-                );
-                html = html.replace(
-                  /(<span[^>]*id="home-bundle-mrp-price"[^>]*>)[\s\S]*?(<\/span>)/,
-                  (_m, o: string, c: string) => `${o}₹${Math.round(stackTotal / 100).toLocaleString('en-IN')}${c}`
-                );
+                const encodedStack = encodeAstroValue(stackPicks.map(feedToIslandProduct));
+                html = updateIslandProps(html, 'HomeStackStudio', (parsed) => {
+                  parsed.initialItems = encodedStack;
+                  parsed.stackDiscountPercent = [0, livePricingConfig.stackDiscountPercent];
+                });
               }
+
+              // Update ItemList JSON-LD on / strictly with live published in-stock D1 bestsellers
+              const homeBest = [
+                ...liveInStock.filter((p) => p.isBestseller),
+                ...liveInStock.filter((p) => !p.isBestseller)
+              ].slice(0, 8);
+              html = updateJsonLdNodes(html, 'ItemList', (node) => {
+                node.numberOfItems = homeBest.length;
+                node.itemListElement = homeBest.map((product, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  url: `${SITE_URL}/products/${product.slug}`,
+                  name: product.name,
+                  image: optimizeSsrImage(product.imageUrl, 600)
+                }));
+              });
             } else if (colSlug && categoryImageMap[colSlug] && !html.includes('/images/promo/')) {
               const rawHeroUrl = categoryImageMap[colSlug];
               const safeHeroImg = escapeHtml(optimizeSsrImage(rawHeroUrl, 900));

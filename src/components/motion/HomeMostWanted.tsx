@@ -237,9 +237,15 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
             transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
             className='grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6'
           >
-            {filteredProducts.length === 0 ? (
+        {filteredProducts.length === 0 ? (
               <div className='col-span-full border border-[#D3C2C9] bg-white py-12 text-center'>
-                <p className='text-[14px] text-[#4F4349]'>No pieces currently stocked in this filter.</p>
+                <p className='text-[14px] text-[#4F4349]'>
+                  {syncError
+                    ? 'Could not load live stock right now. Open the shop page to browse.'
+                    : products.length === 0
+                      ? 'Loading live pieces from our Vapi workshop…'
+                      : 'No pieces currently stocked in this filter.'}
+                </p>
                 <a
                   href='/shop'
                   className='mt-3 inline-flex min-h-[44px] items-center text-[12px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4'

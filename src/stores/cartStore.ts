@@ -160,3 +160,18 @@ export function openCartDrawer(): void {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(new CustomEvent(CART_OPEN_EVENT));
 }
+
+/**
+ * Removes stale cart items whose productId is no longer present in the live D1 catalog.
+ * Only prunes when a non-empty authoritative catalog list is provided.
+ */
+export function pruneStaleCartItems(validProductIds: Set<string>): number {
+  if (typeof window === 'undefined' || validProductIds.size === 0) return 0;
+  const current = getCartItems();
+  const kept = current.filter((item) => validProductIds.has(item.productId));
+  const removed = current.length - kept.length;
+  if (removed > 0) {
+    saveCartItems(kept);
+  }
+  return removed;
+}

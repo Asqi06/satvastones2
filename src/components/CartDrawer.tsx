@@ -7,6 +7,7 @@ import {
   updateQuantity,
   addToCart,
   calculateCartPricing,
+  pruneStaleCartItems,
   resolveCartItemDisplayPricePaise
 } from '../stores/cartStore';
 import {
@@ -79,7 +80,10 @@ export default function CartDrawer() {
     const loadCatalog = () => {
       ensureCatalog()
         .then((products) => {
-          if (!cancelled) setCatalogProducts(products);
+          if (!cancelled && products.length > 0) {
+            pruneStaleCartItems(new Set(products.map((p) => p.id)));
+            setCatalogProducts(products);
+          }
         })
         .catch(() => {});
     };

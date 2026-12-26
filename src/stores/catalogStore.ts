@@ -1,17 +1,13 @@
-import { PRODUCTS, type Product } from '../data/products';
+import type { Product } from '../types/ecommerce';
 import { getAdminProducts, syncProductsFromCloudflare, type AdminProduct } from './adminStore';
 
 /**
- * The storefront catalogue used to be the build-time `PRODUCTS` array, with a
- * per-browser localStorage patch on top. That meant products created in the admin
- * panel only appeared in the browser that created them. The edge API (`/api/products`,
- * D1 in production, `.data/dev-store.json` in dev) is now the single source of truth;
- * `PRODUCTS` is only used as the server-render fallback and when the API is unreachable.
+ * The edge API (`/api/products`, backed by Cloudflare D1 in production) is the
+ * single source of truth for the storefront catalogue. Static seed products are
+ * never returned as fallbacks so shoppers can never add or pay for missing items.
  */
 
 function adminProductToProduct(ap: AdminProduct): Product {
-  // The admin form stores the hero shot separately from the supporting gallery.
-  // Deduplicate so a gallery entry that repeats the hero shot is not rendered twice.
   const gallery = [ap.image, ...(ap.gallery || [])].filter(
     (url, index, all) => Boolean(url) && all.indexOf(url) === index
   );
@@ -29,22 +25,21 @@ function adminProductToProduct(ap: AdminProduct): Product {
     collection: ap.collection || 'atelier-curations',
     headline: ap.headline || ap.name,
     description: ap.description || ap.headline || ap.name,
-    material: ap.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
-    finish: ap.finish || '18K Gold Plated (Anti-Tarnish)',
+    material: ap.material || 'Stainless Steel',
+    finish: ap.finish || 'Gold-Tone',
     dimensions: ap.dimensions || '',
     weightGrams: ap.weightGrams,
     careInstructions:
       ap.careInstructions && ap.careInstructions.length
         ? ap.careInstructions
         : [
-            'Waterproof against daily handwashing, rain, and everyday sweat',
             'Apply perfume, deodorant, hairspray, and sanitizer before wearing',
             'Wipe dry with a soft cloth and store separately in the provided pouch'
           ],
     warranty: ap.warranty || 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: ap.pricePaise,
     compareAtPricePaise: ap.compareAtPricePaise,
-    rating: ap.rating ?? 4.9,
+    rating: ap.rating ?? 0,
     reviewCount: ap.reviewCount ?? 0,
     isBestseller: Boolean(ap.isBestseller),
     isNewArrival: Boolean(ap.isNewArrival),
@@ -54,31 +49,17 @@ function adminProductToProduct(ap: AdminProduct): Product {
 }
 
 export function getAllCatalogProducts(): Product[] {
-  if (typeof window === 'undefined') return PRODUCTS;
+  if (typeof window === 'undefined') return [];
 
   try {
     const adminProducts = getAdminProducts();
-    if (!adminProducts.length) return PRODUCTS;
-
-    const baseMap = new Map(PRODUCTS.map((p) => [p.slug, p]));
-    const baseIdMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+    if (!adminProducts.length) return [];
 
     return adminProducts
       .filter((ap) => ap.isPublished !== false)
-      .map((ap) => {
-        const existing = baseMap.get(ap.slug) || baseIdMap.get(ap.id);
-        if (existing) {
-          // Keep editorial extras (material copy, alt copy) from the base record
-          // while the admin-owned values win on everything commercial.
-          return {
-            ...existing,
-            ...adminProductToProduct(ap)
-          };
-        }
-        return adminProductToProduct(ap);
-      });
+      .map((ap) => adminProductToProduct(ap));
   } catch {
-    return PRODUCTS;
+    return [];
   }
 }
 
@@ -89,14 +70,13 @@ let inflight: Promise<Product[]> | null = null;
  * Safe to call from every island; concurrent callers share a single request.
  */
 export function ensureCatalog(force = false): Promise<Product[]> {
-  if (typeof window === 'undefined') return Promise.resolve(PRODUCTS);
+  if (typeof window === 'undefined') return Promise.resolve([]);
   if (!force && inflight) return inflight;
 
   inflight = syncProductsFromCloudflare()
     .then(() => getAllCatalogProducts())
     .catch(() => getAllCatalogProducts())
     .finally(() => {
-      // Allow a later refresh, but not a request storm.
       setTimeout(() => {
         inflight = null;
       }, 30_000);

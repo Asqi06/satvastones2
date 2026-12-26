@@ -15,6 +15,8 @@ export interface MysteryJarBuilderProps {
 
 export default function MysteryJarBuilder({ jarImage }: MysteryJarBuilderProps) {
   const [jarProducts, setJarProducts] = useState<Product[]>([]);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedTone, setSelectedTone] = useState<(typeof TONE_OPTIONS)[number]>('Gold Tone');
   const [giftNote, setGiftNote] = useState('');
@@ -32,43 +34,39 @@ export default function MysteryJarBuilder({ jarImage }: MysteryJarBuilderProps) 
               (p.category === 'mystery-jewellery-jar' || /mystery|jar/i.test(`${p.slug} ${p.name}`))
           )
           .sort((a, b) => a.pricePaise - b.pricePaise);
-        if (jars.length) setJarProducts(jars);
+        setJarProducts(jars);
+        setLoadFailed(jars.length === 0);
+        setLoading(false);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) {
+          setLoadFailed(true);
+          setLoading(false);
+        }
+      });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const editions =
-    jarProducts.length > 0
-      ? jarProducts.slice(0, 2).map((p, idx) => ({
-          id: p.id,
-          name: p.name,
-          slug: p.slug,
-          pricePaise: p.pricePaise,
-          image: p.images?.[0]?.url || jarImage,
-          note:
-            p.headline ||
-            (idx === 0
-              ? 'Hand-picked everyday mix in a glass keepsake jar'
-              : 'Expanded surprise assortment packed in a glass jar'),
-        }))
-      : [
-          {
-            id: 'mystery-jewellery-jar',
-            name: 'The Mystery Jewellery Jar',
-            slug: 'the-mystery-jewellery-jar',
-            pricePaise: 59900,
-            image: jarImage,
-            note: 'Hand-picked mix of everyday rings, earrings, or chains in a glass jar',
-          },
-        ];
+  const editions = jarProducts.slice(0, 2).map((p, idx) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    pricePaise: p.pricePaise,
+    image: p.images?.[0]?.url || jarImage,
+    note:
+      p.headline ||
+      (idx === 0
+        ? 'Hand-picked everyday mix in a glass keepsake jar'
+        : 'Expanded surprise assortment packed in a glass jar'),
+  }));
 
-  const activeEdition = editions[Math.min(selectedIdx, editions.length - 1)];
-  const priceRupees = Math.round(activeEdition.pricePaise / 100);
+  const activeEdition = editions.length > 0 ? editions[Math.min(selectedIdx, editions.length - 1)] : null;
+  const priceRupees = activeEdition ? Math.round(activeEdition.pricePaise / 100) : 0;
 
   const handleAddCustomJar = () => {
+    if (!activeEdition) return;
     try {
       const noteText = [`Mystery Jar Tone: ${selectedTone}`, giftNote.trim() ? `Gift Note: ${giftNote.trim()}` : '']
         .filter(Boolean)
@@ -95,7 +93,7 @@ export default function MysteryJarBuilder({ jarImage }: MysteryJarBuilderProps) 
         <div className='flex flex-col justify-between gap-6 border-b border-[#D3C2C9] bg-[#F6F3F1] p-5 sm:p-8 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-12'>
           <div className='relative overflow-hidden border border-[#D3C2C9] bg-white'>
             <img
-              src={activeEdition.image || jarImage}
+              src={activeEdition?.image || jarImage}
               alt='Satvastones glass keepsake jar packed with everyday jewellery pieces'
               width={720}
               height={540}
@@ -215,25 +213,35 @@ export default function MysteryJarBuilder({ jarImage }: MysteryJarBuilderProps) 
 
           {/* CTA */}
           <div className='flex flex-col gap-2.5 pt-1'>
-            <Magnetic
-              intensity={0.14}
-              range={76}
-              springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
-            >
-              <button
-                type='button'
-                onClick={handleAddCustomJar}
-                className={`inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] px-6 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors ${
-                  added ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
-                }`}
+            {activeEdition ? (
+              <Magnetic
+                intensity={0.14}
+                range={76}
+                springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
               >
-                <TextMorph as='span'>
-                  {added ? 'Custom Jar Added to Bag' : `Add Custom Jar to Bag · ₹${priceRupees}`}
-                </TextMorph>
-              </button>
-            </Magnetic>
+                <button
+                  type='button'
+                  onClick={handleAddCustomJar}
+                  className={`inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] px-6 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors ${
+                    added ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
+                  }`}
+                >
+                  <TextMorph as='span'>
+                    {added ? 'Custom Jar Added to Bag' : `Add Custom Jar to Bag · ₹${priceRupees}`}
+                  </TextMorph>
+                </button>
+              </Magnetic>
+            ) : (
+              <div className='border border-[#D3C2C9] bg-[#F6F3F1] px-4 py-3 text-center text-[13px] text-[#4F4349]'>
+                {loading
+                  ? 'Loading live Mystery Jar editions…'
+                  : loadFailed
+                    ? 'Could not load live Mystery Jar stock right now. Please refresh or browse the shop.'
+                    : 'Mystery Jar editions are currently unavailable.'}
+              </div>
+            )}
             <p className='text-center font-mono text-[11px] text-[#051E00]'>
-              Pair any 2+ pieces for automatic 15% off · Free Prepaid delivery ₹799+
+              Pair any 2+ pieces for automatic 15% off · Free Prepaid delivery ₹799+ after discounts
             </p>
           </div>
         </div>

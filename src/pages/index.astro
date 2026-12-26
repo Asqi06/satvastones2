@@ -9,13 +9,13 @@ import HomeStackStudio from '../components/motion/HomeStackStudio';
 import HomeGiftingDiptych from '../components/motion/HomeGiftingDiptych';
 import HomeMotionFAQ from '../components/motion/HomeMotionFAQ';
 import HomeAtelierIndex from '../components/motion/HomeAtelierIndex';
-import { PRODUCTS } from '../data/products';
 import { PROMO_IMAGES, OG_IMAGES } from '../data/promoImages';
+import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
 
-const bestsellers = [
-  ...PRODUCTS.filter((product) => product.isBestseller),
-  ...PRODUCTS.filter((product) => !product.isBestseller)
-].slice(0, 8);
+const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
+const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
+const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const featuredCategory = {
   title: 'Rings',
@@ -73,12 +73,12 @@ const FAQS = [
     a: 'No. Everyday wear varies with perfume, sweat, and storage, so we do not guarantee material, colour, or shine. Keep sprays off pieces and wipe dry after wear.'
   },
   {
-    q: 'How do the 15% set discount and free delivery work?',
-    a: 'Pick any 2+ pieces for auto 15% off on Prepaid. Prepaid orders ₹799+ ship free across India (flat ₹49 below ₹799).'
+    q: `How do the ${stackPct}% set discount and free delivery work?`,
+    a: `Pick any 2+ pieces for auto ${stackPct}% off on Prepaid. Prepaid orders ₹${freeShipInr}+ after discounts ship free across India (flat ₹${prepaidShipInr} below ₹${freeShipInr}).`
   },
   {
     q: 'Is Cash on Delivery (COD) available?',
-    a: 'Yes. Select COD at checkout to confirm your order on WhatsApp (+91 90167 03180) and pay at delivery. COD carries ₹89 shipping and no discounts apply. Prepaid orders get 15% off 2+, UPI rewards & free delivery ₹799+.'
+    a: `Yes. Select COD at checkout to validate stock and confirm your order on WhatsApp (+91 90167 03180). Pay the full amount at delivery (no advance). COD carries ₹${codShipInr} shipping and no discounts apply. Prepaid orders get ${stackPct}% off 2+, UPI rewards & free delivery ₹${freeShipInr}+ after discounts.`
   },
   {
     q: 'What if my size does not fit or an item arrives damaged?',
@@ -91,14 +91,8 @@ const homeItemListSchema = {
   '@type': 'ItemList',
   '@id': 'https://www.satvastones.in/#bestsellers',
   name: 'Satvastones Most Wanted Everyday Jewellery India',
-  numberOfItems: bestsellers.length,
-  itemListElement: bestsellers.map((product, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    url: `https://www.satvastones.in/products/${product.slug}`,
-    name: product.name,
-    image: product.images[0]?.url
-  }))
+  numberOfItems: 0,
+  itemListElement: [] as Array<Record<string, any>>
 };
 
 const homeFaqSchema = {
@@ -334,11 +328,11 @@ const homeFaqSchema = {
       </div>
     </section>
 
-    <!-- 5. Stitch Most Wanted Grid (Motion Primitives AnimatedBackground + TextMorph) -->
-    <HomeMostWanted client:visible initialProducts={PRODUCTS} />
+    <!-- 5. Stitch Most Wanted Grid (hydrated with live D1 products in Worker SSR + client) -->
+    <HomeMostWanted client:visible initialProducts={[]} />
 
-    <!-- 6. Stitch Deep Plum 3-Piece Stack Band (Spotlight + Tilt + SlidingNumber + Magnetic) -->
-    <HomeStackStudio client:visible initialItems={bestsellers.slice(0, 3)} />
+    <!-- 6. Stitch Deep Plum 3-Piece Stack Band (hydrated with live D1 products in Worker SSR + client) -->
+    <HomeStackStudio client:visible initialItems={[]} stackDiscountPercent={stackPct} />
 
     <!-- 7. Stitch Dual Editorial Feature: Mystery Jar & Gift Hampers -->
     <HomeGiftingDiptych
