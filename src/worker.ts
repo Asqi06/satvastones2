@@ -18,6 +18,7 @@ import * as funnelEventsHandler from '../functions/api/funnel-events';
 import * as growthAgentHandler from '../functions/api/growth-agent';
 import * as whatsappWebhookHandler from '../functions/api/whatsapp-webhook';
 import * as razorpayWebhookHandler from '../functions/api/razorpay-webhook';
+import * as trackingHandler from '../functions/api/tracking';
 import { resolvePricingConfig, calculateSingleProductShippingPaise } from './lib/pricing';
 import * as contactHandler from '../functions/api/contact';
 import * as newsletterHandler from '../functions/api/newsletter';
@@ -732,6 +733,15 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
 
   if (url.pathname === '/api/razorpay-webhook') {
     if (request.method === 'POST') return razorpayWebhookHandler.onRequestPost(context as any);
+  }
+
+  if (url.pathname === '/api/tracking') {
+    if (request.method === 'OPTIONS') return trackingHandler.onRequestOptions();
+    if (request.method === 'GET') return trackingHandler.onRequestGet(context as any);
+  }
+
+  if (url.pathname === '/api/delhivery-webhook') {
+    if (request.method === 'POST') return trackingHandler.onRequestDelhiveryWebhook(context as any);
   }
 
   if (url.pathname === '/api/contact') {

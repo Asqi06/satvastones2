@@ -2489,8 +2489,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Courier Partner *</label>
           <select id="fulfill-courier-select" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs rounded-xl">
-            <option value="BlueDart Air Express">BlueDart Air Express</option>
+            <option value="Delhivery">Delhivery</option>
             <option value="Delhivery Prime">Delhivery Prime</option>
+            <option value="BlueDart Air Express">BlueDart Air Express</option>
             <option value="DTDC Express">DTDC Express</option>
             <option value="Xpressbees Logistics">Xpressbees Logistics</option>
             <option value="India Post Speed Post">India Post Speed Post</option>
@@ -2503,7 +2504,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             id="fulfill-tracking-input"
             type="text"
             required
-            placeholder="e.g. BLR-892147321"
+            placeholder="e.g. Delhivery AWB (1234567890123)"
             class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 text-xs uppercase tracking-wider rounded-xl focus:outline-none focus:border-[#8d3f3d]"
           />
           <p class="text-[10px] text-gray-400 mt-1">Patron can track live with this number on /track-order</p>
@@ -3397,8 +3398,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     fulfillStatusSelect.value = order.fulfillmentStatus || 'DISPATCHED';
     const rawCourier = String(order.courierPartner || '').trim();
     const hasCourierOption = Array.from(fulfillCourierSelect.options).some((opt) => opt.value === rawCourier);
-    fulfillCourierSelect.value = hasCourierOption ? rawCourier : 'BlueDart Air Express';
-    fulfillTrackingInput.value = order.trackingNumber || `BLR-${Math.floor(100000000 + Math.random() * 900000000)}`;
+    fulfillCourierSelect.value = hasCourierOption ? rawCourier : 'Delhivery';
+    fulfillTrackingInput.value = order.trackingNumber || '';
     fulfillModal.classList.remove('hidden');
   }
 

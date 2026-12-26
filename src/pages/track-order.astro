@@ -10,7 +10,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Track Order | Satvastones Jewellery"
-  description="Track your Satvastones parcel and view your GST invoice. Orders are hand-checked and dispatched from our Vapi workshop within 24 to 48 hours via BlueDart or Delhivery express."
+  description="Track your Satvastones parcel live via Delhivery and view your GST invoice. Orders are hand-checked and dispatched from our Vapi workshop within 24 to 48 hours."
   breadcrumbs={breadcrumbs}
   noindex={true}
 >
@@ -42,7 +42,7 @@ const breadcrumbs = [
                   type="text"
                   required
                   autocomplete="off"
-                  placeholder="SAT-2026-784912 or BLR-892147321"
+                  placeholder="SAT-2026-784912 or 1234567890123"
                   class="track-input font-mono uppercase tracking-[0.04em]"
                 />
               </div>
@@ -173,8 +173,51 @@ const breadcrumbs = [
               </li>
             </ol>
 
+            <!-- Live Delhivery Location Panel -->
+            <div id="delhivery-live-card" class="mt-6 hidden border border-[#D3C2C9] bg-[#FCF9F7] p-4 sm:p-5">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="live-dot-badge" class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#051E00]">
+                      <span class="h-2 w-2 rounded-full bg-[#18340C]"></span>
+                      Live Delhivery Tracking
+                    </span>
+                    <span id="live-awb-chip" class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#4F4349]"></span>
+                  </div>
+                  <p id="live-current-location" class="font-display mt-1.5 text-[22px] leading-tight text-[#1B1C1B]">Checking latest scan…</p>
+                  <p id="live-route-eta" class="mt-1 text-[12px] text-[#4F4349]"></p>
+                  <p id="live-updated-at" class="mt-0.5 font-mono text-[10.5px] text-[#817379]"></p>
+                </div>
+                <div class="flex shrink-0 flex-wrap items-center gap-2">
+                  <button
+                    id="live-refresh-btn"
+                    type="button"
+                    class="flex h-9 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:bg-[#1B1C1B] hover:text-white"
+                  >
+                    Refresh
+                  </button>
+                  <a
+                    id="live-external-link"
+                    href="https://www.delhivery.com/tracking"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex h-9 items-center gap-1 rounded-[2px] bg-[#310924] px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
+                  >
+                    Open on Delhivery ↗
+                  </a>
+                </div>
+              </div>
+
+              <p id="live-note" class="mt-3 hidden border-l-2 border-[#855233] bg-[#FFFFFF] px-3 py-2 text-[12px] leading-relaxed text-[#4F4349]"></p>
+
+              <div id="live-scans-wrap" class="mt-4 hidden border-t border-[#D3C2C9] pt-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4F4349]">Parcel movement history</p>
+                <ol id="live-scans-list" class="mt-3 space-y-3 border-l border-[#D3C2C9] pl-4"></ol>
+              </div>
+            </div>
+
             <!-- Contents -->
-            <div class="mt-6 border-t border-[#D3C2C9] pt-4">
+            <div id="result-items-section" class="mt-6 border-t border-[#D3C2C9] pt-4">
               <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4F4349]">Package contents</p>
               <div id="result-items-list" class="mt-2.5 space-y-2"></div>
             </div>
@@ -274,6 +317,236 @@ const breadcrumbs = [
   const errorEl = document.getElementById('track-error');
 
   let currentMatchedOrder: AdminOrder | null = null;
+  let currentTrackingAwb = '';
+
+  const liveCard = document.getElementById('delhivery-live-card');
+  const liveDotBadge = document.getElementById('live-dot-badge');
+  const liveAwbChip = document.getElementById('live-awb-chip');
+  const liveLocationEl = document.getElementById('live-current-location');
+  const liveRouteEtaEl = document.getElementById('live-route-eta');
+  const liveUpdatedEl = document.getElementById('live-updated-at');
+  const liveRefreshBtn = document.getElementById('live-refresh-btn') as HTMLButtonElement | null;
+  const liveExternalLink = document.getElementById('live-external-link') as HTMLAnchorElement | null;
+  const liveNoteEl = document.getElementById('live-note');
+  const liveScansWrap = document.getElementById('live-scans-wrap');
+  const liveScansList = document.getElementById('live-scans-list');
+  const itemsSection = document.getElementById('result-items-section');
+
+  function formatIst(value: string): string {
+    if (!value) return '';
+    const dt = new Date(value);
+    if (Number.isNaN(dt.getTime())) return value;
+    return dt.toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Kolkata'
+    }) + ' IST';
+  }
+
+  function applyTimelineStepRank(stUpper: string) {
+    const stepRank: Record<string, number> = {
+      'PENDING': 0,
+      'PENDING_PAYMENT': 0,
+      'VERIFIED': 1,
+      'PACKING_AT_VAPI': 2,
+      'DISPATCHED': 3,
+      'DISPATCHED_FROM_VAPI': 3,
+      'SHIPPED': 3,
+      'IN_TRANSIT': 4,
+      'OUT_FOR_DELIVERY': 4,
+      'DELIVERED': 5
+    };
+    const rank = stepRank[stUpper] ?? 1;
+    const setStepState = (liId: string, dotId: string | null, done: boolean, active: boolean) => {
+      const li = document.getElementById(liId);
+      if (!li) return;
+      li.classList.toggle('opacity-55', !done && !active);
+      const dot = dotId ? document.getElementById(dotId) : li.querySelector('span');
+      if (dot) {
+        if (done) {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#18340C] bg-[#18340C]';
+        } else if (active) {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#310924] bg-[#310924]';
+        } else {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#D3C2C9] bg-[#FFFFFF]';
+        }
+      }
+    };
+    setStepState('step-verified', null, rank >= 1, rank === 0);
+    setStepState('step-packing', null, rank >= 2, rank === 1);
+    setStepState('step-dispatched', 'step-dispatched-dot', rank >= 3, rank === 2);
+    setStepState('step-transit', 'step-transit-dot', rank >= 4, rank === 3);
+    setStepState('step-delivered', 'step-delivered-dot', rank >= 5, rank === 4);
+
+    if (statusPill) {
+      const base = 'inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] border ';
+      if (stUpper === 'PENDING' || stUpper === 'PENDING_PAYMENT') {
+        statusPill.textContent = 'Awaiting payment';
+        statusPill.className = base + 'border-[#e6d6c3] bg-[#fdf6ec] text-[#7a4b12]';
+      } else if (stUpper === 'VERIFIED') {
+        statusPill.textContent = 'Order verified';
+        statusPill.className = base + 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]';
+      } else if (stUpper === 'PACKING_AT_VAPI') {
+        statusPill.textContent = 'Packing at Vapi';
+        statusPill.className = base + 'border-[#e6e6e6] bg-[#faf7f4] text-[#4a090c]';
+      } else if (stUpper === 'IN_TRANSIT' || stUpper === 'OUT_FOR_DELIVERY') {
+        statusPill.textContent = stUpper.replace(/_/g, ' ');
+        statusPill.className = base + 'border-[#d8c3e6] bg-[#f7f2fb] text-[#5b21b6]';
+      } else if (stUpper === 'DELIVERED') {
+        statusPill.textContent = 'Delivered';
+        statusPill.className = base + 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]';
+      } else if (stUpper === 'CANCELLED' || stUpper === 'REFUNDED') {
+        statusPill.textContent = stUpper;
+        statusPill.className = base + 'border-[#e6c3c3] bg-[#fdf4f4] text-[#8c1d1d]';
+      } else {
+        statusPill.textContent = 'Dispatched from Vapi';
+        statusPill.className = base + 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]';
+      }
+    }
+  }
+
+  async function fetchAndRenderLiveTracking(awb: string, orderRef = '', forceRefresh = false): Promise<boolean> {
+    if (!liveCard) return false;
+    currentTrackingAwb = awb.trim().toUpperCase();
+
+    if (!currentTrackingAwb && !orderRef) {
+      liveCard.classList.add('hidden');
+      return false;
+    }
+
+    liveCard.classList.remove('hidden');
+    if (liveLocationEl) liveLocationEl.textContent = 'Checking latest parcel location…';
+    if (liveNoteEl) liveNoteEl.classList.add('hidden');
+    if (liveScansWrap) liveScansWrap.classList.add('hidden');
+    if (liveRefreshBtn) {
+      liveRefreshBtn.disabled = true;
+      liveRefreshBtn.textContent = 'Refreshing…';
+    }
+
+    try {
+      const qs = new URLSearchParams();
+      if (currentTrackingAwb) qs.set('awb', currentTrackingAwb);
+      else if (orderRef) qs.set('ref', orderRef);
+      if (forceRefresh) qs.set('refresh', '1');
+
+      const res = await fetch(`/api/tracking?${qs.toString()}`);
+      const data = await res.json();
+
+      if (!data?.success) {
+        if (liveLocationEl) liveLocationEl.textContent = 'Live courier tracking unavailable';
+        if (liveNoteEl) {
+          liveNoteEl.textContent = data?.error || 'Please try again in a moment.';
+          liveNoteEl.classList.remove('hidden');
+        }
+        return false;
+      }
+
+      const resolvedAwb = String(data.tracking?.awb || data.awb || currentTrackingAwb || '').trim();
+      const trackingUrl = String(data.trackingUrl || (resolvedAwb ? `https://www.delhivery.com/track-v2/package/${encodeURIComponent(resolvedAwb)}` : ''));
+      const carrierName = String(data.tracking?.carrier || data.carrier || 'Delhivery');
+
+      if (resolvedAwb) currentTrackingAwb = resolvedAwb;
+      if (liveAwbChip) liveAwbChip.textContent = resolvedAwb ? `AWB ${resolvedAwb}` : '';
+      if (liveDotBadge) {
+        const dotColor = data.tracking ? 'bg-[#18340C]' : 'bg-[#855233]';
+        liveDotBadge.innerHTML = `<span class="h-2 w-2 rounded-full ${dotColor}"></span>${esc(carrierName)} Live Tracking`;
+      }
+      if (liveExternalLink) {
+        if (trackingUrl) {
+          liveExternalLink.href = trackingUrl;
+          liveExternalLink.textContent = `Open on ${/bluedart/i.test(carrierName) ? 'BlueDart' : /xpressbees/i.test(carrierName) ? 'Xpressbees' : 'Delhivery'} ↗`;
+          liveExternalLink.classList.remove('hidden');
+        } else {
+          liveExternalLink.classList.add('hidden');
+        }
+      }
+
+      if (data.source === 'awaiting_awb') {
+        if (liveLocationEl) liveLocationEl.textContent = 'Awaiting courier pickup from Vapi';
+        if (liveRouteEtaEl) liveRouteEtaEl.textContent = '';
+        if (liveUpdatedEl) liveUpdatedEl.textContent = '';
+        if (liveNoteEl) {
+          liveNoteEl.textContent = data.message || 'Your AWB tracking number will appear here once packed and handed over to Delhivery.';
+          liveNoteEl.classList.remove('hidden');
+        }
+        return false;
+      }
+
+      if (data.tracking) {
+        const t = data.tracking;
+        const loc = t.currentLocation || t.status || 'Location update pending';
+        if (liveLocationEl) liveLocationEl.textContent = loc;
+
+        const routeParts: string[] = [];
+        if (t.origin || t.destination) {
+          routeParts.push(`${t.origin || 'Vapi'} → ${t.destination || 'Destination'}`);
+        }
+        if (t.status) routeParts.push(`Status: ${t.status}`);
+        if (t.expectedDeliveryDate) {
+          routeParts.push(`ETA: ${formatIst(t.expectedDeliveryDate).replace(/,?\s+\d+:\d+\s+[AP]M\s+IST$/, '')}`);
+        }
+        if (liveRouteEtaEl) liveRouteEtaEl.textContent = routeParts.join(' · ');
+
+        const stamp = t.lastScanAt || t.fetchedAt;
+        if (liveUpdatedEl) {
+          const srcLabel = data.source === 'delhivery_live' ? 'Live scan' : 'Cached scan';
+          liveUpdatedEl.textContent = stamp ? `${srcLabel} · Updated ${formatIst(stamp)}` : '';
+        }
+
+        if (data.mappedFulfillmentStatus) {
+          applyTimelineStepRank(String(data.mappedFulfillmentStatus).toUpperCase());
+        }
+
+        if (data.warning && liveNoteEl) {
+          liveNoteEl.textContent = data.warning;
+          liveNoteEl.classList.remove('hidden');
+        }
+
+        const scans = Array.isArray(t.scans) ? t.scans : [];
+        if (scans.length > 0 && liveScansWrap && liveScansList) {
+          liveScansWrap.classList.remove('hidden');
+          liveScansList.innerHTML = scans
+            .map((s: any, idx: number) => `
+              <li class="relative">
+                <span class="absolute -left-[1.28rem] top-1.5 h-2 w-2 rounded-full ${idx === 0 ? 'bg-[#310924]' : 'border border-[#D3C2C9] bg-[#FFFFFF]'}"></span>
+                <p class="text-[12.5px] font-semibold text-[#1B1C1B]">${esc(s.location || s.status || 'Hub scan')}</p>
+                <p class="mt-0.5 text-[11.5px] leading-snug text-[#4F4349]">${esc(s.status || '')}${s.instructions ? ` — ${esc(s.instructions)}` : ''}</p>
+                ${s.timestamp ? `<p class="mt-0.5 font-mono text-[10px] text-[#817379]">${esc(formatIst(s.timestamp))}</p>` : ''}
+              </li>
+            `)
+            .join('');
+        }
+        return true;
+      }
+
+      if (liveLocationEl) {
+        liveLocationEl.textContent = resolvedAwb ? `AWB assigned (${resolvedAwb})` : 'Courier assigned';
+      }
+      if (liveRouteEtaEl) liveRouteEtaEl.textContent = '';
+      if (liveUpdatedEl) liveUpdatedEl.textContent = '';
+      if (liveNoteEl && data.message) {
+        liveNoteEl.textContent = data.message;
+        liveNoteEl.classList.remove('hidden');
+      }
+      return false;
+    } catch {
+      if (liveLocationEl) liveLocationEl.textContent = 'Unable to load live courier scan';
+      if (liveNoteEl) {
+        liveNoteEl.textContent = 'Please tap "Open on Delhivery" or refresh in a moment.';
+        liveNoteEl.classList.remove('hidden');
+      }
+      return false;
+    } finally {
+      if (liveRefreshBtn) {
+        liveRefreshBtn.disabled = false;
+        liveRefreshBtn.textContent = 'Refresh';
+      }
+    }
+  }
 
   function esc(value: unknown): string {
     return String(value ?? '').replace(/[&<>"']/g, (char) =>
@@ -364,11 +637,33 @@ const breadcrumbs = [
     }
 
     if (!matched) {
+      // Allow tracking a raw Delhivery AWB directly even if it's an older offline order
+      const looksLikeAwb = /^[A-Za-z0-9\-]{8,32}$/.test(cleanVal) && !cleanVal.toUpperCase().startsWith('SAT-');
+      if (looksLikeAwb) {
+        currentMatchedOrder = null;
+        if (orderNumDisplay) orderNumDisplay.textContent = `AWB ${cleanVal.toUpperCase()}`;
+        if (patronInfoDisplay) patronInfoDisplay.textContent = 'Direct Delhivery shipment lookup';
+        if (courierDetailsDisplay) courierDetailsDisplay.textContent = `Tracking AWB: ${cleanVal.toUpperCase()} via Delhivery.`;
+        if (invoiceBtn) invoiceBtn.classList.add('hidden');
+        if (itemsSection) itemsSection.classList.add('hidden');
+        applyTimelineStepRank('DISPATCHED_FROM_VAPI');
+        placeholder?.classList.add('hidden');
+        resultBox?.classList.remove('hidden');
+        const hasLive = await fetchAndRenderLiveTracking(cleanVal);
+        if (hasLive) {
+          resultBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        resultBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       showError('No order found for that reference. Check the number from your confirmation SMS, or contact support and we will look it up for you.');
       return;
     }
 
     currentMatchedOrder = matched;
+    if (invoiceBtn) invoiceBtn.classList.remove('hidden');
+    if (itemsSection) itemsSection.classList.remove('hidden');
     if (orderNumDisplay) orderNumDisplay.textContent = matched.orderNumber;
     if (patronInfoDisplay) {
       const locationPart = [matched.city, matched.state, matched.pincode].filter(Boolean).join(', ');
@@ -396,65 +691,10 @@ const breadcrumbs = [
 
     // Dynamically update all 5 timeline steps based on real fulfillmentStatus
     const stUpper = String(matched.fulfillmentStatus || 'VERIFIED').toUpperCase();
-    const stepRank: Record<string, number> = {
-      'PENDING': 0,
-      'PENDING_PAYMENT': 0,
-      'VERIFIED': 1,
-      'PACKING_AT_VAPI': 2,
-      'DISPATCHED': 3,
-      'DISPATCHED_FROM_VAPI': 3,
-      'SHIPPED': 3,
-      'IN_TRANSIT': 4,
-      'OUT_FOR_DELIVERY': 4,
-      'DELIVERED': 5
-    };
-    const rank = stepRank[stUpper] ?? 1;
-    const setStepState = (liId: string, dotId: string | null, done: boolean, active: boolean) => {
-      const li = document.getElementById(liId);
-      if (!li) return;
-      li.classList.toggle('opacity-55', !done && !active);
-      const dot = dotId ? document.getElementById(dotId) : li.querySelector('span');
-      if (dot) {
-        if (done) {
-          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#18340C] bg-[#18340C]';
-        } else if (active) {
-          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#310924] bg-[#310924]';
-        } else {
-          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#D3C2C9] bg-[#FFFFFF]';
-        }
-      }
-    };
-    setStepState('step-verified', null, rank >= 1, rank === 0);
-    setStepState('step-packing', null, rank >= 2, rank === 1);
-    setStepState('step-dispatched', 'step-dispatched-dot', rank >= 3, rank === 2);
-    setStepState('step-transit', 'step-transit-dot', rank >= 4, rank === 3);
-    setStepState('step-delivered', 'step-delivered-dot', rank >= 5, rank === 4);
+    applyTimelineStepRank(stUpper);
 
-    if (statusPill) {
-      const base = 'inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] border ';
-      if (stUpper === 'PENDING' || stUpper === 'PENDING_PAYMENT') {
-        statusPill.textContent = 'Awaiting payment';
-        statusPill.className = base + 'border-[#e6d6c3] bg-[#fdf6ec] text-[#7a4b12]';
-      } else if (stUpper === 'VERIFIED') {
-        statusPill.textContent = 'Order verified';
-        statusPill.className = base + 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]';
-      } else if (stUpper === 'PACKING_AT_VAPI') {
-        statusPill.textContent = 'Packing at Vapi';
-        statusPill.className = base + 'border-[#e6e6e6] bg-[#faf7f4] text-[#4a090c]';
-      } else if (stUpper === 'IN_TRANSIT' || stUpper === 'OUT_FOR_DELIVERY') {
-        statusPill.textContent = stUpper.replace(/_/g, ' ');
-        statusPill.className = base + 'border-[#d8c3e6] bg-[#f7f2fb] text-[#5b21b6]';
-      } else if (stUpper === 'DELIVERED') {
-        statusPill.textContent = 'Delivered';
-        statusPill.className = base + 'border-[#e6e6e6] bg-[#f6f6f6] text-[#121212]';
-      } else if (stUpper === 'CANCELLED' || stUpper === 'REFUNDED') {
-        statusPill.textContent = stUpper;
-        statusPill.className = base + 'border-[#e6c3c3] bg-[#fdf4f4] text-[#8c1d1d]';
-      } else {
-        statusPill.textContent = 'Dispatched from Vapi';
-        statusPill.className = base + 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]';
-      }
-    }
+    // Fetch live Delhivery location & scan history (cached in D1, 100% free)
+    fetchAndRenderLiveTracking(awb, matched.orderNumber);
 
     if (itemsList) {
       if (!matched.items || matched.items.length === 0) {
@@ -499,6 +739,12 @@ const breadcrumbs = [
   invoiceBtn?.addEventListener('click', () => {
     if (currentMatchedOrder) {
       window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: currentMatchedOrder }));
+    }
+  });
+
+  liveRefreshBtn?.addEventListener('click', () => {
+    if (currentTrackingAwb || currentMatchedOrder?.orderNumber) {
+      fetchAndRenderLiveTracking(currentTrackingAwb, currentMatchedOrder?.orderNumber || '', true);
     }
   });
 

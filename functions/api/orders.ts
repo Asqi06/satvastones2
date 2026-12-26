@@ -1686,7 +1686,7 @@ function formatOrderRow(row: any) {
     paymentMethod: row.payment_method || 'RAZORPAY',
     paymentStatus: row.payment_status || 'PAID',
     fulfillmentStatus: row.fulfillment_status || 'VERIFIED',
-    courierPartner: row.courier_partner || 'BlueDart Air Express',
+    courierPartner: row.courier_partner || 'Delhivery',
     trackingNumber: row.tracking_number || '',
     giftPackaging,
     giftPackagingPaise: giftPackaging ? 2500 : 0,
