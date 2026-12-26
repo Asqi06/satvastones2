@@ -93,6 +93,7 @@ const EDGE_CACHE_VERSION = 'v46';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
+  'the-mystery-jewellery-jar': 'anti-tarnish-mystery-jewellery-jar-gift-set',
   'satvastones-women-gold-crescent-moon-rabbit-necklace-304-stainless-steel': '/collections/necklaces',
   'satvastones-women-gold-tennis-bracelet-multi-color-rhinestone-stainless-steel-free-size': 'rainbow-crystal-gold-tennis-bracelet',
   'satvastones-women-gold-signet-ring-304-stainless-steel-adjustable': 'minimalist-gold-signet-adjustable-ring',
@@ -993,8 +994,8 @@ export default {
     }
     const url = new URL(request.url);
 
-    // Helper: recover link equity for legacy /product/* and discontinued jewellery /products/* slugs
-    // Declared before Block 0 so apex/app single-hop redirects can invoke it without TDZ ReferenceError.
+    // Helper: recover link equity ONLY for known discontinued slugs and legacy Mongo ObjectIds.
+    // Made-up slugs (even if they contain words like "ring" or "chain") return null -> real 404.
     const resolveDiscontinuedProductRedirect = async (
       rawSlug: string,
       forceRedirect: boolean
@@ -1005,19 +1006,14 @@ export default {
       }
 
       const isMongoObjectId = /^[a-f0-9]{24}$/.test(slug);
-      const isJewellerySlug =
-        /\b(ring|rings|earring|earrings|hoop|hoops|stud|studs|drop|drops|jhumka|bali|necklace|necklaces|pendant|chain|choker|amulet|bracelet|bracelets|cuff|bangle|bangles|kada|anklet|anklets|charm|band|link|jar|hamper|gift|set|anti-tarnish|tarnish|waterproof|hypoallergenic|gold|silver|rose|korean|minimalist|minimal|dainty|stainless|steel|pearl|crystal|zircon|rhinestone|enamel|floral|flower|daisy|clover|butterfly|snake|swan|fish|cat|bunny|heart|moon|star|sun|leaf|vine|olive|feather|plumeria|botanical|rudraksha|mosaic|medusa|solitaire|marquise|croissant|herringbone|huggie|oxidized|oxidised|marbled|teardrop|celestial|satvastones|jewellery|jewelry|watch|women|girls|unisex|combo|adjustable|free-size|304|316l|pvd|plated)\b/.test(
-          slug.replace(/-/g, ' ')
-        );
-
-      if (!forceRedirect && !isMongoObjectId && !isJewellerySlug) {
-        return null;
+      const exactLegacyTarget = OLD_PRODUCT_SLUG_REDIRECTS[slug];
+      if (exactLegacyTarget) {
+        return exactLegacyTarget.startsWith('/')
+          ? `${SITE_URL}${exactLegacyTarget}`
+          : `${SITE_URL}/products/${exactLegacyTarget}`;
       }
 
-      const liveProducts = env.DB ? await loadLivePublishedProducts(env.DB) : [];
-      const liveSlugSet = new Set(liveProducts.map((p) => p.slug.toLowerCase()));
-
-      // Exact live replacement product matches for high-impression historical URLs
+      // Exact live replacement product matches for known high-impression historical URLs
       const directReplacementMap: Array<{ match: RegExp; targetSlug: string }> = [
         {
           match: /(mini-glass-jar|gift-hamper-red-ribbon|mystery-jewellery-jar|hexagonal-glass-gift-jar)/,
@@ -1032,13 +1028,24 @@ export default {
           targetSlug: 'korean-white-marbled-enamel-heart-gold-ring'
         }
       ];
-      for (const entry of directReplacementMap) {
-        if (entry.match.test(slug) && liveSlugSet.has(entry.targetSlug)) {
-          return `${SITE_URL}/products/${entry.targetSlug}`;
-        }
+      const matchedReplacement = directReplacementMap.find((entry) => entry.match.test(slug));
+
+      if (!forceRedirect && !isMongoObjectId && !matchedReplacement) {
+        return null;
       }
 
-      // Infer closest collection and ensure it has live in-stock items (otherwise fall back to flagship pillar)
+      const liveProducts = env.DB ? await loadLivePublishedProducts(env.DB) : [];
+      const liveSlugSet = new Set(liveProducts.map((p) => p.slug.toLowerCase()));
+
+      if (matchedReplacement && liveSlugSet.has(matchedReplacement.targetSlug)) {
+        return `${SITE_URL}/products/${matchedReplacement.targetSlug}`;
+      }
+
+      // Only legacy /product/* (forceRedirect) or Mongo ObjectIds fall back to a collection.
+      if (!forceRedirect && !isMongoObjectId) {
+        return null;
+      }
+
       let candidateCol = 'anti-tarnish-jewellery';
       if (/(jar|mystery)/.test(slug)) candidateCol = 'mystery-jewellery-jar';
       else if (/hamper/.test(slug)) candidateCol = 'gift-hampers';
@@ -1159,11 +1166,12 @@ export default {
       if (isNonCanonicalHost || legacyTarget || hasTrailingSlash) {
         const targetHost = isNonCanonicalHost ? 'www.satvastones.in' : url.host;
         const targetPath = legacyTarget || cleanPath;
-        // Resolve legacy singular /product/* in ONE hop even when requested on apex/app subdomains
-        if (!legacyTarget && lowerCleanPath.startsWith('/product/')) {
-          const prodSlug = cleanPath.slice('/product/'.length).replace(/\/$/, '').trim();
+        // Resolve legacy /product/* AND discontinued /products/* (host + trailing slash + slug) in ONE hop
+        if (!legacyTarget && (lowerCleanPath.startsWith('/product/') || lowerCleanPath.startsWith('/products/'))) {
+          const isSingular = lowerCleanPath.startsWith('/product/');
+          const prodSlug = cleanPath.replace(/^\/products?\//i, '').replace(/\/$/, '').trim();
           if (prodSlug) {
-            if (env.DB) {
+            if (isSingular && env.DB) {
               try {
                 const exactRow: any = await env.DB.prepare(
                   'SELECT slug FROM products WHERE slug = ? OR id = ? LIMIT 1'
@@ -1174,10 +1182,10 @@ export default {
                   return Response.redirect(`${SITE_URL}/products/${exactRow.slug}`, 301);
                 }
               } catch {
-                /* fall through to smart category redirect */
+                /* fall through to known discontinued replacement check */
               }
             }
-            const recovered = await resolveDiscontinuedProductRedirect(prodSlug, true);
+            const recovered = await resolveDiscontinuedProductRedirect(prodSlug, isSingular);
             if (recovered) {
               return Response.redirect(recovered, 301);
             }
