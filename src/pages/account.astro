@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import GSTInvoiceModal from '../components/GSTInvoiceModal';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -15,9 +14,6 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
   noindex={true}
 >
-  <!-- Interactive GST Tax Invoice Modal -->
-  <GSTInvoiceModal client:load />
-
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <PageIntro
       eyebrow="Member Account"

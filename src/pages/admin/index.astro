@@ -3320,7 +3320,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           const num = (e.currentTarget as HTMLElement).dataset.orderNum;
           const order = orders.find((o) => o.orderNumber === num);
           if (order) {
-            window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: order }));
+            window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: { ...order, _adminEditable: true } }));
           }
         });
       });
@@ -7091,7 +7091,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       await syncOrdersFromCloudflare();
       await syncCustomersFromCloudflare();
       renderOrders();
-      alert(`Order ${data.order.orderNumber} created! Customer can track it at /track-order?ref=${data.order.orderNumber}`);
+      if (data.order) {
+        window.dispatchEvent(
+          new CustomEvent('satvastones:open_invoice', {
+            detail: { ...data.order, _adminEditable: true }
+          })
+        );
+      }
     } catch {
       if (err) { err.textContent = 'Network error creating order.'; err.classList.remove('hidden'); }
     } finally {
@@ -7106,4 +7112,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   window.addEventListener('satvastones:coupons_updated', () => renderCoupons());
   window.addEventListener('satvastones:review_added', () => renderReviews());
   window.addEventListener('satvastones:reviews_synced', () => renderReviews());
+  window.addEventListener('satvastones:invoice_saved', async () => {
+    await syncOrdersFromCloudflare();
+    await syncCustomersFromCloudflare();
+    renderOrders();
+  });
 </script>

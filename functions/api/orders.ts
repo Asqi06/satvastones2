@@ -1362,6 +1362,122 @@ export async function onRequestPut(context: { request: Request; env: Env }) {
 
   try {
     const data = await request.json() as any;
+
+    // Full invoice / order edit from Admin Panel (GSTInvoiceModal)
+    if (String(data.action || '').trim().toLowerCase() === 'admin_update_invoice') {
+      const targetOrderNumber = String(data.originalOrderNumber || data.orderNumber || '').trim();
+      if (!targetOrderNumber) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Missing orderNumber to update.' }),
+          { status: 400, headers: corsHeaders }
+        );
+      }
+
+      const prevOrder: any = await db
+        .prepare('SELECT * FROM orders WHERE order_number = ? LIMIT 1')
+        .bind(targetOrderNumber)
+        .first();
+      if (!prevOrder) {
+        return new Response(
+          JSON.stringify({ success: false, error: `Order ${targetOrderNumber} not found.` }),
+          { status: 404, headers: corsHeaders }
+        );
+      }
+
+      const customerName = String(data.customerName !== undefined ? data.customerName : prevOrder.customer_name || '').trim().slice(0, 120);
+      const email = String(data.email !== undefined ? data.email : prevOrder.email || '').toLowerCase().trim().slice(0, 180);
+      const phone = String(data.phone !== undefined ? data.phone : prevOrder.phone || '').trim().slice(0, 20);
+      const address = String(data.address !== undefined ? data.address : prevOrder.address || '').trim().slice(0, 300);
+      const city = String(data.city !== undefined ? data.city : prevOrder.city || '').trim().slice(0, 100);
+      const state = String(data.state !== undefined ? data.state : prevOrder.state || '').trim().slice(0, 100);
+      const pincode = String(data.pincode !== undefined ? data.pincode : prevOrder.pincode || '').replace(/[^0-9]/g, '').slice(0, 6);
+      const paymentMethod = String(data.paymentMethod !== undefined ? data.paymentMethod : prevOrder.payment_method || '').trim().slice(0, 80);
+      const paymentStatus = String(data.paymentStatus !== undefined ? data.paymentStatus : prevOrder.payment_status || 'PAID').trim().toUpperCase().slice(0, 32);
+      const fulfillmentStatus = String(data.fulfillmentStatus !== undefined ? data.fulfillmentStatus : prevOrder.fulfillment_status || 'VERIFIED').trim().toUpperCase().slice(0, 32);
+      const courierPartner = data.courierPartner !== undefined ? (String(data.courierPartner).trim().slice(0, 100) || null) : prevOrder.courier_partner;
+      const trackingNumber = data.trackingNumber !== undefined ? (String(data.trackingNumber).trim().slice(0, 100) || null) : prevOrder.tracking_number;
+      const shippingPaise = data.shippingPaise !== undefined ? Math.max(0, Math.round(Number(data.shippingPaise) || 0)) : Number(prevOrder.shipping_paise || 0);
+      const discountPaise = data.discountPaise !== undefined ? Math.max(0, Math.round(Number(data.discountPaise) || 0)) : Number(prevOrder.discount_paise || 0);
+      const giftPackagingPaise = Math.max(0, Math.round(Number(data.giftPackagingPaise) || 0));
+      const internalNotes = data.internalNotes !== undefined ? String(data.internalNotes).trim().slice(0, 800) : String(prevOrder.internal_notes || '');
+      const createdAt = data.createdAt ? String(data.createdAt).trim() : String(prevOrder.created_at || '');
+
+      let prevItems: any[] = [];
+      try { prevItems = JSON.parse(prevOrder.items_json || '[]'); } catch {}
+      const rawItems = Array.isArray(data.items) ? data.items : prevItems;
+      const items = rawItems
+        .map((it: any) => ({
+          productId: String(it.productId || 'custom'),
+          slug: String(it.slug || ''),
+          name: String(it.name || it.title || '').trim().slice(0, 180),
+          title: String(it.name || it.title || '').trim().slice(0, 180),
+          hsn: String(it.hsn || '7117').replace(/[^0-9]/g, '').slice(0, 8) || '7117',
+          quantity: Math.max(1, Math.min(999, Math.round(Number(it.quantity) || 1))),
+          pricePaise: Math.max(0, Math.round(Number(it.pricePaise) || 0)),
+          image: String(it.image || '').trim()
+        }))
+        .filter((it: any) => it.name);
+
+      if (items.length === 0) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Invoice must contain at least one line item.' }),
+          { status: 400, headers: corsHeaders }
+        );
+      }
+
+      const subtotalPaise = items.reduce((sum: number, it: any) => sum + it.pricePaise * it.quantity, 0);
+      const totalPaise = Math.max(0, subtotalPaise + shippingPaise + giftPackagingPaise - discountPaise);
+
+      // Preserve optional buyer GSTIN/custom invoice meta cleanly inside internal_notes
+      let finalNotes = internalNotes;
+      const cleanBuyerGstin = String(data.buyerGstin || '').trim().toUpperCase().slice(0, 20);
+      finalNotes = finalNotes.replace(/\s*\|?\s*buyer_gstin:[^\s|]*/gi, '').trim();
+      if (cleanBuyerGstin) {
+        finalNotes = finalNotes ? `${finalNotes} | buyer_gstin:${cleanBuyerGstin}` : `buyer_gstin:${cleanBuyerGstin}`;
+      }
+
+      await db.prepare(`
+        UPDATE orders
+        SET customer_name = ?,
+            email = ?,
+            phone = ?,
+            address = ?,
+            city = ?,
+            state = ?,
+            pincode = ?,
+            items_json = ?,
+            subtotal_paise = ?,
+            shipping_paise = ?,
+            discount_paise = ?,
+            total_paise = ?,
+            payment_method = ?,
+            payment_status = ?,
+            fulfillment_status = ?,
+            courier_partner = ?,
+            tracking_number = ?,
+            internal_notes = ?,
+            created_at = COALESCE(NULLIF(?, ''), created_at),
+            updated_at = datetime('now', 'utc')
+        WHERE order_number = ?
+      `).bind(
+        customerName, email, phone, address, city, state, pincode,
+        JSON.stringify(items), subtotalPaise, shippingPaise, discountPaise, totalPaise,
+        paymentMethod, paymentStatus, fulfillmentStatus,
+        courierPartner, trackingNumber, finalNotes, createdAt,
+        targetOrderNumber
+      ).run();
+
+      const updatedRow: any = await db.prepare('SELECT * FROM orders WHERE order_number = ? LIMIT 1').bind(targetOrderNumber).first();
+      return new Response(
+        JSON.stringify({
+          success: true,
+          order: { ...formatOrderRow(updatedRow), buyerGstin: cleanBuyerGstin },
+          message: `Invoice & order ${targetOrderNumber} updated.`
+        }),
+        { status: 200, headers: corsHeaders }
+      );
+    }
+
     const { orderNumber, fulfillmentStatus, courierPartner, trackingNumber } = data;
 
     if (!orderNumber || !fulfillmentStatus) {
