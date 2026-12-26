@@ -660,6 +660,148 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
     const data = await readJsonBody<Record<string, any>>(request, 64 * 1024);
     const action = String(data.action || '').trim().toLowerCase();
+
+    // ACTION 0: Admin manual order creation (for WhatsApp / Instagram / walk-in / missed payments)
+    if (action === 'admin_create_order') {
+      const isAuth = await verifyAdminAuth(request, env);
+      if (!isAuth) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Unauthorized: Admin authentication required.' }),
+          { status: 401, headers: corsHeaders }
+        );
+      }
+      const customerName = String(data.customerName || '').trim().slice(0, 120);
+      const email = String(data.email || '').toLowerCase().trim().slice(0, 180);
+      const rawPhone = String(data.phone || '').replace(/[^0-9]/g, '');
+      const phone = rawPhone.length >= 10 ? rawPhone.slice(-10) : '';
+      const address = String(data.address || '').trim().slice(0, 300);
+      const city = String(data.city || '').trim().slice(0, 100);
+      const state = String(data.state || '').trim().slice(0, 100);
+      const pincode = String(data.pincode || '').replace(/[^0-9]/g, '').slice(0, 6);
+      const rawItems = Array.isArray(data.items) ? data.items : [];
+      const courierPartner = String(data.courierPartner || '').trim().slice(0, 100) || null;
+      const trackingNumber = String(data.trackingNumber || '').trim().slice(0, 100) || null;
+      const paymentMethod = String(data.paymentMethod || 'UPI / Manual').trim().slice(0, 60);
+      const paymentStatus = String(data.paymentStatus || 'PAID').trim().toUpperCase().slice(0, 32);
+      const fulfillmentStatus = String(data.fulfillmentStatus || 'VERIFIED').trim().toUpperCase().slice(0, 32);
+      const shippingPaise = Math.max(0, Math.round(Number(data.shippingPaise) || 0));
+      const discountPaise = Math.max(0, Math.round(Number(data.discountPaise) || 0));
+      const internalNotes = String(data.internalNotes || 'Manual order added via Admin Panel').trim().slice(0, 500);
+      const saveCustomer = Boolean(data.saveCustomer);
+
+      if (!customerName || customerName.length < 2) {
+        return new Response(JSON.stringify({ success: false, error: 'Customer name is required.' }), { status: 400, headers: corsHeaders });
+      }
+      if (!phone || phone.length !== 10) {
+        return new Response(JSON.stringify({ success: false, error: 'Valid 10-digit customer mobile number is required.' }), { status: 400, headers: corsHeaders });
+      }
+      if (!email && !phone) {
+        return new Response(JSON.stringify({ success: false, error: 'Email or phone is required.' }), { status: 400, headers: corsHeaders });
+      }
+      if (rawItems.length === 0) {
+        return new Response(JSON.stringify({ success: false, error: 'Add at least one item to the order.' }), { status: 400, headers: corsHeaders });
+      }
+
+      const items = rawItems
+        .map((it: any) => ({
+          productId: String(it.productId || 'custom'),
+          slug: String(it.slug || ''),
+          name: String(it.name || '').trim().slice(0, 180),
+          title: String(it.name || '').trim().slice(0, 180),
+          quantity: Math.max(1, Math.min(99, Math.round(Number(it.quantity) || 1))),
+          pricePaise: Math.max(0, Math.round(Number(it.pricePaise) || 0)),
+          image: String(it.image || '').trim()
+        }))
+        .filter((it: any) => it.name && it.pricePaise > 0);
+
+      if (items.length === 0) {
+        return new Response(JSON.stringify({ success: false, error: 'Each item must have a valid name and price > ₹0.' }), { status: 400, headers: corsHeaders });
+      }
+
+      const subtotalPaise = items.reduce((sum: number, it: any) => sum + it.pricePaise * it.quantity, 0);
+      const totalPaise = Math.max(0, subtotalPaise + shippingPaise - discountPaise);
+
+      const customRef = String(data.orderNumber || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      const year = new Date().getFullYear();
+      const rand6 = String(Math.floor(100000 + Math.random() * 900000));
+      const orderNumber = customRef || `SAT-${year}-${rand6}`;
+      const orderId = `ord_manual_${crypto.randomUUID()}`;
+
+      try {
+        await db
+          .prepare(`
+            INSERT INTO orders (
+              id, order_number, created_at, customer_name, email, phone,
+              address, city, state, pincode, items_json,
+              subtotal_paise, shipping_paise, discount_paise, total_paise,
+              payment_method, payment_status, fulfillment_status,
+              courier_partner, tracking_number, internal_notes, updated_at
+            ) VALUES (?, ?, datetime('now', 'utc'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now', 'utc'))
+          `)
+          .bind(
+            orderId,
+            orderNumber,
+            customerName,
+            email,
+            phone,
+            address || 'Manual order',
+            city || '',
+            state || '',
+            pincode || '',
+            JSON.stringify(items),
+            subtotalPaise,
+            shippingPaise,
+            discountPaise,
+            totalPaise,
+            paymentMethod,
+            paymentStatus,
+            fulfillmentStatus,
+            courierPartner,
+            trackingNumber,
+            internalNotes
+          )
+          .run();
+
+        let customerLinked = false;
+        if (saveCustomer && email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          const existingCust: any = await db
+            .prepare('SELECT id FROM customers WHERE LOWER(email) = ? OR phone = ? LIMIT 1')
+            .bind(email, phone)
+            .first();
+          if (!existingCust) {
+            await db
+              .prepare(`
+                INSERT INTO customers (id, full_name, email, phone, password_hash, salt, address, city, state, pincode, auth_provider, created_at, updated_at)
+                VALUES (?, ?, ?, ?, '', '', ?, ?, ?, ?, 'admin', datetime('now', 'utc'), datetime('now', 'utc'))
+              `)
+              .bind('cust_' + crypto.randomUUID(), customerName, email, phone, address, city, state, pincode)
+              .run();
+            customerLinked = true;
+          } else {
+            customerLinked = true;
+          }
+        }
+
+        const inserted: any = await db.prepare('SELECT * FROM orders WHERE id = ? LIMIT 1').bind(orderId).first();
+        return new Response(
+          JSON.stringify({
+            success: true,
+            order: formatOrderRow(inserted),
+            customerLinked,
+            message: `Manual order ${orderNumber} created${customerLinked ? ' & customer linked' : ''}.`
+          }),
+          { status: 201, headers: corsHeaders }
+        );
+      } catch (err: any) {
+        const msg = String(err?.message || '');
+        if (/UNIQUE constraint/i.test(msg)) {
+          return new Response(JSON.stringify({ success: false, error: `Order number ${orderNumber} already exists.` }), { status: 409, headers: corsHeaders });
+        }
+        console.error('[api/orders admin_create_order]', err);
+        return new Response(JSON.stringify({ success: false, error: 'Failed to create manual order.' }), { status: 500, headers: corsHeaders });
+      }
+    }
+
     const settings = await readGlobalSettings(db);
     const pricingConfig = resolvePricingConfig(settings, env);
 

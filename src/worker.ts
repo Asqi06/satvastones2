@@ -6,6 +6,7 @@ import * as privacyHandler from '../functions/api/privacy-requests';
 import * as settingsHandler from '../functions/api/settings';
 import * as adminAuthHandler from '../functions/api/admin-auth';
 import * as customerHandler from '../functions/api/customer';
+import * as adminCustomersHandler from '../functions/api/admin-customers';
 import * as productsHandler from '../functions/api/products';
 import * as couponsHandler from '../functions/api/coupons';
 import * as creatorsHandler from '../functions/api/creators';
@@ -612,6 +613,10 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
   if (url.pathname.startsWith('/api/customer/')) {
     if (request.method === 'OPTIONS') return customerHandler.onRequestOptions();
     return customerHandler.handleCustomerRequest(request, env);
+  }
+
+  if (url.pathname === '/api/admin/customers') {
+    return adminCustomersHandler.handleAdminCustomersRequest(request, env);
   }
 
   if (url.pathname === '/api/admin/auth') {

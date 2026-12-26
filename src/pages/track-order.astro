@@ -55,7 +55,7 @@ const breadcrumbs = [
                   id="track-contact"
                   type="text"
                   autocomplete="off"
-                  placeholder="9016703180 or priya@example.com"
+                  placeholder="9876543210 or priya@example.com"
                   class="track-input"
                 />
               </div>
@@ -371,27 +371,85 @@ const breadcrumbs = [
     currentMatchedOrder = matched;
     if (orderNumDisplay) orderNumDisplay.textContent = matched.orderNumber;
     if (patronInfoDisplay) {
-      patronInfoDisplay.textContent = `${matched.customerName} · ${matched.city}, ${matched.state} ${matched.pincode}`;
+      const locationPart = [matched.city, matched.state, matched.pincode].filter(Boolean).join(', ');
+      patronInfoDisplay.textContent = locationPart
+        ? `${matched.customerName} · ${locationPart}`
+        : matched.customerName === 'Verified patron'
+          ? 'Enter your email or phone above to unlock full details.'
+          : matched.customerName;
     }
 
-    const courier = matched.courierPartner || 'BlueDart Air Express';
-    const awb = matched.trackingNumber || 'Pending';
+    const courier = matched.courierPartner || '';
+    const awb = matched.trackingNumber || '';
 
     if (courierDetailsDisplay) {
-      courierDetailsDisplay.textContent = `Dispatched via ${courier} (AWB: ${awb}) from our Vapi workshop.`;
+      if (courier && awb) {
+        courierDetailsDisplay.textContent = `Dispatched via ${courier} (AWB: ${awb}) from our Vapi workshop.`;
+      } else if (awb) {
+        courierDetailsDisplay.textContent = `Tracking AWB: ${awb} (from our Vapi workshop).`;
+      } else if (courier) {
+        courierDetailsDisplay.textContent = `Assigned courier: ${courier} · AWB number pending pickup.`;
+      } else {
+        courierDetailsDisplay.textContent = 'Courier & AWB number will appear here once dispatched from Vapi.';
+      }
     }
+
+    // Dynamically update all 5 timeline steps based on real fulfillmentStatus
+    const stUpper = String(matched.fulfillmentStatus || 'VERIFIED').toUpperCase();
+    const stepRank: Record<string, number> = {
+      'PENDING': 0,
+      'PENDING_PAYMENT': 0,
+      'VERIFIED': 1,
+      'PACKING_AT_VAPI': 2,
+      'DISPATCHED': 3,
+      'DISPATCHED_FROM_VAPI': 3,
+      'SHIPPED': 3,
+      'IN_TRANSIT': 4,
+      'OUT_FOR_DELIVERY': 4,
+      'DELIVERED': 5
+    };
+    const rank = stepRank[stUpper] ?? 1;
+    const setStepState = (liId: string, dotId: string | null, done: boolean, active: boolean) => {
+      const li = document.getElementById(liId);
+      if (!li) return;
+      li.classList.toggle('opacity-55', !done && !active);
+      const dot = dotId ? document.getElementById(dotId) : li.querySelector('span');
+      if (dot) {
+        if (done) {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#18340C] bg-[#18340C]';
+        } else if (active) {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#310924] bg-[#310924]';
+        } else {
+          dot.className = 'absolute -left-[1.6rem] top-0.5 h-2.5 w-2.5 rounded-full border border-[#D3C2C9] bg-[#FFFFFF]';
+        }
+      }
+    };
+    setStepState('step-verified', null, rank >= 1, rank === 0);
+    setStepState('step-packing', null, rank >= 2, rank === 1);
+    setStepState('step-dispatched', 'step-dispatched-dot', rank >= 3, rank === 2);
+    setStepState('step-transit', 'step-transit-dot', rank >= 4, rank === 3);
+    setStepState('step-delivered', 'step-delivered-dot', rank >= 5, rank === 4);
 
     if (statusPill) {
       const base = 'inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] border ';
-      if (matched.fulfillmentStatus === 'VERIFIED') {
+      if (stUpper === 'PENDING' || stUpper === 'PENDING_PAYMENT') {
+        statusPill.textContent = 'Awaiting payment';
+        statusPill.className = base + 'border-[#e6d6c3] bg-[#fdf6ec] text-[#7a4b12]';
+      } else if (stUpper === 'VERIFIED') {
         statusPill.textContent = 'Order verified';
         statusPill.className = base + 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]';
-      } else if (matched.fulfillmentStatus === 'PACKING_AT_VAPI') {
+      } else if (stUpper === 'PACKING_AT_VAPI') {
         statusPill.textContent = 'Packing at Vapi';
         statusPill.className = base + 'border-[#e6e6e6] bg-[#faf7f4] text-[#4a090c]';
-      } else if (matched.fulfillmentStatus === 'DELIVERED') {
+      } else if (stUpper === 'IN_TRANSIT' || stUpper === 'OUT_FOR_DELIVERY') {
+        statusPill.textContent = stUpper.replace(/_/g, ' ');
+        statusPill.className = base + 'border-[#d8c3e6] bg-[#f7f2fb] text-[#5b21b6]';
+      } else if (stUpper === 'DELIVERED') {
         statusPill.textContent = 'Delivered';
         statusPill.className = base + 'border-[#e6e6e6] bg-[#f6f6f6] text-[#121212]';
+      } else if (stUpper === 'CANCELLED' || stUpper === 'REFUNDED') {
+        statusPill.textContent = stUpper;
+        statusPill.className = base + 'border-[#e6c3c3] bg-[#fdf4f4] text-[#8c1d1d]';
       } else {
         statusPill.textContent = 'Dispatched from Vapi';
         statusPill.className = base + 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]';
@@ -447,8 +505,19 @@ const breadcrumbs = [
   // Direct link from checkout or a confirmation email
   const params = new URLSearchParams(window.location.search);
   const directOrder = params.get('order') || params.get('awb') || params.get('ref');
+  let signedInContact = '';
+  try {
+    const rawUser = localStorage.getItem('satva_customer_user');
+    if (rawUser) {
+      const u = JSON.parse(rawUser);
+      signedInContact = String(u?.email || u?.phone || '').trim();
+      if (signedInContact && contactInput && !contactInput.value) {
+        contactInput.value = signedInContact;
+      }
+    }
+  } catch {}
   if (directOrder) {
     if (orderInput) orderInput.value = directOrder;
-    performLookup(directOrder);
+    performLookup(directOrder, signedInContact);
   }
 </script>

@@ -202,6 +202,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <span>Orders (<span id="tab-orders-count">0</span>)</span>
             </button>
 
+            <button id="tab-btn-customers" class="admin-tab-btn flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-slate-400 transition-colors hover:bg-white/5 hover:text-white">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span>Customers (<span id="tab-customers-count">0</span>)</span>
+            </button>
+
             <button id="tab-btn-growth" class="admin-tab-btn flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-slate-400 transition-colors hover:bg-white/5 hover:text-white">
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
@@ -296,13 +303,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <h2 class="text-base font-bold text-gray-900">Customer Orders (Dispatched from Vapi in 24–48h)</h2>
                 <p class="text-xs text-gray-500">Live order fulfillment, AWB tracking assignment, and official GST tax invoices</p>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <input
                   id="order-search-input"
                   type="text"
                   placeholder="Search by Order, Name or City..."
-                  class="bg-gray-50 border border-gray-200 px-3.5 py-1.5 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d] w-64"
+                  class="bg-gray-50 border border-gray-200 px-3.5 py-1.5 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d] w-60"
                 />
+                <button
+                  id="open-manual-order-btn"
+                  type="button"
+                  class="cursor-pointer bg-[#14110f] hover:bg-[#8d3f3d] text-white px-3.5 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
+                >
+                  + Add Manual Order
+                </button>
               </div>
             </div>
 
@@ -322,6 +336,52 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                   </tr>
                 </thead>
                 <tbody id="admin-orders-tbody" class="divide-y divide-gray-100 text-gray-700"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- PANEL 1B: CUSTOMERS DIRECTORY (MANUAL CRUD)-->
+          <!-- ========================================== -->
+          <div id="panel-customers" class="hidden p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-gray-900">Customers Directory</h2>
+                <p class="text-xs text-gray-500">Add WhatsApp, Instagram, or walk-in customers so their orders show up under /account for self-service tracking.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input
+                  id="customer-search-input"
+                  type="text"
+                  placeholder="Search name, phone, email..."
+                  class="bg-gray-50 border border-gray-200 px-3.5 py-1.5 text-xs rounded-xl focus:outline-none focus:border-[#8d3f3d] w-56"
+                />
+                <button
+                  id="open-add-customer-btn"
+                  type="button"
+                  class="cursor-pointer bg-[#14110f] hover:bg-[#8d3f3d] text-white px-3.5 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
+                >
+                  + Add Customer
+                </button>
+              </div>
+            </div>
+            <div id="customers-feedback" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-800"></div>
+            <div class="overflow-x-auto border border-gray-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="bg-gray-100 text-gray-800 font-bold border-b border-gray-200">
+                    <th class="py-3 px-3.5">Customer</th>
+                    <th class="py-3 px-3.5">Contact</th>
+                    <th class="py-3 px-3.5">Location</th>
+                    <th class="py-3 px-3.5">Sign-In</th>
+                    <th class="py-3 px-3.5 text-center">Orders</th>
+                    <th class="py-3 px-3.5 text-right">Total Spent</th>
+                    <th class="py-3 px-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-customers-tbody" class="divide-y divide-gray-100 text-gray-700">
+                  <tr><td colspan="7" class="py-8 text-center text-gray-400">Open this tab to load customers from D1.</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -2603,6 +2663,170 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </div>
 
+  <!-- MODAL: ADD MANUAL ORDER -->
+  <div id="manual-order-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-gray-900">Add Manual Order</h3>
+          <p class="text-[11px] text-gray-500">Creates a real D1 order so the customer can track it on /track-order and /account.</p>
+        </div>
+        <button id="close-manual-order-modal" type="button" class="text-gray-400 hover:text-gray-800 text-xl leading-none cursor-pointer">×</button>
+      </div>
+      <form id="manual-order-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Customer Name *</label>
+            <input id="mo-name" type="text" required placeholder="Priya Sharma" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Mobile (10-digit) *</label>
+            <input id="mo-phone" type="tel" required maxlength="13" placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Email (links /account)</label>
+            <input id="mo-email" type="email" placeholder="priya@gmail.com" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Order Number (optional)</label>
+            <input id="mo-order-num" type="text" placeholder="Auto: SAT-2026-XXXXXX" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono uppercase" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Full Address</label>
+          <input id="mo-address" type="text" placeholder="Flat, street, landmark" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="mo-city" type="text" placeholder="City" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          <input id="mo-state" type="text" placeholder="State" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          <input id="mo-pincode" type="text" maxlength="6" placeholder="PIN code" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono" />
+        </div>
+        <div class="border border-gray-200 rounded-xl p-3 space-y-2 bg-gray-50/60">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-gray-800">Order Items *</label>
+            <button id="mo-add-item-row" type="button" class="text-[11px] font-bold text-[#8d3f3d] hover:underline cursor-pointer">+ Add Item</button>
+          </div>
+          <div id="mo-items-list" class="space-y-2"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Shipping (₹)</label>
+            <input id="mo-shipping" type="number" min="0" value="49" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Discount (₹)</label>
+            <input id="mo-discount" type="number" min="0" value="0" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Payment Method</label>
+            <select id="mo-pay-method" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl">
+              <option value="UPI / Manual">UPI / Manual</option>
+              <option value="RAZORPAY">Razorpay</option>
+              <option value="COD (WhatsApp)">COD (WhatsApp)</option>
+              <option value="Cash / Walk-in">Cash / Walk-in</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Payment Status</label>
+            <select id="mo-pay-status" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl">
+              <option value="PAID">PAID</option>
+              <option value="PENDING_ON_DELIVERY">COD Due</option>
+              <option value="PENDING_PAYMENT">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Fulfillment Status</label>
+            <select id="mo-status" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl">
+              <option value="VERIFIED">Verified</option>
+              <option value="PACKING_AT_VAPI">Packing at Vapi</option>
+              <option value="DISPATCHED">Dispatched</option>
+              <option value="IN_TRANSIT">In Transit</option>
+              <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+              <option value="DELIVERED">Delivered</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Courier Partner</label>
+            <input id="mo-courier" type="text" list="courier-options" placeholder="Delhivery / BlueDart" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+            <datalist id="courier-options">
+              <option value="Delhivery"></option>
+              <option value="BlueDart"></option>
+              <option value="Xpressbees"></option>
+              <option value="India Post"></option>
+              <option value="DTDC"></option>
+              <option value="Shiprocket"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Tracking / AWB Number</label>
+            <input id="mo-awb" type="text" placeholder="AWB / Tracking ID" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Internal Notes (optional)</label>
+          <input id="mo-notes" type="text" placeholder="e.g. Paid via GPay ref 123456 on WhatsApp" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+        </div>
+        <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
+          <input id="mo-save-customer" type="checkbox" checked class="accent-[#8d3f3d]" />
+          <span>Also create/link customer profile (when email is entered) so they can view it on <code>/account</code></span>
+        </label>
+        <p id="mo-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"></p>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+          <button id="cancel-manual-order-btn" type="button" class="border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-600 rounded-xl hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button id="save-manual-order-btn" type="submit" class="bg-[#14110f] hover:bg-[#8d3f3d] text-white px-5 py-2 text-xs font-bold rounded-xl cursor-pointer">Create Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CUSTOMER -->
+  <div id="customer-modal" data-lenis-prevent class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 id="customer-modal-title" class="text-base font-bold text-gray-900">Add Customer</h3>
+        <button id="close-customer-modal" type="button" class="text-gray-400 hover:text-gray-800 text-xl leading-none cursor-pointer">×</button>
+      </div>
+      <form id="customer-form" class="space-y-3">
+        <input id="cust-form-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
+          <input id="cust-form-name" type="text" required placeholder="Priya Sharma" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Email *</label>
+            <input id="cust-form-email" type="email" required placeholder="priya@gmail.com" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Mobile (10-digit)</label>
+            <input id="cust-form-phone" type="tel" maxlength="13" placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Initial / Reset Password <span class="font-normal text-gray-400">(optional · 8+ chars)</span></label>
+          <input id="cust-form-password" type="password" minlength="8" placeholder="Leave blank for Google / claim later" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Address</label>
+          <input id="cust-form-address" type="text" placeholder="Flat, street, landmark" class="w-full bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="cust-form-city" type="text" placeholder="City" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          <input id="cust-form-state" type="text" placeholder="State" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl" />
+          <input id="cust-form-pincode" type="text" maxlength="6" placeholder="PIN code" class="bg-gray-50 border border-gray-200 px-3 py-2 text-xs rounded-xl font-mono" />
+        </div>
+        <p id="cust-form-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"></p>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+          <button id="cancel-customer-modal" type="button" class="border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-600 rounded-xl hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button id="save-customer-btn" type="submit" class="bg-[#14110f] hover:bg-[#8d3f3d] text-white px-5 py-2 text-xs font-bold rounded-xl cursor-pointer">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 </BaseLayout>
 
 <script>
@@ -2866,7 +3090,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     setInterval(updateClock, 1000);
 
     // SaaS Sidebar Tab Navigation
-    const tabs = ['orders', 'growth', 'products', 'blogs', 'coupons', 'creators', 'categories', 'stackstudio', 'settings', 'claims', 'reviews', 'whatsapp'];
+    const tabs = ['orders', 'customers', 'growth', 'products', 'blogs', 'coupons', 'creators', 'categories', 'stackstudio', 'settings', 'claims', 'reviews', 'whatsapp'];
     tabs.forEach((tab) => {
       const btn = document.getElementById(`tab-btn-${tab}`);
       const panel = document.getElementById(`panel-${tab}`);
@@ -2885,6 +3109,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     renderOrders();
     void syncOrdersFromCloudflare();
+    void syncCustomersFromCloudflare();
     renderProducts();
     renderBlogs();
     renderCoupons();
@@ -4988,6 +5213,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   document.getElementById('admin-refresh-btn')?.addEventListener('click', () => {
     renderOrders();
     void syncOrdersFromCloudflare();
+    void syncCustomersFromCloudflare();
     renderProducts();
     renderBlogs();
     renderCoupons();
@@ -6580,6 +6806,297 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     await syncCreatorsFromCloudflare();
     await syncCouponsFromCloudflare();
     renderCoupons();
+  });
+
+  // ==========================================
+  // MANUAL ORDERS & CUSTOMERS DIRECTORY LOGIC
+  // ==========================================
+  let adminCustomersCache: any[] = [];
+
+  async function syncCustomersFromCloudflare() {
+    const token = getSavedToken();
+    const tbody = document.getElementById('admin-customers-tbody');
+    try {
+      const res = await fetch('/api/admin/customers', {
+        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include'
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        adminCustomersCache = Array.isArray(data.customers) ? data.customers : [];
+        const cntEl = document.getElementById('tab-customers-count');
+        if (cntEl) cntEl.textContent = String(adminCustomersCache.length);
+        renderCustomersTable();
+      } else if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-red-600">${escapeAdminHtml(data?.error || 'Could not load customers.')}</td></tr>`;
+      }
+    } catch {
+      if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-red-600">Network error loading customers.</td></tr>`;
+    }
+  }
+
+  function renderCustomersTable() {
+    const tbody = document.getElementById('admin-customers-tbody');
+    const q = ((document.getElementById('customer-search-input') as HTMLInputElement)?.value || '').trim().toLowerCase();
+    if (!tbody) return;
+    const filtered = adminCustomersCache.filter((c) => {
+      if (!q) return true;
+      return `${c.fullName} ${c.email} ${c.phone} ${c.city}`.toLowerCase().includes(q);
+    });
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-gray-400">No customers found. Click "+ Add Customer" to add one manually.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = filtered.map((c) => {
+      const badge = c.authProvider === 'google'
+        ? '<span class="rounded-full bg-blue-50 text-blue-700 px-2 py-0.5 text-[10px] font-bold">Google</span>'
+        : c.hasPassword
+          ? '<span class="rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10px] font-bold">Password</span>'
+          : '<span class="rounded-full bg-amber-50 text-amber-800 px-2 py-0.5 text-[10px] font-bold">Admin Added</span>';
+      const loc = [c.city, c.state].filter(Boolean).join(', ') || '—';
+      return `
+        <tr class="hover:bg-gray-50/80">
+          <td class="py-3 px-3.5 font-bold text-gray-900">${escapeAdminHtml(c.fullName)}</td>
+          <td class="py-3 px-3.5">
+            <p class="text-[11px] font-mono text-gray-800">${c.phone ? '+91 ' + escapeAdminHtml(c.phone) : 'No phone'}</p>
+            <p class="text-[11px] text-gray-500">${escapeAdminHtml(c.email)}</p>
+          </td>
+          <td class="py-3 px-3.5 text-[11px] text-gray-600">${escapeAdminHtml(loc)}${c.pincode ? ' · ' + escapeAdminHtml(c.pincode) : ''}</td>
+          <td class="py-3 px-3.5">${badge}</td>
+          <td class="py-3 px-3.5 text-center font-bold">${escapeAdminHtml(c.orderCount || 0)}</td>
+          <td class="py-3 px-3.5 text-right font-bold text-[#8d3f3d]">${formatINR(c.totalSpentPaise || 0)}</td>
+          <td class="py-3 px-3.5 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" class="cust-add-order-btn bg-[#14110f] text-white px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer" data-cust-id="${escapeAdminHtml(c.id)}">+ Order</button>
+            <button type="button" class="cust-edit-btn bg-gray-100 hover:bg-gray-200 text-gray-800 px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer" data-cust-id="${escapeAdminHtml(c.id)}">Edit</button>
+            <button type="button" class="cust-del-btn text-gray-400 hover:text-red-600 px-1.5 py-1 rounded text-sm cursor-pointer" data-cust-id="${escapeAdminHtml(c.id)}" title="Delete customer">×</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.querySelectorAll('.cust-edit-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = (btn as HTMLElement).dataset.custId;
+        const c = adminCustomersCache.find((x) => x.id === id);
+        if (c) openCustomerModal(c);
+      });
+    });
+    tbody.querySelectorAll('.cust-add-order-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = (btn as HTMLElement).dataset.custId;
+        const c = adminCustomersCache.find((x) => x.id === id);
+        if (c) openManualOrderModal(c);
+      });
+    });
+    tbody.querySelectorAll('.cust-del-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = (btn as HTMLElement).dataset.custId;
+        if (!id || !confirm('Delete this customer record? Their orders will remain intact.')) return;
+        const res = await fetch(`/api/admin/customers?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${getSavedToken()}` },
+          credentials: 'include'
+        });
+        if (res.ok) {
+          await syncCustomersFromCloudflare();
+        }
+      });
+    });
+  }
+
+  document.getElementById('customer-search-input')?.addEventListener('input', renderCustomersTable);
+  document.getElementById('tab-btn-customers')?.addEventListener('click', () => { void syncCustomersFromCloudflare(); });
+
+  const customerModal = document.getElementById('customer-modal');
+  const customerForm = document.getElementById('customer-form') as HTMLFormElement | null;
+  function openCustomerModal(cust?: any) {
+    const title = document.getElementById('customer-modal-title');
+    const err = document.getElementById('cust-form-error');
+    if (err) err.classList.add('hidden');
+    if (title) title.textContent = cust ? 'Edit Customer' : 'Add Customer';
+    (document.getElementById('cust-form-id') as HTMLInputElement).value = cust?.id || '';
+    (document.getElementById('cust-form-name') as HTMLInputElement).value = cust?.fullName || '';
+    (document.getElementById('cust-form-email') as HTMLInputElement).value = cust?.email || '';
+    (document.getElementById('cust-form-phone') as HTMLInputElement).value = cust?.phone || '';
+    (document.getElementById('cust-form-password') as HTMLInputElement).value = '';
+    (document.getElementById('cust-form-address') as HTMLInputElement).value = cust?.address || '';
+    (document.getElementById('cust-form-city') as HTMLInputElement).value = cust?.city || '';
+    (document.getElementById('cust-form-state') as HTMLInputElement).value = cust?.state || '';
+    (document.getElementById('cust-form-pincode') as HTMLInputElement).value = cust?.pincode || '';
+    customerModal?.classList.remove('hidden');
+  }
+  document.getElementById('open-add-customer-btn')?.addEventListener('click', () => openCustomerModal());
+  document.getElementById('close-customer-modal')?.addEventListener('click', () => customerModal?.classList.add('hidden'));
+  document.getElementById('cancel-customer-modal')?.addEventListener('click', () => customerModal?.classList.add('hidden'));
+
+  customerForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('cust-form-error');
+    const saveBtn = document.getElementById('save-customer-btn') as HTMLButtonElement | null;
+    const id = (document.getElementById('cust-form-id') as HTMLInputElement).value.trim();
+    const payload = {
+      id: id || undefined,
+      fullName: (document.getElementById('cust-form-name') as HTMLInputElement).value.trim(),
+      email: (document.getElementById('cust-form-email') as HTMLInputElement).value.trim(),
+      phone: (document.getElementById('cust-form-phone') as HTMLInputElement).value.trim(),
+      password: (document.getElementById('cust-form-password') as HTMLInputElement).value.trim(),
+      address: (document.getElementById('cust-form-address') as HTMLInputElement).value.trim(),
+      city: (document.getElementById('cust-form-city') as HTMLInputElement).value.trim(),
+      state: (document.getElementById('cust-form-state') as HTMLInputElement).value.trim(),
+      pincode: (document.getElementById('cust-form-pincode') as HTMLInputElement).value.trim()
+    };
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
+    if (err) err.classList.add('hidden');
+    try {
+      const res = await fetch('/api/admin/customers', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getSavedToken()}` },
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        if (err) { err.textContent = data?.error || 'Could not save customer.'; err.classList.remove('hidden'); }
+        return;
+      }
+      customerModal?.classList.add('hidden');
+      const fb = document.getElementById('customers-feedback');
+      if (fb) { fb.textContent = data.message || 'Customer saved.'; fb.classList.remove('hidden'); setTimeout(() => fb.classList.add('hidden'), 5000); }
+      await syncCustomersFromCloudflare();
+    } catch {
+      if (err) { err.textContent = 'Network error saving customer.'; err.classList.remove('hidden'); }
+    } finally {
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Customer'; }
+    }
+  });
+
+  // Manual Order Modal Logic
+  const manualOrderModal = document.getElementById('manual-order-modal');
+  const manualOrderForm = document.getElementById('manual-order-form') as HTMLFormElement | null;
+  const moItemsList = document.getElementById('mo-items-list');
+
+  function addManualOrderItemRow(prefill?: { name?: string; priceRupees?: number; qty?: number; productId?: string; slug?: string; image?: string }) {
+    if (!moItemsList) return;
+    const products = getAdminProducts();
+    const row = document.createElement('div');
+    row.className = 'mo-item-row grid grid-cols-12 gap-2 items-center';
+    const options = products.map((p: any) =>
+      `<option value="${escapeAdminHtml(p.id)}" data-name="${escapeAdminHtml(p.name)}" data-price="${Math.round((Number(p.pricePaise) || 0) / 100)}" data-slug="${escapeAdminHtml(p.slug || '')}" data-img="${escapeAdminHtml(p.image || '')}">${escapeAdminHtml(p.name)} — ₹${Math.round((Number(p.pricePaise) || 0) / 100)}</option>`
+    ).join('');
+    row.innerHTML = `
+      <select class="mo-item-select col-span-5 bg-white border border-gray-200 px-2 py-1.5 text-[11px] rounded-lg">
+        <option value="custom">Custom Item...</option>
+        ${options}
+      </select>
+      <input type="text" class="mo-item-name col-span-3 bg-white border border-gray-200 px-2 py-1.5 text-[11px] rounded-lg" placeholder="Item name" value="${escapeAdminHtml(prefill?.name || '')}" required />
+      <input type="number" min="1" class="mo-item-qty col-span-1 bg-white border border-gray-200 px-1.5 py-1.5 text-[11px] rounded-lg text-center" value="${prefill?.qty || 1}" required />
+      <input type="number" min="1" class="mo-item-price col-span-2 bg-white border border-gray-200 px-2 py-1.5 text-[11px] rounded-lg" placeholder="₹" value="${prefill?.priceRupees || ''}" required />
+      <button type="button" class="mo-item-remove col-span-1 text-gray-400 hover:text-red-600 text-base cursor-pointer" title="Remove">×</button>
+    `;
+    const sel = row.querySelector('.mo-item-select') as HTMLSelectElement;
+    const nameIn = row.querySelector('.mo-item-name') as HTMLInputElement;
+    const priceIn = row.querySelector('.mo-item-price') as HTMLInputElement;
+    sel.addEventListener('change', () => {
+      const opt = sel.selectedOptions[0];
+      if (opt && opt.value !== 'custom') {
+        nameIn.value = opt.dataset.name || '';
+        priceIn.value = opt.dataset.price || '';
+      }
+    });
+    row.querySelector('.mo-item-remove')?.addEventListener('click', () => {
+      if ((moItemsList?.querySelectorAll('.mo-item-row').length || 0) > 1) row.remove();
+    });
+    moItemsList.appendChild(row);
+  }
+
+  function openManualOrderModal(prefillCust?: any) {
+    const err = document.getElementById('mo-error');
+    if (err) err.classList.add('hidden');
+    (document.getElementById('mo-name') as HTMLInputElement).value = prefillCust?.fullName || '';
+    (document.getElementById('mo-phone') as HTMLInputElement).value = prefillCust?.phone || '';
+    (document.getElementById('mo-email') as HTMLInputElement).value = prefillCust?.email || '';
+    (document.getElementById('mo-order-num') as HTMLInputElement).value = '';
+    (document.getElementById('mo-address') as HTMLInputElement).value = prefillCust?.address || '';
+    (document.getElementById('mo-city') as HTMLInputElement).value = prefillCust?.city || '';
+    (document.getElementById('mo-state') as HTMLInputElement).value = prefillCust?.state || '';
+    (document.getElementById('mo-pincode') as HTMLInputElement).value = prefillCust?.pincode || '';
+    (document.getElementById('mo-awb') as HTMLInputElement).value = '';
+    (document.getElementById('mo-notes') as HTMLInputElement).value = '';
+    if (moItemsList) { moItemsList.innerHTML = ''; addManualOrderItemRow(); }
+    manualOrderModal?.classList.remove('hidden');
+  }
+  document.getElementById('open-manual-order-btn')?.addEventListener('click', () => openManualOrderModal());
+  document.getElementById('close-manual-order-modal')?.addEventListener('click', () => manualOrderModal?.classList.add('hidden'));
+  document.getElementById('cancel-manual-order-btn')?.addEventListener('click', () => manualOrderModal?.classList.add('hidden'));
+  document.getElementById('mo-add-item-row')?.addEventListener('click', () => addManualOrderItemRow());
+
+  manualOrderForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('mo-error');
+    const saveBtn = document.getElementById('save-manual-order-btn') as HTMLButtonElement | null;
+    const itemRows = Array.from(document.querySelectorAll('.mo-item-row'));
+    const items = itemRows.map((row) => {
+      const sel = row.querySelector('.mo-item-select') as HTMLSelectElement;
+      const opt = sel.selectedOptions[0];
+      const name = (row.querySelector('.mo-item-name') as HTMLInputElement).value.trim();
+      const qty = Math.max(1, Number((row.querySelector('.mo-item-qty') as HTMLInputElement).value) || 1);
+      const priceRupees = Number((row.querySelector('.mo-item-price') as HTMLInputElement).value) || 0;
+      return {
+        productId: opt && opt.value !== 'custom' ? opt.value : 'custom',
+        slug: opt?.dataset?.slug || '',
+        image: opt?.dataset?.img || '',
+        name,
+        quantity: qty,
+        pricePaise: Math.round(priceRupees * 100)
+      };
+    }).filter((it) => it.name && it.pricePaise > 0);
+
+    const payload = {
+      action: 'admin_create_order',
+      customerName: (document.getElementById('mo-name') as HTMLInputElement).value.trim(),
+      phone: (document.getElementById('mo-phone') as HTMLInputElement).value.trim(),
+      email: (document.getElementById('mo-email') as HTMLInputElement).value.trim(),
+      orderNumber: (document.getElementById('mo-order-num') as HTMLInputElement).value.trim(),
+      address: (document.getElementById('mo-address') as HTMLInputElement).value.trim(),
+      city: (document.getElementById('mo-city') as HTMLInputElement).value.trim(),
+      state: (document.getElementById('mo-state') as HTMLInputElement).value.trim(),
+      pincode: (document.getElementById('mo-pincode') as HTMLInputElement).value.trim(),
+      items,
+      shippingPaise: Math.round((Number((document.getElementById('mo-shipping') as HTMLInputElement).value) || 0) * 100),
+      discountPaise: Math.round((Number((document.getElementById('mo-discount') as HTMLInputElement).value) || 0) * 100),
+      paymentMethod: (document.getElementById('mo-pay-method') as HTMLSelectElement).value,
+      paymentStatus: (document.getElementById('mo-pay-status') as HTMLSelectElement).value,
+      fulfillmentStatus: (document.getElementById('mo-status') as HTMLSelectElement).value,
+      courierPartner: (document.getElementById('mo-courier') as HTMLInputElement).value.trim(),
+      trackingNumber: (document.getElementById('mo-awb') as HTMLInputElement).value.trim(),
+      internalNotes: (document.getElementById('mo-notes') as HTMLInputElement).value.trim(),
+      saveCustomer: (document.getElementById('mo-save-customer') as HTMLInputElement).checked
+    };
+
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Creating...'; }
+    if (err) err.classList.add('hidden');
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getSavedToken()}` },
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        if (err) { err.textContent = data?.error || 'Could not create order.'; err.classList.remove('hidden'); }
+        return;
+      }
+      manualOrderModal?.classList.add('hidden');
+      await syncOrdersFromCloudflare();
+      await syncCustomersFromCloudflare();
+      renderOrders();
+      alert(`Order ${data.order.orderNumber} created! Customer can track it at /track-order?ref=${data.order.orderNumber}`);
+    } catch {
+      if (err) { err.textContent = 'Network error creating order.'; err.classList.remove('hidden'); }
+    } finally {
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Create Order'; }
+    }
   });
 
   // Check auth and mount

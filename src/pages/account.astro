@@ -96,20 +96,23 @@ const breadcrumbs = [
                 </div>
 
                 <!-- Google Sign-In -->
-                <button
-                  type="button"
-                  id="google-signin-btn"
-                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-4 text-[13px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924] hover:bg-[#F6F3F1]"
-                  aria-label="Continue with Google"
-                >
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                  </svg>
-                  Continue with Google
-                </button>
+                <div id="google-signin-btn-wrap" class="space-y-2">
+                  <div id="google-signin-gis-slot" class="hidden w-full justify-center"></div>
+                  <button
+                    type="button"
+                    id="google-signin-btn"
+                    class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-4 text-[13px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924] hover:bg-[#F6F3F1]"
+                    aria-label="Continue with Google"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                    </svg>
+                    Continue with Google
+                  </button>
+                </div>
 
                 <div class="flex items-center gap-3">
                   <span class="h-px flex-1 bg-[#D3C2C9]"></span>
@@ -126,7 +129,7 @@ const breadcrumbs = [
                     id="signin-identifier"
                     required
                     autocomplete="username"
-                    placeholder="9016703180 or priya@gmail.com"
+                    placeholder="9876543210 or priya@gmail.com"
                     class="account-input"
                   />
                 </div>
@@ -193,20 +196,23 @@ const breadcrumbs = [
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  id="google-register-btn"
-                  class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-4 text-[13px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924] hover:bg-[#F6F3F1]"
-                  aria-label="Sign up with Google"
-                >
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                  </svg>
-                  Sign up with Google
-                </button>
+                <div id="google-register-btn-wrap" class="space-y-2">
+                  <div id="google-register-gis-slot" class="hidden w-full justify-center"></div>
+                  <button
+                    type="button"
+                    id="google-register-btn"
+                    class="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-4 text-[13px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924] hover:bg-[#F6F3F1]"
+                    aria-label="Sign up with Google"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                    </svg>
+                    Sign up with Google
+                  </button>
+                </div>
 
                 <div class="flex items-center gap-3">
                   <span class="h-px flex-1 bg-[#D3C2C9]"></span>
@@ -299,24 +305,21 @@ const breadcrumbs = [
                 <div class="min-w-0 flex-1">
                   <p class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">Welcome back</p>
                   <h2 id="cust-name-display" class="truncate font-display text-[22px] leading-tight text-[#1B1C1B]">
-                    Satvastones Member
+                    Your Account
                   </h2>
                 </div>
               </div>
 
               <div class="mt-4 space-y-1.5 border-t border-[#D3C2C9] pt-3 text-[12px] text-[#4F4349]">
                 <p id="cust-phone-display" class="flex items-center gap-2 truncate font-mono">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-[#4F4349]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span>+91 90167 03180</span>
+                  <span>—</span>
                 </p>
                 <p id="cust-email-display" class="flex items-center gap-2 truncate">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-[#4F4349]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  <span>customer@example.com</span>
+                  <span>—</span>
                 </p>
+              </div>
+              <div id="cust-missing-phone-cta" class="mt-3 hidden border-l-2 border-[#855233] bg-[#F6F3F1] px-3 py-2 text-[11px] leading-relaxed text-[#4F4349]">
+                Add your 10-digit mobile number in <button type="button" id="quick-add-phone-btn" class="cursor-pointer font-semibold text-[#310924] underline underline-offset-2">Profile &amp; Address</button> to automatically link WhatsApp/COD orders.
               </div>
 
               <div class="mt-3 border-t border-[#D3C2C9] pt-3">
@@ -348,7 +351,7 @@ const breadcrumbs = [
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                 </svg>
-                <span>Saved address</span>
+                <span>Profile &amp; saved address</span>
               </button>
 
               <a
@@ -420,24 +423,38 @@ const breadcrumbs = [
               <div id="address-alert" class="hidden px-3.5 py-2.5 text-[12px] font-medium"></div>
 
               <form id="form-address-update" class="space-y-3.5">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label for="edit-name" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">
+                      Full name *
+                    </label>
+                    <input type="text" id="edit-name" required placeholder="Priya Sharma" class="account-input" />
+                  </div>
+                  <div>
+                    <label for="edit-phone" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">
+                      Mobile number (+91)
+                    </label>
+                    <input type="tel" id="edit-phone" maxlength="10" placeholder="10-digit mobile to link orders" class="account-input font-mono" />
+                  </div>
+                </div>
                 <div>
                   <label for="edit-address" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">
-                    House / flat / street *
+                    House / flat / street
                   </label>
-                  <input type="text" id="edit-address" required placeholder="Flat 402, Green Glen Layout, Bellandur" class="account-input" />
+                  <input type="text" id="edit-address" placeholder="Flat 402, Green Glen Layout, Bellandur" class="account-input" />
                 </div>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <label for="edit-city" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">City *</label>
-                    <input type="text" id="edit-city" required placeholder="Bengaluru" class="account-input" />
+                    <label for="edit-city" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">City</label>
+                    <input type="text" id="edit-city" placeholder="Bengaluru" class="account-input" />
                   </div>
                   <div>
-                    <label for="edit-state" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">State *</label>
-                    <input type="text" id="edit-state" required placeholder="Karnataka" class="account-input" />
+                    <label for="edit-state" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">State</label>
+                    <input type="text" id="edit-state" placeholder="Karnataka" class="account-input" />
                   </div>
                   <div>
-                    <label for="edit-pincode" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">PIN code *</label>
-                    <input type="text" id="edit-pincode" required maxlength="6" placeholder="560103" class="account-input font-mono" />
+                    <label for="edit-pincode" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4F4349]">PIN code</label>
+                    <input type="text" id="edit-pincode" maxlength="6" placeholder="560103" class="account-input font-mono" />
                   </div>
                 </div>
 
@@ -446,7 +463,7 @@ const breadcrumbs = [
                   id="btn-save-address"
                   class="flex h-11 cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4A1E3A]"
                 >
-                  Save Address Changes
+                  Save Profile &amp; Address
                 </button>
               </form>
             </div>
@@ -526,22 +543,35 @@ const breadcrumbs = [
     const formAddressUpdate = document.getElementById('form-address-update');
     const addressAlert = document.getElementById('address-alert');
 
+    function escHtml(val: unknown): string {
+      return String(val ?? '').replace(/[&<>"']/g, (ch) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string)
+      );
+    }
+
+    function safeImgUrl(val: unknown): string {
+      const s = String(val ?? '').trim();
+      if (!s) return '/satvastones-logo.png';
+      if (s.startsWith('/') || /^https?:\/\//i.test(s)) return s;
+      return '/satvastones-logo.png';
+    }
+
     // Switch between Sign In and Register Tabs
     function showSignInTab() {
-      tabSignIn?.classList.add('border-[#14110f]', 'text-[#14110f]');
-      tabSignIn?.classList.remove('border-transparent', 'text-[#8a8279]');
-      tabRegister?.classList.remove('border-[#14110f]', 'text-[#14110f]');
-      tabRegister?.classList.add('border-transparent', 'text-[#8a8279]');
+      tabSignIn?.classList.add('border-[#310924]', 'text-[#310924]');
+      tabSignIn?.classList.remove('border-transparent', 'text-[#4F4349]');
+      tabRegister?.classList.remove('border-[#310924]', 'text-[#310924]');
+      tabRegister?.classList.add('border-transparent', 'text-[#4F4349]');
       formSignIn?.classList.remove('hidden');
       formRegister?.classList.add('hidden');
       if (authAlert) authAlert.classList.add('hidden');
     }
 
     function showRegisterTab() {
-      tabRegister?.classList.add('border-[#14110f]', 'text-[#14110f]');
-      tabRegister?.classList.remove('border-transparent', 'text-[#8a8279]');
-      tabSignIn?.classList.remove('border-[#14110f]', 'text-[#14110f]');
-      tabSignIn?.classList.add('border-transparent', 'text-[#8a8279]');
+      tabRegister?.classList.add('border-[#310924]', 'text-[#310924]');
+      tabRegister?.classList.remove('border-transparent', 'text-[#4F4349]');
+      tabSignIn?.classList.remove('border-[#310924]', 'text-[#310924]');
+      tabSignIn?.classList.add('border-transparent', 'text-[#4F4349]');
       formRegister?.classList.remove('hidden');
       formSignIn?.classList.add('hidden');
       if (authAlert) authAlert.classList.add('hidden');
@@ -571,22 +601,6 @@ const breadcrumbs = [
       });
     }
 
-    function parseJwt(token: string) {
-      try {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(
-          atob(base64)
-            .split('')
-            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-            .join('')
-        );
-        return JSON.parse(jsonPayload);
-      } catch (e) {
-        return null;
-      }
-    }
-
     async function initGoogleAuthIfConfigured() {
       const settings = getSiteSettings();
       const clientId = (settings.googleClientId || '').trim();
@@ -597,36 +611,66 @@ const breadcrumbs = [
 
       window.handleGoogleCredentialResponse = async (response: any) => {
         if (!response?.credential) return;
-        const profile = parseJwt(response.credential);
-        if (!profile) return;
-
-        const customer = {
-          id: `goog_${profile.sub || Date.now()}`,
-          name: profile.name || 'Valued Patron',
-          email: profile.email || '',
-          phone: '',
-          address: '',
-          city: '',
-          state: '',
-          pincode: '',
-          provider: 'google'
-        };
-
-        localStorage.setItem(CUST_USER_KEY, JSON.stringify(customer));
-        localStorage.setItem(CUST_TOKEN_KEY, `goog_token_${Date.now()}`);
-
-        showAlert(`Welcome back, ${customer.name}! Accessing your account...`, false);
-        setTimeout(() => {
-          initDashboard(customer);
-        }, 500);
+        showAlert('Verifying your Google account...', false);
+        try {
+          const res = await fetch('/api/customer/google', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: response.credential })
+          });
+          const data = await res.json() as any;
+          if (res.ok && data.success && data.token && data.customer) {
+            localStorage.setItem(CUST_TOKEN_KEY, data.token);
+            localStorage.setItem(CUST_USER_KEY, JSON.stringify(data.customer));
+            initDashboard(data.customer);
+          } else {
+            showAlert(data.error || 'Google sign-in could not be verified. Please try email & password.', true);
+          }
+        } catch {
+          showAlert('Network error while verifying Google sign-in. Please try again.', true);
+        }
       };
 
       try {
         window.google.accounts.id.initialize({
           client_id: clientId,
           callback: window.handleGoogleCredentialResponse,
-          auto_select: false
+          auto_select: false,
+          ux_mode: 'popup'
         });
+
+        const gisSlot = document.getElementById('google-signin-gis-slot');
+        const customBtn = document.getElementById('google-signin-btn');
+        if (gisSlot) {
+          gisSlot.innerHTML = '';
+          window.google.accounts.id.renderButton(gisSlot, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'rectangular',
+            width: Math.min(360, Math.max(240, (gisSlot.parentElement?.clientWidth || 320)))
+          });
+          gisSlot.classList.remove('hidden');
+          gisSlot.classList.add('flex');
+          customBtn?.classList.add('hidden');
+        }
+        const regSlot = document.getElementById('google-register-gis-slot');
+        const customRegBtn = document.getElementById('google-register-btn');
+        if (regSlot) {
+          regSlot.innerHTML = '';
+          window.google.accounts.id.renderButton(regSlot, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'signup_with',
+            shape: 'rectangular',
+            width: Math.min(360, Math.max(240, (regSlot.parentElement?.clientWidth || 320)))
+          });
+          regSlot.classList.remove('hidden');
+          regSlot.classList.add('flex');
+          customRegBtn?.classList.add('hidden');
+        }
       } catch (err) {
         console.warn('Google GSI initialize error:', err);
       }
@@ -772,58 +816,91 @@ const breadcrumbs = [
       location.reload();
     });
 
-    // Navigation Sub-tabs
-    menuBtnOrders?.addEventListener('click', () => {
-      menuBtnOrders.className = 'flex w-full cursor-pointer items-center gap-2.5 border border-[#14110f] bg-[#14110f] p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors';
-      menuBtnAddress?.classList.remove('bg-[#14110f]', 'text-[#f6f1e8]', 'border-[#14110f]');
-      menuBtnAddress?.classList.add('bg-white', 'text-[#14110f]', 'border-[#e5ded3]');
-      sectionOrders?.classList.remove('hidden');
-      sectionAddress?.classList.add('hidden');
-    });
-
-    menuBtnAddress?.addEventListener('click', () => {
-      menuBtnAddress.className = 'flex w-full cursor-pointer items-center gap-2.5 border border-[#14110f] bg-[#14110f] p-3.5 text-left text-[10px] uppercase tracking-[0.14em] text-[#f6f1e8] transition-colors';
-      menuBtnOrders?.classList.remove('bg-[#14110f]', 'text-[#f6f1e8]', 'border-[#14110f]');
-      menuBtnOrders?.classList.add('bg-white', 'text-[#14110f]', 'border-[#e5ded3]');
+    function openAddressTab() {
+      if (menuBtnAddress) {
+        menuBtnAddress.className = 'flex w-full cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#310924] bg-[#310924] p-3.5 text-left text-[12px] font-semibold text-white transition-colors';
+      }
+      if (menuBtnOrders) {
+        menuBtnOrders.className = 'flex w-full cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] p-3.5 text-left text-[12px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924]';
+      }
       sectionAddress?.classList.remove('hidden');
       sectionOrders?.classList.add('hidden');
+    }
+
+    function openOrdersTab() {
+      if (menuBtnOrders) {
+        menuBtnOrders.className = 'flex w-full cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#310924] bg-[#310924] p-3.5 text-left text-[12px] font-semibold text-white transition-colors';
+      }
+      if (menuBtnAddress) {
+        menuBtnAddress.className = 'flex w-full cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] p-3.5 text-left text-[12px] font-medium text-[#1B1C1B] transition-colors hover:border-[#310924]';
+      }
+      sectionOrders?.classList.remove('hidden');
+      sectionAddress?.classList.add('hidden');
+    }
+
+    // Navigation Sub-tabs
+    menuBtnOrders?.addEventListener('click', openOrdersTab);
+    menuBtnAddress?.addEventListener('click', openAddressTab);
+    document.getElementById('quick-add-phone-btn')?.addEventListener('click', () => {
+      openAddressTab();
+      (document.getElementById('edit-phone') as HTMLInputElement)?.focus();
     });
 
-    // 4. LOAD DASHBOARD
+    function clearClientSession() {
+      localStorage.removeItem(CUST_TOKEN_KEY);
+      localStorage.removeItem(CUST_USER_KEY);
+      authGateView?.classList.remove('hidden');
+      dashboardView?.classList.add('hidden');
+      showSignInTab();
+    }
+
+    // 4. LOAD DASHBOARD (no fake business phone or patron fallback)
     function initDashboard(customer: any) {
       authGateView?.classList.add('hidden');
       dashboardView?.classList.remove('hidden');
 
-      // Populate Profile
+      const displayName = String(customer.fullName || customer.name || customer.email || 'Account').trim();
+      const displayPhone = String(customer.phone || '').replace(/[^0-9]/g, '').slice(-10);
+      const displayEmail = String(customer.email || '').trim();
+
       const nameDisplay = document.getElementById('cust-name-display');
       const phoneDisplay = document.getElementById('cust-phone-display');
       const emailDisplay = document.getElementById('cust-email-display');
       const avatar = document.getElementById('cust-avatar');
+      const missingPhoneCta = document.getElementById('cust-missing-phone-cta');
 
-      if (nameDisplay) nameDisplay.textContent = customer.fullName || 'Satvastones Patron';
-      if (phoneDisplay) phoneDisplay.innerHTML = `<span>+91 ${customer.phone || '9016703180'}</span>`;
-      if (emailDisplay) emailDisplay.innerHTML = `<span>${customer.email || ''}</span>`;
-      if (avatar && customer.fullName) avatar.textContent = customer.fullName.charAt(0).toUpperCase();
+      if (nameDisplay) nameDisplay.textContent = displayName;
+      if (phoneDisplay) {
+        phoneDisplay.textContent = displayPhone ? `+91 ${displayPhone}` : 'No mobile added yet';
+        phoneDisplay.classList.toggle('text-[#855233]', !displayPhone);
+      }
+      if (emailDisplay) emailDisplay.textContent = displayEmail || 'No email added';
+      if (avatar) avatar.textContent = displayName.charAt(0).toUpperCase() || 'A';
+      if (missingPhoneCta) missingPhoneCta.classList.toggle('hidden', Boolean(displayPhone));
 
-      // Populate Address Fields
+      const editName = document.getElementById('edit-name') as HTMLInputElement;
+      const editPhone = document.getElementById('edit-phone') as HTMLInputElement;
       const editAddr = document.getElementById('edit-address') as HTMLInputElement;
       const editCity = document.getElementById('edit-city') as HTMLInputElement;
       const editState = document.getElementById('edit-state') as HTMLInputElement;
       const editPin = document.getElementById('edit-pincode') as HTMLInputElement;
 
+      if (editName) editName.value = customer.fullName || customer.name || '';
+      if (editPhone) editPhone.value = displayPhone;
       if (editAddr) editAddr.value = customer.address || '';
       if (editCity) editCity.value = customer.city || '';
       if (editState) editState.value = customer.state || '';
       if (editPin) editPin.value = customer.pincode || '';
 
-      // Load Orders
       loadCustomerOrders();
     }
 
-    // 5. UPDATE ADDRESS
+    // 5. UPDATE PROFILE, PHONE & ADDRESS
     formAddressUpdate?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const token = localStorage.getItem(CUST_TOKEN_KEY);
+      const fullName = (document.getElementById('edit-name') as HTMLInputElement)?.value.trim();
+      const phone = (document.getElementById('edit-phone') as HTMLInputElement)?.value.trim();
       const address = (document.getElementById('edit-address') as HTMLInputElement)?.value.trim();
       const city = (document.getElementById('edit-city') as HTMLInputElement)?.value.trim();
       const state = (document.getElementById('edit-state') as HTMLInputElement)?.value.trim();
@@ -840,32 +917,46 @@ const breadcrumbs = [
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
           },
-          body: JSON.stringify({ address, city, state, pincode })
+          body: JSON.stringify({ fullName, phone, address, city, state, pincode })
         });
         const data = await res.json() as any;
 
-        if (res.ok && data.success) {
+        if (res.ok && data.success && data.customer) {
+          if (data.token) localStorage.setItem(CUST_TOKEN_KEY, data.token);
           localStorage.setItem(CUST_USER_KEY, JSON.stringify(data.customer));
+          initDashboard(data.customer);
           if (addressAlert) {
-            addressAlert.textContent = 'Saved delivery address updated! It will auto-fill your checkout details.';
-            addressAlert.className = 'border-l-2 border-[#2f7d5a] bg-[#f0f7f2] px-3.5 py-2.5 text-[11px] font-medium text-[#2f7d5a]';
+            addressAlert.textContent = 'Profile & delivery address saved. Matching orders are updated below.';
+            addressAlert.className = 'border-l-2 border-[#2f7d5a] bg-[#f0f7f2] px-3.5 py-2.5 text-[12px] font-medium text-[#2f7d5a]';
             addressAlert.classList.remove('hidden');
             setTimeout(() => addressAlert?.classList.add('hidden'), 5000);
           }
+        } else {
+          if (addressAlert) {
+            addressAlert.textContent = data.error || 'Could not update profile.';
+            addressAlert.className = 'border-l-2 border-[#4a090c] bg-[#fdf4f4] px-3.5 py-2.5 text-[12px] font-medium text-[#4a090c]';
+            addressAlert.classList.remove('hidden');
+          }
+          if (res.status === 401) clearClientSession();
         }
-      } catch (err) {
-        alert('Failed to update address.');
+      } catch {
+        if (addressAlert) {
+          addressAlert.textContent = 'Network error: failed to save changes.';
+          addressAlert.className = 'border-l-2 border-[#4a090c] bg-[#fdf4f4] px-3.5 py-2.5 text-[12px] font-medium text-[#4a090c]';
+          addressAlert.classList.remove('hidden');
+        }
       } finally {
         if (saveBtn) {
           saveBtn.disabled = false;
-          saveBtn.textContent = 'Save Address Changes';
+          saveBtn.textContent = 'Save Profile & Address';
         }
       }
     });
 
-    // 6. FETCH REAL ORDERS FROM CLOUDFLARE D1
+    // 6. FETCH REAL ORDERS FROM CLOUDFLARE D1 (XSS-safe + honest courier labels)
+    let loadedOrdersCache: any[] = [];
     async function loadCustomerOrders() {
       const token = localStorage.getItem(CUST_TOKEN_KEY);
       const container = document.getElementById('orders-container');
@@ -873,63 +964,78 @@ const breadcrumbs = [
 
       try {
         const res = await fetch('/api/customer/orders', {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
         });
         const data = await res.json() as any;
 
-        if (res.ok && data.success && Array.isArray(data.orders) && data.orders.length > 0) {
-          container.innerHTML = data.orders.map((order: any) => {
-            const dateStr = new Date(order.createdAt).toLocaleDateString('en-IN', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric'
-            });
+        if (res.status === 401) {
+          clearClientSession();
+          showAlert('Your session expired. Please sign in again.', true);
+          return;
+        }
 
+        if (res.ok && data.success && Array.isArray(data.orders) && data.orders.length > 0) {
+          loadedOrdersCache = data.orders;
+          container.innerHTML = data.orders.map((order: any, idx: number) => {
+            const rawDate = String(order.createdAt || '');
+            const isoDate = rawDate.includes('T') ? rawDate : rawDate.replace(' ', 'T') + 'Z';
+            const dt = new Date(isoDate);
+            const dateStr = Number.isNaN(dt.getTime())
+              ? rawDate
+              : dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            const statusKey = String(order.fulfillmentStatus || 'VERIFIED').toUpperCase();
             const statusColors: Record<string, string> = {
               'VERIFIED': 'border-[#cfe3d6] bg-[#f0f7f2] text-[#18603e]',
+              'PACKING_AT_VAPI': 'border-[#e6d6c3] bg-[#fdf6ec] text-[#7a4b12]',
+              'DISPATCHED': 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]',
               'DISPATCHED_FROM_VAPI': 'border-[#d3dbe6] bg-[#f1f4f8] text-[#3b5a7a]',
               'IN_TRANSIT': 'border-[#e6e6e6] bg-[#faf7f4] text-[#4a090c]',
+              'OUT_FOR_DELIVERY': 'border-[#d8c3e6] bg-[#f7f2fb] text-[#5b21b6]',
               'DELIVERED': 'border-[#e6e6e6] bg-[#f6f6f6] text-[#121212]'
             };
-
-            const statusClass = statusColors[order.fulfillmentStatus] || 'border-[#e6e6e6] bg-[#faf7f4] text-[#555555]';
+            const statusClass = statusColors[statusKey] || 'border-[#e6e6e6] bg-[#faf7f4] text-[#555555]';
+            const courierLabel = order.courierPartner
+              ? `${escHtml(order.courierPartner)}${order.trackingNumber ? ` · AWB: ${escHtml(order.trackingNumber)}` : ''}`
+              : (order.trackingNumber ? `AWB: ${escHtml(order.trackingNumber)}` : 'Courier pending assignment');
 
             return `
-              <article class="overflow-hidden rounded-xl border border-[#e6e6e6] bg-white">
-                <div class="flex flex-col justify-between gap-2 border-b border-[#e6e6e6] px-5 py-4 sm:flex-row sm:items-center">
+              <article class="overflow-hidden border border-[#D3C2C9] bg-white">
+                <div class="flex flex-col justify-between gap-2 border-b border-[#D3C2C9] px-5 py-4 sm:flex-row sm:items-center">
                   <div>
-                    <span class="text-[13px] font-semibold text-[#121212]">${order.orderNumber}</span>
-                    <p class="mt-0.5 text-[11px] text-[#666666]">Placed ${dateStr} · ${order.courierPartner}</p>
+                    <span class="font-mono text-[13px] font-semibold text-[#1B1C1B]">${escHtml(order.orderNumber)}</span>
+                    <p class="mt-0.5 text-[11.5px] text-[#4F4349]">Placed ${escHtml(dateStr)} · ${courierLabel}</p>
                   </div>
-                  <span class="self-start rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] sm:self-auto ${statusClass}">
-                    ${order.fulfillmentStatus.replace(/_/g, ' ')}
+                  <span class="self-start border px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] sm:self-auto ${statusClass}">
+                    ${escHtml(statusKey.replace(/_/g, ' '))}
                   </span>
                 </div>
 
                 <div class="divide-y divide-[#ececec] px-5">
                   ${(order.items || []).map((item: any) => `
                     <div class="flex items-center gap-3.5 py-3">
-                      <img src="${item.image || '/images/satvastones-logo.png'}" alt="${item.title || item.name}" class="h-14 w-12 shrink-0 rounded-lg bg-[#f6f6f6] object-cover" />
+                      <img src="${escHtml(safeImgUrl(item.image))}" alt="${escHtml(item.title || item.name)}" class="h-14 w-12 shrink-0 bg-[#f6f6f6] object-cover" />
                       <div class="min-w-0 flex-1">
-                        <h4 class="truncate text-[13px] font-medium text-[#121212]">${item.title || item.name}</h4>
-                        <p class="mt-0.5 text-[11px] text-[#666666]">Qty ${item.quantity || 1}</p>
+                        <h4 class="truncate text-[13px] font-medium text-[#1B1C1B]">${escHtml(item.title || item.name)}</h4>
+                        <p class="mt-0.5 text-[11px] text-[#4F4349]">Qty ${escHtml(item.quantity || 1)}</p>
                       </div>
-                      <p class="shrink-0 text-[13px] font-semibold text-[#121212]">₹${((item.pricePaise || 0) / 100).toLocaleString('en-IN')}</p>
+                      <p class="shrink-0 text-[13px] font-semibold text-[#1B1C1B]">₹${Math.round((Number(item.pricePaise) || 0) / 100).toLocaleString('en-IN')}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#e6e6e6] bg-[#faf7f4] px-5 py-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#D3C2C9] bg-[#F6F3F1] px-5 py-3.5">
                   <div>
-                    <span class="text-[11px] uppercase tracking-[0.1em] text-[#666666]">Total paid</span>
-                    <span class="ml-1.5 text-[14px] font-semibold text-[#121212]">₹${((order.totalPaise || 0) / 100).toLocaleString('en-IN')}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4F4349]">Total</span>
+                    <span class="ml-1.5 text-[14px] font-semibold text-[#1B1C1B]">₹${Math.round((Number(order.totalPaise) || 0) / 100).toLocaleString('en-IN')}</span>
+                    <span class="ml-2 font-mono text-[10px] uppercase text-[#855233]">${escHtml(String(order.paymentStatus || '').replace(/_/g, ' '))}</span>
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2">
-                    <a href="/track-order?ref=${encodeURIComponent(order.orderNumber)}" class="rounded-lg border border-[#121212] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">
+                    <a href="/track-order?ref=${encodeURIComponent(order.orderNumber)}" class="border border-[#1B1C1B] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1B1C1B] transition-colors hover:bg-[#1B1C1B] hover:text-white">
                       Track courier →
                     </a>
-                    <button type="button" class="view-invoice-btn cursor-pointer rounded-lg border border-[#e6e6e6] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#4a090c] transition-colors hover:border-[#4a090c]" data-order='${JSON.stringify(order).replace(/'/g, "&apos;")}'>
+                    <button type="button" class="view-invoice-btn cursor-pointer border border-[#D3C2C9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#310924] transition-colors hover:border-[#310924]" data-order-idx="${idx}">
                       GST invoice
                     </button>
                   </div>
@@ -938,50 +1044,66 @@ const breadcrumbs = [
             `;
           }).join('');
 
-          // Attach Invoice Modal Handlers
           document.querySelectorAll('.view-invoice-btn').forEach((btn) => {
             btn.addEventListener('click', (e) => {
-              const target = e.currentTarget as HTMLElement;
-              const orderData = JSON.parse(target.getAttribute('data-order') || '{}');
-              window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: orderData }));
+              const idx = Number((e.currentTarget as HTMLElement).getAttribute('data-order-idx'));
+              if (loadedOrdersCache[idx]) {
+                window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: loadedOrdersCache[idx] }));
+              }
             });
           });
-
-        } else {
+        } else if (res.ok && data.success) {
           container.innerHTML = `
-            <div class="rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-6 py-12 text-center">
-              <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#4a090c]" aria-hidden="true">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-                </svg>
-              </span>
-              <h3 class="font-display mt-4 text-[24px] leading-tight text-[#121212]">No orders yet.</h3>
-              <p class="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-[#555555]">When you order, every dispatch and tracking number will appear here.</p>
-              <a href="/shop" class="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-[#000000] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a]">
-                Shop All Pieces
-              </a>
+            <div class="border border-[#D3C2C9] bg-[#F6F3F1] px-6 py-12 text-center">
+              <h3 class="font-display text-[24px] leading-tight text-[#1B1C1B]">No orders found yet.</h3>
+              <p class="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-[#4F4349]">Orders placed with your email or saved 10-digit mobile number will automatically appear here.</p>
+              <div class="mt-5 flex flex-wrap justify-center gap-2">
+                <a href="/shop" class="inline-flex h-10 items-center bg-[#310924] px-5 text-[12px] font-semibold text-white">Shop All Pieces</a>
+                <a href="/track-order" class="inline-flex h-10 items-center border border-[#1B1C1B] bg-white px-5 text-[12px] font-semibold text-[#1B1C1B]">Track by Order ID</a>
+              </div>
             </div>
           `;
+        } else {
+          container.innerHTML = `<div class="border border-[#D3C2C9] bg-[#fdf4f4] px-4 py-3 text-[12px] leading-relaxed text-[#4a090c]">${escHtml(data.error || 'Could not retrieve live order history.')}</div>`;
         }
-      } catch (err) {
-        container.innerHTML = `<div class="rounded-lg border border-[#e6e6e6] bg-[#fdf4f4] px-4 py-3 text-[12px] leading-relaxed text-[#4a090c]">Could not retrieve live order history. Please try again.</div>`;
+      } catch {
+        container.innerHTML = `<div class="border border-[#D3C2C9] bg-[#fdf4f4] px-4 py-3 text-[12px] leading-relaxed text-[#4a090c]">Could not retrieve live order history. Please try again.</div>`;
       }
     }
 
-    // Auto-check on Page Load
-    const savedToken = localStorage.getItem(CUST_TOKEN_KEY);
-    const savedUser = localStorage.getItem(CUST_USER_KEY);
+    // Auto-check session against server on Page Load (reject fake/stale tokens!)
+    async function restoreVerifiedSession() {
+      const savedToken = localStorage.getItem(CUST_TOKEN_KEY) || '';
+      if (savedToken.startsWith('goog_token_')) {
+        // Purge legacy fake client-only Google tokens immediately
+        clearClientSession();
+        showAlert('Please sign in again to verify your Google account.', false);
+        return;
+      }
 
-    if (savedToken && savedUser) {
+      if (!savedToken) {
+        showSignInTab();
+        return;
+      }
+
       try {
-        const parsed = JSON.parse(savedUser);
-        initDashboard(parsed);
+        const res = await fetch('/api/customer/profile', {
+          headers: { 'Authorization': `Bearer ${savedToken}` }
+        });
+        const data = await res.json() as any;
+        if (res.ok && data.success && data.customer) {
+          localStorage.setItem(CUST_USER_KEY, JSON.stringify(data.customer));
+          initDashboard(data.customer);
+        } else {
+          clearClientSession();
+          if (res.status === 503 && data.error) showAlert(data.error, true);
+        }
       } catch {
         showSignInTab();
       }
-    } else {
-      showSignInTab();
     }
+
+    void restoreVerifiedSession();
   </script>
 </BaseLayout>
 

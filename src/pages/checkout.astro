@@ -90,7 +90,7 @@ import DPDPNotice from '../components/DPDPNotice';
                   required
                   autocomplete="tel"
                   inputmode="tel"
-                  placeholder="+91 90167 03180"
+                  placeholder="+91 98765 43210"
                   id="checkout-phone"
                   class="checkout-input font-mono"
                 />
@@ -1888,9 +1888,9 @@ import DPDPNotice from '../components/DPDPNotice';
         id: `ord-${Date.now()}`,
         orderNumber: fallbackOrderNumber,
         createdAt: new Date().toISOString(),
-        customerName: nameInput?.value.trim() || 'Valued Patron',
+        customerName: nameInput?.value.trim() || '',
         email: emailInput?.value.trim() || '',
-        phone: phoneInput?.value.trim() || '+91 90167 03180',
+        phone: phoneInput?.value.trim() || '',
         address: `${addr1Input?.value.trim()}${addr2Input?.value ? ', ' + addr2Input.value.trim() : ''}`,
         city: cityInput?.value.trim() || 'Vapi',
         state: stateInput?.value.trim() || 'Gujarat',
