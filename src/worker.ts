@@ -689,6 +689,7 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
     if (request.method === 'OPTIONS') return reviewsHandler.onRequestOptions();
     if (request.method === 'GET') return reviewsHandler.onRequestGet(context as any);
     if (request.method === 'POST') return reviewsHandler.onRequestPost(context as any);
+    if (request.method === 'PUT') return reviewsHandler.onRequestPut(context as any);
     if (request.method === 'DELETE') return reviewsHandler.onRequestDelete(context as any);
   }
 
@@ -1975,11 +1976,13 @@ export default {
             rating: number;
             title: string;
             content: string;
+            verifiedBuyer: boolean;
+            date: string;
             createdAt: number;
           }> = [];
           try {
             const revRes = await env.DB.prepare(
-              `SELECT id, author_name, city, rating, title, content, created_at
+              `SELECT id, author_name, city, rating, title, content, verified_buyer, created_at
                FROM reviews
                WHERE product_id = ? AND status = 'APPROVED'
                ORDER BY created_at DESC
@@ -1987,30 +1990,40 @@ export default {
             )
               .bind(String(row.id))
               .all();
-            liveProductReviews = (revRes.results || []).map((r: any) => ({
-              id: String(r.id),
-              authorName: String(r.author_name || 'Verified Customer'),
-              city: String(r.city || 'India'),
-              rating: Math.min(5, Math.max(1, Number(r.rating) || 5)),
-              title: String(r.title || 'Customer review'),
-              content: String(r.content || ''),
-              createdAt: Number(r.created_at) || Date.now()
-            }));
+            liveProductReviews = (revRes.results || []).map((r: any) => {
+              const createdAt = Number(r.created_at) || Date.now();
+              return {
+                id: String(r.id),
+                authorName: String(r.author_name || 'Verified Customer'),
+                city: String(r.city || 'India'),
+                rating: Math.min(5, Math.max(1, Number(r.rating) || 5)),
+                title: String(r.title || 'Customer review'),
+                content: String(r.content || ''),
+                verifiedBuyer: Boolean(r.verified_buyer),
+                date: new Intl.DateTimeFormat('en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric'
+                }).format(new Date(createdAt)),
+                createdAt
+              };
+            });
           } catch {
             /* reviews table optional */
           }
 
-          let ratingValue = Number(meta.rating) || 0;
-          let reviewCount = Math.floor(Number(meta.reviewCount) || 0);
+          // Strict honesty rule: ONLY emit rating / reviewCount when real APPROVED rows exist in D1.
+          // Never fall back to stale product_meta rating/reviewCount.
+          let ratingValue = 0;
+          let reviewCount = 0;
           if (liveProductReviews.length > 0) {
             const sum = liveProductReviews.reduce((acc, r) => acc + r.rating, 0);
             ratingValue = Math.round((sum / liveProductReviews.length) * 10) / 10;
             reviewCount = liveProductReviews.length;
-          } else if (reviewCount <= 0) {
-            ratingValue = 0;
           }
 
-          // Hydrate ProductReviews Astro island props so real productId, rating & count are passed (never mock prod-001 / 128!)
+          // Hydrate ProductReviews Astro island props WITH live approved reviews so SSR never
+          // displays a rating/count alongside "No reviews yet."
           html = html.replace(
             /(component-url="[^"]*ProductReviews[^"]*"[^>]*props=")([^"]*)(")/,
             (_m, before: string, rawProps: string, after: string) => {
@@ -2026,6 +2039,25 @@ export default {
                 parsed.productName = [0, rawName];
                 parsed.averageRating = [0, ratingValue];
                 parsed.totalReviewCount = [0, reviewCount];
+                parsed.initialReviews = [
+                  1,
+                  liveProductReviews.map((r) => [
+                    0,
+                    {
+                      id: [0, r.id],
+                      productId: [0, String(row.id)],
+                      productName: [0, rawName],
+                      authorName: [0, r.authorName],
+                      city: [0, r.city],
+                      rating: [0, r.rating],
+                      title: [0, r.title],
+                      content: [0, r.content],
+                      verifiedBuyer: [0, r.verifiedBuyer],
+                      date: [0, r.date],
+                      createdAt: [0, r.createdAt]
+                    }
+                  ])
+                ];
                 const reencoded = escapeHtml(JSON.stringify(parsed));
                 return `${before}${reencoded}${after}`;
               } catch {

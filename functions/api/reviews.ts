@@ -120,6 +120,61 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: corsHeaders });
 }
 
+// PUT /api/reviews (Admin moderation: approve / unpublish)
+export async function onRequestPut(context: { request: Request; env: Env }) {
+  const { request, env } = context;
+  const db = env.DB;
+
+  const isAuth = await verifyAdminAuth(request, env);
+  if (!isAuth) {
+    return new Response(
+      JSON.stringify({ success: false, error: 'Unauthorized: Admin authentication required.' }),
+      { status: 401, headers: corsHeaders }
+    );
+  }
+  if (!db) {
+    return new Response(JSON.stringify({ success: false, error: 'D1 Database binding not available.' }), {
+      status: 503,
+      headers: corsHeaders
+    });
+  }
+
+  try {
+    const body = await readJsonBody<Record<string, any>>(request, 16 * 1024);
+    const id = cleanText(body.id, 120);
+    const nextStatus = String(body.status || '').toUpperCase();
+    if (!id || !['PENDING', 'APPROVED', 'UNPUBLISHED', 'REJECTED'].includes(nextStatus)) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Valid review id and status (PENDING/APPROVED/UNPUBLISHED/REJECTED) required.' }),
+        { status: 400, headers: corsHeaders }
+      );
+    }
+
+    const existing: any = await db.prepare('SELECT product_id FROM reviews WHERE id = ? LIMIT 1').bind(id).first();
+    if (!existing) {
+      return new Response(JSON.stringify({ success: false, error: 'Review not found.' }), {
+        status: 404,
+        headers: corsHeaders
+      });
+    }
+
+    await db.prepare('UPDATE reviews SET status = ? WHERE id = ?').bind(nextStatus, id).run();
+    const productSlug = existing.product_id
+      ? await syncProductReviewSummary(db, String(existing.product_id))
+      : null;
+
+    return new Response(
+      JSON.stringify({ success: true, id, status: nextStatus, productId: existing.product_id, productSlug }),
+      { status: 200, headers: corsHeaders }
+    );
+  } catch (err: any) {
+    return new Response(JSON.stringify({ success: false, error: err?.message || 'Unable to update review.' }), {
+      status: 500,
+      headers: corsHeaders
+    });
+  }
+}
+
 // GET /api/reviews?productId=...
 export async function onRequestGet(context: { request: Request; env: Env }) {
   const { request, env } = context;
@@ -222,9 +277,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const body = await readJsonBody<Record<string, any>>(request, 256 * 1024);
     const isAdmin = await verifyAdminAuth(request, env);
 
-    // Anonymous submissions are unverified reviews. Only an authenticated admin
-    // may import a review that already carries a verified-purchase badge.
-    if (!isAdmin && isRateLimited(`review:${clientIp(request)}`, 5, 10 * 60 * 1000)) {
+    // Anonymous submissions are unverified and default to PENDING moderation.
+    if (!isAdmin && isRateLimited(`review:${clientIp(request)}`, 3, 10 * 60 * 1000)) {
       return new Response(
         JSON.stringify({ success: false, error: 'Too many reviews from this connection. Please try again later.' }),
         { status: 429, headers: corsHeaders }
@@ -264,9 +318,39 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const city = cleanText(body.city, REVIEW_LIMITS.city) || 'India';
     const rating = Math.min(5, Math.max(1, Math.round(ratingValue)));
     const title = cleanText(body.title, REVIEW_LIMITS.title) || 'Customer review';
-    const verifiedBuyer = isAdmin && body.verifiedBuyer === true ? 1 : 0;
+    const orderNumber = cleanText(body.orderNumber, 64).toUpperCase();
+    let verifiedBuyer = 0;
+
+    // verified_buyer = 1 ONLY when linked to a DELIVERED order containing this product
+    if (orderNumber && productId) {
+      try {
+        const orderRow: any = await db
+          .prepare(
+            `SELECT items_json, fulfillment_status
+             FROM orders
+             WHERE UPPER(order_number) = ?
+               AND UPPER(fulfillment_status) = 'DELIVERED'
+             LIMIT 1`
+          )
+          .bind(orderNumber)
+          .first();
+        if (orderRow?.items_json) {
+          const orderItems = JSON.parse(String(orderRow.items_json));
+          if (
+            Array.isArray(orderItems) &&
+            orderItems.some((it: any) => String(it?.productId || it?.id || '') === productId)
+          ) {
+            verifiedBuyer = 1;
+          }
+        }
+      } catch {
+        verifiedBuyer = 0;
+      }
+    }
+
     const createdAt = Date.now();
-    const status = 'APPROVED';
+    // New reviews ALWAYS default to PENDING unless explicitly approved by an authenticated admin.
+    const status = isAdmin && String(body.status || '').toUpperCase() === 'APPROVED' ? 'APPROVED' : 'PENDING';
     const photoUrl = cleanPhotoUrl(body.photoUrl);
 
     await db.prepare(`
@@ -300,7 +384,15 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const productSlug = await syncProductReviewSummary(db, productId);
 
     return new Response(
-      JSON.stringify({ success: true, message: 'Review successfully recorded.', id, productId, productSlug }),
+      JSON.stringify({
+        success: true,
+        message: status === 'APPROVED' ? 'Review published.' : 'Thank you! Your review is pending moderation.',
+        status,
+        verifiedBuyer: Boolean(verifiedBuyer),
+        id,
+        productId,
+        productSlug
+      }),
       {
         status: 200,
         headers: corsHeaders

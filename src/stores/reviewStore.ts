@@ -52,13 +52,9 @@ export function submitCustomerReview(newReview: Omit<CustomerReview, 'id' | 'cre
     createdAt: Date.now()
   };
 
-  const updated = [fullReview, ...current];
   if (typeof window !== 'undefined') {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      window.dispatchEvent(new CustomEvent('satvastones:review_added', { detail: fullReview }));
-
-      // Sync to Cloudflare D1
+      // Do NOT inject unmoderated PENDING submissions directly into the live client review cache.
       fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

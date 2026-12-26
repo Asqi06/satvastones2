@@ -11,6 +11,7 @@ interface ProductReviewsProps {
   productName: string;
   averageRating: number;
   totalReviewCount: number;
+  initialReviews?: CustomerReview[];
 }
 
 const INPUT_CLASS =
@@ -40,9 +41,10 @@ export default function ProductReviews({
   productId,
   productName,
   averageRating,
-  totalReviewCount
+  totalReviewCount,
+  initialReviews = []
 }: ProductReviewsProps) {
-  const [reviews, setReviews] = useState<CustomerReview[]>([]);
+  const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
   const [isWriting, setIsWriting] = useState(false);
   const [selectedRating, setSelectedRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
@@ -60,7 +62,8 @@ export default function ProductReviews({
   const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; author: string; title: string } | null>(null);
 
   useEffect(() => {
-    setReviews(getReviewsForProduct(productId));
+    const cached = getReviewsForProduct(productId);
+    if (cached.length > 0) setReviews(cached);
 
     // Support 1-click WhatsApp post-delivery review links: ?review=1&name=Priya&city=Surat#reviews
     try {
@@ -252,7 +255,7 @@ export default function ProductReviews({
           </button>
 
           <p className="mt-3 text-[11px] leading-relaxed text-[#666666]">
-            Reviews publish immediately. Only confirmed purchases carry a verified badge.
+            Reviews are published after moderation. Verified badges require a delivered order.
           </p>
         </div>
 
@@ -278,10 +281,10 @@ export default function ProductReviews({
                     </svg>
                   </span>
                   <h3 className="font-display mt-4 text-[26px] leading-tight text-[#121212]">
-                    Thank you, your review is live.
+                    Thank you, your review is submitted.
                   </h3>
                   <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
-                    Your review for {productName} is published and visible to every shopper on this page.
+                    Your review for {productName} is pending moderation and will appear once approved.
                   </p>
                 </div>
               ) : (
@@ -439,7 +442,7 @@ export default function ProductReviews({
                       <span className="text-[#18603e]" aria-hidden="true">
                         ✓
                       </span>
-                      Published immediately · verified badge only after order match
+                      Moderated before publishing · verified badge requires a delivered order
                     </p>
                     <button
                       type="submit"
