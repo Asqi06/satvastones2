@@ -158,9 +158,9 @@ const formatSeoTitle = (name: string) => {
 };
 const formatSeoDesc = (name: string, pricePaise: number) => {
   const priceStr = (pricePaise / 100).toLocaleString('en-IN');
-  const full = `Buy ${name} for ₹${priceStr} from Satvastones Vapi. Everyday stainless steel jewellery. Auto 15% off 2+, free prepaid delivery ₹799+ & COD via WhatsApp.`;
+  const full = `Buy ${name} for ₹${priceStr} from Satvastones Vapi. Everyday stainless steel jewellery. Auto 15% off 2+, free prepaid delivery ₹799+ & UPI/Razorpay.`;
   if (full.length <= 155) return full;
-  return `Buy ${name} for ₹${priceStr} from Satvastones. Everyday steel piece. 15% off 2+, UPI bonus & COD via WhatsApp.`.slice(0, 155);
+  return `Buy ${name} for ₹${priceStr} from Satvastones. Everyday steel piece. 15% off 2+, UPI bonus & UPI/Razorpay.`.slice(0, 155);
 };
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
@@ -190,7 +190,7 @@ const pdpFaqSchema = {
       name: `How fast is dispatch and shipping for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Free shipping on Prepaid ₹799+ (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping with no discounts.'
+        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Free shipping on Prepaid ₹799+ (₹49 below ₹799). UPI & Razorpay carries ₹89 shipping with no discounts.'
       }
     }
   ]
@@ -566,8 +566,8 @@ const pdpFaqSchema = {
             Unused rings &amp; bangles in original packing.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">Prepaid or COD</strong>
-            Instant UPI bonus online · COD via WhatsApp.
+            <strong class="block font-semibold text-[#1B1C1B]">Prepaid or Prepaid</strong>
+            Instant UPI bonus online · UPI & Razorpay.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
             <strong class="block font-semibold text-[#1B1C1B]">48h Transit Cover</strong>
@@ -586,7 +586,7 @@ const pdpFaqSchema = {
               <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Finish</th><td class="px-3.5 py-2 text-[#4F4349]">{product.finish}</td></tr>
               <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Care Note</th><td class="px-3.5 py-2 text-[#4F4349]">Keep sprays off; wipe dry. No colour or shine warranty.</td></tr>
               <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Offer</th><td class="px-3.5 py-2 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off 2+ (Prepaid)</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch</th><td class="px-3.5 py-2 text-[#4F4349]">24-48h from Vapi · Free Prepaid ₹799+ · COD via WhatsApp</td></tr>
+              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch</th><td class="px-3.5 py-2 text-[#4F4349]">24-48h from Vapi · Free Prepaid ₹799+ · UPI & Razorpay</td></tr>
             </tbody>
           </table>
         </div>
@@ -619,7 +619,7 @@ const pdpFaqSchema = {
         <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#e6e6e6] pt-4 text-[11px] text-[#555555]">
           <span>Razorpay UPI &amp; Cards</span>
           <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>Cash on Delivery</span>
+          <span>UPI & Razorpay</span>
           <span aria-hidden="true" class="text-[#cccccc]">·</span>
           <span>Official GST Invoice</span>
           <span aria-hidden="true" class="text-[#cccccc]">·</span>
@@ -781,7 +781,7 @@ const pdpFaqSchema = {
                 <strong class="font-semibold text-[#1B1C1B]">Dispatch:</strong> Hand-checked and shipped from Vapi within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
               </p>
               <p>
-                <strong class="font-semibold text-[#1B1C1B]">Shipping:</strong> Free on Prepaid ₹799+ (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping and no discounts.
+                <strong class="font-semibold text-[#1B1C1B]">Shipping:</strong> Free on Prepaid ₹799+ (₹49 below ₹799). UPI & Razorpay carries ₹89 shipping and no discounts.
               </p>
               <p>
                 <strong class="font-semibold text-[#1B1C1B]">Cancellation &amp; Damage:</strong> Cancel anytime before dispatch. Damaged in transit? Share a 360° unboxing video within 48 hours for a free replacement.
@@ -828,7 +828,7 @@ const pdpFaqSchema = {
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
           { kicker: '01 · Vapi Check', title: 'Hand-checked in Vapi', copy: 'Every clasp and finish is checked before packing in a sheer pouch.' },
-          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'GST invoice included, auto 15% off 2+ Prepaid pieces, and COD via WhatsApp.' },
+          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'GST invoice included, auto 15% off 2+ Prepaid pieces via UPI & Razorpay.' },
           { kicker: '03 · Real Support', title: '7-day exchange & 48h cover', copy: 'Swap unused sizes within 7 days; free transit replacement with unboxing video.' }
         ].map((item) => (
           <div class="px-6 py-8 sm:px-8 sm:py-10">
@@ -1230,7 +1230,7 @@ const pdpFaqSchema = {
       try {
         localStorage.setItem('satvastones_last_pincode', est.pincode);
       } catch {}
-      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}). Free prepaid shipping ₹799+ · COD via WhatsApp.`;
+      pinMsg.textContent = `Get it by ${est.dateLabel} (${est.etaRangeText}). Free prepaid shipping ₹799+ · UPI & Razorpay.`;
       pinMsg.className = 'mt-2 block text-[12px] font-medium text-[#051E00]';
     } else {
       pinMsg.textContent = 'Please enter a valid 6-digit Indian PIN code (e.g. 396191).';

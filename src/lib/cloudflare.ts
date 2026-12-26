@@ -124,42 +124,6 @@ export async function verifyServerRazorpayPayment(payload: {
   }
 }
 
-export async function validateCodOrderOnServer(payload: Record<string, any>): Promise<{
-  ok: boolean;
-  status: number;
-  error?: string;
-  items?: Array<{ productId: string; name: string; quantity: number; pricePaise: number }>;
-  subtotalPaise?: number;
-  shippingPaise?: number;
-  discountPaise?: number;
-  giftPackagingPaise?: number;
-  totalPaise?: number;
-}> {
-  try {
-    const res = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload, action: 'validate_cod' })
-    });
-    const json = (await res.json().catch(() => ({}))) as any;
-    if (!res.ok || !json?.success) {
-      return { ok: false, status: res.status, error: json?.error || `COD validation returned ${res.status}` };
-    }
-    return {
-      ok: true,
-      status: res.status,
-      items: json.items,
-      subtotalPaise: json.subtotalPaise,
-      shippingPaise: json.shippingPaise,
-      discountPaise: json.discountPaise,
-      giftPackagingPaise: json.giftPackagingPaise,
-      totalPaise: json.totalPaise
-    };
-  } catch (err: any) {
-    return { ok: false, status: 0, error: err?.message || 'Unable to reach the order server.' };
-  }
-}
-
 export async function submitOrderToCloudflare(order: AdminOrder & {
   razorpayPaymentId?: string;
   razorpayOrderId?: string;

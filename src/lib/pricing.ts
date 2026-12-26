@@ -2,30 +2,30 @@
  * Single source of truth for Satvastones pricing, discounts, and shipping.
  * Used identically across CartDrawer, Checkout, /api/orders, Product JSON-LD,
  * Google Merchant Feed, and policy pages.
+ *
+ * Payment policy: Prepaid only (UPI Only & Razorpay — Cards, NetBanking, Wallets, UPI).
  */
 
 export interface PricingConfig {
   prepaidShippingPaise: number;
-  codShippingPaise: number;
+  expressAirShippingPaise: number;
   freeShippingThresholdPaise: number;
   stackDiscountPercent: number;
   stackMinPieces: number;
   giftPackagingFeePaise: number;
-  codAllowDiscounts: boolean;
   upiBonusEnabled: boolean;
   upiBonusMaxPaise: number;
 }
 
 export const DEFAULT_PRICING_CONFIG: PricingConfig = {
-  prepaidShippingPaise: 4900,       // ₹49
-  codShippingPaise: 8900,           // ₹89
-  freeShippingThresholdPaise: 79900,// ₹799 (prepaid only, checked AFTER discounts)
-  stackDiscountPercent: 15,         // 15% on 2+ pieces (prepaid only)
+  prepaidShippingPaise: 4900,        // ₹49 standard shipping below ₹799
+  expressAirShippingPaise: 6900,     // ₹69 constant fast Air courier (no free delivery)
+  freeShippingThresholdPaise: 79900, // ₹799 free standard delivery (checked AFTER discounts)
+  stackDiscountPercent: 15,          // 15% on 2+ pieces
   stackMinPieces: 2,
-  giftPackagingFeePaise: 2500,      // ₹25 optional gift wrap
-  codAllowDiscounts: false,         // COD: no discounts, full payment on delivery
+  giftPackagingFeePaise: 2500,       // ₹25 optional gift wrap
   upiBonusEnabled: true,
-  upiBonusMaxPaise: 20000           // ₹200 max random prepaid UPI bonus
+  upiBonusMaxPaise: 20000            // ₹200 max random prepaid UPI bonus
 };
 
 function finiteNonNegativeInt(val: unknown): number | null {
@@ -52,11 +52,9 @@ export function resolvePricingConfig(
     finiteNonNegativeInt(e.SHIPPING_CHARGE_PAISE) ??
     DEFAULT_PRICING_CONFIG.prepaidShippingPaise;
 
-  const codShip =
-    finiteNonNegativeInt(s.codShippingPaise) ??
-    finiteNonNegativeInt(s.codShippingChargePaise) ??
-    finiteNonNegativeInt(e.COD_SHIPPING_CHARGE_PAISE) ??
-    DEFAULT_PRICING_CONFIG.codShippingPaise;
+  const expressAirShip =
+    finiteNonNegativeInt(s.expressAirShippingPaise) ??
+    DEFAULT_PRICING_CONFIG.expressAirShippingPaise;
 
   const freeThreshold =
     finiteNonNegativeInt(s.freeShippingThresholdPaise) ??
@@ -77,15 +75,38 @@ export function resolvePricingConfig(
 
   return {
     prepaidShippingPaise: prepaidShip,
-    codShippingPaise: codShip,
+    expressAirShippingPaise: expressAirShip,
     freeShippingThresholdPaise: freeThreshold,
     stackDiscountPercent: stackPct,
     stackMinPieces: DEFAULT_PRICING_CONFIG.stackMinPieces,
     giftPackagingFeePaise: DEFAULT_PRICING_CONFIG.giftPackagingFeePaise,
-    codAllowDiscounts: false,
     upiBonusEnabled: s.prepaidUpiBonusEnabled !== false,
     upiBonusMaxPaise
   };
+}
+
+/**
+ * Returns true if the YYYY-MM-DD expected delivery date is within 7 calendar days
+ * (0 to 7 days from today in IST). Invalid/blank dates return false.
+ */
+export function isDateWithinOneWeek(dateStr?: string | null, now: Date = new Date()): boolean {
+  if (!dateStr || typeof dateStr !== 'string') return false;
+  const trimmed = dateStr.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
+
+  const istNowStr = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(now);
+
+  const [ny, nm, nd] = istNowStr.split('-').map(Number);
+  const [ty, tm, td] = trimmed.split('-').map(Number);
+  const todayUtc = Date.UTC(ny, nm - 1, nd);
+  const targetUtc = Date.UTC(ty, tm - 1, td);
+  const diffDays = Math.round((targetUtc - todayUtc) / (24 * 60 * 60 * 1000));
+  return diffDays >= 0 && diffDays <= 7;
 }
 
 export function roundToWholeRupeePaise(paise: number): number {
@@ -116,17 +137,16 @@ export interface OrderPricingCouponInput {
 export interface OrderPricingInput {
   subtotalPaise: number;
   totalQty: number;
-  isCod: boolean;
   config: PricingConfig;
   coupon?: OrderPricingCouponInput | null;
   requestedPrepaidBonusPaise?: number;
   giftPackaging?: boolean;
+  expressAirShipping?: boolean;
 }
 
 export interface OrderPricingResult {
   subtotalPaise: number;
   totalQty: number;
-  isCod: boolean;
   autoStackDiscountPaise: number;
   couponDiscountPaise: number;
   couponEligible: boolean;
@@ -141,6 +161,7 @@ export interface OrderPricingResult {
   netAfterAllDiscountsPaise: number;
   freeShippingRemainingPaise: number;
   freeShippingUnlocked: boolean;
+  expressAirShipping: boolean;
   shippingPaise: number;
   giftPackagingPaise: number;
   totalPaise: number;
@@ -149,45 +170,20 @@ export interface OrderPricingResult {
 /**
  * Computes authoritative totals identically on client and server.
  * Policy:
- * - Prepaid: 15% (config.stackDiscountPercent) auto-discount on 2+ pieces, or better eligible coupon.
- *   Free shipping at config.freeShippingThresholdPaise (₹799) evaluated on total AFTER all discounts.
- *   Below threshold: config.prepaidShippingPaise (₹49).
- * - COD: no discounts, no free shipping, flat config.codShippingPaise (₹89), full payment on delivery.
+ * - Prepaid only (UPI Only & Razorpay).
+ * - 15% (config.stackDiscountPercent) auto-discount on 2+ pieces, or better eligible coupon.
+ * - Optional Fast Air Courier (only when expected delivery date <= 7 days & opted in):
+ *   constant ₹69 (config.expressAirShippingPaise) at ANY order value (no free delivery).
+ * - Normal shipping: FREE at config.freeShippingThresholdPaise (₹799) checked AFTER all discounts,
+ *   else ₹49 (config.prepaidShippingPaise).
  */
 export function calculateOrderPricing(input: OrderPricingInput): OrderPricingResult {
   const cfg = input.config;
   const subtotalPaise = Math.max(0, roundToWholeRupeePaise(input.subtotalPaise));
   const totalQty = Math.max(0, Math.floor(Number(input.totalQty) || 0));
-  const isCod = Boolean(input.isCod);
   const giftPackagingPaise = input.giftPackaging && subtotalPaise > 0 ? cfg.giftPackagingFeePaise : 0;
+  const expressAirShipping = Boolean(input.expressAirShipping) && subtotalPaise > 0;
 
-  if (isCod && !cfg.codAllowDiscounts) {
-    const shippingPaise = subtotalPaise > 0 ? cfg.codShippingPaise : 0;
-    return {
-      subtotalPaise,
-      totalQty,
-      isCod: true,
-      autoStackDiscountPaise: 0,
-      couponDiscountPaise: 0,
-      couponEligible: false,
-      couponFreeShipping: false,
-      couponOverrideStack: false,
-      appliedCouponCode: '',
-      baseDiscountPaise: 0,
-      discountSource: 'none',
-      netAfterBaseDiscountPaise: subtotalPaise,
-      prepaidBonusPaise: 0,
-      totalDiscountPaise: 0,
-      netAfterAllDiscountsPaise: subtotalPaise,
-      freeShippingRemainingPaise: cfg.freeShippingThresholdPaise,
-      freeShippingUnlocked: false,
-      shippingPaise,
-      giftPackagingPaise,
-      totalPaise: Math.max(0, subtotalPaise + shippingPaise + giftPackagingPaise)
-    };
-  }
-
-  // Prepaid discount computation
   let couponEligible = false;
   let couponDiscountPaise = 0;
   let couponFreeShipping = false;
@@ -227,7 +223,10 @@ export function calculateOrderPricing(input: OrderPricingInput): OrderPricingRes
     baseDiscountPaise = couponDiscountPaise;
     discountSource = couponDiscountPaise > 0 ? 'coupon' : 'none';
     appliedCouponCode = cpn!.code.toUpperCase();
-  } else if (couponEligible && (couponDiscountPaise > autoStackDiscountPaise || (couponFreeShipping && couponDiscountPaise >= autoStackDiscountPaise))) {
+  } else if (
+    couponEligible &&
+    (couponDiscountPaise > autoStackDiscountPaise || (couponFreeShipping && couponDiscountPaise >= autoStackDiscountPaise))
+  ) {
     baseDiscountPaise = couponDiscountPaise;
     discountSource = couponDiscountPaise > 0 ? 'coupon' : 'none';
     appliedCouponCode = cpn!.code.toUpperCase();
@@ -253,7 +252,34 @@ export function calculateOrderPricing(input: OrderPricingInput): OrderPricingRes
   const totalDiscountPaise = baseDiscountPaise + prepaidBonusPaise;
   const netAfterAllDiscountsPaise = Math.max(0, subtotalPaise - totalDiscountPaise);
 
-  // Free prepaid shipping checked strictly on total AFTER all discounts
+  // Fast Air Courier overrides free delivery: constant ₹69 at ANY value
+  if (expressAirShipping) {
+    const shippingPaise = cfg.expressAirShippingPaise;
+    return {
+      subtotalPaise,
+      totalQty,
+      autoStackDiscountPaise,
+      couponDiscountPaise: couponEligible ? couponDiscountPaise : 0,
+      couponEligible,
+      couponFreeShipping: false,
+      couponOverrideStack: Boolean(couponEligible && couponOverrideStack),
+      appliedCouponCode,
+      baseDiscountPaise,
+      discountSource,
+      netAfterBaseDiscountPaise,
+      prepaidBonusPaise,
+      totalDiscountPaise,
+      netAfterAllDiscountsPaise,
+      freeShippingRemainingPaise: 0,
+      freeShippingUnlocked: false,
+      expressAirShipping: true,
+      shippingPaise,
+      giftPackagingPaise,
+      totalPaise: Math.max(0, netAfterAllDiscountsPaise + shippingPaise + giftPackagingPaise)
+    };
+  }
+
+  // Normal shipping checked strictly on total AFTER all discounts
   const effectiveCouponFreeShip = Boolean(couponEligible && couponFreeShipping);
   const freeShippingUnlocked =
     subtotalPaise > 0 &&
@@ -268,7 +294,6 @@ export function calculateOrderPricing(input: OrderPricingInput): OrderPricingRes
   return {
     subtotalPaise,
     totalQty,
-    isCod: false,
     autoStackDiscountPaise,
     couponDiscountPaise: couponEligible ? couponDiscountPaise : 0,
     couponEligible,
@@ -283,6 +308,7 @@ export function calculateOrderPricing(input: OrderPricingInput): OrderPricingRes
     netAfterAllDiscountsPaise,
     freeShippingRemainingPaise,
     freeShippingUnlocked,
+    expressAirShipping: false,
     shippingPaise,
     giftPackagingPaise,
     totalPaise

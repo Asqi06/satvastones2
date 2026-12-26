@@ -208,7 +208,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'gifts',
     name: 'Gifts & Hampers',
     tagline: 'Curated Gift Hampers, Mystery Jewellery Jars & Gift Sets India',
-    description: 'Shop ready-to-gift hampers, ribbon-tied Mystery Jewellery Jars, and everyday jewellery gifts for birthdays, best friends, and girlfriends across India with COD via WhatsApp.',
+    description: 'Shop ready-to-gift hampers, ribbon-tied Mystery Jewellery Jars, and everyday jewellery gifts for birthdays, best friends, and girlfriends across India.',
     image: '/images/promo/home-most-gifted.jpg'
   },
   {
@@ -256,7 +256,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'gifts-for-girlfriend-under-500',
     name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
     tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Ready to Gift',
-    description: 'Shop practical everyday jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free prepaid delivery ₹799+ after discounts & COD via WhatsApp.',
+    description: 'Shop practical everyday jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free standard delivery ₹799+ after discounts.',
     image: '/images/promo/home-most-gifted.jpg'
   },
   {
@@ -272,7 +272,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'korean-jewellery',
     name: 'Korean Aesthetic Everyday Jewellery',
     tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99',
-    description: 'Shop Korean aesthetic everyday rings (₹99), floral enamel drop earrings, crystal swan studs, and delicate heart pendants in India with COD via WhatsApp & 15% Prepaid stack savings.',
+    description: 'Shop Korean aesthetic everyday rings (₹99), floral enamel drop earrings, crystal swan studs, and delicate heart pendants in India via UPI & Razorpay with 15% stack savings.',
     image: '/images/promo/home-korean-edit.jpg'
   },
   {
@@ -280,7 +280,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'anti-tarnish-jewellery',
     name: 'Everyday Jewellery',
     tagline: 'Gold-Tone & Silver-Tone Picks · Starting at ₹99',
-    description: 'Buy everyday jewellery online in India from ₹99. Gold-tone and silver-tone necklaces, rings, bracelets & earrings with free prepaid delivery ₹799+ after discounts, COD via WhatsApp (₹89) & 7-day size exchanges.',
+    description: 'Buy everyday jewellery online in India from ₹99. Gold-tone and silver-tone necklaces, rings, bracelets & earrings with free standard delivery ₹799+ after discounts, UPI & Razorpay & 7-day size exchanges.',
     image: '/images/promo/hero-poster.jpg'
   },
   {
@@ -288,7 +288,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'anti-tarnish-jewellery-under-250',
     name: 'Everyday Jewellery Under ₹250',
     tagline: 'Starting at ₹99 · Everyday Budget Edit',
-    description: 'Explore affordable everyday jewellery under ₹250 in India: rings (₹99), earrings (₹99-₹199), cuffs, and daily wear pieces with COD via WhatsApp and 24–48h dispatch.',
+    description: 'Explore affordable everyday jewellery under ₹250 in India: rings (₹99), earrings (₹99-₹199), cuffs, and daily wear pieces with 24–48h dispatch via UPI & Razorpay.',
     image: '/images/promo/home-earrings.jpg'
   },
   {
@@ -335,7 +335,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   prepaidUpiBonusEnabled: true,
   prepaidUpiBonusMinRupees: 25,
   prepaidUpiBonusMaxRupees: 200,
-  announcementText: 'FREE EXPRESS DELIVERY ON PREPAID ORDERS ₹799+ (AFTER DISCOUNTS) · 15% OFF 2+ PREPAID PIECES · COD VIA WHATSAPP ₹89',
+  announcementText: 'FREE STANDARD DELIVERY ₹799+ (AFTER DISCOUNTS) · 15% OFF 2+ PIECES · FAST AIR COURIER ₹69 · UPI & RAZORPAY',
   heroHeadline: 'Everyday Jewellery That Feels Like You.',
   heroTagline: 'Good everyday gold-tone and silver-tone jewellery that keeps your look polished and bright. No material, colour, or shine guarantee — hand-checked in Vapi.',
   heroImage: '/images/promo/hero-poster.jpg',

@@ -26,11 +26,12 @@ Satvastones does not offer any guarantee or warranty on material, colour, or shi
   - Flat **₹49** shipping below ₹799.
   - Automatic **15% off** when pairing any 2+ pieces in the bag.
   - Instant random UPI reward up to ₹200 at checkout.
-- **Cash on Delivery (COD via WhatsApp):**
+- **UPI & Razorpay (UPI & Razorpay):**
   - Open on all orders across India.
-  - Selecting COD on `/checkout` lets the customer send their complete itemized order and address directly to WhatsApp (+91 90167 03180) for confirmation and pay the full amount on delivery.
-  - Flat **₹89** shipping applies on all COD orders.
-  - **No discounts or promo codes apply on COD orders.**
+  - Selecting Prepaid on `/checkout` lets the customer send their complete itemized order and address directly to WhatsApp (+91 90167 03180) for confirmation and pay the full amount on delivery.
+- **Prepaid Payments (UPI Only & Razorpay — Cards, NetBanking, Wallets, UPI):**
+  - Free Standard Delivery on orders **₹799+** after discounts (flat **₹49** below ₹799).
+  - Optional **Fast Air Courier** (when expected delivery date is within 1 week): constant **₹69** on any order value (free delivery does not apply).
 - **Dispatch & Delivery Windows:**
   - Dispatched from Chala, Vapi within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
   - Vapi, Daman, Silvassa, Surat, Ahmedabad, Vadodara: 1 to 2 business days.

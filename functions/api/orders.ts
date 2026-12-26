@@ -9,6 +9,7 @@ import {
 import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
 import {
   calculateOrderPricing,
+  isDateWithinOneWeek,
   resolvePricingConfig,
   type OrderPricingCouponInput
 } from '../../src/lib/pricing';
@@ -912,56 +913,51 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const giftPackaging = Boolean(data.giftPackaging);
     const giftNote = String(data.giftNote || '').trim().slice(0, 240);
 
-    // ACTION 2: Validate COD items, stock, and authoritative server pricing before opening WhatsApp
+    // COD has been removed from storefront checkout — reject any new COD attempts cleanly
     if (action === 'validate_cod') {
-      const codPricing = calculateOrderPricing({
-        subtotalPaise,
-        totalQty,
-        isCod: true,
-        config: pricingConfig,
-        giftPackaging
-      });
       return new Response(
         JSON.stringify({
-          success: true,
-          items: items.map((i) => ({
-            productId: i.productId,
-            name: i.name,
-            quantity: i.quantity,
-            pricePaise: i.pricePaise
-          })),
-          subtotalPaise: codPricing.subtotalPaise,
-          shippingPaise: codPricing.shippingPaise,
-          discountPaise: 0,
-          giftPackaging,
-          giftPackagingPaise: codPricing.giftPackagingPaise,
-          totalPaise: codPricing.totalPaise
+          success: false,
+          error: 'Cash on Delivery is no longer available. Please pay via UPI or Razorpay.'
         }),
-        { status: 200, headers: corsHeaders }
+        { status: 400, headers: corsHeaders }
       );
     }
 
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
-    const isCod = action === 'create_razorpay_order' ? false : /cod|cash on delivery/i.test(paymentMethod);
+    if (action !== 'create_razorpay_order' && /cod|cash on delivery/i.test(paymentMethod)) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: 'Cash on Delivery is no longer available. Please pay via UPI or Razorpay.'
+        }),
+        { status: 400, headers: corsHeaders }
+      );
+    }
 
-    const couponResolved = isCod
-      ? { coupon: null, creatorId: '', firstOrderOnly: false }
-      : await resolveCouponForOrder(db, String(data.couponCode || ''), email, phone);
+    const rawExpectedDate = String(data.expectedDeliveryDate || '').trim();
+    const expectedDeliveryDate = /^\d{4}-\d{2}-\d{2}$/.test(rawExpectedDate) ? rawExpectedDate : '';
+    const dateIsWithinWeek = isDateWithinOneWeek(expectedDeliveryDate);
+    const expressAirShipping = Boolean(data.expressAirShipping) && dateIsWithinWeek;
+
+    const couponResolved = await resolveCouponForOrder(db, String(data.couponCode || ''), email, phone);
 
     const pricing = calculateOrderPricing({
       subtotalPaise,
       totalQty,
-      isCod,
       config: pricingConfig,
       coupon: couponResolved.coupon,
-      requestedPrepaidBonusPaise: isCod ? 0 : Number(data.prepaidBonusPaise || 0),
-      giftPackaging
+      requestedPrepaidBonusPaise: Number(data.prepaidBonusPaise || 0),
+      giftPackaging,
+      expressAirShipping
     });
 
     const id = `ord-${crypto.randomUUID()}`;
     const orderNumber = `SAT-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
-    const courierPartner = 'BlueDart Express (Vapi Hub)';
-    const trackingNumber = `VAP-${Math.floor(10000000 + Math.random() * 90000000)}`;
+    const courierPartner = expressAirShipping
+      ? 'Express Air Courier (Vapi Hub)'
+      : 'Standard Air Dispatch (Vapi Hub)';
+    const trackingNumber = '';
     const itemsJson = JSON.stringify(items);
 
     // ACTION 3: Create Razorpay server order FIRST & store a PENDING D1 order before client opens Razorpay
@@ -985,7 +981,9 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           receipt: orderNumber,
           notes: {
             order_id: id,
-            order_number: orderNumber
+            order_number: orderNumber,
+            ...(expectedDeliveryDate ? { expected_delivery_date: expectedDeliveryDate } : {}),
+            ...(expressAirShipping ? { express_air_courier: 'yes_69' } : {})
           }
         })
       });
@@ -999,7 +997,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         );
       }
 
+      const preferredMode = String(data.paymentMode || '').toUpperCase() === 'UPI' ? 'UPI' : 'RAZORPAY';
       const noteParts: string[] = [`rzp_order:${rzpOrder.id}`];
+      if (preferredMode === 'UPI') noteParts.push('Mode: UPI Only');
+      if (expectedDeliveryDate) noteParts.push(`Expected Delivery: ${expectedDeliveryDate}`);
+      if (expressAirShipping) noteParts.push(`Fast Air Courier (+₹${Math.round(pricingConfig.expressAirShippingPaise / 100)})`);
       if (pricing.appliedCouponCode) noteParts.push(`Coupon: ${pricing.appliedCouponCode}`);
       if (pricing.prepaidBonusPaise > 0) noteParts.push(`Prepaid UPI Bonus (-₹${Math.round(pricing.prepaidBonusPaise / 100)})`);
       if (giftPackaging) noteParts.push(`Gift Packaging (+₹${Math.round(pricing.giftPackagingPaise / 100)})`);
@@ -1010,12 +1012,12 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           id, order_number, customer_name, email, phone, address, city, state, pincode,
           items_json, subtotal_paise, shipping_paise, discount_paise, coupon_code, total_paise,
           payment_method, payment_status, fulfillment_status, courier_partner, tracking_number, internal_notes
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'RAZORPAY', 'PENDING', 'VERIFIED', ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', 'VERIFIED', ?, ?, ?)
       `).bind(
         id, orderNumber, customerName, email, phone, address, city, state, pincode,
         itemsJson, pricing.subtotalPaise, pricing.shippingPaise, pricing.totalDiscountPaise,
         pricing.appliedCouponCode || null, pricing.totalPaise,
-        courierPartner, trackingNumber, noteParts.join(' | ')
+        preferredMode, courierPartner, trackingNumber, noteParts.join(' | ')
       ).run();
 
       return new Response(
@@ -1032,6 +1034,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           subtotalPaise: pricing.subtotalPaise,
           shippingPaise: pricing.shippingPaise,
           discountPaise: pricing.totalDiscountPaise,
+          expressAirShipping,
+          expectedDeliveryDate: expectedDeliveryDate || undefined,
           couponCode: pricing.appliedCouponCode || undefined,
           giftPackaging,
           giftPackagingPaise: pricing.giftPackagingPaise,
@@ -1041,7 +1045,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       );
     }
 
-    // Backwards-compatible default POST (strict server pricing & strict payment verification — NO Partial COD)
+    // Backwards-compatible default POST (strict prepaid-only server pricing & signature verification)
+    const isCod = false;
     const shippingPaise = pricing.shippingPaise;
     const discountPaise = pricing.totalDiscountPaise;
     const appliedCouponCode = pricing.appliedCouponCode;

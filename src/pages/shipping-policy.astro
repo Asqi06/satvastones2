@@ -5,7 +5,7 @@ import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
 
 const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
 const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
-const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const airShipInr = Math.round(DEFAULT_PRICING_CONFIG.expressAirShippingPaise / 100);
 const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const breadcrumbs = [
@@ -16,16 +16,16 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Shipping & Delivery Policy | Satvastones Jewellery"
-  description={`Pan-India shipping terms for Satvastones. Free prepaid delivery on orders ₹${freeShipInr}+ after discounts (₹${prepaidShipInr} below ₹${freeShipInr}). COD ₹${codShipInr}.`}
+  description={`Pan-India shipping terms for Satvastones. Free standard delivery on orders ₹${freeShipInr}+ after discounts (₹${prepaidShipInr} below ₹${freeShipInr}). Optional Fast Air courier ₹${airShipInr} flat.`}
   breadcrumbs={breadcrumbs}
 >
   <PageIntro
     eyebrow="Vapi Workshop · Pan-India Express"
     title="Shipping & delivery."
-    lede={`Free express delivery on Prepaid orders ₹${freeShipInr}+ (checked on the total after discounts). 24–48h dispatch from Vapi; COD confirmed directly on WhatsApp.`}
+    lede={`Free standard delivery on orders ₹${freeShipInr}+ (checked on the total after discounts). 24–48h dispatch from Vapi. Optional Fast Air courier ₹${airShipInr} flat when needed within 1 week.`}
     crumbs={breadcrumbs}
   >
-    <p class="mt-6 text-[11px] uppercase tracking-[0.12em] text-[#666666]">Last updated December 2026 · Free Prepaid ₹{freeShipInr}+ after discounts · ₹{prepaidShipInr} Prepaid below ₹{freeShipInr} · ₹{codShipInr} COD</p>
+    <p class="mt-6 text-[11px] uppercase tracking-[0.12em] text-[#666666]">Last updated December 2026 · Free Standard ₹{freeShipInr}+ after discounts · ₹{prepaidShipInr} below ₹{freeShipInr} · Fast Air ₹{airShipInr} flat</p>
   </PageIntro>
 
   <div class="bg-[#FCF9F7] pb-20 pt-6 sm:pt-10">
@@ -75,7 +75,8 @@ const breadcrumbs = [
           <li><strong>Prepaid Orders of ₹{freeShipInr} and above (after discounts):</strong> <strong class="text-[#051E00]">Free Express Shipping</strong> across all serviceable pin codes in India, plus priority 24 to 48h dispatch. The threshold is checked on your order total after stack discounts, coupons, and prepaid rewards.</li>
           <li><strong>Prepaid Orders below ₹{freeShipInr} (after discounts):</strong> A flat shipping and protective packaging fee of <strong>₹{prepaidShipInr}</strong> is applied at checkout.</li>
           <li><strong>Prepaid Orders via Razorpay (UPI, GPay, Cards):</strong> Enjoy instant random UPI rewards up to ₹200, eligible coupons &amp; {stackPct}% set discounts on 2+ pieces, and priority dispatch with zero extra charges.</li>
-          <li><strong>Cash on Delivery (COD via WhatsApp):</strong> Open on all orders across India. Choose COD at checkout to validate your items and send your order to our WhatsApp desk (<strong>+91 90167 03180</strong>) for confirmation. <strong>Pay the full amount on delivery (no advance required)</strong>. COD carries a flat <strong>₹{codShipInr} shipping fee</strong> and <strong>no discounts apply on COD orders</strong> (choose Prepaid for {stackPct}% off 2+, coupons, UPI rewards, and free delivery ₹{freeShipInr}+ after discounts).</li>
+          <li><strong>Fast Air Courier (Optional, delivery within 1 week):</strong> If you choose an expected delivery date within 7 days at checkout and opt into Fast Air courier, a constant <strong>₹{airShipInr}</strong> shipping fee applies on any order value (free delivery does not apply).</li>
+          <li><strong>Payment Methods:</strong> Online prepaid checkout via <strong>UPI Only</strong> (GPay, PhonePe, Paytm, BHIM) or <strong>Razorpay</strong> (Cards, NetBanking, Wallets, UPI).</li>
           <li><strong>Optional Gift Packaging:</strong> Every order includes a complimentary sheer drawstring pouch. Optional gift-ready wrapping is available at checkout for <strong>₹25</strong>.</li>
           <li><strong>Zero Hidden Taxes:</strong> All product prices include 3% statutory GST (GSTIN: 24DDAPV4074H1ZF).</li>
         </ul>

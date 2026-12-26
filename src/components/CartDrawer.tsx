@@ -991,7 +991,7 @@ export default function CartDrawer() {
             )}
 
             <p className="text-center font-mono text-[10.5px] leading-snug text-[#4F4349]">
-              Prepaid: Free ₹{freeShipThresholdRupees}+ after discounts ({formatINR(pricingConfig.prepaidShippingPaise)} below) · COD: {formatINR(pricingConfig.codShippingPaise)} (no discounts)
+              Free standard delivery ₹{freeShipThresholdRupees}+ after discounts ({formatINR(pricingConfig.prepaidShippingPaise)} below) · Optional Fast Air ₹{Math.round(pricingConfig.expressAirShippingPaise / 100)}
             </p>
           </div>
         )}

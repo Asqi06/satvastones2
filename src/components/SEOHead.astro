@@ -39,7 +39,7 @@ const canonicalUrl =
 
 const {
   title = 'Everyday Stainless Steel Jewellery ₹99+ | Satvastones',
-  description = 'Shop everyday rings from ₹99, earrings, necklaces, bracelets, Mystery Jar, and gift hampers from Vapi, Gujarat. 15% off 2+ Prepaid & COD via WhatsApp.',
+  description = 'Shop everyday rings from ₹99, earrings, necklaces, bracelets, Mystery Jar, and gift hampers from Vapi, Gujarat. 15% off 2+ Prepaid & UPI/Razorpay.',
   ogImage = 'https://www.satvastones.in/images/og/og-home.jpg',
   type = 'website',
   schema,
@@ -122,7 +122,7 @@ const organizationSchema = {
     }
   ],
   'currenciesAccepted': 'INR',
-  'paymentAccepted': 'UPI, Google Pay, PhonePe, Paytm, RuPay, Visa, Mastercard, NetBanking, Razorpay, Cash on Delivery',
+  'paymentAccepted': 'UPI, Google Pay, PhonePe, Paytm, BHIM, RuPay, Visa, Mastercard, NetBanking, Wallets, Razorpay',
   'priceRange': '₹99 – ₹799',
   'areaServed': [
     { '@type': 'Country', 'name': 'India' },
@@ -223,7 +223,7 @@ const organizationSchema = {
     },
     {
       '@type': 'ShippingService',
-      'name': 'Cash on Delivery (COD via WhatsApp · Flat ₹89 · Pan India)',
+      'name': 'Fast Air Courier (Optional · Within 1 Week · Flat ₹69)',
       'fulfillmentType': 'https://schema.org/FulfillmentTypeDelivery',
       'shippingConditions': [
         {
@@ -234,7 +234,7 @@ const organizationSchema = {
           },
           'shippingRate': {
             '@type': 'MonetaryAmount',
-            'value': 89,
+            'value': 69,
             'currency': 'INR'
           },
           'transitTime': {

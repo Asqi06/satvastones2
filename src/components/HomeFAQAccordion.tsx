@@ -20,10 +20,10 @@ const FAQS: FAQItem[] = [
       'We recommend taking fashion jewellery off before showers, swimming pools, or heavy workouts, and applying perfume, deo, and sanitizer first so your pieces stay neat and bright longer. Wipe gently with a soft dry cloth and store inside the included sheer drawstring pouch.'
   },
   {
-    question: 'How fast is delivery, and how does Cash on Delivery (COD) work?',
+    question: 'How fast is delivery, and which payment options do you accept?',
     badge: '24–48h Dispatch',
     answer:
-      'Every order is hand-inspected and dispatched from our Vapi atelier in Gujarat within 24–48 hours via express air couriers (BlueDart & Delhivery). Typical delivery takes 2 to 4 business days. Free express shipping on Prepaid orders ₹799+ after discounts (flat ₹49 below ₹799). Cash on Delivery via WhatsApp carries flat ₹89 shipping, no discounts, and full payment at delivery.'
+      'Every order is hand-inspected and dispatched from our Vapi atelier in Gujarat within 24–48 hours via express air couriers (BlueDart & Delhivery). Free standard delivery applies on orders ₹799+ after discounts (flat ₹49 below ₹799). If you need delivery within 1 week, you can opt into Fast Air courier for a constant ₹69 on any order value. Payments are accepted online via UPI Only and Razorpay.'
   },
   {
     question: 'What if the ring or bracelet size doesn’t fit when I receive it?',

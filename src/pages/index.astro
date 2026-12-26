@@ -14,7 +14,7 @@ import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
 
 const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
 const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
-const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const airShipInr = Math.round(DEFAULT_PRICING_CONFIG.expressAirShippingPaise / 100);
 const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const featuredCategory = {
@@ -77,8 +77,8 @@ const FAQS = [
     a: `Pick any 2+ pieces for auto ${stackPct}% off on Prepaid. Prepaid orders ₹${freeShipInr}+ after discounts ship free across India (flat ₹${prepaidShipInr} below ₹${freeShipInr}).`
   },
   {
-    q: 'Is Cash on Delivery (COD) available?',
-    a: `Yes. Select COD at checkout to validate stock and confirm your order on WhatsApp (+91 90167 03180). Pay the full amount at delivery (no advance). COD carries ₹${codShipInr} shipping and no discounts apply. Prepaid orders get ${stackPct}% off 2+, UPI rewards & free delivery ₹${freeShipInr}+ after discounts.`
+    q: 'Which payment methods do you accept?',
+    a: `We accept UPI Only (GPay, PhonePe, Paytm, BHIM) and Razorpay (Cards, NetBanking, Wallets, UPI). Get ${stackPct}% off 2+ pieces, UPI rewards, free standard delivery ₹${freeShipInr}+ after discounts, or optional Fast Air courier (₹${airShipInr} flat) when needed within 1 week.`
   },
   {
     q: 'What if my size does not fit or an item arrives damaged?',
@@ -112,7 +112,7 @@ const homeFaqSchema = {
 
 <BaseLayout
   title="Everyday Stainless Steel Jewellery ₹99+ | Satvastones"
-  description="Shop everyday rings from ₹99, earrings, chains & gift hampers packed in Vapi. 15% off 2+ Prepaid (free ₹799+) & COD via WhatsApp."
+  description="Shop everyday rings from ₹99, earrings, chains & gift hampers packed in Vapi. 15% off 2+ pieces, free standard delivery ₹799+ after discounts, UPI & Razorpay."
   ogImage={OG_IMAGES.home}
   schema={[homeItemListSchema, homeFaqSchema]}
 >
@@ -158,8 +158,8 @@ const homeFaqSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
           </svg>
           <div>
-            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Prepaid or COD</p>
-            <p class="text-[12px] text-[#4F4349]">UPI online · COD on WhatsApp</p>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">UPI &amp; Razorpay</p>
+            <p class="text-[12px] text-[#4F4349]">Fast, secure online checkout</p>
           </div>
         </div>
       </div>

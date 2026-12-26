@@ -683,14 +683,14 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
   3. ₹599 Mystery Jewellery Jar (5+ curated pieces in a reusable glass jar) & ₹799 Deluxe Jar (7+ curated pieces) + curated gift hampers with free personal gift notes.
   4. Gujarat's direct retail studio (single-piece retail orders, no wholesale MOQ, 1–2 day Gujarat dispatch).
 - **Bundle Privilege:** Save 15% automatically on 2+ Prepaid items via [Build a Set](${SITE_URL}/stack-builder)
-- **Shipping & COD:** Free Express Shipping on Prepaid ₹799+ after discounts (₹49 below ₹799). Cash on Delivery (COD via WhatsApp +91 90167 03180) carries flat ₹89 shipping, zero discounts, and full payment on delivery.
+- **Shipping & UPI/Razorpay:** Free Express Shipping on Prepaid ₹799+ after discounts (₹49 below ₹799). Prepaid checkout via UPI & Razorpay (Cards, NetBanking, Wallets). Optional Fast Air courier ₹69 flat when delivery is requested within 1 week.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
 ## Quick Answers (AEO Citation Reference)
 - **What is Satvastones jewellery made of?** Fashion jewellery with gold-tone, silver-tone, or oxidized finishes; stainless steel is listed only on pieces whose product record confirms it.
 - **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect fashion jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Keep away from water, sweat, and perfume, wipe dry after wear, and store inside the included sheer pouch.
-- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping, no discounts, and full payment on delivery.
+- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). Prepaid checkout via UPI & Razorpay only (UPI & Razorpay only).
 - **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections
@@ -797,7 +797,7 @@ ${detailedProducts}
 No. We prefer honesty over hype: these are good everyday jewellery pieces crafted to keep your look polished and bright, not dull — but sweat, skin chemistry, humidity, water, soap, and perfume affect every piece differently, so we do not give any guarantee or warranty on material, colour, or shine.
 
 ### Q: What are the best jewellery gifts for a girlfriend under ₹500 in India?
-Everyday gold-tone and silver-tone earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make thoughtful birthday and anniversary gifts. They ship inside a keepsake sheer pouch with optional gift notes, Prepaid 15% off on 2+ pieces, and Cash on Delivery via WhatsApp (₹89 shipping).
+Everyday gold-tone and silver-tone earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make thoughtful birthday and anniversary gifts. They ship inside a keepsake sheer pouch with optional gift notes, Prepaid 15% off on 2+ pieces, and UPI & Razorpay via WhatsApp (₹89 shipping).
 
 ### Q: How to care for everyday fashion jewellery at home?
 Apply perfume, deodorant, body mist, and sanitizer first and wait until dry before wearing jewellery. Keep pieces away from water, showers, and heavy workouts. Wipe gently with a soft dry cloth after wear and store inside the included sheer pouch. Avoid toothpaste, baking soda, bleach, or chemical dips.
@@ -807,11 +807,11 @@ Apply perfume, deodorant, body mist, and sanitizer first and wait until dry befo
 - **Chiffon, Georgette & Organza Sarees:** Choose lightweight Korean crystal fringe/floral earrings, dainty pendants, and slim cuff bracelets.
 - **Office, College & Western Wear:** Stack minimal rings, everyday huggies/studs, and clean cuff bracelets.
 
-### Q: Shipping, COD, GST Invoice & Return Policy
+### Q: Shipping, UPI & Razorpay, GST Invoice & Return Policy
 - **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.
 - **Delivery Time:** 1-2 business days in Vapi, Daman, Silvassa, Valsad & Surat; 2-3 business days in Indian metros (Mumbai, Ahmedabad, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata); 3-5 business days across 19,000+ pin codes.
 - **Shipping Fee:** Free express shipping on Prepaid orders ₹799+; flat ₹49 below ₹799.
-- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (auto 15% off on 2+ pieces Prepaid), plus Cash on Delivery via WhatsApp (+91 90167 03180) with flat ₹89 shipping and no discounts.
+- **Payments:** UPI (Google Pay, PhonePe, Paytm), Cards, NetBanking via Razorpay (auto 15% off on 2+ pieces Prepaid), plus UPI & Razorpay online payments only (Cards, NetBanking, Wallets).
 - **Returns & Transit Damage:** 7-day size exchange on rings, bracelets, bangles, and necklaces; free replacement within 48 hours of delivery for transit damage supported by an unedited 360-degree unboxing video (final sale on earrings for hygiene). Every order includes an official GST invoice (GSTIN 24DDAPV4074H1ZF).
 
 ---

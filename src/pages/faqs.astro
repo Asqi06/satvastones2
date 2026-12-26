@@ -6,7 +6,7 @@ import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
 
 const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
 const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
-const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const airShipInr = Math.round(DEFAULT_PRICING_CONFIG.expressAirShippingPaise / 100);
 const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const faqCategories = [
@@ -51,7 +51,7 @@ const faqCategories = [
     ]
   },
   {
-    category: 'Dispatch, Shipping & COD',
+    category: 'Dispatch, Shipping & Payments',
     tagline: 'Direct dispatch from Chala, Vapi across India',
     items: [
       {
@@ -60,11 +60,11 @@ const faqCategories = [
       },
       {
         q: 'What are the shipping charges?',
-        a: `Free express shipping on Prepaid orders ₹${freeShipInr}+ checked on the total after discounts (flat ₹${prepaidShipInr} below ₹${freeShipInr}). Cash on Delivery (COD) carries ₹${codShipInr} shipping, no discounts, and full payment on delivery.`
+        a: `Free standard delivery on orders ₹${freeShipInr}+ checked on the total after discounts (flat ₹${prepaidShipInr} below ₹${freeShipInr}). If you request an expected delivery date within 1 week and choose Fast Air courier, a constant ₹${airShipInr} applies on any order value.`
       },
       {
-        q: 'How does Cash on Delivery (COD) work?',
-        a: `COD is open on all orders. Choose Cash on Delivery at checkout to validate stock and send your order on WhatsApp (+91 90167 03180). You pay the full amount at delivery (no advance). COD carries ₹${codShipInr} shipping and no discounts apply. Prepaid orders run via Razorpay with ${stackPct}% off 2+, coupons, UPI rewards & free delivery ₹${freeShipInr}+ after discounts.`
+        q: 'Which payment methods do you accept?',
+        a: `We accept UPI Only (GPay, PhonePe, Paytm, BHIM) and Razorpay (Cards, NetBanking, Wallets, UPI) with ${stackPct}% off 2+ pieces, eligible coupons, and instant UPI rewards.`
       },
       {
         q: 'How long does delivery take?',
@@ -144,7 +144,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Jewellery FAQs, Care, Vapi Dispatch & Exchange | Satvastones"
-  description="Quick answers on Satvastones care tips, no-warranty transparency, Vapi dispatch, ₹799+ free prepaid shipping, COD via WhatsApp, and 7-day size exchange."
+  description="Quick answers on Satvastones care tips, no-warranty transparency, Vapi dispatch, ₹799+ free delivery, optional ₹69 Fast Air courier, UPI & Razorpay, and 7-day size exchange."
   schema={[faqWebPageSchema, faqPageSchema]}
   breadcrumbs={breadcrumbs}
 >
@@ -152,7 +152,7 @@ const breadcrumbs = [
     <PageIntro
       eyebrow="Help & Knowledge"
       title="Good questions, straight answers."
-      lede="Quick answers on care, ₹799+ free prepaid shipping, COD on WhatsApp, Vapi dispatch, and exchanges."
+      lede="Quick answers on care, ₹799+ free delivery, optional ₹69 Fast Air courier, UPI & Razorpay, Vapi dispatch, and exchanges."
       crumbs={breadcrumbs}
     >
       <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#4F4349]">

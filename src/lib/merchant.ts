@@ -232,7 +232,7 @@ export function validateMerchantTitle(title: string): {
     warnings.push('Remove decorative symbols (—, |, ★, ✦, emojis).');
   }
   if (PROMO_PHRASE_RE.test(clean)) {
-    warnings.push('Remove promotional text (e.g. Free Shipping, Sale, COD, Best Quality).');
+    warnings.push('Remove promotional text (e.g. Free Shipping, Sale, UPI & Razorpay, Best Quality).');
   }
 
   const allCapsWords = clean.match(/\b[A-Z]{3,}\b/g)?.filter((w) => !ALLOWED_CAPS_CODES.has(w)) || [];

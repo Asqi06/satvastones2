@@ -54,7 +54,7 @@ export const CATEGORIES: Category[] = [
     slug: 'gift-hampers',
     tagline: 'Curated Birthday, Best Friend & Gift Boxes India · Ready to Gift',
     description:
-      'Shop curated gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, jhumka & scrunchie hampers, and everyday jewellery gift boxes. Free prepaid delivery ₹799+ after discounts & COD ₹89.',
+      'Shop curated gift hampers for girls, best friends, and girlfriends in India: fairy-light birthday boxes, jhumka & scrunchie hampers, and everyday jewellery gift boxes. Free prepaid delivery ₹799+ after discounts & UPI/Razorpay.',
     image: '/images/promo/home-gift-hampers.jpg',
     itemCount: 4
   },

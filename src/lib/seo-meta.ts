@@ -301,28 +301,28 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
       const isDeluxeJar = priceRupees >= 750 || /\b(deluxe|luxe|7\+)\b/i.test(input.name);
       candidates.push(
         isDeluxeJar
-          ? `Deluxe Mystery Jewellery Jar (${priceText}): 7+ everyday pieces in a keepsake glass jar. Free prepaid shipping ₹799+ after discounts & COD ₹89.`
-          : `Mystery Jewellery Jar (${priceText}): 5+ everyday pieces in a keepsake glass jar. Prepaid free shipping ₹799+ after discounts & COD ₹89.`
+          ? `Deluxe Mystery Jewellery Jar (${priceText}): 7+ everyday pieces in a keepsake glass jar. Free prepaid shipping ₹799+ after discounts & UPI/Razorpay.`
+          : `Mystery Jewellery Jar (${priceText}): 5+ everyday pieces in a keepsake glass jar. Prepaid free shipping ₹799+ after discounts & UPI/Razorpay.`
       );
     } else if (input.category === 'earrings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings packed in Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings from Satvastones. Save 15% on 2+ & COD.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings packed in Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
       );
     } else if (input.category === 'rings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring packed in Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring from Satvastones. Save 15% on 2+ & COD.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring packed in Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
       );
     } else if (input.category === 'bracelets' || input.category === 'bangles') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Satvastones. Save 15% on 2+ & COD.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
       );
     } else {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Vapi. 15% off 2+ Prepaid & COD via WhatsApp.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Satvastones. Save 15% on 2+ & COD.`
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
+        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
       );
     }
 

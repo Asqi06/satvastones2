@@ -390,13 +390,13 @@ export function buildBagSavedStep1Email(opts: {
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
       opts.isCodAbandoner
-        ? `Quick note: COD orders carry ₹89 shipping and zero discounts. Switch to Prepaid with code ${code} to unlock ${pct}% off (or pick 2+ pieces on Prepaid for 15% off + free delivery ₹799+).`
+        ? `Quick note: online orders carry ₹89 shipping and zero discounts. Switch to Prepaid with code ${code} to unlock ${pct}% off (or pick 2+ pieces on Prepaid for 15% off + free delivery ₹799+).`
         : `Whenever you feel like picking these up, code ${code} takes ${pct}% off on Prepaid. Picking any 2+ pieces applies 15% off automatically on Prepaid.`
     ],
     couponCard: {
       label: `SAVED BAG CODE (${pct}% OFF · PREPAID)`,
       code,
-      detail: 'Applies on Prepaid checkout (UPI / Cards). COD orders carry ₹89 shipping with no discounts.'
+      detail: 'Applies on Prepaid checkout (UPI / Cards). online orders carry ₹89 shipping with no discounts.'
     },
     showFavorites: true,
     favoritesHeading: 'OFTEN PAIRED FOR 15% OFF',
@@ -414,7 +414,7 @@ export function buildBagSavedStep1Email(opts: {
       href: `${SITE_URL}/checkout`
     }
   });
-  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes ${pct}% off on Prepaid (COD carries ₹89 shipping with no discounts).`;
+  const text = `Hi ${firstName},\n\nWe saved your Satvastones bag whenever you are ready: ${SITE_URL}/checkout\n\nCode ${code} takes ${pct}% off on Prepaid (Prepaid carries ₹89 shipping with no discounts).`;
   return { subject, preheader, html, text };
 }
 
@@ -449,7 +449,7 @@ export function buildFitAndCareStep2Email(opts: {
     couponCard: {
       label: `STILL ACTIVE (${pct}% OFF · PREPAID)`,
       code,
-      detail: `${pct}% off on Prepaid checkout (free delivery ₹799+). COD is open on WhatsApp at ₹89 shipping (no discounts).`
+      detail: `${pct}% off on Prepaid checkout (free delivery ₹799+). Prepaid is open on WhatsApp at ₹89 shipping (no discounts).`
     },
     showFavorites: false,
     showProofCards: true,
@@ -489,7 +489,7 @@ export function buildRespectfulCloseStep3Email(opts: {
     items: opts.items,
     subtotalPaise: opts.subtotalPaise,
     calmNoteParagraphs: [
-      `Code ${code} (${pct}% off on Prepaid) remains active if you decide to pick these up later this week. COD is also available via WhatsApp at ₹89 shipping (no discounts).`
+      `Code ${code} (${pct}% off on Prepaid) remains active if you decide to pick these up later this week. Prepaid is also available via WhatsApp at ₹89 shipping (no discounts).`
     ],
     showFavorites: true,
     favoritesHeading: 'OR EXPLORE UNDER ₹250',
