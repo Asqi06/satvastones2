@@ -4,7 +4,7 @@ export const MYSTERY_JAR_SOCIAL_VIDEO = {
   editorialImage: '/images/products/mystery-jewellery-jar-deluxe-editorial.jpg',
   classicJarId: 'prod-1795778558126',
   classicJarSlug: 'anti-tarnish-mystery-jewellery-jar-gift-set',
-  classicJarName: 'Mystery Jewellery Jar Gift Set, 3-4 Curated Everyday Pieces',
+  classicJarName: 'Mystery Jewellery Jar ₹599 | 5+ Pieces',
   classicJarImage:
     'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_400,c_limit/v1797164499/satvastones_catalog/nruiq1m2lulupi18qb0e.png',
   deluxeJarId: 'prod-mystery-jewellery-jar-799',
@@ -32,7 +32,7 @@ export function renderMysteryJarVideoHtml(): string {
     <div class="min-w-0 lg:col-span-8">
       <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#855233]">Ready-To-Gift Keepsake · Packed in Vapi</p>
       <h2 id="mystery-jar-video-heading" class="font-display mt-1.5 text-[1.75rem] leading-tight text-[#1B1C1B] sm:text-[2.1rem]">Inside the Satvastones Mystery Jewellery Jar</h2>
-      <p class="mt-2.5 text-[14px] leading-relaxed text-[#4F4349]">Every hexagonal glass jar is hand-packed at our Chala, Vapi desk with 3 to 4 wearable everyday pieces (rings, earrings, bracelets, or chains) and zero plastic fillers. Pick the <strong>₹599 Classic Jar</strong> or upgrade to the <strong>₹799 Deluxe Jar</strong> (unlocks free prepaid express shipping across India).</p>
+      <p class="mt-2.5 text-[14px] leading-relaxed text-[#4F4349]">Every hexagonal glass jar is hand-packed at our Chala, Vapi desk with curated everyday pieces (rings, earrings, bracelets, or chains). Pick the <strong>₹599 Classic Jar (5+ pieces)</strong> or upgrade to the <strong>₹799 Deluxe Jar (7+ pieces)</strong>. Free prepaid shipping on orders ₹799+ after discounts (₹49 below ₹799; COD ₹89).</p>
       <div class="mt-5 flex flex-wrap gap-2.5">
         <button type="button" data-add-to-bag="${esc(MYSTERY_JAR_SOCIAL_VIDEO.classicJarId)}" data-name="${esc(MYSTERY_JAR_SOCIAL_VIDEO.classicJarName)}" data-slug="${esc(MYSTERY_JAR_SOCIAL_VIDEO.classicJarSlug)}" data-price="59900" data-image="${esc(MYSTERY_JAR_SOCIAL_VIDEO.classicJarImage)}" class="custom-add-to-bag inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A]">+ Add Classic Jar · ₹599</button>
         <button type="button" data-add-to-bag="${esc(MYSTERY_JAR_SOCIAL_VIDEO.deluxeJarId)}" data-name="${esc(MYSTERY_JAR_SOCIAL_VIDEO.deluxeJarName)}" data-slug="${esc(MYSTERY_JAR_SOCIAL_VIDEO.deluxeJarSlug)}" data-price="79900" data-image="${esc(MYSTERY_JAR_SOCIAL_VIDEO.deluxeJarImage)}" class="custom-add-to-bag inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#1B1C1B] transition-colors hover:bg-[#FCF9F7]">+ Add Deluxe Jar · ₹799</button>

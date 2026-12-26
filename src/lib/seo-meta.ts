@@ -261,8 +261,10 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
 
   if (!finalTitle) {
     if (input.category === 'mystery-jewellery-jar') {
-      const jarTitle = 'Mystery Jewellery Jar: 3–5 Steel Pieces | Satvastones';
-      finalTitle = jarTitle.length <= 60 ? jarTitle : `Mystery Jewellery Jar${brandSuffix}`;
+      const isDeluxeJar = priceRupees >= 750 || /\b(deluxe|luxe|7\+)\b/i.test(input.name);
+      finalTitle = isDeluxeJar
+        ? 'Deluxe Mystery Jewellery Jar ₹799 | 7+ Pieces | Satvastones'
+        : 'Mystery Jewellery Jar ₹599 | 5+ Pieces | Satvastones';
     } else {
       const maxCoreBudget = Math.max(16, 60 - priceSuffix.length);
       let bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
@@ -313,8 +315,11 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     const candidates: string[] = [];
 
     if (input.category === 'mystery-jewellery-jar') {
+      const isDeluxeJar = priceRupees >= 750 || /\b(deluxe|luxe|7\+)\b/i.test(input.name);
       candidates.push(
-        `Mystery Jewellery Jar (${priceText}): 3–5 everyday steel pieces in a ribbon glass jar. Build under-₹500 stacks (15% off 2+) & COD via WhatsApp.`
+        isDeluxeJar
+          ? `Deluxe Mystery Jewellery Jar (${priceText}): 7+ everyday pieces in a keepsake glass jar. Free prepaid shipping ₹799+ after discounts & COD ₹89.`
+          : `Mystery Jewellery Jar (${priceText}): 5+ everyday pieces in a keepsake glass jar. Prepaid free shipping ₹799+ after discounts & COD ₹89.`
       );
     } else if (input.category === 'earrings') {
       candidates.push(

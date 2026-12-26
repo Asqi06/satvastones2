@@ -680,17 +680,17 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Key Differentiators:**
   1. Everyday stainless steel rings & lightweight earrings from ₹99 packed by hand in Chala, Vapi.
   2. Honest transparency: no material, colour, or shine warranty — clear care habits instead of false promises.
-  3. ₹599 Mystery Jewellery Jar (3–5 curated pieces in a reusable glass jar) + curated gift hampers with free personal gift notes.
+  3. ₹599 Mystery Jewellery Jar (5+ curated pieces in a reusable glass jar) & ₹799 Deluxe Jar (7+ curated pieces) + curated gift hampers with free personal gift notes.
   4. Gujarat's direct retail studio (single-piece retail orders, no wholesale MOQ, 1–2 day Gujarat dispatch).
 - **Bundle Privilege:** Save 15% automatically on 2+ Prepaid items via [Build a Set](${SITE_URL}/stack-builder)
-- **Shipping & COD:** Free Express Shipping on Prepaid ₹799+ (₹49 below ₹799). Cash on Delivery (COD via WhatsApp +91 90167 03180) carries flat ₹89 shipping and zero discounts.
+- **Shipping & COD:** Free Express Shipping on Prepaid ₹799+ after discounts (₹49 below ₹799). Cash on Delivery (COD via WhatsApp +91 90167 03180) carries flat ₹89 shipping, zero discounts, and full payment on delivery.
 - **Support & Concierge:** support@satvastones.in | Call & WhatsApp: +91 90167 03180 (Mon–Sat, 10:00–19:00 IST)
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
 ## Quick Answers (AEO Citation Reference)
 - **What is Satvastones jewellery made of?** Most pieces use a stainless steel base with gold-tone, silver-tone, or oxidized finishes for regular daily wear.
 - **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect plated jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Apply sprays before wearing and store dry inside the included sheer pouch.
-- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping and no discounts.
+- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping, no discounts, and full payment on delivery.
 - **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections

@@ -546,8 +546,8 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 | Feature | Satvastones Mystery Jewellery Jar (₹599) | Typical ₹300–₹449 Marketplace Alloy Jars |
 | :--- | :--- | :--- |
 | **Material** | Curated Stainless Steel & Fashion Finishes | Mixed brass/zinc alloy + plastic fillers |
-| **Pieces Inside** | 3–4 wearable jewellery pieces (₹750–₹950 value) | High piece count padded with hair ties/scrunchies |
-| **Shipping Cost** | **₹49 Prepaid (Free ₹799+ / 1st order w/ WELCOME15FREE)** | Often ₹50–₹80 extra shipping at checkout |
+| **Pieces Inside** | **5+ curated pieces** (₹599 Classic) / **7+ curated pieces** (₹799 Deluxe) | High piece count padded with hair ties/scrunchies |
+| **Shipping Cost** | **₹49 Prepaid (Free ₹799+ after discounts) / ₹89 COD** | Often ₹50–₹80 extra shipping at checkout |
 | **Skin Safety** | Nickel-free, hypoallergenic, zero green marks | Frequently causes earlobe itch or green fingers |
 | **Under-₹500 Option** | build a custom 3 to 4 piece gift bundle (₹254–₹425 with 15% auto-off) | No customization or quality guarantee |
 
@@ -565,7 +565,7 @@ Unlike generic mystery boxes filled with leftover plastic or tarnishing brass tr
 
 ## Delivery, COD & Unboxing Video Policy
 
-Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat atelier and dispatched within **24–48 hours** across 19,000+ Indian pin codes (**1–2 days across Gujarat**, **2–4 days pan-India**) via BlueDart, Delhivery, or Xpressbees. Prepaid shipping is **Free on orders ₹799+** (**₹49 below ₹799**, or free on your first Prepaid order with **WELCOME15FREE**); **Cash on Delivery via WhatsApp** carries flat ₹89 shipping and no discounts.
+Every Mystery Jewellery Jar is hand-packed at our Vapi, Gujarat studio and dispatched within **24–48 hours** across India (**Free Prepaid shipping on orders ₹799+ after discounts**, **₹49 below ₹799**; **COD via WhatsApp** carries flat ₹89 shipping, no discounts, and full payment on delivery).
 
 Order directly from our [Mystery Jewellery Jar collection](/collections/mystery-jewellery-jar) or explore [Gifts for Girlfriend Under ₹500](/collections/gifts-for-girlfriend-under-500).`
   }
