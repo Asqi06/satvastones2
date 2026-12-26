@@ -280,10 +280,10 @@ const steps = [
 
   function inferStackMetalLabel(item: any): string {
     const hay = `${item?.name || ''} ${item?.material || ''} ${item?.finish || ''}`.toLowerCase();
-    if (hay.includes('oxidized')) return 'Oxidized Silver';
-    if (hay.includes('silver') && !hay.includes('gold')) return 'Waterproof Silver';
-    if (hay.includes('rose gold') || hay.includes('rose-gold')) return '18K Rose Gold Plated';
-    return '18K Gold Plated';
+    if (hay.includes('oxidized')) return 'Oxidized Silver-Tone';
+    if (hay.includes('silver') && !hay.includes('gold')) return 'Silver-Tone';
+    if (hay.includes('rose gold') || hay.includes('rose-gold')) return 'Rose Gold-Tone';
+    return 'Gold-Tone';
   }
 
   function stackOptionMarkup(item: any, checked: boolean, eager: boolean, groupName: string) {
@@ -365,7 +365,7 @@ const steps = [
       pricePaise: parseInt(r.dataset.price || '0', 10),
       image: r.dataset.image || '',
       slug: r.dataset.slug || '',
-      metal: r.dataset.metal || '18K Gold Plated',
+      metal: r.dataset.metal || 'Gold-Tone',
       quantity: 1
     }));
   }

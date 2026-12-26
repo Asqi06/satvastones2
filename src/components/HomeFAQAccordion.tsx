@@ -8,22 +8,22 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: 'Will Satvastones jewellery really never turn my skin green or black?',
-    badge: 'Everyday wearable finish.',
+    question: 'Do you give a guarantee on colour, material, or shine?',
+    badge: 'Honest Policy',
     answer:
-      'No. Green marks come from cheap brass or copper alloys reacting with sweat. Satvastones uses nickel-free, lead-free stainless steel that never turns skin green.'
+      'No. We don’t make unproven lab claims or give any guarantee or warranty on material, colour, or shine. These are good, well-finished everyday pieces that keep your look polished and bright — just keep them away from water, sweat, and perfume and wipe dry after wear.'
   },
   {
-    question: 'Can I wear this jewellery in the daily shower, gym, or swimming pool?',
-    badge: 'Everyday Wear',
+    question: 'Can I wear this jewellery in the shower, pool, or gym?',
+    badge: 'Care Tips',
     answer:
-      'Yes! Our jewellery is engineered specifically for everyday Indian living. You can wear your chains, rings, and huggies into hot morning showers, heavy gym sweat sessions, and humid monsoon weather without ever taking them off. After swimming in chlorinated pools or the sea, simply rinse with tap water and pat dry.'
+      'We recommend taking fashion jewellery off before showers, swimming pools, or heavy workouts, and applying perfume, deo, and sanitizer first so your pieces stay neat and bright longer. Wipe gently with a soft dry cloth and store inside the included sheer drawstring pouch.'
   },
   {
     question: 'How fast is delivery, and how does Cash on Delivery (COD) work?',
     badge: '24–48h Dispatch',
     answer:
-      'Every order is hand-inspected and dispatched from our Vapi atelier in Gujarat within 24–48 hours via express air couriers (BlueDart & Delhivery). Typical delivery takes 2 to 4 business days. We offer both secure online payment via Razorpay (UPI, Credit/Debit Cards) and Cash on Delivery (COD) with a nominal ₹25 processing fee.'
+      'Every order is hand-inspected and dispatched from our Vapi atelier in Gujarat within 24–48 hours via express air couriers (BlueDart & Delhivery). Typical delivery takes 2 to 4 business days. Free express shipping on Prepaid orders ₹799+ after discounts (flat ₹49 below ₹799). Cash on Delivery via WhatsApp carries flat ₹89 shipping, no discounts, and full payment at delivery.'
   },
   {
     question: 'What if the ring or bracelet size doesn’t fit when I receive it?',
@@ -60,7 +60,7 @@ export default function HomeFAQAccordion() {
             Frequently Asked Questions
           </h2>
           <p className="text-xs sm:text-sm text-[#6e6863]">
-            Everything you need to know about our anti-tarnish metallurgy, delivery timelines, and care.
+            Everything you need to know about our honest quality, delivery timelines, and care.
           </p>
         </div>
 

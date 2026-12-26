@@ -184,7 +184,7 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
                     <td className="p-2.5 text-gray-500">{idx + 1}</td>
                     <td className="p-2.5 font-medium text-gray-900">
                       {item.name}
-                      <span className="block text-[10px] text-gray-500 font-normal">Nickel-Free Stainless Steel</span>
+                      <span className="block text-[10px] text-gray-500 font-normal">Fashion Jewellery</span>
                     </td>
                     <td className="p-2.5 text-gray-600">7117</td>
                     <td className="p-2.5 text-center font-bold">{item.quantity}</td>
@@ -207,7 +207,7 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
               <p className="font-bold text-gray-900 uppercase tracking-wider text-[10px]">Statutory Declarations:</p>
               <p>• Goods once sold and dispatched from Vapi cannot be cancelled or returned for cash refund.</p>
               <p>• Transit damage claims strictly require an unedited, continuous 360° unboxing video proof.</p>
-              <p>• Certified imitation fine jewellery coated with 18K gold PVD under HSN 7117.</p>
+              <p>• Imitation fashion jewellery under HSN 7117. No material, colour, or shine guarantee.</p>
             </div>
 
             <div className="w-full sm:w-72 space-y-1.5 text-right text-[11px] bg-gray-50 p-4 rounded-xl border border-gray-200">

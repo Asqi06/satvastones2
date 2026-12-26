@@ -661,7 +661,7 @@ export default function CartDrawer() {
                           </button>
                         </div>
                         <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#5c554e]">
-                          stainless steel · {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'waterproof silver' : '18K gold plated'}
+                          {/\bsilver\b/i.test(item.name) && !/\bgold\b/i.test(item.name) ? 'silver-tone' : 'gold-tone'} · everyday finish
                         </p>
                         {soldOutItemIds.has(item.productId) && (
                           <p className="mt-1 inline-block rounded bg-[#f8eeee] px-2 py-0.5 text-[11px] font-semibold text-[#8c1d1d]">

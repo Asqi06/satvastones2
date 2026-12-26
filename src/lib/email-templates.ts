@@ -25,7 +25,7 @@ export interface EmailFavoriteItem {
 const DEFAULT_FAVORITES: EmailFavoriteItem[] = [
   {
     name: 'TEXT. GOLD HEART RING',
-    description: 'Open adjustable band on waterproof stainless steel. Everyday shine with zero green marks.',
+    description: 'Open adjustable band in polished gold-tone finish — neat and bright for everyday styling.',
     pricePaise: 9900,
     slug: 'textured-gold-heart-adjustable-ring',
     image:
@@ -33,7 +33,7 @@ const DEFAULT_FAVORITES: EmailFavoriteItem[] = [
   },
   {
     name: 'CLOVER HEART NECKLACE',
-    description: 'Convertible two-way gold pendant crafted for Indian humidity, commutes, and daily wear.',
+    description: 'Convertible two-way gold-tone pendant made to keep your everyday look polished.',
     pricePaise: 34900,
     slug: 'convertible-clover-heart-gold-necklace',
     image:
@@ -41,7 +41,7 @@ const DEFAULT_FAVORITES: EmailFavoriteItem[] = [
   },
   {
     name: 'WHITE PEARL STUDS',
-    description: 'Featherlight nickel-free stainless steel posts designed for comfortable sensitive ears.',
+    description: 'Lightweight everyday pearl studs priced honestly at ₹99.',
     pricePaise: 9900,
     slug: 'classic-white-pearl-stud-earrings',
     image:
@@ -52,13 +52,13 @@ const DEFAULT_FAVORITES: EmailFavoriteItem[] = [
 const DEFAULT_PROOF_PILLS: Array<{ badge: string; title: string; body: string }> = [
   {
     badge: '01',
-    title: 'WATERPROOF',
-    body: 'Handles handwashing, rain, and daily sweat without turning skin green.'
+    title: 'POLISHED FINISH',
+    body: 'Good everyday pieces that keep your look bright and neat — never dull out of the box.'
   },
   {
     badge: '02',
-    title: 'NICKEL-FREE',
-    body: 'Solid stainless steel base safe for sensitive ears and daily finger wear.'
+    title: 'HONEST POLICY',
+    body: 'No material, colour, or shine guarantee. Keep away from water, sweat, and perfume.'
   },
   {
     badge: '03',
@@ -154,7 +154,7 @@ function renderSpotlightItemsHtml(items: EmailCartItem[], subtotalPaise?: number
           <td valign="middle" align="left" style="padding:4px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
             <a href="${escapeEmailHtml(href)}" style="font-size:15px;font-weight:700;line-height:1.35;color:#121212;text-decoration:none;">${escapeEmailHtml(item.name)}</a>
             <p style="margin:6px 0 0 0;font-size:14px;font-weight:700;color:#4a090c;">${escapeEmailHtml(itemPrice)}${qty > 1 ? ` (Qty ${qty})` : ''}</p>
-            <p style="margin:4px 0 0 0;font-size:12px;color:#6b6560;">Waterproof Stainless Steel</p>
+            <p style="margin:4px 0 0 0;font-size:12px;color:#6b6560;">Everyday Fashion Jewellery</p>
           </td>
         </tr>
       </table>`;
@@ -345,7 +345,7 @@ export function renderSatvaEmailHtml(opts: SatvaEmailShellOptions): string {
             <td align="center" style="background-color:#faf7f4;padding:20px 24px;border-top:1px solid #ede2dc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
               <p style="margin:0 0 6px 0;font-size:12.5px;font-weight:700;color:#121212;">Satvastones Jewellery · Chala, Vapi</p>
               <p style="margin:0;font-size:11.5px;line-height:1.55;color:#6e6761;">
-                Nickel-free stainless steel · 7-day size exchange · Free Prepaid shipping above ₹799<br />
+                Everyday fashion jewellery · 7-day size exchange · Free Prepaid shipping ₹799+ after discounts<br />
                 Questions? Reply directly or <a href="https://wa.me/919016703180" style="color:#4a090c;text-decoration:underline;">WhatsApp +91 90167 03180</a>
               </p>
             </td>
@@ -527,7 +527,7 @@ export function buildBrowseNoteEmail(opts: {
     greetingLine: `Hi ${firstName},`,
     items: [{ name: opts.productName, pricePaise: opts.pricePaise, quantity: 1, image: opts.image, slug: opts.productSlug }],
     calmNoteParagraphs: [
-      'Made on nickel-free stainless steel that resists water and sweat without staining skin green.'
+      'Good everyday pieces that keep your look polished and bright. No material, colour, or shine guarantee — keep away from water, sweat, and perfume.'
     ],
     couponCard: {
       label: 'OPTIONAL CODE',
@@ -543,7 +543,7 @@ export function buildBrowseNoteEmail(opts: {
     },
     showProofCards: false
   });
-  const text = `Hi ${firstName},\n\nQuick notes on ${opts.productName} (${prodUrl}): nickel-free waterproof stainless steel. Pair 2+ for 15% off automatically, or use ${code}.`;
+  const text = `Hi ${firstName},\n\nQuick notes on ${opts.productName} (${prodUrl}): good everyday jewellery that keeps your look polished and bright (no material, colour, or shine guarantee). Pair 2+ on Prepaid for 15% off automatically, or use ${code}.`;
   return { subject, preheader, html, text };
 }
 
@@ -561,16 +561,16 @@ export function buildWelcomeNoteEmail(opts: {
   const subject = isWelcomeFree
     ? 'Your Satvastones first-order offer (WELCOME15FREE)'
     : 'Welcome to Satvastones (+ 10% off when you are ready)';
-  const preheader = 'Stainless steel jewellery made for daily Indian weather.';
+  const preheader = 'Honest everyday jewellery packed by hand in Chala, Vapi.';
   const html = renderSatvaEmailHtml({
     preheader,
     heroTitle: 'GLAD YOU ARE HERE',
-    heroSubtitle: 'Everyday waterproof stainless steel jewellery inspected by hand in Chala, Vapi.',
+    heroSubtitle: 'Everyday gold-tone and silver-tone jewellery hand-checked in Chala, Vapi.',
     heroCta: { label: 'BROWSE BESTSELLERS', href: `${SITE_URL}/collections/bestsellers` },
-    spotlightHeading: 'WHY WE USE STEEL INSTEAD OF BRASS',
+    spotlightHeading: 'HONEST QUALITY, NO FAKE GUARANTEES',
     greetingLine: `Hi ${firstName},`,
     calmNoteParagraphs: [
-      'Most budget fashion jewellery in India uses hollow brass or copper alloy that fades fast in humidity and turns skin green. We craft on nickel-free stainless steel finished in 18K gold or silver so daily handwashing and sweat stay stress-free.'
+      'We pack good, polished everyday pieces from ₹99 without unproven claims or fake lifetime shine promises. Keep pieces away from water, sweat, and perfume and wipe dry after wear to keep them looking neat.'
     ],
     couponCard: {
       label: 'YOUR SAVED CODE',

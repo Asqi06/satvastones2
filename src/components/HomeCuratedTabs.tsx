@@ -32,7 +32,7 @@ const TABS: TabConfig[] = [
   },
   {
     id: 'rings',
-    label: 'Waterproof Rings',
+    label: 'Everyday Rings',
     filter: (p) => p.category === 'rings'
   },
   {
@@ -138,7 +138,7 @@ export default function HomeCuratedTabs() {
             Engineered For Everyday Elegance
           </h2>
           <p className="text-xs sm:text-sm text-[#6e6863] mt-1 max-w-lg">
-            everyday fashion jewellery finished in 18K gold or silver tone. Everyday Wear Comfort.
+            Good everyday fashion jewellery in gold-tone or silver-tone finish — polished, neat, and priced honestly.
           </p>
         </div>
 

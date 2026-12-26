@@ -160,7 +160,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'rings',
     name: 'Rings',
     tagline: 'Minimalist bands & statement signets',
-    description: 'Anti-tarnish rings crafted in durable nickel-free stainless steel with rich 18K gold plated or silver finish.',
+    description: 'Everyday gold-tone and silver-tone rings packed by hand in Chala, Vapi.',
     image: '/images/promo/home-rings.jpg'
   },
   {
@@ -168,7 +168,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'bracelets',
     name: 'Bracelets',
     tagline: 'Delicate chains & structured cuffs',
-    description: 'Built for daily wear, easy stacking, and water resistance. Anti tarnish jewellery bracelet collection for women.',
+    description: 'Everyday bracelets and cuffs for easy stacking and gifting.',
     image: '/images/promo/home-bracelets.jpg'
   },
   {
@@ -176,7 +176,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'necklaces',
     name: 'Necklaces',
     tagline: 'Refined pendants & herringbone chains',
-    description: 'Graceful silhouettes that retain their luminous shine through workouts and showers. Waterproof jewellery India.',
+    description: 'Polished everyday necklaces and dainty pendants from Vapi, Gujarat.',
     image: '/images/promo/home-necklaces.jpg'
   },
   {
@@ -184,7 +184,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'earrings',
     name: 'Earrings',
     tagline: 'Sculptural huggies & understated studs',
-    description: 'Featherlight, hypoallergenic studs and hoops that never irritate sensitive ears. 100% nickel-free.',
+    description: 'Lightweight everyday studs, drops, and hoops priced honestly.',
     image: '/images/promo/home-earrings.jpg'
   },
   {
@@ -192,7 +192,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'bangles',
     name: 'Bangles',
     tagline: 'Modern minimal Kada & hinged bangles',
-    description: 'Contemporary interpretations of classic Indian wrists, engineered to never discolor.',
+    description: 'Contemporary everyday kada and hinged bangles packed in Vapi.',
     image: '/images/promo/home-bracelets.jpg'
   },
   {
@@ -200,7 +200,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'gift-hampers',
     name: 'Gift Hampers',
     tagline: 'Birthday, Best Friend & Luxury Gift Boxes · Ready to Gift',
-    description: 'Curated gift hampers for girls, best friends, and girlfriends in India packed with anti-tarnish jewellery, jhumkas, hair accessories, perfumes, and chocolates.',
+    description: 'Curated gift hampers for girls, best friends, and girlfriends in India packed with everyday jewellery, jhumkas, hair accessories, perfumes, and chocolates.',
     image: '/images/promo/home-gift-hampers.jpg'
   },
   {
@@ -208,7 +208,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'gifts',
     name: 'Gifts & Hampers',
     tagline: 'Curated Gift Hampers, Mystery Jewellery Jars & Gift Sets India',
-    description: 'Shop ready-to-gift hampers, ribbon-tied Mystery Jewellery Jars, and waterproof jewellery gifts for birthdays, best friends, and girlfriends across India with COD.',
+    description: 'Shop ready-to-gift hampers, ribbon-tied Mystery Jewellery Jars, and everyday jewellery gifts for birthdays, best friends, and girlfriends across India with COD via WhatsApp.',
     image: '/images/promo/home-most-gifted.jpg'
   },
   {
@@ -224,7 +224,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'best-friend-gift-hampers',
     name: 'Best Friend Gift Hampers',
     tagline: 'Aesthetic Jhumka, Hair Claw, Scrunchie & Jewellery Gift Boxes',
-    description: 'Aesthetic gift hampers for your best friend in India featuring jhumkas, claw clips, satin scrunchies, bracelets, and everyday waterproof jewellery.',
+    description: 'Aesthetic gift hampers for your best friend in India featuring jhumkas, claw clips, satin scrunchies, bracelets, and everyday jewellery.',
     image: '/images/promo/home-gift-hampers.jpg'
   },
   {
@@ -239,15 +239,15 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'jewellery-set',
     slug: 'jewellery-set',
     name: 'Jewellery Sets',
-    tagline: 'Coordinated Anti-Tarnish Suites',
-    description: 'Complete anti tarnish jewellery set matching necklaces, bracelets, and huggies. Ideal for daily use, festive styling, and pairing with sarees.',
+    tagline: 'Coordinated Everyday Sets',
+    description: 'Complete everyday jewellery sets matching necklaces, bracelets, and huggies. Ideal for daily use, festive styling, and pairing with sarees.',
     image: '/images/promo/home-stack-studio.jpg'
   },
   {
     id: 'mystery-jewellery-jar',
     slug: 'mystery-jewellery-jar',
     name: 'Mystery Jewellery Jar',
-    tagline: 'Surprise Anti-Tarnish Capsule (₹599 · Free Delivery)',
+    tagline: 'Curated Glass Jar (₹599 5+ Pieces · ₹799 7+ Pieces)',
     description: 'The Satvastones Mystery Jewellery Jar experience: 5+ curated pieces in the ₹599 jar and 7+ pieces in the ₹799 Deluxe jar, packed in a reusable glass jar dispatched from Vapi.',
     image: '/images/promo/home-mystery-jar.jpg'
   },
@@ -255,56 +255,56 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     id: 'gifts-for-girlfriend-under-500',
     slug: 'gifts-for-girlfriend-under-500',
     name: 'Best Jewelry Gifts for Girlfriend Under ₹500',
-    tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Waterproof & Skin-Safe',
-    description: 'Shop practical, lasting jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 nickel-free earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free prepaid delivery ₹799+ & COD via WhatsApp.',
+    tagline: 'Birthday & Anniversary Picks · ₹99 to ₹325 · Ready to Gift',
+    description: 'Shop practical everyday jewellery gifts for your girlfriend or best friend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 enamel heart pendants, and ₹299 bracelets. Free prepaid delivery ₹799+ after discounts & COD via WhatsApp.',
     image: '/images/promo/home-most-gifted.jpg'
   },
   {
     id: 'rings-under-100',
     slug: 'rings-under-100',
     name: 'Rings Under ₹100',
-    tagline: 'All Rings ₹99 · Waterproof Stainless Steel · Adjustable Fit',
-    description: 'Shop waterproof, anti-tarnish rings at ₹99 each. Built on skin-safe nickel-free stainless steel so they never turn fingers green. Save 15% on any 2+ rings.',
+    tagline: 'All Rings ₹99 · Adjustable & Stackable Fit',
+    description: 'Shop everyday rings at ₹99 each — polished gold-tone and silver-tone picks with no fake guarantees. Save 15% on any 2+ pieces on Prepaid.',
     image: '/images/promo/home-rings.jpg'
   },
   {
     id: 'korean-jewellery',
     slug: 'korean-jewellery',
-    name: 'Korean Aesthetic Anti-Tarnish Jewellery',
-    tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99 · Waterproof',
-    description: 'Shop waterproof Korean aesthetic anti-tarnish rings (₹99), floral enamel drop earrings, pavé swan studs, and delicate heart pendants in India. Hypoallergenic stainless steel with COD & 15% stack savings.',
+    name: 'Korean Aesthetic Everyday Jewellery',
+    tagline: 'Seoul-Inspired Dainty Rings & Earrings · Starting at ₹99',
+    description: 'Shop Korean aesthetic everyday rings (₹99), floral enamel drop earrings, crystal swan studs, and delicate heart pendants in India with COD via WhatsApp & 15% Prepaid stack savings.',
     image: '/images/promo/home-korean-edit.jpg'
   },
   {
     id: 'anti-tarnish-jewellery',
     slug: 'anti-tarnish-jewellery',
-    name: 'Anti-Tarnish Jewellery',
-    tagline: '18K Gold Plated · Nickel-Free Stainless Steel · Starting at ₹99',
-    description: 'Buy waterproof, sweat-proof anti-tarnish jewellery online in India from ₹99. Hypoallergenic 18K gold plated necklaces, rings, bracelets & earrings on stainless steel, with free prepaid delivery ₹799+, COD via WhatsApp & 7-day size exchanges.',
+    name: 'Everyday Jewellery',
+    tagline: 'Gold-Tone & Silver-Tone Picks · Starting at ₹99',
+    description: 'Buy everyday jewellery online in India from ₹99. Gold-tone and silver-tone necklaces, rings, bracelets & earrings with free prepaid delivery ₹799+ after discounts, COD via WhatsApp (₹89) & 7-day size exchanges.',
     image: '/images/promo/hero-poster.jpg'
   },
   {
     id: 'anti-tarnish-jewellery-under-250',
     slug: 'anti-tarnish-jewellery-under-250',
-    name: 'Anti-Tarnish Jewellery Under ₹250',
-    tagline: 'Starting at ₹99 · Waterproof & Nickel-Free Budget Edit',
-    description: 'Explore affordable anti-tarnish jewellery under ₹250 in India: waterproof rings (₹99), earrings (₹99-₹199), cuffs, and daily wear stainless steel pieces with COD and 24–48h dispatch.',
+    name: 'Everyday Jewellery Under ₹250',
+    tagline: 'Starting at ₹99 · Everyday Budget Edit',
+    description: 'Explore affordable everyday jewellery under ₹250 in India: rings (₹99), earrings (₹99-₹199), cuffs, and daily wear pieces with COD via WhatsApp and 24–48h dispatch.',
     image: '/images/promo/home-earrings.jpg'
   },
   {
     id: 'daily-wear-anti-tarnish-jewellery',
     slug: 'daily-wear-anti-tarnish-jewellery',
-    name: 'Daily Wear Anti-Tarnish Jewellery',
-    tagline: 'Water, Sweat & Office Safe · Stainless Steel',
-    description: 'Waterproof anti-tarnish jewellery for daily use in India, built on nickel-free stainless steel to handle handwashing, gym sweat, and monsoon humidity without turning skin green (apply perfume before wearing).',
+    name: 'Daily Wear Everyday Jewellery',
+    tagline: 'Good Everyday Pieces · Honest Care Habits',
+    description: 'Everyday jewellery for college, office, and gifting in India. Keep away from water, sweat, and perfume and wipe dry after wear.',
     image: '/images/promo/home-materials.jpg'
   },
   {
     id: 'anti-tarnish-minimal-rings',
     slug: 'anti-tarnish-minimal-rings',
-    name: 'Anti-Tarnish Minimal Rings',
-    tagline: 'Starting at ₹99 · 18K Gold Plated & Silver · Waterproof & Nickel-Free',
-    description: 'Minimalist anti-tarnish rings from ₹99 crafted in nickel-free stainless steel with 18K gold plated or silver finish. Daily rings for women that never turn fingers green.',
+    name: 'Minimal Everyday Rings',
+    tagline: 'Starting at ₹99 · Gold-Tone & Silver-Tone',
+    description: 'Minimalist everyday rings from ₹99 in gold-tone or silver-tone finish — polished, neat, and priced honestly.',
     image: '/images/promo/home-rings.jpg'
   },
   {
@@ -312,7 +312,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'bestsellers',
     name: 'Bestsellers',
     tagline: 'Most Loved Pieces',
-    description: 'Our most coveted anti-tarnish jewellery, adored across thousands of Indian homes for daily wear.',
+    description: 'Our most loved everyday jewellery pieces for daily styling and gifting.',
     image: '/images/promo/hero-poster.jpg'
   },
   {
@@ -320,7 +320,7 @@ const DEFAULT_CATEGORIES_DATA: CategoryDetail[] = [
     slug: 'new-arrivals',
     name: 'New Arrivals',
     tagline: 'Fresh Drops from Atelier',
-    description: 'Discover the newest additions to our permanent anti-tarnish collection, hand-inspected in Vapi.',
+    description: 'Discover the newest additions to our everyday collection, hand-inspected in Vapi.',
     image: '/images/promo/hero-poster.jpg'
   }
 ];
@@ -329,15 +329,15 @@ const DEFAULT_SETTINGS: SiteSettings = {
   shippingChargePaise: 4900,
   freeShippingThresholdPaise: 79900,
   stackDiscountPercent: 15,
-  partialCodEnabled: true,
-  partialCodAdvancePercent: 30,
-  codMaxDiscountPercent: 5,
+  partialCodEnabled: false,
+  partialCodAdvancePercent: 0,
+  codMaxDiscountPercent: 0,
   prepaidUpiBonusEnabled: true,
   prepaidUpiBonusMinRupees: 25,
   prepaidUpiBonusMaxRupees: 200,
-  announcementText: 'FREE EXPRESS DELIVERY ON PREPAID ORDERS ₹799+ · AUTOMATIC 15% OFF ANY 2+ PIECES · HAND-INSPECTED & DISPATCHED FROM VAPI',
-  heroHeadline: 'Anti Tarnish Jewellery That Feels Like You.',
-  heroTagline: 'Waterproof, sweat-safe anti-tarnish stainless steel jewellery in 18K gold plated & silver finishes. Hand-inspected and dispatched from Vapi.',
+  announcementText: 'FREE EXPRESS DELIVERY ON PREPAID ORDERS ₹799+ (AFTER DISCOUNTS) · 15% OFF 2+ PREPAID PIECES · COD VIA WHATSAPP ₹89',
+  heroHeadline: 'Everyday Jewellery That Feels Like You.',
+  heroTagline: 'Good everyday gold-tone and silver-tone jewellery that keeps your look polished and bright. No material, colour, or shine guarantee — hand-checked in Vapi.',
   heroImage: '/images/promo/hero-poster.jpg',
   categoryImages: {
     rings: '/images/promo/home-rings.jpg',
@@ -388,7 +388,7 @@ const DEFAULT_COUPONS: AdminCoupon[] = [
     discountPercent: 10,
     minOrderPaise: 0,
     isActive: true,
-    description: '10% OFF on all fine anti-tarnish jewellery'
+    description: '10% OFF on everyday jewellery'
   },
   {
     id: 'coup-3',
@@ -799,7 +799,7 @@ export async function syncProductsFromCloudflare(): Promise<AdminProduct[]> {
         compareAtPricePaise: p.compareAtPricePaise ? Number(p.compareAtPricePaise) : undefined,
         headline: p.headline || p.name,
         image: heroImage,
-        material: p.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+        material: p.material || '',
         finish: p.finish || 'Mirror Polished',
         inStock: p.inStock !== false,
         description: p.description || '',

@@ -62,7 +62,7 @@ const freeShippingRemainingPaise = Math.max(0, freeShippingThresholdPaise - prod
 
 const productBreadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Anti-Tarnish Jewellery', url: '/collections/anti-tarnish-jewellery' },
+  { name: 'Everyday Jewellery', url: '/collections/anti-tarnish-jewellery' },
   { name: product.category, url: `/collections/${product.category}` },
   { name: product.name, url: `/products/${product.slug}` }
 ];
@@ -77,10 +77,10 @@ const productSchema: Record<string, any> = {
   '@type': 'Product',
   name: product.name,
   image: product.images.map((i) => i.url),
-  description: `${product.description} Made with nickel-free stainless steel and an anti-tarnish finish. Inspected by hand and dispatched from our Vapi workshop in 24-48 hours.`,
+  description: `${product.description} Hand-checked and dispatched from our Vapi workshop in 24-48 hours. No material, colour, or shine guarantee.`,
   sku: product.sku,
   mpn: product.sku,
-  material: product.material || 'Stainless Steel, 18K Gold Plated (Anti-Tarnish)',
+  ...(product.material ? { material: product.material } : {}),
   countryOfOrigin: {
     '@type': 'Country',
     'name': 'India'
@@ -387,7 +387,7 @@ const pdpFaqSchema = {
             </span>
             <span>
               <strong class="font-semibold">Finish:</strong>{' '}
-              <span>{product.finish || '18K Gold Plated (Anti-Tarnish)'}</span>
+              <span>{product.finish || 'Polished Finish'}</span>
             </span>
           </div>
           <span class="rounded-full border border-[#dcdcdc] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#121212]">

@@ -168,7 +168,7 @@ export default function SocialProofToast() {
             {current.item}
           </p>
           <p className="text-[10px] text-gray-500">
-            {current.time} • 18K Gold PVD (Vapi Atelier)
+            {current.time} • Vapi Atelier
           </p>
         </div>
         <button

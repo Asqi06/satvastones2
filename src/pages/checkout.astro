@@ -1057,7 +1057,7 @@ import DPDPNotice from '../components/DPDPNotice';
       cartList.innerHTML = `
         <div class="py-8 text-center">
           <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
-          <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the waterproof everyday pieces customers reorder most.</p>
+          <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the everyday pieces customers reorder most.</p>
           <a href="/collections/bestsellers" class="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
         </div>
       `;
@@ -1114,7 +1114,7 @@ import DPDPNotice from '../components/DPDPNotice';
         cartList.innerHTML = `
           <div class="py-8 text-center">
             <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
-            <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the waterproof everyday pieces customers reorder most.</p>
+            <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the everyday pieces customers reorder most.</p>
             <a href="/collections/bestsellers" class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
           </div>
         `;
@@ -1147,7 +1147,7 @@ import DPDPNotice from '../components/DPDPNotice';
                   <span class="w-6 text-center text-[11.5px] font-medium">${item.quantity}</span>
                   <button type="button" data-checkout-qty-inc="${idx}" class="flex h-8 w-8 cursor-pointer items-center justify-center text-[13px] text-[#121212] hover:bg-[#f4efe7]" aria-label="Increase quantity of ${escHtml(item.name)}">+</button>
                 </div>
-                <span class="text-[11px] text-[#555555]">${/\bsilver\b/i.test(item.name) ? 'Silver steel' : '18K gold plated'}</span>
+                <span class="text-[11px] text-[#555555]">${/\bsilver\b/i.test(item.name) ? 'Silver-tone' : 'Gold-tone'}</span>
               </div>
             </div>
             <span class="shrink-0 text-[12.5px] font-semibold text-[#121212]">${formatINR(unitPrice * item.quantity)}</span>

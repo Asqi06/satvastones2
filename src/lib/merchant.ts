@@ -158,7 +158,8 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
     .replace(/\bjewellery\b/g, 'jewelry')
     .replace(new RegExp(`^${brand}\\s+`, 'i'), '')
     .replace(/^(?:women['’]?s|women|men['’]?s|men|unisex|girls['’]?|girls)\s+/i, '')
-    .replace(/\s*\([^)]*(steel|nickel-free|anti-tarnish|316l)[^)]*\)/gi, '')
+    .replace(/\s*\([^)]*(steel|nickel-free|anti-tarnish|316l|304|pvd|waterproof|hypoallergenic)[^)]*\)/gi, '')
+    .replace(/\b(?:anti[- ]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[\s\-]?free|lead[\s\-]?free|hypoallergenic|pvd|304|316l?|surgical)\b/gi, '')
     .replace(/\bfor\s+(women|men|girls|couples)\b/gi, '')
     .replace(/[—–|]+/g, ' ')
     .replace(/\s+-\s+/g, ' ')
@@ -168,21 +169,14 @@ export function buildOptimizedMerchantTitle(source: MerchantAttributeSource): st
   const color = inferGmcColor(source);
   const isSilver = color.toLowerCase().startsWith('silver');
   const designLower = design.toLowerCase();
-  const hasSteel = /\b(304|316l|stainless\s*steel)\b/i.test(designLower);
-  const hasGoldPlated = /\b(18k|gold\s*plated|pvd)\b/i.test(designLower);
-  const hasAntiTarnish = /\b(anti[- ]?tarnish|waterproof)\b/i.test(designLower);
-
-  const materialToken = isSilver
-    ? hasSteel
-      ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
-      : 'Waterproof Stainless Steel'
-    : hasSteel
-      ? hasGoldPlated
-        ? hasAntiTarnish ? '' : 'Waterproof Anti-Tarnish'
-        : hasAntiTarnish ? '18K Gold Plated' : 'Waterproof Anti-Tarnish'
-      : hasGoldPlated
-        ? 'Stainless Steel'
-        : '18K Gold Plated Waterproof Steel';
+  const confirmsSteel = /\bstainless\s*steel\b|\bsteel\b/i.test(String(source.material || ''));
+  const materialToken = confirmsSteel
+    ? isSilver
+      ? 'Stainless Steel Silver-Tone'
+      : 'Stainless Steel Gold-Tone'
+    : isSilver
+      ? 'Silver-Tone'
+      : 'Gold-Tone';
 
   const catLower = String(source.category || '').toLowerCase();
   const sizeOrPatternToken =
@@ -270,18 +264,19 @@ export function suggestProductHighlights(source: MerchantAttributeSource, titleT
 
   if (cat === 'mystery-jewellery-jar') {
     candidates.push(
-      'Includes assorted rings, earrings, necklaces, or bracelets packed in fabric gift pouches',
-      'Reusable hexagonal glass storage jar topped with a metal lid and red satin ribbon',
-      'Crafted in sweat-safe stainless steel suited for sensitive skin',
-      'Compact 80g countertop jar keeps daily jewellery organized and travel-ready',
-      'Ready-to-gift keepsake jar with decorative red ribbon wrap'
+      'Assorted everyday rings, earrings, necklaces, or bracelets packed in fabric pouches',
+      'Reusable hexagonal glass storage jar with metal lid and satin ribbon',
+      'Good everyday pieces curated to keep your look polished and bright',
+      'No material, colour, or shine guarantee; keep away from water, sweat and perfume',
+      'Ready-to-gift keepsake jar hand-checked and packed in Vapi, Gujarat'
     );
   } else {
+    const confirmsSteel = /\bstainless\s*steel\b|\bsteel\b/i.test(String(source.material || ''));
     candidates.push(
-      isSilver
-        ? 'Waterproof silver-toned stainless steel finish built for sweat and daily wear'
-        : 'Waterproof plating resists rain, sweat, and handwashing (apply perfume before wearing)',
-      'Nickel-free stainless steel prevents green skin marks and ear irritation'
+      confirmsSteel
+        ? `Everyday ${isSilver ? 'silver-tone' : 'gold-tone'} stainless steel finish that keeps outfits looking neat`
+        : `Everyday ${isSilver ? 'silver-tone' : 'gold-tone'} piece curated to keep your look polished and bright`,
+      'No material, colour, or shine guarantee — keep away from water, sweat and perfume'
     );
 
     if (cat === 'rings') {

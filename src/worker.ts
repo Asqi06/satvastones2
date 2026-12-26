@@ -471,8 +471,8 @@ async function loadLivePublishedProducts(db: any): Promise<FeedProduct[]> {
         compareAtPricePaise: r.compare_at_price_paise ? Number(r.compare_at_price_paise) : null,
         imageUrl: safeHttpUrl(r.image_url, FALLBACK_IMAGE),
         gallery,
-        material: String(r.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)'),
-        finish: String(r.finish || 'Mirror Polished'),
+        material: String(r.material || ''),
+        finish: String(r.finish || 'Polished Finish'),
         dimensions: typeof meta.dimensions === 'string' ? meta.dimensions : undefined,
         inStock: Number(r.in_stock) !== 0,
         isBestseller: Boolean(r.is_bestseller),
@@ -845,10 +845,10 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
     `${p.name || ''} ${p.dimensions || ''}`
   );
   const fitCue = isAdjustable
-    ? 'Adjustable Fit · Zero Green Skin'
+    ? 'Adjustable Fit'
     : p.dimensions
       ? String(p.dimensions).split(';')[0].trim()
-      : 'Zero Green Skin · Nickel-Free';
+      : 'Everyday Wear';
   const shortMaterial = `${cardMaterial.badgeLabel} · ${fitCue}`;
   const swatchColor = cardMaterial.isSilverOnly ? '#cfd3d8' : isRoseGold ? '#d9a594' : '#e2cc8c';
   const finishGroup = cardMaterial.isSilverOnly ? 'silver' : 'gold';
@@ -1607,7 +1607,7 @@ export default {
           const rawSku = String(row.sku || `SAT-${row.id}`);
           const rawDescription =
             String(row.description || '').trim() ||
-            `${rawName} - Anti-tarnish waterproof stainless steel jewellery from Satvastones.`;
+            `${rawName} — a well-finished everyday jewellery piece that keeps your look polished and bright. No material, colour, or shine guarantee; keep away from water, sweat, and perfume.`;
           const pricePaise = Number(row.price_paise) || 0;
           const compareAtPricePaise = row.compare_at_price_paise ? Number(row.compare_at_price_paise) : null;
           const priceRupees = Math.round(pricePaise / 100);
@@ -1645,10 +1645,10 @@ export default {
           const finishRaw = String(
             row.finish ||
               (materialSpec.isOxidized
-                ? 'Oxidized Silver Finish'
+                ? 'Oxidized Silver-Tone Finish'
                 : materialSpec.isSilverOnly
-                  ? 'Waterproof Silver Finish'
-                  : '18K Gold Plated (Anti-Tarnish)')
+                  ? 'Silver-Tone Finish'
+                  : 'Gold-Tone Finish')
           );
           const material = escapeHtml(materialRaw);
           const finish = escapeHtml(finishRaw);
@@ -1893,7 +1893,7 @@ export default {
             warranty
               ? `<li><strong class="font-medium text-[#121212]">Warranty:</strong> ${warranty}</li>`
               : '',
-            `<li><strong class="font-medium text-[#121212]">Skin compatibility:</strong> Nickel-free, lead-free, hypoallergenic</li>`,
+            `<li><strong class="font-medium text-[#121212]">Guarantee:</strong> No material, colour, or shine guarantee (keep away from water, sweat &amp; perfume)</li>`,
             `<li><strong class="font-medium text-[#121212]">Country of origin:</strong> India</li>`,
             `<li><strong class="font-medium text-[#121212]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191</li>`
           ].join('');
@@ -1903,10 +1903,10 @@ export default {
           );
 
           const quickSpecRows = [
-            `<tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Base Metal</th><td class="px-3.5 py-2.5 text-[#555555]">${material}</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Plating / Finish</th><td class="px-3.5 py-2.5 text-[#555555]">${finish}</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Water &amp; Spray Care</th><td class="px-3.5 py-2.5 text-[#555555]">Waterproof for rain &amp; sweat (keep perfume &amp; chemical sprays off plating)</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Skin Safety</th><td class="px-3.5 py-2.5 text-[#555555]">100% Nickel-Free, Lead-Free &amp; Hypoallergenic</td></tr>`,
+            `<tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Material</th><td class="px-3.5 py-2.5 text-[#555555]">${material}</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Finish</th><td class="px-3.5 py-2.5 text-[#555555]">${finish}</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Care Habits</th><td class="px-3.5 py-2.5 text-[#555555]">Keep away from water, sweat &amp; perfume; wipe dry and store in pouch</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Guarantee</th><td class="px-3.5 py-2.5 text-[#555555]">No material, colour, or shine guarantee (7-day size exchange &amp; 48h damage replacement)</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'} · COD via WhatsApp (₹89)</td></tr>`
           ].join('');
@@ -2078,14 +2078,14 @@ export default {
           nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
           const priceValidUntil = nextYearDate.toISOString().slice(0, 10);
 
-          // Hydrate category-specific badges & key feature bullets accurately matching Silver/Gold stainless steel
+          // Hydrate category-specific badges & key feature bullets honestly (no unproven claims)
           const metalFinishLabel = materialSpec.badgeLabel;
           const pdpBadgesHtml =
             category === 'earrings'
-              ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">Nickel-Free &amp; Hypoallergenic</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoop' : `${escapeHtml(metalFinishLabel)} · Anti-Tarnish`}</span>`
+              ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)}</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">${isHoopOrBali ? 'Everyday Hoop' : `Daily Wear · ₹${priceRupees.toLocaleString('en-IN')}`}</span>`
               : category === 'rings'
-                ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)} · Waterproof</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Daily Wear · ₹${priceRupees.toLocaleString('en-IN')}</span>`
-                : `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)} · Anti-Tarnish</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Waterproof &amp; Skin-Safe</span>`;
+                ? `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)}</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Daily Wear · ₹${priceRupees.toLocaleString('en-IN')}</span>`
+                : `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)}</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Everyday Finish</span>`;
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-badges[^>]*>/, pdpBadgesHtml);
 
           if (category === 'mystery-jewellery-jar' || /mystery|jar/i.test(safeSlug)) {
@@ -2096,13 +2096,13 @@ export default {
           }
 
           if (category === 'earrings') {
-            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Safe for sensitive ears, zero itch</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Gold-Plated Hoops' : `${escapeHtml(metalFinishLabel)}`}</strong>Daily comfort at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Spray Perfume Before Wearing</strong>Keep direct sprays off plating</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ · COD via WhatsApp</span></li>`;
+            const earringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">Polished Everyday Finish</strong>Good quality, neat look — never dull out of the box</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${isHoopOrBali ? 'Everyday Hoops' : `${escapeHtml(metalFinishLabel)}`}</strong>Value pricing at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">No Material or Colour Guarantee</strong>Keep away from water, sweat &amp; perfume</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ after discounts · COD ₹89</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${earringHighlights}${c}`
             );
           } else if (category === 'rings') {
-            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${escapeHtml(metalFinishLabel)}</strong>Everyday wear finish at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">100% Nickel-Free · Zero Green Skin</strong>Water-safe anti-tarnish steel</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ · COD via WhatsApp</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>Sheer drawstring pouch included</span></li>`;
+            const ringHighlights = `<li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">${escapeHtml(metalFinishLabel)}</strong>Polished everyday look at ₹${priceRupees.toLocaleString('en-IN')}</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">No Material or Colour Guarantee</strong>Keep away from water, sweat &amp; perfume</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">15% Off 2+ (Prepaid)</strong>Free shipping ₹799+ after discounts · COD ₹89</span></li><li class="flex gap-2.5"><span class="mt-0.5 font-semibold text-[#4a090c]" aria-hidden="true">✓</span><span><strong class="block font-medium text-[#121212]">7-Day Size Exchange</strong>Sheer drawstring pouch included</span></li>`;
             html = html.replace(
               /(<ul[^>]*data-pdp-highlights[^>]*>)[\s\S]*?(<\/ul>)/,
               (_m, o: string, c: string) => `${o}${ringHighlights}${c}`
@@ -2288,7 +2288,7 @@ export default {
             node.name = 'Breadcrumb';
             node.itemListElement = [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Anti-Tarnish Jewellery', item: `${SITE_URL}/collections/anti-tarnish-jewellery` },
+              { '@type': 'ListItem', position: 2, name: 'Everyday Jewellery', item: `${SITE_URL}/collections/anti-tarnish-jewellery` },
               { '@type': 'ListItem', position: 3, name: category.replace(/-/g, ' '), item: `${SITE_URL}/collections/${category}` },
               { '@type': 'ListItem', position: 4, name: rawName, item: `${SITE_URL}/products/${safeSlug}` }
             ];
@@ -2298,18 +2298,18 @@ export default {
             node.mainEntity = [
               {
                 '@type': 'Question',
-                name: `Is ${rawName} waterproof, anti-tarnish, and how should I care for it?`,
+                name: `Does ${rawName} come with a guarantee, and how should I care for it?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: `Yes. ${rawName} is crafted on ${materialRaw} with ${finishRaw}, built to resist water splashes and sweat without turning skin green. Always apply perfume, deodorant, or chemical sprays before wearing so the finish stays bright; Satvastones offers free transit damage replacement (with 48h unboxing video) and 7-day size exchange on rings, bracelets, bangles, and necklaces rather than a colour warranty.`
+                  text: `Satvastones does not offer any guarantee or warranty on material, colour, or shine. ${rawName} is a well-finished everyday piece designed to keep your look polished and bright — keep it away from water, sweat, perfume, and sprays, wipe gently with a dry cloth after wear, and store inside the included sheer pouch. We provide 7-day size exchange (rings, bracelets, bangles, necklaces) and 48-hour transit damage replacement with an unboxing video.`
                 }
               },
               {
                 '@type': 'Question',
-                name: `Will ${rawName} turn skin green or irritate sensitive skin?`,
+                name: `What is ${rawName} made of?`,
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'No. Satvastones stainless steel pieces are nickel-free and lead-free with zero copper or brass base alloy, built for comfortable everyday wear without green skin marks.'
+                  text: `${rawName} is listed with ${materialRaw} (${finishRaw}). We state material honestly on each product record without unproven claims.`
                 }
               },
               {
@@ -2409,7 +2409,7 @@ export default {
           const baseBlogDesc = customBlogDesc || rawExcerpt;
           const rawSeoDesc = clampMetaText(
             baseBlogDesc.length < 55
-              ? `${baseBlogDesc} — Read the full anti-tarnish 18K gold PVD jewellery guide from Satvastones India.`
+              ? `${baseBlogDesc} — Read the full everyday jewellery care and styling guide from Satvastones India.`
               : baseBlogDesc,
             155
           );
@@ -2528,7 +2528,7 @@ export default {
           }
           let guideCtaHref = '/collections/rings';
           let guideCtaLabel = 'View All Rings';
-          let guideSectionHeading = 'Waterproof pieces from ₹99, ready to ship today.';
+          let guideSectionHeading = 'Everyday pieces from ₹99, ready to ship today.';
           let matchedGuideProducts: FeedProduct[] = [];
           if (slugLower.includes('mystery') || slugLower.includes('jar')) {
             const jarItems = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
@@ -2554,31 +2554,31 @@ export default {
             matchedGuideProducts = filterCollectionProducts(liveJournalProducts, 'korean-jewellery').slice(0, 4);
             guideCtaHref = '/collections/korean-jewellery';
             guideCtaLabel = 'Shop Korean Edit';
-            guideSectionHeading = 'Waterproof Korean aesthetic pieces from ₹99.';
+            guideSectionHeading = 'Korean aesthetic everyday pieces from ₹99.';
           } else if (slugLower.includes('ring')) {
             matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 4);
             guideCtaHref = '/collections/rings-under-100';
             guideCtaLabel = 'Shop Rings Under ₹100';
-            guideSectionHeading = 'Waterproof stainless steel rings from ₹99.';
+            guideSectionHeading = 'Everyday rings from ₹99.';
           } else if (slugLower.includes('earring')) {
             matchedGuideProducts = liveJournalProducts.filter((p) => p.category === 'earrings').slice(0, 4);
             guideCtaHref = '/collections/earrings';
-            guideCtaLabel = 'Shop Nickel-Free Earrings';
-            guideSectionHeading = 'Nickel-free earrings for sensitive ears from ₹99.';
+            guideCtaLabel = 'Shop Everyday Earrings';
+            guideSectionHeading = 'Lightweight everyday earrings from ₹99.';
           } else if (slugLower.includes('bracelet')) {
             const br = liveJournalProducts.filter((p) => p.category === 'bracelets' || p.category === 'bangles');
             const extra = liveJournalProducts.filter((p) => p.category === 'rings');
             matchedGuideProducts = [...br, ...extra].slice(0, 4);
             guideCtaHref = '/collections/bracelets-for-women-under-300';
             guideCtaLabel = 'Shop Bracelets Under ₹300';
-            guideSectionHeading = 'Sweat-proof bracelets & cuffs from ₹179.';
+            guideSectionHeading = 'Everyday bracelets & cuffs from ₹179.';
           } else if (slugLower.includes('gift')) {
             const under500 = liveJournalProducts.filter((p) => p.pricePaise <= 49900);
             const jar = liveJournalProducts.filter((p) => p.category === 'mystery-jewellery-jar');
             matchedGuideProducts = [...under500.slice(0, 3), ...jar].slice(0, 4);
             guideCtaHref = '/collections/gifts-for-girlfriend-under-500';
             guideCtaLabel = 'Shop Gifts Under ₹500';
-            guideSectionHeading = 'Giftable waterproof pieces under ₹500.';
+            guideSectionHeading = 'Giftable everyday pieces under ₹500.';
           } else {
             // Mix best rings, earrings, bracelet, mystery jar for broad comparison/brand guides
             const rings = liveJournalProducts.filter((p) => p.category === 'rings').slice(0, 2);
@@ -2587,7 +2587,7 @@ export default {
             matchedGuideProducts = [...rings, ...earrings, ...jarOrOther].slice(0, 4);
             guideCtaHref = '/collections/bestsellers';
             guideCtaLabel = 'Shop Best Sellers';
-            guideSectionHeading = 'Waterproof bestsellers from ₹99, ready to ship.';
+            guideSectionHeading = 'Everyday bestsellers from ₹99, ready to ship.';
           }
           html = html.replace(
             /(<h2[^>]*id="journal-shop-heading"[^>]*>)[\s\S]*?(<\/h2>)/,
@@ -2610,7 +2610,7 @@ export default {
           }
           if (matchedGuideProducts.length > 0) {
             const guideCardsHtml = matchedGuideProducts
-              .map((p) => renderSsrProductCard(p, p.pricePaise <= 10000 ? '₹99 Pick' : 'Waterproof', true))
+              .map((p) => renderSsrProductCard(p, p.pricePaise <= 10000 ? '₹99 Pick' : 'Everyday', true))
               .join('');
             html = replaceBalancedDiv(
               html,
@@ -2974,16 +2974,16 @@ export default {
               if (colSlug === 'earrings-under-200' && p.pricePaise <= 20000) return 'Under ₹200';
               if (colSlug === 'bracelets-for-women-under-300' && p.pricePaise <= 30000) return 'Under ₹300';
               if (colSlug === 'adjustable-rings-for-women') return 'Adjustable';
-              if (colSlug === 'signet-and-statement-rings') return '18K Gold Steel';
-              if (colSlug === 'silver-rings-for-girls') return 'Waterproof Silver';
-              if (colSlug === 'floral-and-heart-jewellery') return 'Waterproof';
+              if (colSlug === 'signet-and-statement-rings') return 'Gold-Tone';
+              if (colSlug === 'silver-rings-for-girls') return 'Silver-Tone';
+              if (colSlug === 'floral-and-heart-jewellery') return 'Everyday';
               if (colSlug === 'bangles') return 'Hinged Cuff';
               if (colSlug === 'anti-tarnish-jewellery-under-250' && p.pricePaise <= 25000) return 'Under ₹250';
-              if (colSlug === 'anti-tarnish-jewellery' || colSlug === 'daily-wear-anti-tarnish-jewellery') return 'Anti-Tarnish';
+              if (colSlug === 'anti-tarnish-jewellery' || colSlug === 'daily-wear-anti-tarnish-jewellery') return 'Everyday';
               if (colSlug === 'gifts-for-girlfriend-under-500' && p.pricePaise <= 49900) return 'Under ₹500';
-              if (colSlug === 'earrings' || p.category === 'earrings') return 'Nickel-Free';
+              if (colSlug === 'earrings' || p.category === 'earrings') return 'Lightweight';
               if (colSlug === 'rings' || colSlug === 'anti-tarnish-minimal-rings') {
-                return isSilverOnlyProduct(p) ? 'Waterproof Silver' : '18K Gold PVD';
+                return isSilverOnlyProduct(p) ? 'Silver-Tone' : 'Gold-Tone';
               }
               if (p.pricePaise <= 9900) return '₹99 Pick';
               return '';
@@ -3034,7 +3034,7 @@ export default {
                 ? allProducts.filter((p) => p.inStock).sort((a, b) => a.pricePaise - b.pricePaise).slice(0, 8)
                 : [];
               const gridMarkup = isEmptyCollection && fallbackPicks.length
-                ? `<div class="col-span-full mb-2 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[13px] leading-relaxed text-[#121212]"><strong class="font-semibold">Fresh stock for this edit is being inspected at our Vapi workshop.</strong> Meanwhile, shop our in-stock waterproof bestsellers from ₹${Math.round(fallbackPicks[0].pricePaise / 100).toLocaleString('en-IN')}, with 15% off on 2+ pieces.</div>` +
+                ? `<div class="col-span-full mb-2 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3 text-[13px] leading-relaxed text-[#121212]"><strong class="font-semibold">Fresh stock for this edit is being inspected at our Vapi workshop.</strong> Meanwhile, shop our in-stock everyday bestsellers from ₹${Math.round(fallbackPicks[0].pricePaise / 100).toLocaleString('en-IN')}, with 15% off on 2+ Prepaid pieces.</div>` +
                   fallbackPicks.map((p) => renderSsrProductCard(p, cardBadgeFor(p), true)).join('')
                 : buildCards(matching);
               html = replaceBalancedDiv(

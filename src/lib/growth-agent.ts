@@ -1675,7 +1675,7 @@ export async function runAutonomousGrowthCycle(
 
         const prodName = String(b.product_name || b.product_slug);
         const prodUrl = `${SITE_URL}/products/${encodeURIComponent(String(b.product_slug))}`;
-        const msg = `Noticed you eyeing *${prodName}* at Satvastones ✨ Pair it with any second piece in Build a Set for an automatic *15% OFF* + waterproof 18K gold PVD shine: ${prodUrl}`;
+        const msg = `Noticed you eyeing *${prodName}* at Satvastones ✨ Pair it with any second piece in Build a Set for an automatic *15% OFF* on Prepaid: ${prodUrl}`;
 
         if (bPhone && waSentToday < config.maxDailyWhatsapp && (await hasWhatsappPromoConsent(db, bPhone))) {
           const waRes = await dispatchWhatsapp(db, config, {
@@ -1743,7 +1743,7 @@ export async function runAutonomousGrowthCycle(
         if (alreadySent) continue;
 
         const name = String(lead.full_name || 'there');
-        const msg = `Hi ${name} 💛 Your Satvastones first-order code *WELCOME15FREE* (*15% OFF + Free Express Delivery*) is still waiting for you! Shop waterproof 18K gold jewellery from ₹149: ${SITE_URL}/collections/bestsellers`;
+        const msg = `Hi ${name} 💛 Your Satvastones first-order code *WELCOME15FREE* (*15% OFF + Free Express Delivery*) is still waiting for you! Shop everyday jewellery from ₹99: ${SITE_URL}/collections/bestsellers`;
         if (waSentToday < config.maxDailyWhatsapp) {
           const waRes = await dispatchWhatsapp(db, config, {
             phone10,

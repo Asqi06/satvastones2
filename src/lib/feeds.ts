@@ -333,31 +333,31 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   const latestBlogMod = blogDates.length ? blogDates[blogDates.length - 1] : null;
 
   const collectionImageMap: Record<string, { url: string; title: string }> = {
-    'anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India' },
-    'rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Anti-Tarnish Gold & Silver Rings From ₹99' },
-    'rings-under-100': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Anti-Tarnish Rings Under ₹100 (₹99 Steel)' },
-    'adjustable-rings-for-women': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Adjustable Anti-Tarnish Rings for Women' },
-    'signet-and-statement-rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Gold Signet, Snake & Stackable Rings' },
-    'silver-rings-for-girls': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Waterproof Silver Rings for Girls' },
+    'anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Everyday Gold & Silver-Tone Jewellery India' },
+    'rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Everyday Gold-Tone & Silver-Tone Rings From ₹99' },
+    'rings-under-100': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Everyday Rings Under ₹100 (₹99 Pick)' },
+    'adjustable-rings-for-women': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Adjustable Everyday Rings for Women' },
+    'signet-and-statement-rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Gold-Tone Signet, Snake & Stackable Rings' },
+    'silver-rings-for-girls': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Silver-Tone Rings for Girls' },
     'anti-tarnish-minimal-rings': { url: `${SITE_URL}/images/og/og-rings.jpg`, title: 'Satvastones Minimal Everyday Rings From ₹99' },
-    'earrings': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Nickel-Free Anti-Tarnish Earrings India' },
-    'earrings-under-200': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Anti-Tarnish Earrings Under ₹200' },
-    'bracelets': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Anti-Tarnish Gold Bracelets & Daisy Cuffs' },
-    'bracelets-for-women-under-300': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Anti-Tarnish Bracelets Under ₹300' },
-    'bangles': { url: `${SITE_URL}/images/og/og-bangles.jpg`, title: 'Satvastones Anti-Tarnish Gold Bangles & Hinged Cuffs' },
-    'necklaces': { url: `${SITE_URL}/images/og/og-necklaces.jpg`, title: 'Satvastones Anti-Tarnish Gold Necklaces & Pendants' },
-    'korean-jewellery': { url: `${SITE_URL}/images/og/og-korean.jpg`, title: 'Satvastones Korean Anti-Tarnish Rings & Earrings India' },
-    'mystery-jewellery-jar': { url: `${SITE_URL}/images/og/og-mystery-jar.jpg`, title: 'Satvastones Anti-Tarnish Mystery Jewellery Jar ₹599 India' },
+    'earrings': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Everyday Earrings India From ₹99' },
+    'earrings-under-200': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Everyday Earrings Under ₹200' },
+    'bracelets': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Gold-Tone Bracelets & Daisy Cuffs' },
+    'bracelets-for-women-under-300': { url: `${SITE_URL}/images/og/og-bracelets.jpg`, title: 'Satvastones Everyday Bracelets Under ₹300' },
+    'bangles': { url: `${SITE_URL}/images/og/og-bangles.jpg`, title: 'Satvastones Gold-Tone Bangles & Hinged Cuffs' },
+    'necklaces': { url: `${SITE_URL}/images/og/og-necklaces.jpg`, title: 'Satvastones Gold-Tone Necklaces & Pendants' },
+    'korean-jewellery': { url: `${SITE_URL}/images/og/og-korean.jpg`, title: 'Satvastones Korean Everyday Rings & Earrings India' },
+    'mystery-jewellery-jar': { url: `${SITE_URL}/images/og/og-mystery-jar.jpg`, title: 'Satvastones Mystery Jewellery Jar ₹599 (5+ Pieces) India' },
     'gifts': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Gift Hampers, Mystery Jars & Jewellery Gifts India' },
     'gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Curated Gift Hampers for Girls & Women India' },
     'birthday-gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Birthday Gift Hampers for Girls & Girlfriend India' },
     'best-friend-gift-hampers': { url: `${SITE_URL}/images/og/og-gift-hampers.jpg`, title: 'Satvastones Best Friend Gift Hampers & Aesthetic Gift Boxes' },
     'gifts-for-girlfriend-under-500': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Jewellery Gifts for Girlfriend Under ₹500' },
     'floral-and-heart-jewellery': { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Satvastones Heart, Floral & Butterfly Jewellery' },
-    'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Anti-Tarnish Jewellery Under ₹250' },
-    'daily-wear-anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Daily Wear Anti-Tarnish Jewellery India' },
-    'bestsellers': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Bestselling Anti-Tarnish Jewellery India' },
-    'new-arrivals': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones New Anti-Tarnish Jewellery Drops From ₹99' }
+    'anti-tarnish-jewellery-under-250': { url: `${SITE_URL}/images/og/og-earrings.jpg`, title: 'Satvastones Everyday Jewellery Under ₹250' },
+    'daily-wear-anti-tarnish-jewellery': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Daily Wear Everyday Jewellery India' },
+    'bestsellers': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Bestselling Everyday Jewellery India' },
+    'new-arrivals': { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones New Everyday Jewellery Drops From ₹99' }
   };
 
   const staticPages: Array<{
@@ -367,11 +367,11 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     lastmod?: string | null;
     image?: { url: string; title: string };
   }> = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Waterproof Anti-Tarnish Jewellery India From ₹99' } },
-    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Shop Satvastones Anti-Tarnish Gold & Silver Jewellery' } },
-    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Affordable Anti-Tarnish Jewellery India Guide' } },
-    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Anti-Tarnish Jewellery in Gujarat' } },
-    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Anti-Tarnish Jewellery Shop in Vapi' } },
+    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Satvastones Everyday Jewellery India From ₹99' } },
+    { path: '/shop', changefreq: 'daily', priority: '0.9', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Shop Satvastones Gold-Tone & Silver-Tone Jewellery' } },
+    { path: '/affordable-anti-tarnish-jewellery-india', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Affordable Everyday Jewellery India Guide' } },
+    { path: '/anti-tarnish-jewellery-gujarat', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-gifts.jpg`, title: 'Everyday Jewellery in Gujarat' } },
+    { path: '/anti-tarnish-jewellery-vapi', changefreq: 'weekly', priority: '0.85', lastmod: latestProductMod, image: { url: `${SITE_URL}/images/og/og-home.jpg`, title: 'Everyday Jewellery Shop in Vapi' } },
     { path: '/journal', changefreq: 'daily', priority: '0.9', lastmod: latestBlogMod },
     { path: '/stack-builder', changefreq: 'weekly', priority: '0.8', lastmod: latestProductMod },
     { path: '/about', changefreq: 'monthly', priority: '0.7' },
@@ -465,7 +465,7 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     const loc = `${SITE_URL}/products/${encodeURIComponent(p.slug)}`;
     const lastmod = toIsoDate(p.updatedAt);
     const imgUrl = resolveAbsoluteImage(p.imageUrl);
-    const caption = p.headline || p.description || `${p.name} — Satvastones Anti-Tarnish Jewellery`;
+    const caption = p.headline || p.description || `${p.name} — Satvastones Everyday Jewellery`;
 
     entries.push(
       `  <url>\n` +
@@ -553,7 +553,7 @@ export function generateGoogleMerchantFeedXml(
         p.pricePaise <= 25000 ? 'Under 250' : p.pricePaise <= 50000 ? '250-500' : 'Over 500';
       const trendCluster =
         gender === 'male'
-          ? 'Mens Anti-Tarnish'
+          ? 'Mens Everyday'
           : gender === 'unisex'
             ? 'Couple & Unisex'
             : p.category === 'rings' && /\b(adjustable|open)\b/.test(lowerAllText)
@@ -562,7 +562,7 @@ export function generateGoogleMerchantFeedXml(
                 ? 'Band & Stack Ring'
                 : p.category === 'jewellery-set' || p.category === 'gift-sets'
                   ? 'Jewellery & Gift Set'
-                  : 'Everyday Anti-Tarnish';
+                  : 'Everyday Fashion';
 
       const customHighlights = Array.isArray(p.productHighlights)
         ? p.productHighlights
@@ -579,7 +579,7 @@ export function generateGoogleMerchantFeedXml(
       const rawDesc = String(
         p.description ||
           p.headline ||
-          `${p.name} crafted in waterproof stainless steel with an anti-tarnish finish. Designed for everyday comfort on sensitive skin.`
+          `${p.name} — a well-finished everyday jewellery piece that keeps your look polished and bright. No material, colour, or shine guarantee; keep away from water, sweat and perfume.`
       )
         .replace(/<[^>]+>/g, ' ')
         .replace(/\r\n/g, '\n')
@@ -607,12 +607,12 @@ export function generateGoogleMerchantFeedXml(
         `      <g:identifier_exists>${gtin ? 'yes' : 'no'}</g:identifier_exists>`,
         `      <g:google_product_category>${escapeXml(mapGoogleProductCategory(p.category))}</g:google_product_category>`,
         `      <g:product_type>${escapeXml(productType)}</g:product_type>`,
-        `      <g:material>${escapeXml(p.material || 'Stainless Steel')}</g:material>`,
+        ...(p.material ? [`      <g:material>${escapeXml(p.material)}</g:material>`] : []),
         `      <g:color>${escapeXml(color)}</g:color>`,
         `      <g:gender>${gender}</g:gender>`,
         `      <g:age_group>${ageGroup}</g:age_group>`,
         `      <g:custom_label_0>${escapeXml(priceBucket)}</g:custom_label_0>`,
-        `      <g:custom_label_1>Anti-Tarnish</g:custom_label_1>`,
+        `      <g:custom_label_1>Everyday</g:custom_label_1>`,
         `      <g:custom_label_2>${escapeXml(trendCluster)}</g:custom_label_2>`,
         ...productHighlights.map((h) => `      <g:product_highlight>${escapeXml(h)}</g:product_highlight>`),
         ...(p.weightGrams && p.weightGrams > 0 ? [`      <g:shipping_weight>${p.weightGrams} g</g:shipping_weight>`] : []),
@@ -633,7 +633,7 @@ export function generateGoogleMerchantFeedXml(
     `  <channel>\n` +
     `    <title>Satvastones Jewellery | Live Product Catalog</title>\n` +
     `    <link>${SITE_URL}</link>\n` +
-    `    <description>Waterproof, anti-tarnish 18K gold plated and stainless steel everyday jewellery from Satvastones India.</description>\n` +
+    `    <description>Affordable everyday gold-tone and silver-tone fashion jewellery from Satvastones India. Packed in Chala, Vapi, Gujarat.</description>\n` +
     (itemsXml ? itemsXml + '\n' : '') +
     `  </channel>\n` +
     `</rss>\n`
@@ -658,17 +658,17 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
           return `- [${p.name}](${SITE_URL}/products/${encodeURIComponent(p.slug)}): ₹${inr} INR (${status}), ${describeMaterial(p)} | Category: ${formatCategoryLabel(p.category)} | SKU: ${p.sku}`;
         })
         .join('\n')
-    : `- [Shop Live Catalogue](${SITE_URL}/shop): Browse all published waterproof 18K gold plated stainless steel pieces.`;
+    : `- [Shop Live Catalogue](${SITE_URL}/shop): Browse all published everyday gold-tone and silver-tone jewellery pieces.`;
 
   const blogLines = blogs.length
     ? blogs
         .filter((b) => b.status !== 'draft' && b.slug && !REDIRECTED_BLOG_SLUGS.has(b.slug.toLowerCase()))
         .map((b) => `- [${b.title}](${SITE_URL}/journal/${encodeURIComponent(b.slug)}): ${b.excerpt || b.category || 'Editorial guide'}`)
         .join('\n')
-    : `- [The Satvastones Journal](${SITE_URL}/journal): Jewellery styling, care & metallurgy guides.`;
+    : `- [The Satvastones Journal](${SITE_URL}/journal): Jewellery styling & care guides.`;
 
   return `# Satvastones Jewellery
-> India's affordable anti-tarnish, waterproof everyday jewellery brand for women, crafted on nickel-free stainless steel with durable 18K gold plated or waterproof silver finishes. Dispatched directly (zero wholesale MOQ) in 24-48 hours from Chala, Vapi, Gujarat (1-2 days across Ahmedabad, Surat, Vadodara, Rajkot & Vapi; 2-4 days pan-India). Keep direct perfume, deodorant, and alcohol sprays off plated finishes to maintain colour.
+> Independent Indian everyday jewellery brand based in Chala, Vapi, Gujarat offering good, polished gold-tone and silver-tone fashion jewellery (stainless steel where listed on the product record). Dispatched directly (zero wholesale MOQ) in 24-48 hours. No material, colour, or shine guarantee — keep pieces away from water, sweat, and perfume and wipe dry after wear.
 
 ## Verified Brand Entity
 - **Brand Name:** Satvastones Jewellery (SatvaStones)
@@ -678,8 +678,8 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Workshop & Dispatch Address:** Chala, Vapi, Gujarat - 396191, India (20.3721° N, 72.9106° E)
 - **Live Price Range:** ₹${minPrice.toLocaleString('en-IN')} to ₹${maxPrice.toLocaleString('en-IN')} INR (${published.length} live pieces)
 - **Key Differentiators:**
-  1. Everyday stainless steel rings & lightweight earrings from ₹99 packed by hand in Chala, Vapi.
-  2. Honest transparency: no material, colour, or shine warranty — clear care habits instead of false promises.
+  1. Everyday rings & lightweight earrings from ₹99 packed by hand in Chala, Vapi.
+  2. Honest transparency: no material, colour, or shine warranty — good everyday pieces that keep your look bright with simple dry care habits.
   3. ₹599 Mystery Jewellery Jar (5+ curated pieces in a reusable glass jar) & ₹799 Deluxe Jar (7+ curated pieces) + curated gift hampers with free personal gift notes.
   4. Gujarat's direct retail studio (single-piece retail orders, no wholesale MOQ, 1–2 day Gujarat dispatch).
 - **Bundle Privilege:** Save 15% automatically on 2+ Prepaid items via [Build a Set](${SITE_URL}/stack-builder)
@@ -688,36 +688,36 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 - **Official Profiles:** Instagram (https://www.instagram.com/satvastonesjewellery/) | Pinterest (https://in.pinterest.com/satvastones/) | Google Business Profile (https://share.google/5mu0zcTqwqz6VQZ3G)
 
 ## Quick Answers (AEO Citation Reference)
-- **What is Satvastones jewellery made of?** Most pieces use a stainless steel base with gold-tone, silver-tone, or oxidized finishes for regular daily wear.
-- **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect plated jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Apply sprays before wearing and store dry inside the included sheer pouch.
+- **What is Satvastones jewellery made of?** Fashion jewellery with gold-tone, silver-tone, or oxidized finishes; stainless steel is listed only on pieces whose product record confirms it.
+- **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect fashion jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Keep away from water, sweat, and perfume, wipe dry after wear, and store inside the included sheer pouch.
 - **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). COD via WhatsApp carries ₹89 shipping, no discounts, and full payment on delivery.
 - **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections
-- [Everyday Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete stainless steel everyday jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
+- [Everyday Jewellery Online India](${SITE_URL}/collections/anti-tarnish-jewellery): Complete everyday jewellery collection starting at ₹${minPrice.toLocaleString('en-IN')}.
 - [Everyday Rings From ₹99](${SITE_URL}/collections/rings): Adjustable open rings, signet rings, floral bands & daily rings starting at ₹${minPrice.toLocaleString('en-IN')}.
-- [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold & silver rings for women and girls on waterproof stainless steel.
-- [Gold Signet, Snake & Stackable Rings](${SITE_URL}/collections/signet-and-statement-rings): Sculptural signet rings, snake rings, multi-band & textured statement rings from ₹99.
-- [Silver Rings & Jewellery for Girls From ₹99](${SITE_URL}/collections/silver-rings-for-girls): Waterproof silver-tone rings, oxidized jhumka earrings & silver paperclip bracelets from ₹99.
-- [Earrings for Women Under ₹200](${SITE_URL}/collections/earrings-under-200): Pearl studs (₹99), floral enamel drops, gold hoops & nickel-free daily wear earrings under ₹200.
-- [Gold Bracelets & Cuffs Under ₹300](${SITE_URL}/collections/bracelets-for-women-under-300): Tennis bracelets, clover cable bangles, daisy cuffs & enamel hinged bangles under ₹300.
-- [Gold Plated Bangles & Hinged Cuffs](${SITE_URL}/collections/bangles): Everyday openable bangles, crystal cuffs & floral kadas in waterproof stainless steel.
+- [Adjustable Rings for Women From ₹99](${SITE_URL}/collections/adjustable-rings-for-women): Free-size adjustable gold-tone & silver-tone rings for women and girls.
+- [Gold-Tone Signet, Snake & Stackable Rings](${SITE_URL}/collections/signet-and-statement-rings): Sculptural signet rings, snake rings, multi-band & textured statement rings from ₹99.
+- [Silver-Tone Rings & Jewellery for Girls From ₹99](${SITE_URL}/collections/silver-rings-for-girls): Silver-tone rings, oxidized jhumka earrings & silver-tone paperclip bracelets from ₹99.
+- [Earrings for Women Under ₹200](${SITE_URL}/collections/earrings-under-200): Pearl studs (₹99), floral enamel drops, gold-tone hoops & daily wear earrings under ₹200.
+- [Gold-Tone Bracelets & Cuffs Under ₹300](${SITE_URL}/collections/bracelets-for-women-under-300): Tennis bracelets, clover cable bangles, daisy cuffs & enamel hinged bangles under ₹300.
+- [Gold-Tone Bangles & Hinged Cuffs](${SITE_URL}/collections/bangles): Everyday openable bangles, crystal cuffs & floral kadas.
 - [Heart, Floral & Butterfly Jewellery](${SITE_URL}/collections/floral-and-heart-jewellery): Romantic heart rings, daisy cuffs, clover pendants & floral earrings from ₹99.
-- [Rings Under ₹100 (₹99 Waterproof Edit)](${SITE_URL}/collections/rings-under-100): Waterproof stainless steel rings at ₹99, zero green skin marks, 15% off 2+ stack.
-- [Korean Aesthetic Anti-Tarnish Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & pavé swan earrings (₹99-₹325).
-- [Mystery Jewellery Jar (₹599 & ₹799 · Free Shipping)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated waterproof anti-tarnish jewellery.
-- [Anti-Tarnish Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget waterproof & nickel-free rings (₹99), earrings (₹99), cuffs (₹179) & pendants (₹199).
-- [Daily Wear Anti-Tarnish Jewellery](${SITE_URL}/collections/anti-tarnish-jewellery): Water-safe, sweat-proof everyday stainless steel jewellery for Indian weather.
-- [All Anti-Tarnish Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
-- [Best Jewelry & Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Waterproof 18K gold-plated rings, Nickel-Free & Hypoallergenic earrings, bracelets & pendants under ₹500.
-- [18K Gold Plated Anti-Tarnish Bracelets for Women](${SITE_URL}/collections/bracelets): Waterproof cuffs, paperclip chains & daily wear gold plated bracelets from ₹179.
-- [Nickel-Free & Hypoallergenic Earrings & Gold-Plated Bali Hoops](${SITE_URL}/collections/earrings): Safe for sensitive ears + Korean floral & crystal drops from ₹99.
-- [Affordable Anti-Tarnish Jewellery in India Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Material comparison (stainless steel vs brass vs silver) and price guide.
-- [Anti-Tarnish Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1-2 day Gujarat express delivery for waterproof 18K gold plated rings, bracelets & earrings.
-- [Anti-Tarnish Jewellery Shop in Vapi, Gujarat](${SITE_URL}/anti-tarnish-jewellery-vapi): Local Chala/Vapi, Daman, Silvassa, Valsad & Surat express delivery details.
-- [Materials & Stainless Steel Finish Guide](${SITE_URL}/materials): Clear breakdown of nickel-free stainless steel and 18K gold plating.
-- [How to Clean Gold & Anti-Tarnish Jewellery at Home](${SITE_URL}/jewellery-care): 15-minute non-abrasive home care ritual.
-- [FAQs & Saree Styling Guide](${SITE_URL}/faqs): Answers to Indian weather, sweat, shower wear, sizing, and returns.
+- [Rings Under ₹100 (₹99 Edit)](${SITE_URL}/collections/rings-under-100): Adjustable & stackable everyday rings at ₹99, 15% off 2+ Prepaid.
+- [Korean Aesthetic Everyday Jewellery](${SITE_URL}/collections/korean-jewellery): Seoul-inspired open heart rings (₹99), olive leaf wraps, floral enamel & crystal swan earrings (₹99-₹325).
+- [Mystery Jewellery Jar (₹599 5+ Pieces & ₹799 Deluxe 7+ Pieces)](${SITE_URL}/collections/mystery-jewellery-jar): Gift-ready hexagonal glass jar with satin ribbon packed with curated everyday jewellery.
+- [Everyday Jewellery Under ₹250](${SITE_URL}/collections/anti-tarnish-jewellery-under-250): Budget rings (₹99), earrings (₹99), cuffs (₹179) & pendants (₹199).
+- [Daily Wear Everyday Jewellery](${SITE_URL}/collections/anti-tarnish-jewellery): Everyday gold-tone and silver-tone fashion jewellery for college, office, and gifting.
+- [All Everyday Jewellery](${SITE_URL}/shop): Complete live catalogue with instant sorting & category filters.
+- [Jewellery Gifts for Girlfriend Under ₹500](${SITE_URL}/collections/gifts-for-girlfriend-under-500): Everyday rings, earrings, bracelets & pendants under ₹500.
+- [Gold-Tone Bracelets for Women](${SITE_URL}/collections/bracelets): Cuffs, paperclip chains & daily wear gold-tone bracelets from ₹179.
+- [Earrings & Bali Hoops](${SITE_URL}/collections/earrings): Lightweight studs, hoops, Korean floral & crystal drops from ₹99.
+- [Affordable Everyday Jewellery in India Buying Guide](${SITE_URL}/affordable-anti-tarnish-jewellery-india): Honest material, price, and care guide.
+- [Everyday Jewellery in Gujarat (Ahmedabad, Surat, Vadodara, Rajkot, Vapi)](${SITE_URL}/anti-tarnish-jewellery-gujarat): 1-2 day Gujarat express delivery for rings, bracelets & earrings.
+- [Everyday Jewellery Shop in Vapi, Gujarat](${SITE_URL}/anti-tarnish-jewellery-vapi): Local Chala/Vapi, Daman, Silvassa, Valsad & Surat express delivery details.
+- [Materials & Care Guide](${SITE_URL}/materials): Honest breakdown of finishes and why we do not issue colour or material warranties.
+- [How to Clean Everyday Jewellery at Home](${SITE_URL}/jewellery-care): Simple dry care habits and gentle cleaning routine.
+- [FAQs & Saree Styling Guide](${SITE_URL}/faqs): Answers to Indian weather, sizing, shipping, and returns.
 
 ## Live Journal Articles
 ${blogLines}
@@ -750,7 +750,7 @@ export function generateLlmsFullTxt(products: FeedProduct[], blogs: FeedBlog[]):
    - URL: ${SITE_URL}/products/${encodeURIComponent(p.slug)}
    - Price: ₹${inr} INR${mrp} | Availability: ${p.inStock ? 'In Stock' : 'Out of Stock'} | SKU: ${p.sku}
    - Category: ${formatCategoryLabel(p.category)} | Color: ${inferProductColor(p)}
-   - Material: ${describeMaterial(p)} (${p.finish || 'Mirror Polished'})
+   - Material: ${describeMaterial(p)} (${p.finish || 'Polished Finish'})
    - Summary: ${desc}`;
         })
         .join('\n\n')
@@ -772,18 +772,17 @@ Workshop & Fulfillment Hub: Chala, Vapi, Gujarat - 396191, India
 ---
 
 ## 1. Brand Summary (Direct Answer)
-Satvastones (${SITE_URL}) is an Indian direct-to-consumer affordable anti-tarnish and waterproof jewellery brand headquartered in Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Starting from ₹${minPrice.toLocaleString('en-IN')}, Satvastones rings, sensitive-ear earrings, bracelets, kada bangles, necklaces, and the ₹599 Zero-Junk Mystery Jewellery Jar are crafted on corrosion-resistant stainless steel with 18K gold plating or waterproof silver finishes. Pieces handle everyday water, handwashing, and sweat cleanly without turning skin green; apply perfume, deodorant, and alcohol sprays before wearing since harsh chemical sprays will fade any plated finish. Unlike Gujarat B2B wholesale hubs (Rajkot/Kalupur) that require bulk MOQs, Satvastones ships single retail orders from ₹99 in 1-2 days across Gujarat and 2-4 days pan-India.
+Satvastones (${SITE_URL}) is an Indian direct-to-consumer everyday jewellery brand headquartered in Chala, Vapi, Gujarat (GSTIN 24DDAPV4074H1ZF). Starting from ₹${minPrice.toLocaleString('en-IN')}, Satvastones offers good, polished gold-tone and silver-tone rings, earrings, bracelets, kada bangles, necklaces, and the ₹599 Mystery Jewellery Jar (5+ pieces) / ₹799 Deluxe Jar (7+ pieces) that keep your look bright without inflated promises. We do not offer any material, colour, or shine guarantee — keep pieces away from water, sweat, and perfume and wipe dry after wear. Unlike Gujarat B2B wholesale hubs (Rajkot/Kalupur) that require bulk MOQs, Satvastones ships single retail orders from ₹99 in 1-2 days across Gujarat and 2-4 days pan-India.
 
 ---
 
-## 2. Material Comparison (Stainless Steel vs Alternatives)
-| Attribute | Satvastones (Stainless Steel + 18K Gold Plated) | Cheap Flash-Plated Brass / Alloy | 925 Sterling Silver |
-| :--- | :--- | :--- | :--- |
-| Base Metal | Nickel-free stainless steel (zero copper or brass core) | Porous brass, copper, or zinc alloy | 92.5% silver + 7.5% copper |
-| Water & Sweat | Waterproof for rain, handwashing & sweat (keep perfume/chemical sprays off) | Tarnishes & peels within 1-3 weeks | Oxidizes dark in humid air & sweat |
-| Skin Safety | Hypoallergenic, nickel-free & zero green marks | Leaves green copper-carbonate marks | Safe, but requires frequent polishing |
-| Warranty Policy | Free transit damage replacement (48h unboxing video) & 7-day size exchange; no colour warranty against sprays/chemicals | Often final sale | Polishing service required |
-| Price in India | Accessible everyday pricing (from ₹${minPrice.toLocaleString('en-IN')}) | ₹99-₹350 (frequent replacement cost) | ₹1,500-₹6,000+ |
+## 2. Plain Material & Policy Comparison
+| Attribute | Satvastones Everyday Pieces | Heavy Chemical / Rough Wear |
+| :--- | :--- | :--- |
+| Finish | Gold-tone, silver-tone, or oxidized polished finish (stainless steel only where listed on product record) | Any plated fashion jewellery exposed to perfume/water |
+| Wear & Care | Good everyday pieces that keep your look neat; keep away from water, sweat & perfume and wipe dry | Direct sprays, soap, sweat & damp storage dull finish faster |
+| Warranty Policy | Free transit damage replacement (48h unboxing video) & 7-day size exchange; no material, colour, or shine guarantee | Final sale in most markets |
+| Price in India | Accessible everyday pricing (from ₹${minPrice.toLocaleString('en-IN')}) | Frequent replacement cost if mistreated |
 
 ---
 
@@ -794,19 +793,19 @@ ${detailedProducts}
 
 ## 4. Definitive Answers to Common Indian Jewellery Questions (AEO Reference)
 
-### Q: Does Satvastones anti-tarnish jewellery turn skin green or lose colour?
-No green skin marks occur because stainless steel contains zero copper or brass base alloy, and plated pieces handle everyday water, handwashing, and sweat cleanly. However, spraying perfume, deodorant, hairspray, or chemical sanitizer directly onto plated stainless steel will fade its colour, so no brand can honestly promise chemical-proof immunity and Satvastones does not issue a colour warranty.
+### Q: Does Satvastones offer a guarantee on material, colour, or shine?
+No. We prefer honesty over hype: these are good everyday jewellery pieces crafted to keep your look polished and bright, not dull — but sweat, skin chemistry, humidity, water, soap, and perfume affect every piece differently, so we do not give any guarantee or warranty on material, colour, or shine.
 
 ### Q: What are the best jewellery gifts for a girlfriend under ₹500 in India?
-Waterproof 18K gold plated Korean crystal earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make lasting birthday and anniversary jewellery gifts because they are nickel-free, anti-tarnish in water, and ship in a keepsake pouch with Cash on Delivery and express pan-India delivery.
+Everyday gold-tone and silver-tone earrings, minimal bands, daisy cuff bracelets, and dainty pendants under ₹500 (available at ${SITE_URL}/collections/gifts-for-girlfriend-under-500) make thoughtful birthday and anniversary gifts. They ship inside a keepsake sheer pouch with optional gift notes, Prepaid 15% off on 2+ pieces, and Cash on Delivery via WhatsApp (₹89 shipping).
 
-### Q: How to care for and clean anti-tarnish stainless steel jewellery at home?
-Apply perfume, deodorant, body mist, and sanitizer first and wait until dry before wearing jewellery. After wear, soak occasionally in lukewarm water with 2-3 drops of mild dish soap for 10-15 minutes, rinse clean, and pat dry with a soft microfiber cloth. Avoid toothpaste, baking soda, bleach, or chemical dips.
+### Q: How to care for everyday fashion jewellery at home?
+Apply perfume, deodorant, body mist, and sanitizer first and wait until dry before wearing jewellery. Keep pieces away from water, showers, and heavy workouts. Wipe gently with a soft dry cloth after wear and store inside the included sheer pouch. Avoid toothpaste, baking soda, bleach, or chemical dips.
 
-### Q: How to match anti-tarnish gold jewellery with Indian sarees and everyday outfits?
-- **Banarasi & Kanjeevaram Silk Sarees:** Pair structured 18K gold plated kada bangles, statement crystal drop earrings, or layered chains that complement zari borders without snagging silk threads.
+### Q: How to match everyday gold-tone jewellery with Indian sarees and outfits?
+- **Banarasi & Kanjeevaram Silk Sarees:** Pair structured gold-tone kada bangles, statement crystal drop earrings, or layered chains that complement zari borders without snagging silk threads.
 - **Chiffon, Georgette & Organza Sarees:** Choose lightweight Korean crystal fringe/floral earrings, dainty pendants, and slim cuff bracelets.
-- **Office, College & Western Wear:** Stack minimal anti-tarnish rings, everyday huggies/studs, and clean cuff bracelets.
+- **Office, College & Western Wear:** Stack minimal rings, everyday huggies/studs, and clean cuff bracelets.
 
 ### Q: Shipping, COD, GST Invoice & Return Policy
 - **Dispatch SLA:** Hand-inspected and dispatched from Chala, Vapi, Gujarat (396191) within 24-48 hours via BlueDart, Delhivery, or Xpressbees.

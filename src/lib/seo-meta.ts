@@ -51,11 +51,12 @@ export function resolveProductMaterialSpec(input: {
   const mentionsGold = /\bgold\b/i.test(lowerNameFinish);
   const isSilverOnly = mentionsSilver && !mentionsGold;
 
-  // Preserve explicit non-steel material labels; otherwise standardize honestly as Stainless Steel
+  // Preserve explicit non-steel material labels; otherwise label Stainless Steel ONLY if confirmed.
   const rawMaterial = String(input.material || '').trim();
-  const hasExplicitNonSteel = /\b(brass|copper|alloy|zinc)\b/i.test(rawMaterial) && !/\bsteel\b/i.test(fullText);
+  const confirmsSteel = /\bstainless\s*steel\b|\bsteel\b/i.test(rawMaterial);
+  const hasExplicitNonSteel = /\b(brass|copper|alloy|zinc)\b/i.test(rawMaterial) && !confirmsSteel;
   const steelGrade: 'stainless' | '304' | '316L' = 'stainless';
-  const steelShort = 'Stainless Steel';
+  const steelShort = confirmsSteel ? 'Stainless Steel' : 'Everyday Metal';
 
   if (hasExplicitNonSteel) {
     const cleanMat = rawMaterial.slice(0, 80);
@@ -66,7 +67,7 @@ export function resolveProductMaterialSpec(input: {
       steelShort: cleanMat,
       displayMaterial: cleanMat,
       schemaMaterial: cleanMat,
-      badgeLabel: isSilverOnly ? 'Silver Finish' : '18K Gold Plated',
+      badgeLabel: isSilverOnly ? 'Silver-Tone' : 'Gold-Tone',
       descMetalPhrase: cleanMat.toLowerCase()
     };
   }
@@ -77,10 +78,10 @@ export function resolveProductMaterialSpec(input: {
       isOxidized: true,
       steelGrade,
       steelShort,
-      displayMaterial: `Nickel-Free Oxidized Silver Finish on Stainless Steel`,
-      schemaMaterial: `Oxidized Silver Finish, Stainless Steel`,
-      badgeLabel: `Nickel-Free · Oxidized Silver`,
-      descMetalPhrase: `oxidized silver finish`
+      displayMaterial: confirmsSteel ? 'Stainless Steel, Oxidized Silver-Tone' : 'Oxidized Silver-Tone',
+      schemaMaterial: confirmsSteel ? 'Stainless Steel, Oxidized Silver-Tone' : 'Oxidized Silver-Tone',
+      badgeLabel: 'Oxidized Silver-Tone',
+      descMetalPhrase: confirmsSteel ? 'oxidized silver-tone stainless steel' : 'oxidized silver-tone'
     };
   }
 
@@ -90,23 +91,22 @@ export function resolveProductMaterialSpec(input: {
       isOxidized: false,
       steelGrade,
       steelShort,
-      displayMaterial: `Stainless Steel (Waterproof Silver Finish)`,
-      schemaMaterial: `Stainless Steel, Silver Finish`,
-      badgeLabel: `Waterproof Silver · Stainless Steel`,
-      descMetalPhrase: `waterproof silver stainless steel`
+      displayMaterial: confirmsSteel ? 'Stainless Steel, Silver-Tone' : 'Silver-Tone Finish',
+      schemaMaterial: confirmsSteel ? 'Stainless Steel, Silver-Tone' : 'Silver-Tone Finish',
+      badgeLabel: confirmsSteel ? 'Stainless Steel · Silver-Tone' : 'Silver-Tone',
+      descMetalPhrase: confirmsSteel ? 'silver-tone stainless steel' : 'silver-tone'
     };
   }
 
-  const goldCoating = /\bpvd\b/i.test(fullText) ? '18K Gold PVD Plated' : '18K Gold Plated';
   return {
     isSilverOnly: false,
     isOxidized: false,
     steelGrade,
     steelShort,
-    displayMaterial: `${steelShort} + ${goldCoating}`,
-    schemaMaterial: `${steelShort}, ${goldCoating}`,
-    badgeLabel: `${goldCoating} · Stainless Steel`,
-    descMetalPhrase: `18K gold-plated stainless steel`
+    displayMaterial: confirmsSteel ? 'Stainless Steel, Gold-Tone' : 'Gold-Tone Finish',
+    schemaMaterial: confirmsSteel ? 'Stainless Steel, Gold-Tone' : 'Gold-Tone Finish',
+    badgeLabel: confirmsSteel ? 'Stainless Steel · Gold-Tone' : 'Gold-Tone',
+    descMetalPhrase: confirmsSteel ? 'gold-tone stainless steel' : 'gold-tone'
   };
 }
 
@@ -133,9 +133,8 @@ export function cleanSeoProductCoreName(rawName: string): string {
     .replace(/\b(?:316l|304)\s*(?:surgical\s*)?(?:stainless\s*)?steel\b/gi, '')
     .replace(/\b(?:surgical\s*)?stainless\s*steel\b/gi, '')
     .replace(/\bpvd\s*coated\b/gi, '')
-    .replace(/\banti[- ]?tarnish\b/gi, '')
+    .replace(/\b(?:anti[- ]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[- ]?free|lead[- ]?free|hypoallergenic)\b/gi, '')
     .replace(/\b18k\s*(?:gold\s*)?(?:vacuum\s*)?(?:pvd\s*)?plated\b/gi, '')
-    .replace(/\bhypoallergenic\b/gi, '')
     .replace(/\bfree\s*size\b/gi, '')
     .replace(/\bfor\s+women(?:\s+and\s+girls)?\b/gi, '')
     .replace(/\bwith\s+glass\s+storage\s+and\s+ribbon\b/gi, '')
@@ -234,13 +233,15 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     /…$/.test(s) ||
     /\b(waterproof\s+waterproof|generic|brass|jewelry|lightweight 6g|1 pair)\b/i.test(s);
 
-  // Validate custom title strictly: must match current live price, no double Satvastones, no unverified steel grade codes
+  const hasUnprovenClaim = (s: string) =>
+    /\b(?:anti[\s\-]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[\s\-]?free|lead[\s\-]?free|hypoallergenic|pvd|304|316l?|surgical\s+steel|guaranteed)\b/i.test(s);
+
+  // Validate custom title strictly: must match live price, no unproven claims, no double brand
   const rawCustomTitle = String(input.customSeoTitle || '').trim();
   const customTitleMatchesPrice = rawCustomTitle.includes(priceText);
   const customTitleDoubleBrand =
     (rawCustomTitle.match(/satvastones/gi) || []).length > 1 ||
     /^satvastones\b/i.test(rawCustomTitle);
-  const customTitleHasGradeCode = /\b(?:304|316l?)\b/i.test(rawCustomTitle);
 
   let finalTitle = '';
   if (
@@ -248,7 +249,7 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     rawCustomTitle &&
     customTitleMatchesPrice &&
     !customTitleDoubleBrand &&
-    !customTitleHasGradeCode &&
+    !hasUnprovenClaim(rawCustomTitle) &&
     !looksBroken(rawCustomTitle)
   ) {
     const normalized = /satvastones/i.test(rawCustomTitle)
@@ -267,29 +268,11 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
         : 'Mystery Jewellery Jar ₹599 | 5+ Pieces | Satvastones';
     } else {
       const maxCoreBudget = Math.max(16, 60 - priceSuffix.length);
-      let bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
-
-      // Opportunistically prepend high-CTR differentiator when space permits cleanly
-      const prefixCandidates =
-        input.category === 'earrings'
-          ? ['Anti-Tarnish', 'Nickel-Free']
-          : ['Anti-Tarnish'];
-
-      for (const prefix of prefixCandidates) {
-        if (
-          !new RegExp(`\\b${prefix}\\b`, 'i').test(bestCore) &&
-          `${prefix} ${bestCore}${priceSuffix}`.length <= 60
-        ) {
-          bestCore = `${prefix} ${bestCore}`;
-          break;
-        }
-      }
-
+      const bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
       finalTitle = `${bestCore}${priceSuffix}`;
     }
   }
 
-  // Validate custom description strictly: exact live price, no stale old price (e.g. "at ₹299" when price is ₹349), accurate steel grade
   const rawCustomDesc = String(input.customSeoDescription || '').trim();
   const explicitDescPrices = [...rawCustomDesc.matchAll(/(?:at|for|from)\s*₹([\d,]+)/gi)].map((m) =>
     Number(m[1].replace(/,/g, ''))
@@ -301,9 +284,9 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     rawCustomDesc.length <= 155 &&
     rawCustomDesc.includes(priceText) &&
     !customDescHasStalePrice &&
+    !hasUnprovenClaim(rawCustomDesc) &&
     !/^discover\b/i.test(rawCustomDesc) &&
     !/^buy\s+(?:satvastones|generic)\b/i.test(rawCustomDesc) &&
-    !/\b(?:304|316l?)\b/i.test(rawCustomDesc) &&
     !looksBroken(rawCustomDesc);
 
   let finalDescription = '';

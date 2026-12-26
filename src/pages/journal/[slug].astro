@@ -49,7 +49,7 @@ const articleSchema = {
   datePublished: guide?.publishedAt || new Date().toISOString(),
   dateModified: guide?.updatedAt || guide?.publishedAt || new Date().toISOString(),
   articleSection: guide?.category || 'Styling Guide',
-  keywords: guide?.tags?.join(', ') || 'anti-tarnish jewellery, 18K gold plated, stainless steel jewellery',
+  keywords: guide?.tags?.join(', ') || 'everyday jewellery, gold-tone jewellery, gift guide',
   author: {
     '@type': 'Person',
     name: guide?.author || 'Satvastones Editorial'
@@ -71,7 +71,7 @@ const articleSchema = {
 const guideFaqs = getJournalGuideFaqs(
   guide?.slug || '',
   guide?.title || title,
-  guide?.category || 'Anti-Tarnish Jewellery'
+  guide?.category || 'Everyday Jewellery'
 );
 
 const isMysteryJarGuide = guide?.slug === 'mystery-jewellery-jar-india-whats-inside-guide';

@@ -371,7 +371,7 @@ export default function ProductReviews({
                     <input
                       id="review-title"
                       type="text"
-                      placeholder="e.g. Zero green marks even after daily showers"
+                      placeholder="e.g. Clean finish, lightweight and comfortable"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       className={INPUT_CLASS}
