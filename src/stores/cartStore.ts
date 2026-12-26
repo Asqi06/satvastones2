@@ -1,5 +1,6 @@
 import type { CartItem } from '../types/ecommerce';
 import { trackFunnelEvent } from '../lib/funnel-tracker';
+import { DEFAULT_PRICING_CONFIG, roundToWholeRupeePaise } from '../lib/pricing';
 
 const CART_STORAGE_KEY = 'satvastones_cart_v1';
 const CART_OPEN_EVENT = 'satvastones:open_cart';
@@ -16,7 +17,7 @@ export interface CartDiscountBreakdown {
 
 export function resolveCartItemDisplayPricePaise(
   item: CartItem,
-  stackDiscountPercent = 15,
+  stackDiscountPercent = DEFAULT_PRICING_CONFIG.stackDiscountPercent,
   _disableAutoStack = false
 ): number {
   const price = Number(item.pricePaise) || 0;
@@ -24,24 +25,24 @@ export function resolveCartItemDisplayPricePaise(
   const isBundled = BUNDLED_VARIANT_RE.test(String(item.variantId || ''));
   if (item.basePricePaise && item.basePricePaise > 0) return Number(item.basePricePaise);
   if (isBundled && pct > 0 && pct < 100) {
-    return Math.round(price / (1 - pct / 100) / 100) * 100;
+    return roundToWholeRupeePaise(price / (1 - pct / 100));
   }
   return price;
 }
 
 /**
- * Computes both total quantity and automatic 15% stack savings on any 2+ pieces.
+ * Computes both total quantity and automatic stack savings on 2+ pieces.
  * All percentage savings are rounded to whole rupees (multiples of 100 paise) so
  * Cart Drawer, Checkout, and Server Order API always match to the exact rupee.
  */
 export function calculateCartPricing(
   items: CartItem[],
-  stackDiscountPercent = 15,
+  stackDiscountPercent = DEFAULT_PRICING_CONFIG.stackDiscountPercent,
   disableAutoStack = false
 ): CartDiscountBreakdown {
   const totalQty = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
   const pct = Math.max(0, Math.min(80, stackDiscountPercent));
-  const eligible = !disableAutoStack && totalQty >= 2 && pct > 0;
+  const eligible = !disableAutoStack && totalQty >= DEFAULT_PRICING_CONFIG.stackMinPieces && pct > 0;
 
   let baseSubtotalPaise = 0;
   let hasPreBundledItems = false;
@@ -57,7 +58,7 @@ export function calculateCartPricing(
 
   const rawSubtotalPaise = baseSubtotalPaise;
   const autoStackDiscountPaise = eligible
-    ? Math.round((baseSubtotalPaise * (pct / 100)) / 100) * 100
+    ? roundToWholeRupeePaise(baseSubtotalPaise * (pct / 100))
     : 0;
 
   return {

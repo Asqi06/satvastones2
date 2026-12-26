@@ -2,6 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import HomeMotionFAQ from '../components/motion/HomeMotionFAQ';
+import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
+
+const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
+const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
+const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const faqCategories = [
   {
@@ -54,11 +60,11 @@ const faqCategories = [
       },
       {
         q: 'What are the shipping charges?',
-        a: 'Free express shipping on Prepaid orders ₹799+ (flat ₹49 below ₹799). Cash on Delivery (COD) carries ₹89 shipping and no discounts.'
+        a: `Free express shipping on Prepaid orders ₹${freeShipInr}+ checked on the total after discounts (flat ₹${prepaidShipInr} below ₹${freeShipInr}). Cash on Delivery (COD) carries ₹${codShipInr} shipping, no discounts, and full payment on delivery.`
       },
       {
         q: 'How does Cash on Delivery (COD) work?',
-        a: 'COD is open on all orders. Choose Cash on Delivery at checkout to send your order directly on WhatsApp (+91 90167 03180) and pay full amount at delivery. COD carries ₹89 shipping and no discounts apply. Prepaid orders run via Razorpay with 15% off 2+, UPI rewards & free delivery ₹799+.'
+        a: `COD is open on all orders. Choose Cash on Delivery at checkout to validate stock and send your order on WhatsApp (+91 90167 03180). You pay the full amount at delivery (no advance). COD carries ₹${codShipInr} shipping and no discounts apply. Prepaid orders run via Razorpay with ${stackPct}% off 2+, coupons, UPI rewards & free delivery ₹${freeShipInr}+ after discounts.`
       },
       {
         q: 'How long does delivery take?',

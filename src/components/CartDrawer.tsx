@@ -9,13 +9,16 @@ import {
   calculateCartPricing,
   resolveCartItemDisplayPricePaise
 } from '../stores/cartStore';
-import { validateCouponCode, syncCouponsFromCloudflare, getSiteSettings } from '../stores/adminStore';
+import {
+  DEFAULT_PRICING_CONFIG,
+  calculateOrderPricing,
+  resolvePricingConfig
+} from '../lib/pricing';
+import { validateCouponCode, syncCouponsFromCloudflare, syncSiteSettingsFromCloudflare, getSiteSettings } from '../stores/adminStore';
 import { ensureCatalog } from '../stores/catalogStore';
 import { estimateDeliveryForPincode } from '../utils/deliveryEta';
 import { trackFunnelEvent } from '../lib/funnel-tracker';
 
-const FREE_SHIPPING_THRESHOLD_PAISE = 79900; // ₹799 (Prepaid only)
-const GIFT_PACKAGING_FEE_PAISE = 2500; // ₹25 optional gift wrapping
 const GIFT_PREF_KEY = 'satvastones_gift_packaging';
 
 export default function CartDrawer() {
@@ -28,7 +31,8 @@ export default function CartDrawer() {
   const [couponApplied, setCouponApplied] = useState(false);
   const [couponError, setCouponError] = useState('');
   const [couponPendingNote, setCouponPendingNote] = useState('');
-  const [stackPercent, setStackPercent] = useState(15);
+  const [pricingConfig, setPricingConfig] = useState(DEFAULT_PRICING_CONFIG);
+  const stackPercent = pricingConfig.stackDiscountPercent;
   const [couponsVersion, setCouponsVersion] = useState(0);
   const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
   const [giftWrapEnabled, setGiftWrapEnabled] = useState(false);
@@ -44,12 +48,11 @@ export default function CartDrawer() {
   useEffect(() => {
     const syncPricingSettings = () => {
       try {
-        const s = getSiteSettings();
-        const pct = Number(s?.stackDiscountPercent);
-        setStackPercent(Number.isFinite(pct) ? Math.max(0, Math.min(50, pct)) : 15);
+        setPricingConfig(resolvePricingConfig(getSiteSettings()));
       } catch (_) {}
     };
     syncPricingSettings();
+    syncSiteSettingsFromCloudflare().then(syncPricingSettings).catch(() => {});
     setItems(getCartItems());
     try {
       setGiftWrapEnabled(localStorage.getItem(GIFT_PREF_KEY) === '1');
@@ -184,13 +187,37 @@ export default function CartDrawer() {
   const { totalQty: itemCount, rawSubtotalPaise: subtotalPaise, baseSubtotalPaise, autoStackDiscountPaise } =
     calculateCartPricing(items, stackPercent, disableAutoStack);
   const nonOverrideSubtotalPaise = calculateCartPricing(items, stackPercent, false).rawSubtotalPaise;
-  const effectiveDiscountPaise = disableAutoStack
-    ? couponDiscountPaise
-    : Math.max(autoStackDiscountPaise, couponDiscountPaise);
-  const netSubtotalPaise = Math.max(0, subtotalPaise - effectiveDiscountPaise);
-  const postStackSubtotalPaise = disableAutoStack
-    ? netSubtotalPaise
-    : Math.max(0, subtotalPaise - autoStackDiscountPaise);
+  const cartCouponInput =
+    couponApplied && couponCode
+      ? {
+          code: couponCode,
+          flatDiscountPaise: couponDiscountPaise > 0 ? couponDiscountPaise : undefined,
+          minOrderPaise: 0,
+          minPieces: 1,
+          freeShipping: couponFreeShipping,
+          overrideStackDiscount: couponOverrideStack
+        }
+      : null;
+  const priced = calculateOrderPricing({
+    subtotalPaise,
+    totalQty: itemCount,
+    isCod: false,
+    config: pricingConfig,
+    coupon: cartCouponInput,
+    giftPackaging: giftWrapEnabled
+  });
+  const effectiveDiscountPaise = priced.baseDiscountPaise;
+  const netSubtotalPaise = priced.netAfterBaseDiscountPaise;
+  const freeShippingRemaining = priced.freeShippingRemainingPaise;
+  const freeShipThresholdRupees = Math.round(pricingConfig.freeShippingThresholdPaise / 100);
+  const shippingProgress = priced.freeShippingUnlocked
+    ? 100
+    : Math.min(100, Math.round((netSubtotalPaise / Math.max(1, pricingConfig.freeShippingThresholdPaise)) * 100));
+  const shippingPaise = priced.shippingPaise;
+  const giftWrapPaise = priced.giftPackagingPaise;
+  const grandTotalPaise = priced.totalPaise;
+  const stackUnlocked = itemCount >= pricingConfig.stackMinPieces;
+  const freeShipUnlocked = priced.freeShippingUnlocked;
 
   // Recalculate min-piece, percentage, and stack-override coupon discounts whenever bag or synced coupons change
   useEffect(() => {
@@ -244,18 +271,7 @@ export default function CartDrawer() {
     }
   }, [couponApplied, couponCode, baseSubtotalPaise, nonOverrideSubtotalPaise, itemCount, couponsVersion]);
 
-  const freeShippingRemaining = couponFreeShipping
-    ? 0
-    : Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - postStackSubtotalPaise);
-  const shippingProgress = couponFreeShipping
-    ? 100
-    : Math.min(100, Math.round((postStackSubtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
-  const shippingPaise =
-    couponFreeShipping || postStackSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE || subtotalPaise === 0 ? 0 : 4900;
-  const giftWrapPaise = items.length > 0 && giftWrapEnabled ? GIFT_PACKAGING_FEE_PAISE : 0;
-  const grandTotalPaise = Math.max(0, netSubtotalPaise + shippingPaise + giftWrapPaise);
-  const stackUnlocked = itemCount >= 2;
-  const freeShipUnlocked = shippingPaise === 0 && subtotalPaise > 0;
+  // Removed legacy duplicated shipping calc — now computed via calculateOrderPricing above
 
   const toggleGiftWrap = (checked: boolean) => {
     setGiftWrapEnabled(checked);
@@ -448,11 +464,11 @@ export default function CartDrawer() {
     under149Candidates.length > 0 ? 'Quick Start Under ₹149' : 'Popular Quick-Add Picks';
   const upsellHeadline =
     itemCount === 1 && hasUnder149Upsell
-      ? 'Complete Your Bag Under ₹149 (Unlock 15% Off)'
+      ? `Complete Your Bag Under ₹149 (Unlock ${stackPercent}% Off)`
       : itemCount === 1
-        ? 'Add 1 more piece for 15% off your bag'
+        ? `Add 1 more piece for ${stackPercent}% off your bag`
         : freeShippingRemaining > 0
-          ? `Add ${formatINR(freeShippingRemaining)} more to save ₹49 shipping`
+          ? `Add ${formatINR(freeShippingRemaining)} more after discounts to save ${formatINR(pricingConfig.prepaidShippingPaise)} shipping`
           : 'Pair with your order';
 
   return (
@@ -506,7 +522,7 @@ export default function CartDrawer() {
               {stackUnlocked ? `${stackPercent}% stack discount unlocked` : `Add ${Math.max(1, 2 - itemCount)} more for ${stackPercent}% off`}
             </span>
             <span className={`font-mono text-[11px] tabular-nums ${freeShipUnlocked ? 'text-[#051E00]' : 'text-[#4F4349]'}`}>
-              {freeShipUnlocked ? 'Free Prepaid Delivery' : `${formatINR(freeShippingRemaining)} to Free Shipping`}
+              {freeShipUnlocked ? 'Free Prepaid Delivery' : `${formatINR(freeShippingRemaining)} after discounts to Free Shipping (₹${freeShipThresholdRupees}+)`}
             </span>
           </div>
           <div
@@ -971,7 +987,7 @@ export default function CartDrawer() {
             )}
 
             <p className="text-center font-mono text-[10.5px] leading-snug text-[#4F4349]">
-              Razorpay Prepaid (Free ₹799+) · COD via WhatsApp
+              Prepaid: Free ₹{freeShipThresholdRupees}+ after discounts ({formatINR(pricingConfig.prepaidShippingPaise)} below) · COD: {formatINR(pricingConfig.codShippingPaise)} (no discounts)
             </p>
           </div>
         )}

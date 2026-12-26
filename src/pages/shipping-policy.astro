@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { DEFAULT_PRICING_CONFIG } from '../lib/pricing';
+
+const freeShipInr = Math.round(DEFAULT_PRICING_CONFIG.freeShippingThresholdPaise / 100);
+const prepaidShipInr = Math.round(DEFAULT_PRICING_CONFIG.prepaidShippingPaise / 100);
+const codShipInr = Math.round(DEFAULT_PRICING_CONFIG.codShippingPaise / 100);
+const stackPct = DEFAULT_PRICING_CONFIG.stackDiscountPercent;
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -10,16 +16,16 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Shipping & Delivery Policy | Satvastones Jewellery"
-  description="Pan-India shipping terms for Satvastones anti-tarnish jewellery. Priority 24-48h prepaid dispatch from Vapi, Gujarat. Free delivery on Prepaid orders ₹799+."
+  description={`Pan-India shipping terms for Satvastones. Free prepaid delivery on orders ₹${freeShipInr}+ after discounts (₹${prepaidShipInr} below ₹${freeShipInr}). COD ₹${codShipInr}.`}
   breadcrumbs={breadcrumbs}
 >
   <PageIntro
     eyebrow="Vapi Workshop · Pan-India Express"
     title="Shipping & delivery."
-    lede="Free express delivery on Prepaid orders ₹799+. 24–48h dispatch from Vapi; COD confirmed directly on WhatsApp."
+    lede={`Free express delivery on Prepaid orders ₹${freeShipInr}+ (checked on the total after discounts). 24–48h dispatch from Vapi; COD confirmed directly on WhatsApp.`}
     crumbs={breadcrumbs}
   >
-    <p class="mt-6 text-[11px] uppercase tracking-[0.12em] text-[#666666]">Last updated December 2026 · Free Prepaid ₹799+ · ₹49 Prepaid below ₹799 · ₹89 COD</p>
+    <p class="mt-6 text-[11px] uppercase tracking-[0.12em] text-[#666666]">Last updated December 2026 · Free Prepaid ₹{freeShipInr}+ after discounts · ₹{prepaidShipInr} Prepaid below ₹{freeShipInr} · ₹{codShipInr} COD</p>
   </PageIntro>
 
   <div class="bg-[#FCF9F7] pb-20 pt-6 sm:pt-10">
@@ -66,10 +72,10 @@ const breadcrumbs = [
       <section class="space-y-3">
         <h2>3. Shipping Fees &amp; Free Shipping Threshold</h2>
         <ul class="list-disc list-inside space-y-1.5 pl-2">
-          <li><strong>Prepaid Orders of ₹799 and above:</strong> <strong class="text-[#051E00]">Free Express Shipping</strong> across all serviceable pin codes in India, plus priority 24 to 48h dispatch.</li>
-          <li><strong>Prepaid Orders below ₹799:</strong> A flat shipping and protective packaging fee of <strong>₹49</strong> is applied at checkout.</li>
-          <li><strong>Prepaid Orders via Razorpay (UPI, GPay, Cards):</strong> Enjoy instant random UPI rewards up to ₹200, full coupon &amp; 15% set discounts, and priority dispatch with zero extra charges.</li>
-          <li><strong>Cash on Delivery (COD via WhatsApp):</strong> Open on all orders across India. Choose COD at checkout to send your order directly to our WhatsApp desk (<strong>+91 90167 03180</strong>) for confirmation and pay the full amount at delivery. COD carries a flat <strong>₹89 shipping fee</strong> and <strong>no discounts apply on COD orders</strong> (choose Prepaid for 15% off 2+, coupons, UPI rewards, and free delivery ₹799+).</li>
+          <li><strong>Prepaid Orders of ₹{freeShipInr} and above (after discounts):</strong> <strong class="text-[#051E00]">Free Express Shipping</strong> across all serviceable pin codes in India, plus priority 24 to 48h dispatch. The threshold is checked on your order total after stack discounts, coupons, and prepaid rewards.</li>
+          <li><strong>Prepaid Orders below ₹{freeShipInr} (after discounts):</strong> A flat shipping and protective packaging fee of <strong>₹{prepaidShipInr}</strong> is applied at checkout.</li>
+          <li><strong>Prepaid Orders via Razorpay (UPI, GPay, Cards):</strong> Enjoy instant random UPI rewards up to ₹200, eligible coupons &amp; {stackPct}% set discounts on 2+ pieces, and priority dispatch with zero extra charges.</li>
+          <li><strong>Cash on Delivery (COD via WhatsApp):</strong> Open on all orders across India. Choose COD at checkout to validate your items and send your order to our WhatsApp desk (<strong>+91 90167 03180</strong>) for confirmation. <strong>Pay the full amount on delivery (no advance required)</strong>. COD carries a flat <strong>₹{codShipInr} shipping fee</strong> and <strong>no discounts apply on COD orders</strong> (choose Prepaid for {stackPct}% off 2+, coupons, UPI rewards, and free delivery ₹{freeShipInr}+ after discounts).</li>
           <li><strong>Optional Gift Packaging:</strong> Every order includes a complimentary sheer drawstring pouch. Optional gift-ready wrapping is available at checkout for <strong>₹25</strong>.</li>
           <li><strong>Zero Hidden Taxes:</strong> All product prices include 3% statutory GST (GSTIN: 24DDAPV4074H1ZF).</li>
         </ul>

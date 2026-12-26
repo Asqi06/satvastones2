@@ -35,6 +35,131 @@ export interface CreateOrderResult {
   totalPaise?: number;
 }
 
+export interface CreateRazorpayOrderResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  orderId?: string;
+  orderNumber?: string;
+  trackingNumber?: string;
+  courierPartner?: string;
+  razorpayOrderId?: string;
+  amountPaise?: number;
+  currency?: string;
+  keyId?: string;
+  subtotalPaise?: number;
+  shippingPaise?: number;
+  discountPaise?: number;
+  giftPackagingPaise?: number;
+  totalPaise?: number;
+}
+
+export async function createServerRazorpayOrder(payload: Record<string, any>): Promise<CreateRazorpayOrderResult> {
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, action: 'create_razorpay_order' })
+    });
+    const json = (await res.json().catch(() => ({}))) as any;
+    if (!res.ok || !json?.success) {
+      return { ok: false, status: res.status, error: json?.error || `Order server returned ${res.status}` };
+    }
+    return {
+      ok: true,
+      status: res.status,
+      orderId: json.orderId,
+      orderNumber: json.orderNumber,
+      trackingNumber: json.trackingNumber,
+      courierPartner: json.courierPartner,
+      razorpayOrderId: json.razorpayOrderId,
+      amountPaise: json.amountPaise,
+      currency: json.currency || 'INR',
+      keyId: json.keyId,
+      subtotalPaise: json.subtotalPaise,
+      shippingPaise: json.shippingPaise,
+      discountPaise: json.discountPaise,
+      giftPackagingPaise: json.giftPackagingPaise,
+      totalPaise: json.totalPaise
+    };
+  } catch (err: any) {
+    return { ok: false, status: 0, error: err?.message || 'Unable to reach the order server.' };
+  }
+}
+
+export async function verifyServerRazorpayPayment(payload: {
+  orderId?: string;
+  orderNumber?: string;
+  razorpayOrderId: string;
+  razorpayPaymentId: string;
+  razorpaySignature: string;
+}): Promise<CreateOrderResult> {
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, action: 'verify_razorpay_payment' })
+    });
+    const json = (await res.json().catch(() => ({}))) as any;
+    if (!res.ok || !json?.success) {
+      return { ok: false, status: res.status, error: json?.error || `Verification returned ${res.status}` };
+    }
+    return {
+      ok: true,
+      status: res.status,
+      orderId: json.orderId,
+      orderNumber: json.orderNumber,
+      trackingNumber: json.trackingNumber,
+      courierPartner: json.courierPartner,
+      paymentStatus: json.paymentStatus,
+      subtotalPaise: json.subtotalPaise,
+      shippingPaise: json.shippingPaise,
+      discountPaise: json.discountPaise,
+      giftPackaging: json.giftPackaging,
+      giftPackagingPaise: json.giftPackagingPaise,
+      totalPaise: json.totalPaise
+    };
+  } catch (err: any) {
+    return { ok: false, status: 0, error: err?.message || 'Unable to verify payment.' };
+  }
+}
+
+export async function validateCodOrderOnServer(payload: Record<string, any>): Promise<{
+  ok: boolean;
+  status: number;
+  error?: string;
+  items?: Array<{ productId: string; name: string; quantity: number; pricePaise: number }>;
+  subtotalPaise?: number;
+  shippingPaise?: number;
+  discountPaise?: number;
+  giftPackagingPaise?: number;
+  totalPaise?: number;
+}> {
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, action: 'validate_cod' })
+    });
+    const json = (await res.json().catch(() => ({}))) as any;
+    if (!res.ok || !json?.success) {
+      return { ok: false, status: res.status, error: json?.error || `COD validation returned ${res.status}` };
+    }
+    return {
+      ok: true,
+      status: res.status,
+      items: json.items,
+      subtotalPaise: json.subtotalPaise,
+      shippingPaise: json.shippingPaise,
+      discountPaise: json.discountPaise,
+      giftPackagingPaise: json.giftPackagingPaise,
+      totalPaise: json.totalPaise
+    };
+  } catch (err: any) {
+    return { ok: false, status: 0, error: err?.message || 'Unable to reach the order server.' };
+  }
+}
+
 export async function submitOrderToCloudflare(order: AdminOrder & {
   razorpayPaymentId?: string;
   razorpayOrderId?: string;

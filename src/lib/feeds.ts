@@ -1,6 +1,11 @@
 import { safeHttpUrl } from './http';
 import { resolveProductMaterialSpec } from './seo-meta';
 import {
+  DEFAULT_PRICING_CONFIG,
+  calculateSingleProductShippingPaise,
+  type PricingConfig
+} from './pricing';
+import {
   buildGmcProductTypeDisplay,
   buildOptimizedMerchantTitle,
   inferGmcColor,
@@ -513,7 +518,10 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
  * Generates a Google Merchant Center RSS 2.0 XML Product Feed (`xmlns:g`)
  * directly from live Cloudflare D1 published products.
  */
-export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
+export function generateGoogleMerchantFeedXml(
+  products: FeedProduct[],
+  pricingConfig: PricingConfig = DEFAULT_PRICING_CONFIG
+): string {
   const published = products.filter((p) => p.isPublished !== false && p.slug && p.pricePaise > 0);
   const itemsXml = published
     .map((p) => {
@@ -529,7 +537,7 @@ export function generateGoogleMerchantFeedXml(products: FeedProduct[]): string {
         ? (Number(p.compareAtPricePaise) / 100).toFixed(2)
         : (p.pricePaise / 100).toFixed(2);
       const salePrice = hasSale ? (p.pricePaise / 100).toFixed(2) : null;
-      const shippingCost = p.pricePaise >= 79900 ? '0.00' : '49.00';
+      const shippingCost = (calculateSingleProductShippingPaise(p.pricePaise, pricingConfig) / 100).toFixed(2);
 
       const brand = sanitizeMerchantText(p.brand || 'Satvastones') || 'Satvastones';
       const color = inferProductColor(p);

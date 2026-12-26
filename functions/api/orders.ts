@@ -8,6 +8,11 @@ import {
 } from '../../src/lib/creator-ledger';
 import { clientIp, isRateLimited, readJsonBody } from '../../src/lib/http';
 import {
+  calculateOrderPricing,
+  resolvePricingConfig,
+  type OrderPricingCouponInput
+} from '../../src/lib/pricing';
+import {
   dispatchWhatsapp,
   ensureGrowthTables,
   formatRupees,
@@ -210,7 +215,428 @@ async function lookupCoupon(db: any, code: string) {
   return fallback ? { ...fallback, minPieces: 1, isCreatorCoupon: false, overrideStackDiscount: false } : null;
 }
 
-// POST /api/orders (Checkout completion)
+// Shared D1 item & stock validator — never trusts client prices, names, or stock flags.
+async function validateCartItemsFromD1(db: any, rawItems: any[]) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0) {
+    return { ok: false as const, status: 400, error: 'An order must contain at least one item.' };
+  }
+  const limited = rawItems.slice(0, 50);
+  const items: Array<Record<string, any>> = [];
+  const stockUpdates: Array<{ productId: string; quantity: number }> = [];
+  const productCostMap = new Map<string, number>();
+  let subtotalPaise = 0;
+  let totalQty = 0;
+
+  for (const item of limited) {
+    const productId = String(item?.productId || item?.id || '').trim();
+    const quantity = Math.max(1, Math.min(20, Math.floor(Number(item?.quantity) || 1)));
+    const variantId = String(item?.variantId || '').trim();
+
+    if (!productId) {
+      return { ok: false as const, status: 400, error: 'Invalid cart item.' };
+    }
+
+    const product: any = await db
+      .prepare('SELECT id, name, slug, image_url, price_paise, in_stock FROM products WHERE id = ? LIMIT 1')
+      .bind(productId)
+      .first();
+
+    if (!product || Number(product.in_stock) === 0 || Number(product.price_paise) <= 0) {
+      return {
+        ok: false as const,
+        status: 409,
+        error: 'One or more items in your bag are currently unavailable or out of stock.'
+      };
+    }
+
+    try {
+      const metaRow: any = await db
+        .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
+        .bind(productId)
+        .first();
+      if (metaRow?.meta_json) {
+        const meta = JSON.parse(metaRow.meta_json);
+        if (typeof meta?.costPaise === 'number' && meta.costPaise > 0) {
+          productCostMap.set(product.id, Number(meta.costPaise));
+        }
+        if (typeof meta?.stockQuantity === 'number' && meta.stockQuantity < quantity) {
+          return {
+            ok: false as const,
+            status: 409,
+            error: `${product.name} does not have enough stock left.`
+          };
+        }
+      }
+    } catch {
+      /* product_meta table optional */
+    }
+
+    const pricePaise = Number(product.price_paise);
+    subtotalPaise += pricePaise * quantity;
+    totalQty += quantity;
+    stockUpdates.push({ productId: product.id, quantity });
+    items.push({
+      productId: product.id,
+      name: String(product.name || ''),
+      slug: String(product.slug || ''),
+      image: String(product.image_url || ''),
+      pricePaise,
+      quantity,
+      variantId: variantId || undefined
+    });
+  }
+
+  return { ok: true as const, items, stockUpdates, productCostMap, subtotalPaise, totalQty };
+}
+
+async function resolveCouponForOrder(
+  db: any,
+  rawCode: string,
+  email: string,
+  phone: string
+): Promise<{ coupon: OrderPricingCouponInput | null; creatorId: string; firstOrderOnly: boolean }> {
+  const couponCode = String(rawCode || '').trim().toUpperCase();
+  if (!couponCode) return { coupon: null, creatorId: '', firstOrderOnly: false };
+
+  const found = await lookupCoupon(db, couponCode);
+  if (!found) return { coupon: null, creatorId: '', firstOrderOnly: false };
+
+  if (found.firstOrderOnly) {
+    const cleanOrderEmail = email.toLowerCase();
+    const cleanOrderPhone = phone.replace(/[^0-9]/g, '').slice(-10);
+    try {
+      const priorOrder = await db
+        .prepare(
+          `SELECT id FROM orders
+           WHERE payment_status IN ('PAID', 'PENDING_ON_DELIVERY')
+             AND ((LOWER(email) = ? AND ? <> '')
+               OR (length(?) = 10 AND substr(replace(replace(replace(phone, ' ', ''), '-', ''), '+91', ''), -10) = ?))
+           LIMIT 1`
+        )
+        .bind(cleanOrderEmail, cleanOrderEmail, cleanOrderPhone, cleanOrderPhone)
+        .first();
+      if (priorOrder) return { coupon: null, creatorId: '', firstOrderOnly: false };
+    } catch {
+      /* ignore if orders query fails */
+    }
+  }
+
+  return {
+    coupon: {
+      code: couponCode,
+      discountPercent: found.discountPercent,
+      flatDiscountPaise: found.flatDiscountPaise,
+      minOrderPaise: found.minOrderPaise,
+      minPieces: found.minPieces,
+      freeShipping: found.freeShipping,
+      overrideStackDiscount: found.overrideStackDiscount
+    },
+    creatorId: found.creatorId || '',
+    firstOrderOnly: Boolean(found.firstOrderOnly)
+  };
+}
+
+/**
+ * Transitions a PENDING order to PAID atomically & idempotently so both
+ * the browser verification handler and the Razorpay webhook can call it safely.
+ */
+export async function markOrderPaidIdempotent(
+  db: any,
+  env: Env,
+  params: {
+    orderRow: any;
+    razorpayPaymentId: string;
+    razorpayOrderId?: string;
+    source: 'checkout' | 'webhook';
+  }
+): Promise<{ alreadyPaid: boolean; orderRow: any }> {
+  const { orderRow, razorpayPaymentId, razorpayOrderId, source } = params;
+  const orderId = String(orderRow.id);
+  const currentStatus = String(orderRow.payment_status || '').toUpperCase();
+  if (currentStatus === 'PAID') {
+    return { alreadyPaid: true, orderRow };
+  }
+
+  // Prevent replay of the same payment ID on a different order
+  if (razorpayPaymentId && /^pay_[A-Za-z0-9]+$/.test(razorpayPaymentId)) {
+    const paymentTag = `rzp:${razorpayPaymentId}`;
+    const existingReplay = await db
+      .prepare('SELECT id FROM orders WHERE id <> ? AND (internal_notes = ? OR internal_notes LIKE ?) LIMIT 1')
+      .bind(orderId, paymentTag, `${paymentTag} |%`)
+      .first();
+    if (existingReplay) {
+      throw new Error('PAYMENT_REPLAY');
+    }
+  }
+
+  const prevNotes = String(orderRow.internal_notes || '').trim();
+  const addTags: string[] = [];
+  if (razorpayPaymentId && !prevNotes.includes(`rzp:${razorpayPaymentId}`)) {
+    addTags.push(`rzp:${razorpayPaymentId}`);
+  }
+  if (razorpayOrderId && !prevNotes.includes(`rzp_order:${razorpayOrderId}`)) {
+    addTags.push(`rzp_order:${razorpayOrderId}`);
+  }
+  addTags.push(`confirmed_via:${source}`);
+  const nextNotes = [prevNotes, ...addTags].filter(Boolean).join(' | ');
+
+  // Atomic guard: only the caller that transitions status from non-PAID -> PAID runs side-effects.
+  const updRes: any = await db
+    .prepare(
+      `UPDATE orders
+       SET payment_status = 'PAID',
+           payment_method = CASE WHEN payment_method LIKE '%Razorpay%' THEN payment_method ELSE 'Razorpay Online (' || ? || ')' END,
+           internal_notes = ?,
+           updated_at = datetime('now', 'utc')
+       WHERE id = ? AND payment_status <> 'PAID'`
+    )
+    .bind(razorpayPaymentId, nextNotes, orderId)
+    .run();
+
+  const changes = Number(updRes?.meta?.changes ?? updRes?.changes ?? 1);
+  if (changes === 0) {
+    const refreshed = await db.prepare('SELECT * FROM orders WHERE id = ? LIMIT 1').bind(orderId).first();
+    return { alreadyPaid: true, orderRow: refreshed || orderRow };
+  }
+
+  let items: any[] = [];
+  try {
+    items = JSON.parse(orderRow.items_json || '[]');
+  } catch {
+    items = [];
+  }
+
+  const orderNumber = String(orderRow.order_number || '');
+  const appliedCouponCode = String(orderRow.coupon_code || '').trim().toUpperCase();
+  const subtotalPaise = Number(orderRow.subtotal_paise) || 0;
+  const discountPaise = Number(orderRow.discount_paise) || 0;
+  const totalPaise = Number(orderRow.total_paise) || 0;
+  const customerName = String(orderRow.customer_name || 'Valued Patron');
+  const email = String(orderRow.email || '');
+  const phone = String(orderRow.phone || '');
+  const city = String(orderRow.city || '');
+  const state = String(orderRow.state || '');
+  const pincode = String(orderRow.pincode || '');
+  const trackingNumber = String(orderRow.tracking_number || '');
+  const courierPartner = String(orderRow.courier_partner || 'BlueDart Express (Vapi Hub)');
+
+  // Decrement stockQuantity once
+  const lowStockAlerts: string[] = [];
+  for (const it of items) {
+    const productId = String(it.productId || '');
+    const quantity = Math.max(1, Number(it.quantity) || 1);
+    if (!productId) continue;
+    try {
+      const metaRow: any = await db
+        .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
+        .bind(productId)
+        .first();
+      if (metaRow?.meta_json) {
+        const meta = JSON.parse(metaRow.meta_json);
+        if (typeof meta?.stockQuantity === 'number') {
+          const nextStock = Math.max(0, meta.stockQuantity - quantity);
+          meta.stockQuantity = nextStock;
+          await db
+            .prepare(`UPDATE product_meta SET meta_json = ?, updated_at = datetime('now', 'utc') WHERE product_id = ?`)
+            .bind(JSON.stringify(meta), productId)
+            .run();
+          if (nextStock <= 3) {
+            lowStockAlerts.push(`${it.name || productId} (${nextStock === 0 ? 'SOLD OUT' : `${nextStock} left`})`);
+          }
+          if (nextStock === 0) {
+            await db
+              .prepare(`UPDATE products SET in_stock = 0, updated_at = datetime('now', 'utc') WHERE id = ?`)
+              .bind(productId)
+              .run();
+          }
+        }
+      }
+    } catch {
+      /* non-fatal */
+    }
+  }
+
+  // Record creator commission if applicable
+  if (appliedCouponCode) {
+    try {
+      await ensureCreatorTables(db);
+      const creatorRow: any = await db
+        .prepare(`SELECT * FROM creators WHERE UPPER(coupon_code) = ? AND is_active = 1 LIMIT 1`)
+        .bind(appliedCouponCode)
+        .first();
+      if (creatorRow) {
+        const existingComm = await db
+          .prepare('SELECT id FROM creator_commissions WHERE order_id = ? LIMIT 1')
+          .bind(orderId)
+          .first();
+        if (!existingComm) {
+          const fallbackMargin = await getCreatorDefaultMarginPercent(db);
+          const productCostMap = new Map<string, number>();
+          for (const it of items) {
+            try {
+              const mr: any = await db
+                .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
+                .bind(String(it.productId || ''))
+                .first();
+              if (mr?.meta_json) {
+                const m = JSON.parse(mr.meta_json);
+                if (typeof m?.costPaise === 'number' && m.costPaise > 0) {
+                  productCostMap.set(String(it.productId), Number(m.costPaise));
+                }
+              }
+            } catch {}
+          }
+          const calc = calculateCreatorCommissionBreakdown({
+            items: items.map((it) => ({
+              productId: String(it.productId || ''),
+              quantity: Number(it.quantity || 1),
+              unitPricePaise: Number(it.pricePaise || 0)
+            })),
+            productCostMap,
+            grossSubtotalPaise: subtotalPaise,
+            discountPaise,
+            commissionPercent: Number(creatorRow.commission_percent ?? 20),
+            fallbackMarginPercent: fallbackMargin
+          });
+          await db
+            .prepare(`
+              INSERT INTO creator_commissions (
+                id, creator_id, creator_code, order_id, order_number, order_created_at,
+                customer_city, item_count, gross_subtotal_paise, discount_paise, net_order_paise,
+                estimated_cost_paise, estimated_profit_paise, commission_percent, commission_paise,
+                is_estimated, margin_percent_used, order_payment_status, order_fulfillment_status,
+                payout_status
+              ) VALUES (?, ?, ?, ?, ?, datetime('now', 'utc'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PAID', 'VERIFIED', 'PENDING')
+            `)
+            .bind(
+              `ccom-${crypto.randomUUID()}`,
+              creatorRow.id,
+              creatorRow.coupon_code,
+              orderId,
+              orderNumber,
+              city,
+              calc.totalQty,
+              calc.grossSubtotalPaise,
+              calc.discountPaise,
+              calc.netOrderPaise,
+              calc.estimatedCostPaise,
+              calc.estimatedProfitPaise,
+              calc.commissionPercent,
+              calc.commissionPaise,
+              calc.isEstimated,
+              calc.marginPercentUsed
+            )
+            .run();
+        }
+      }
+    } catch (commErr) {
+      console.error('[api/orders creator commission]', commErr);
+    }
+  }
+
+  // Stop abandoned cart recovery & mark welcome coupon redeemed
+  try {
+    const cleanOrderEmail = email.toLowerCase();
+    const cleanOrderPhone = phone.replace(/[^0-9]/g, '').slice(-10);
+    if (appliedCouponCode === 'WELCOME15FREE') {
+      await db
+        .prepare(
+          `UPDATE whatsapp_leads
+           SET first_order_used = 1, updated_at = datetime('now', 'utc')
+           WHERE (LOWER(email) = ? AND ? <> '') OR (length(?) = 10 AND whatsapp_number = ?)`
+        )
+        .bind(cleanOrderEmail, cleanOrderEmail, cleanOrderPhone, cleanOrderPhone)
+        .run();
+    }
+    await db
+      .prepare(
+        `UPDATE abandoned_carts
+         SET stage = 'CONVERTED', recovered_order_id = ?, updated_at = datetime('now', 'utc')
+         WHERE stage <> 'CONVERTED'
+           AND ((LOWER(email) = ? AND ? <> '') OR (length(?) = 10 AND whatsapp_number = ?))`
+      )
+      .bind(orderNumber, cleanOrderEmail, cleanOrderEmail, cleanOrderPhone, cleanOrderPhone)
+      .run();
+  } catch {
+    /* optional tables */
+  }
+
+  // Notify owner & send AiSensy WhatsApp confirmation if enabled
+  try {
+    const itemSummary = items.map((i) => `${i.name} × ${i.quantity}`).join(', ').slice(0, 220);
+    await notifyOwnerUrgent(db, env, {
+      triggerType: 'new_order_confirmed',
+      title: `New PAID Order ${orderNumber} — ${formatRupees(totalPaise)}`,
+      summary: `${customerName} completed Razorpay payment (${source})${appliedCouponCode ? ` using ${appliedCouponCode}` : ''}.${lowStockAlerts.length ? ` Low stock: ${lowStockAlerts.join(', ')}.` : ''}`,
+      priority: lowStockAlerts.length ? 'HIGH' : 'MEDIUM',
+      details: {
+        OrderNumber: orderNumber,
+        Customer: customerName,
+        Contact: `${phone} · ${email}`,
+        City: `${city}, ${state} (${pincode})`,
+        Items: itemSummary,
+        Total: formatRupees(totalPaise),
+        Payment: `Razorpay (${razorpayPaymentId}, ${source})`
+      }
+    });
+
+    if (phone) {
+      await ensureGrowthTables(db);
+      const growthCfg = await loadGrowthConfig(db, env);
+      if (
+        growthCfg.enabled &&
+        growthCfg.whatsappProvider === 'aisensy' &&
+        growthCfg.aisensyApiKey &&
+        growthCfg.aisensyCampaigns?.orderConfirmed?.enabled
+      ) {
+        await dispatchWhatsapp(db, growthCfg, {
+          phone10: phone,
+          recipientName: customerName,
+          message: `Thank you ${customerName} ✨ Your Satvastones order *${orderNumber}* (${formatRupees(totalPaise)}) for ${itemSummary} is confirmed! Track anytime: https://www.satvastones.in/track-order`,
+          triggerType: 'order_confirmed',
+          automationKey: 'orderConfirmed',
+          skipIfDisabled: true,
+          metadata: {
+            items,
+            itemSummary,
+            subtotalPaise: totalPaise,
+            totalFormatted: formatRupees(totalPaise),
+            orderNumber,
+            trackingNumber,
+            courierPartner,
+            link: 'https://www.satvastones.in/track-order'
+          }
+        });
+      }
+    }
+  } catch {
+    /* non-fatal notifications */
+  }
+
+  const refreshed = await db.prepare('SELECT * FROM orders WHERE id = ? LIMIT 1').bind(orderId).first();
+  return { alreadyPaid: false, orderRow: refreshed || orderRow };
+}
+
+async function verifyRazorpayHmac(orderId: string, paymentId: string, signatureHex: string, secret: string): Promise<boolean> {
+  const cleanHex = String(signatureHex || '').trim().toLowerCase();
+  if (!orderId || !paymentId || !secret || !/^[a-f0-9]{64}$/.test(cleanHex)) return false;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['verify']
+  );
+  const sigBytes = new Uint8Array((cleanHex.match(/.{2}/g) || []).map((b) => parseInt(b, 16)));
+  return crypto.subtle.verify(
+    'HMAC',
+    key,
+    sigBytes,
+    new TextEncoder().encode(`${orderId}|${paymentId}`)
+  );
+}
+
+// POST /api/orders (server-first validation, Razorpay order creation, payment verification, COD validation)
 export async function onRequestPost(context: { request: Request; env: Env }) {
   const { request, env } = context;
   const db = env.DB;
@@ -225,7 +651,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   await ensureCreatorTables(db);
 
   try {
-    if (isRateLimited(`order:${clientIp(request)}`, 6, 10 * 60 * 1000)) {
+    if (isRateLimited(`order:${clientIp(request)}`, 12, 10 * 60 * 1000)) {
       return new Response(
         JSON.stringify({ success: false, error: 'Too many order attempts. Please wait a few minutes and try again.' }),
         { status: 429, headers: corsHeaders }
@@ -233,15 +659,97 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     }
 
     const data = await readJsonBody<Record<string, any>>(request, 64 * 1024);
+    const action = String(data.action || '').trim().toLowerCase();
     const settings = await readGlobalSettings(db);
-    const stackDiscountPercent = Math.min(
-      50,
-      Math.max(0, Number(settings.stackDiscountPercent ?? env?.STACK_DISCOUNT_PERCENT) || 15)
-    );
+    const pricingConfig = resolvePricingConfig(settings, env);
 
-    // Server-owned immutable IDs — client cannot overwrite existing orders
-    const id = `ord-${crypto.randomUUID()}`;
-    const orderNumber = `SAT-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const rzpKeyId = String(env?.RAZORPAY_KEY_ID || env?.PUBLIC_RAZORPAY_KEY_ID || settings.razorpayKeyId || '').trim();
+    const rzpSecret = String(env?.RAZORPAY_KEY_SECRET || settings.razorpayKeySecret || '').trim();
+
+    // ACTION 1: Verify completed Razorpay payment against stored pending server order
+    if (action === 'verify_razorpay_payment') {
+      const rzpOrderId = String(data.razorpayOrderId || '').trim();
+      const rzpPaymentId = String(data.razorpayPaymentId || '').trim();
+      const rzpSignature = String(data.razorpaySignature || '').trim();
+      const orderNumber = String(data.orderNumber || '').trim();
+
+      if (!rzpOrderId || !rzpPaymentId || !rzpSignature) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Missing Razorpay payment verification parameters.' }),
+          { status: 400, headers: corsHeaders }
+        );
+      }
+      if (!rzpSecret) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Razorpay verification secret is not configured.' }),
+          { status: 503, headers: corsHeaders }
+        );
+      }
+
+      const sigOk = await verifyRazorpayHmac(rzpOrderId, rzpPaymentId, rzpSignature, rzpSecret);
+      if (!sigOk) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Payment signature verification failed.' }),
+          { status: 403, headers: corsHeaders }
+        );
+      }
+
+      let orderRow: any = await db
+        .prepare('SELECT * FROM orders WHERE internal_notes LIKE ? LIMIT 1')
+        .bind(`%rzp_order:${rzpOrderId}%`)
+        .first();
+      if (!orderRow && orderNumber) {
+        orderRow = await db
+          .prepare('SELECT * FROM orders WHERE order_number = ? LIMIT 1')
+          .bind(orderNumber)
+          .first();
+      }
+      if (!orderRow) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Pending order not found for this Razorpay order.' }),
+          { status: 404, headers: corsHeaders }
+        );
+      }
+
+      try {
+        const res = await markOrderPaidIdempotent(db, env, {
+          orderRow,
+          razorpayPaymentId: rzpPaymentId,
+          razorpayOrderId: rzpOrderId,
+          source: 'checkout'
+        });
+        const formatted = formatOrderRow(res.orderRow);
+        return new Response(
+          JSON.stringify({
+            success: true,
+            alreadyPaid: res.alreadyPaid,
+            orderId: formatted.id,
+            orderNumber: formatted.orderNumber,
+            trackingNumber: formatted.trackingNumber,
+            courierPartner: formatted.courierPartner,
+            paymentStatus: formatted.paymentStatus,
+            subtotalPaise: formatted.subtotalPaise,
+            shippingPaise: formatted.shippingPaise,
+            discountPaise: formatted.discountPaise,
+            couponCode: formatted.couponCode,
+            giftPackaging: formatted.giftPackaging,
+            giftPackagingPaise: formatted.giftPackagingPaise,
+            totalPaise: formatted.totalPaise
+          }),
+          { status: 200, headers: corsHeaders }
+        );
+      } catch (err: any) {
+        if (err?.message === 'PAYMENT_REPLAY') {
+          return new Response(
+            JSON.stringify({ success: false, error: 'This payment reference has already been used for another order.' }),
+            { status: 409, headers: corsHeaders }
+          );
+        }
+        throw err;
+      }
+    }
+
+    // Shared customer & D1 item validation for COD, create_razorpay_order, and default POST
     const customerName = String(data.customerName || 'Valued Patron').trim().slice(0, 120);
     const email = String(data.email || '').trim().slice(0, 160);
     const phone = String(data.phone || '').trim().slice(0, 30);
@@ -250,220 +758,161 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const state = String(data.state || '').trim().slice(0, 80);
     const pincode = String(data.pincode || '').replace(/[^0-9]/g, '').slice(0, 6);
 
-    const rawItems = Array.isArray(data.items) ? data.items.slice(0, 50) : [];
-    if (rawItems.length === 0) {
+    const validated = await validateCartItemsFromD1(db, data.items);
+    if (!validated.ok) {
       return new Response(
-        JSON.stringify({ success: false, error: 'An order must contain at least one item.' }),
-        { status: 400, headers: corsHeaders }
+        JSON.stringify({ success: false, error: validated.error }),
+        { status: validated.status, headers: corsHeaders }
       );
     }
 
-    // Recompute all prices & verify stock strictly from D1 — never trust client prices.
-    const totalQuantity = rawItems.reduce(
-      (sum: number, it: any) => sum + Math.max(1, Math.min(20, Math.floor(Number(it?.quantity) || 1))),
-      0
-    );
-    const eligibleForStack = totalQuantity >= 2;
+    const { items, stockUpdates, productCostMap, subtotalPaise, totalQty } = validated;
+    const giftPackaging = Boolean(data.giftPackaging);
+    const giftNote = String(data.giftNote || '').trim().slice(0, 240);
 
-    const items: Array<Record<string, any>> = [];
-    const rawUnitPrices: number[] = [];
-    const productCostMap = new Map<string, number>();
-    const stockUpdates: Array<{ productId: string; quantity: number }> = [];
-    let subtotalPaise = 0;
-    let rawBaseSubtotalPaise = 0;
-    let autoStackDiscountPaise = 0;
-
-    for (const item of rawItems) {
-      const productId = String(item?.productId || item?.id || '').trim();
-      const quantity = Math.max(1, Math.min(20, Math.floor(Number(item?.quantity) || 1)));
-      const variantId = String(item?.variantId || '').trim();
-
-      if (!productId) {
-        return new Response(
-          JSON.stringify({ success: false, error: 'Invalid cart item.' }),
-          { status: 400, headers: corsHeaders }
-        );
-      }
-
-      const product: any = await db
-        .prepare('SELECT id, name, slug, image_url, price_paise, in_stock FROM products WHERE id = ? LIMIT 1')
-        .bind(productId)
-        .first();
-
-      if (!product || Number(product.in_stock) === 0 || Number(product.price_paise) <= 0) {
-        return new Response(
-          JSON.stringify({ success: false, error: 'One or more items in your bag are currently unavailable.' }),
-          { status: 409, headers: corsHeaders }
-        );
-      }
-
-      // Check per-item stockQuantity & wholesale cost in product_meta if configured
-      try {
-        const metaRow: any = await db
-          .prepare('SELECT meta_json FROM product_meta WHERE product_id = ? LIMIT 1')
-          .bind(productId)
-          .first();
-        if (metaRow?.meta_json) {
-          const meta = JSON.parse(metaRow.meta_json);
-          if (typeof meta?.costPaise === 'number' && meta.costPaise > 0) {
-            productCostMap.set(product.id, Number(meta.costPaise));
-          }
-          if (typeof meta?.stockQuantity === 'number' && meta.stockQuantity < quantity) {
-            return new Response(
-              JSON.stringify({ success: false, error: `${product.name} does not have enough stock left.` }),
-              { status: 409, headers: corsHeaders }
-            );
-          }
-        }
-      } catch {
-        /* product_meta table optional */
-      }
-
-      const basePricePaise = Number(product.price_paise);
-      const pricePaise = basePricePaise;
-
-      subtotalPaise += pricePaise * quantity;
-      rawBaseSubtotalPaise += basePricePaise * quantity;
-      rawUnitPrices.push(basePricePaise);
-      stockUpdates.push({ productId: product.id, quantity });
-      items.push({
-        productId: product.id,
-        name: String(product.name || ''),
-        slug: String(product.slug || ''),
-        image: String(product.image_url || ''),
-        pricePaise,
-        quantity,
-        variantId: variantId || undefined
+    // ACTION 2: Validate COD items, stock, and authoritative server pricing before opening WhatsApp
+    if (action === 'validate_cod') {
+      const codPricing = calculateOrderPricing({
+        subtotalPaise,
+        totalQty,
+        isCod: true,
+        config: pricingConfig,
+        giftPackaging
       });
+      return new Response(
+        JSON.stringify({
+          success: true,
+          items: items.map((i) => ({
+            productId: i.productId,
+            name: i.name,
+            quantity: i.quantity,
+            pricePaise: i.pricePaise
+          })),
+          subtotalPaise: codPricing.subtotalPaise,
+          shippingPaise: codPricing.shippingPaise,
+          discountPaise: 0,
+          giftPackaging,
+          giftPackagingPaise: codPricing.giftPackagingPaise,
+          totalPaise: codPricing.totalPaise
+        }),
+        { status: 200, headers: corsHeaders }
+      );
     }
-
-    if (eligibleForStack && stackDiscountPercent > 0) {
-      autoStackDiscountPaise = Math.round((rawBaseSubtotalPaise * (stackDiscountPercent / 100)) / 100) * 100;
-    }
-
-    // Shipping follows the owner's settings (default ₹799 prepaid-only threshold).
-    const freeShippingThreshold = Math.max(
-      79900,
-      Number(settings.freeShippingThresholdPaise ?? env?.FREE_SHIPPING_THRESHOLD_PAISE) || 79900
-    );
-    const shippingChargePaise = Math.max(
-      0,
-      Number(settings.shippingChargePaise ?? env?.SHIPPING_CHARGE_PAISE) || 4900
-    );
-    const postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
-    let shippingPaise = postStackSubtotalPaise >= freeShippingThreshold ? 0 : shippingChargePaise;
-
-    // Coupon discounts (including min-piece Creator codes & WELCOME15FREE) are recomputed server-side.
-    const couponCode = String(data.couponCode || '').trim().toUpperCase();
-    let appliedCouponCode = '';
-    let matchedCreatorId = '';
-    let couponDiscountPaise = 0;
-    let welcomeCouponRedeemed = false;
-
-    if (couponCode) {
-      const coupon = await lookupCoupon(db, couponCode);
-      const effectiveSubtotalForCheck = rawBaseSubtotalPaise;
-      const minPieces = Math.max(1, Number(coupon?.minPieces || 1));
-
-      if (coupon && totalQuantity >= minPieces && effectiveSubtotalForCheck >= coupon.minOrderPaise) {
-        let couponAllowed = true;
-        if (coupon.firstOrderOnly) {
-          const cleanOrderEmail = email.toLowerCase();
-          const cleanOrderPhone = phone.replace(/[^0-9]/g, '').slice(-10);
-          try {
-            const priorOrder = await db
-              .prepare(
-                `SELECT id FROM orders
-                 WHERE (LOWER(email) = ? AND ? <> '')
-                    OR (length(?) = 10 AND substr(replace(replace(replace(phone, ' ', ''), '-', ''), '+91', ''), -10) = ?)
-                 LIMIT 1`
-              )
-              .bind(cleanOrderEmail, cleanOrderEmail, cleanOrderPhone, cleanOrderPhone)
-              .first();
-            if (priorOrder) couponAllowed = false;
-          } catch {
-            /* ignore if orders query fails */
-          }
-        }
-        if (couponAllowed) {
-          if (coupon.overrideStackDiscount) {
-            // Creator coupon replaces the automatic 15% stack discount cleanly on raw prices
-            items.forEach((it, idx) => {
-              it.pricePaise = rawUnitPrices[idx];
-            });
-            subtotalPaise = rawBaseSubtotalPaise;
-            autoStackDiscountPaise = 0;
-          }
-
-          couponDiscountPaise = coupon.discountPercent
-            ? Math.round(((subtotalPaise * Math.min(100, Math.max(0, coupon.discountPercent))) / 100) / 100) * 100
-            : Math.min(subtotalPaise, Math.max(0, coupon.flatDiscountPaise || 0));
-
-          if (coupon.overrideStackDiscount || couponDiscountPaise >= autoStackDiscountPaise || coupon.freeShipping) {
-            appliedCouponCode = couponCode;
-            if (coupon.creatorId) matchedCreatorId = coupon.creatorId;
-          }
-
-          if (coupon.freeShipping) {
-            shippingPaise = 0;
-          } else if (coupon.overrideStackDiscount) {
-            const netAfterCreator = Math.max(0, subtotalPaise - couponDiscountPaise);
-            shippingPaise = netAfterCreator >= freeShippingThreshold ? 0 : shippingChargePaise;
-          }
-
-          if (coupon.firstOrderOnly) {
-            welcomeCouponRedeemed = true;
-          }
-        }
-      }
-    }
-
-    const itemsJson = JSON.stringify(items);
-    const rawBaseDiscountPaise = Math.max(autoStackDiscountPaise, couponDiscountPaise);
 
     const paymentMethod = String(data.paymentMethod || 'RAZORPAY').slice(0, 120);
-    const isCod = /cod|cash on delivery/i.test(paymentMethod);
+    const isCod = action === 'create_razorpay_order' ? false : /cod|cash on delivery/i.test(paymentMethod);
 
-    // Partial COD Policy (configurable from Admin Settings; defaults: 30% advance, max 5% discount cap, no free shipping)
-    const codMaxDiscountPct = Math.min(20, Math.max(0, Number(settings.codMaxDiscountPercent ?? 5)));
-    const partialCodAdvancePct = Math.min(80, Math.max(10, Number(settings.partialCodAdvancePercent ?? 30)));
-    const upiBonusEnabled = settings.prepaidUpiBonusEnabled !== false;
-    const upiBonusMaxPaise = Math.min(20000, Math.max(0, Math.round(Number(settings.prepaidUpiBonusMaxRupees ?? 200)) * 100));
+    const couponResolved = isCod
+      ? { coupon: null, creatorId: '', firstOrderOnly: false }
+      : await resolveCouponForOrder(db, String(data.couponCode || ''), email, phone);
 
-    const maxCodDiscountPaise = Math.round((subtotalPaise * (codMaxDiscountPct / 100)) / 100) * 100;
-    const baseDiscountPaise = isCod ? Math.min(rawBaseDiscountPaise, maxCodDiscountPaise) : rawBaseDiscountPaise;
-    if (isCod) {
-      shippingPaise = shippingChargePaise;
+    const pricing = calculateOrderPricing({
+      subtotalPaise,
+      totalQty,
+      isCod,
+      config: pricingConfig,
+      coupon: couponResolved.coupon,
+      requestedPrepaidBonusPaise: isCod ? 0 : Number(data.prepaidBonusPaise || 0),
+      giftPackaging
+    });
+
+    const id = `ord-${crypto.randomUUID()}`;
+    const orderNumber = `SAT-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const courierPartner = 'BlueDart Express (Vapi Hub)';
+    const trackingNumber = `VAP-${Math.floor(10000000 + Math.random() * 90000000)}`;
+    const itemsJson = JSON.stringify(items);
+
+    // ACTION 3: Create Razorpay server order FIRST & store a PENDING D1 order before client opens Razorpay
+    if (action === 'create_razorpay_order') {
+      if (!rzpKeyId || !rzpSecret) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Razorpay credentials are not configured on the server.' }),
+          { status: 503, headers: corsHeaders }
+        );
+      }
+
+      const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          Authorization: `Basic ${btoa(`${rzpKeyId}:${rzpSecret}`)}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          amount: pricing.totalPaise,
+          currency: 'INR',
+          receipt: orderNumber,
+          notes: {
+            order_id: id,
+            order_number: orderNumber
+          }
+        })
+      });
+
+      const rzpOrder: any = await rzpRes.json().catch(() => ({}));
+      if (!rzpRes.ok || !rzpOrder?.id) {
+        console.error('[api/orders create_razorpay_order]', rzpRes.status, rzpOrder);
+        return new Response(
+          JSON.stringify({ success: false, error: rzpOrder?.error?.description || 'Unable to create Razorpay payment order.' }),
+          { status: 502, headers: corsHeaders }
+        );
+      }
+
+      const noteParts: string[] = [`rzp_order:${rzpOrder.id}`];
+      if (pricing.appliedCouponCode) noteParts.push(`Coupon: ${pricing.appliedCouponCode}`);
+      if (pricing.prepaidBonusPaise > 0) noteParts.push(`Prepaid UPI Bonus (-₹${Math.round(pricing.prepaidBonusPaise / 100)})`);
+      if (giftPackaging) noteParts.push(`Gift Packaging (+₹${Math.round(pricing.giftPackagingPaise / 100)})`);
+      if (giftNote) noteParts.push(`Note: ${giftNote}`);
+
+      await db.prepare(`
+        INSERT INTO orders (
+          id, order_number, customer_name, email, phone, address, city, state, pincode,
+          items_json, subtotal_paise, shipping_paise, discount_paise, coupon_code, total_paise,
+          payment_method, payment_status, fulfillment_status, courier_partner, tracking_number, internal_notes
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'RAZORPAY', 'PENDING', 'VERIFIED', ?, ?, ?)
+      `).bind(
+        id, orderNumber, customerName, email, phone, address, city, state, pincode,
+        itemsJson, pricing.subtotalPaise, pricing.shippingPaise, pricing.totalDiscountPaise,
+        pricing.appliedCouponCode || null, pricing.totalPaise,
+        courierPartner, trackingNumber, noteParts.join(' | ')
+      ).run();
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          orderId: id,
+          orderNumber,
+          trackingNumber,
+          courierPartner,
+          razorpayOrderId: rzpOrder.id,
+          amountPaise: pricing.totalPaise,
+          currency: 'INR',
+          keyId: rzpKeyId,
+          subtotalPaise: pricing.subtotalPaise,
+          shippingPaise: pricing.shippingPaise,
+          discountPaise: pricing.totalDiscountPaise,
+          couponCode: pricing.appliedCouponCode || undefined,
+          giftPackaging,
+          giftPackagingPaise: pricing.giftPackagingPaise,
+          totalPaise: pricing.totalPaise
+        }),
+        { status: 201, headers: corsHeaders }
+      );
     }
 
-    const netOrderPaise = Math.max(0, subtotalPaise - baseDiscountPaise);
+    // Backwards-compatible default POST (strict server pricing & strict payment verification — NO Partial COD)
+    const shippingPaise = pricing.shippingPaise;
+    const discountPaise = pricing.totalDiscountPaise;
+    const appliedCouponCode = pricing.appliedCouponCode;
+    const prepaidDiscountPaise = pricing.prepaidBonusPaise;
+    const giftPackagingFeePaise = pricing.giftPackagingPaise;
+    const totalPaise = pricing.totalPaise;
+    const matchedCreatorId = couponResolved.creatorId;
+    const welcomeCouponRedeemed = couponResolved.firstOrderOnly && Boolean(appliedCouponCode);
+    const expectedRazorpayAmountPaise = totalPaise;
 
-    // Random Prepaid UPI instant reward (strictly bounded server-side to <= 35% of net order & <= admin max)
-    const requestedBonusPaise = Math.max(0, Math.round(Number(data.prepaidBonusPaise || 0) / 100) * 100);
-    const maxAllowedBonusPaise = upiBonusEnabled
-      ? Math.min(upiBonusMaxPaise, Math.floor((netOrderPaise * 0.35) / 100) * 100)
-      : 0;
-    const prepaidDiscountPaise = !isCod
-      ? Math.min(requestedBonusPaise, maxAllowedBonusPaise)
-      : 0;
-    const discountPaise = baseDiscountPaise + prepaidDiscountPaise;
-
-    const giftPackaging = Boolean(data.giftPackaging);
-    const giftPackagingFeePaise = giftPackaging ? 2500 : 0; // Optional ₹25 gift packaging
-    const giftNote = String(data.giftNote || '').trim().slice(0, 240);
-    const totalPaise = Math.max(0, netOrderPaise - prepaidDiscountPaise + shippingPaise + giftPackagingFeePaise);
-
-    // Partial COD requires configured % advance via Razorpay; remaining balance collected at doorstep
-    const codAdvancePaise = isCod ? Math.max(100, Math.round((totalPaise * (partialCodAdvancePct / 100)) / 100) * 100) : 0;
-    const codBalancePaise = isCod ? Math.max(0, totalPaise - codAdvancePaise) : 0;
-    const expectedRazorpayAmountPaise = isCod ? codAdvancePaise : totalPaise;
-
-    // Server-controlled payment verification + replay protection (both Full Prepaid and 30% Partial COD advance)
     let paymentStatus: 'PENDING_ON_DELIVERY' | 'PAID' | 'PENDING' = isCod ? 'PENDING_ON_DELIVERY' : 'PENDING';
     let verifiedPaymentRef: string | null = null;
-    {
-      const rzpKeyId = String(env?.RAZORPAY_KEY_ID || env?.PUBLIC_RAZORPAY_KEY_ID || settings.razorpayKeyId || '').trim();
-      const rzpSecret = String(env?.RAZORPAY_KEY_SECRET || settings.razorpayKeySecret || '').trim();
+    if (!isCod) {
       const rzpOrderId = String(data.razorpayOrderId || '').trim();
       const rzpPaymentId = String(data.razorpayPaymentId || '').trim();
       const rzpSignature = String(data.razorpaySignature || '').trim();
@@ -484,31 +933,15 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
 
       if (rzpSecret && rzpOrderId && rzpPaymentId && rzpSignature) {
-        // Cryptographic HMAC-SHA256 verification
-        const key = await crypto.subtle.importKey(
-          'raw',
-          new TextEncoder().encode(rzpSecret),
-          { name: 'HMAC', hash: 'SHA-256' },
-          false,
-          ['verify']
-        );
-        const sigPairs = rzpSignature.match(/.{1,2}/g) || [];
-        const sigBytes = new Uint8Array(sigPairs.map((b) => parseInt(b, 16)));
-        const sigOk = await crypto.subtle.verify(
-          'HMAC',
-          key,
-          sigBytes,
-          new TextEncoder().encode(`${rzpOrderId}|${rzpPaymentId}`)
-        );
+        const sigOk = await verifyRazorpayHmac(rzpOrderId, rzpPaymentId, rzpSignature, rzpSecret);
         if (!sigOk) {
           return new Response(
             JSON.stringify({ success: false, error: 'Payment signature verification failed.' }),
             { status: 403, headers: corsHeaders }
           );
         }
-        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PAID';
+        paymentStatus = 'PAID';
       } else if (rzpKeyId && rzpSecret && /^pay_[A-Za-z0-9]+$/.test(rzpPaymentId)) {
-        // Server-to-server Razorpay payment status & amount verification
         const verifyRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(rzpPaymentId)}`, {
           headers: { Authorization: `Basic ${btoa(`${rzpKeyId}:${rzpSecret}`)}` }
         });
@@ -527,26 +960,24 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
             { status: 402, headers: corsHeaders }
           );
         }
-        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PAID';
+        paymentStatus = 'PAID';
       } else {
-        paymentStatus = isCod ? 'PENDING_ON_DELIVERY' : 'PENDING';
+        return new Response(
+          JSON.stringify({ success: false, error: 'Verified Razorpay payment signature is required for prepaid orders.' }),
+          { status: 402, headers: corsHeaders }
+        );
       }
     }
 
     const fulfillmentStatus = 'VERIFIED';
-    const courierPartner = 'BlueDart Express (Vapi Hub)';
-    const trackingNumber = `VAP-${Math.floor(10000000 + Math.random() * 90000000)}`;
-
     const noteParts: string[] = [];
     if (verifiedPaymentRef) noteParts.push(verifiedPaymentRef);
     if (isCod) {
-      noteParts.push(
-        `Partial COD: 30% Advance ₹${Math.round(codAdvancePaise / 100)} via Razorpay · Balance on Delivery ₹${Math.round(codBalancePaise / 100)}`
-      );
+      noteParts.push(`COD (Full Payment on Delivery): ₹${Math.round(totalPaise / 100)}`);
     }
-    if (appliedCouponCode) noteParts.push(`Coupon: ${appliedCouponCode}${isCod ? ' (5% COD cap)' : ''}`);
+    if (appliedCouponCode) noteParts.push(`Coupon: ${appliedCouponCode}`);
     if (prepaidDiscountPaise > 0) noteParts.push(`Prepaid UPI Bonus (-₹${Math.round(prepaidDiscountPaise / 100)})`);
-    if (giftPackaging) noteParts.push('Gift Packaging (+₹25)');
+    if (giftPackaging) noteParts.push(`Gift Packaging (+₹${Math.round(giftPackagingFeePaise / 100)})`);
     if (giftNote) noteParts.push(`Note: ${giftNote}`);
     const internalNotesValue = noteParts.length > 0 ? noteParts.join(' | ') : null;
 

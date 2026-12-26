@@ -16,6 +16,8 @@ import * as whatsappLeadsHandler from '../functions/api/whatsapp-leads';
 import * as funnelEventsHandler from '../functions/api/funnel-events';
 import * as growthAgentHandler from '../functions/api/growth-agent';
 import * as whatsappWebhookHandler from '../functions/api/whatsapp-webhook';
+import * as razorpayWebhookHandler from '../functions/api/razorpay-webhook';
+import { resolvePricingConfig, calculateSingleProductShippingPaise } from './lib/pricing';
 import * as contactHandler from '../functions/api/contact';
 import * as newsletterHandler from '../functions/api/newsletter';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
@@ -545,6 +547,24 @@ async function loadLivePublishedBlogs(db: any): Promise<FeedBlog[]> {
   return [...d1Blogs, ...staticFallbacks];
 }
 
+async function loadLivePricingConfig(db: any, env: Env) {
+  let settings: Record<string, any> = {};
+  if (db) {
+    try {
+      const row: any = await db
+        .prepare(`SELECT value_json FROM site_settings WHERE key = 'global_config' LIMIT 1`)
+        .first();
+      if (row?.value_json) {
+        const parsed = JSON.parse(row.value_json);
+        if (parsed && typeof parsed === 'object') settings = parsed;
+      }
+    } catch {
+      /* fall back to defaults/env */
+    }
+  }
+  return resolvePricingConfig(settings, env);
+}
+
 async function loadLiveCategoryImageMap(db: any): Promise<Record<string, string>> {
   const map: Record<string, string> = {};
   if (!db) return map;
@@ -701,6 +721,10 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
   if (url.pathname === '/api/whatsapp-webhook') {
     if (request.method === 'GET') return whatsappWebhookHandler.onRequestGet(context as any);
     if (request.method === 'POST') return whatsappWebhookHandler.onRequestPost(context as any);
+  }
+
+  if (url.pathname === '/api/razorpay-webhook') {
+    if (request.method === 'POST') return razorpayWebhookHandler.onRequestPost(context as any);
   }
 
   if (url.pathname === '/api/contact') {
@@ -1452,8 +1476,11 @@ export default {
       url.pathname === '/feed.xml'
     ) {
       return withEdgeCache(request, ctx, FEED_CACHE_CONTROL, false, async () => {
-        const products = env.DB ? await loadLivePublishedProducts(env.DB) : [];
-        const xml = generateGoogleMerchantFeedXml(products);
+        const [products, pricingConfig] = await Promise.all([
+          env.DB ? loadLivePublishedProducts(env.DB) : Promise.resolve([]),
+          loadLivePricingConfig(env.DB, env)
+        ]);
+        const xml = generateGoogleMerchantFeedXml(products, pricingConfig);
         return new Response(xml, {
           status: 200,
           headers: {
@@ -2050,7 +2077,10 @@ export default {
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-rating[^>]*>/, ratingMarkup);
 
           // Hydrate stack partner, bundle checkboxes, and related products from live D1 (eliminating 404 mock links)
-          const allLiveProducts = await loadLivePublishedProducts(env.DB);
+          const [allLiveProducts, livePricingConfig] = await Promise.all([
+            loadLivePublishedProducts(env.DB),
+            loadLivePricingConfig(env.DB, env)
+          ]);
           const otherLive = allLiveProducts.filter((p) => p.id !== String(row.id) && p.slug !== safeSlug && p.inStock);
           const sameCatLive = otherLive.filter((p) => p.category === category);
           const relatedLive = (sameCatLive.length >= 2 ? sameCatLive : otherLive).slice(0, 4);
@@ -2164,7 +2194,9 @@ export default {
                 ? 'https://schema.org/OutOfStock'
                 : 'https://schema.org/InStock';
             if (node.offers.shippingDetails?.shippingRate) {
-              node.offers.shippingDetails.shippingRate.value = pricePaise >= 79900 ? '0.00' : '49.00';
+              node.offers.shippingDetails.shippingRate.value = (
+                calculateSingleProductShippingPaise(pricePaise, livePricingConfig) / 100
+              ).toFixed(2);
             }
             if (Number.isFinite(ratingValue) && ratingValue > 0 && reviewCount > 0) {
               node.aggregateRating = {

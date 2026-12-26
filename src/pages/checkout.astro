@@ -304,7 +304,7 @@ import DPDPNotice from '../components/DPDPNotice';
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] text-[#4F4349]">
-                    Instant Razorpay checkout · Free delivery ₹799+ · 15% off 2+ pieces.
+                    Instant Razorpay checkout · Free delivery ₹799+ after discounts · 15% off 2+ pieces.
                   </span>
                 </span>
               </label>
@@ -323,12 +323,12 @@ import DPDPNotice from '../components/DPDPNotice';
                     </span>
                   </span>
                   <span class="mt-1 block text-[12px] text-[#4F4349]">
-                    ₹89 shipping &amp; no discounts apply on COD. Switch to Prepaid for discounts &amp; free delivery ₹799+.
+                    ₹89 shipping, no discounts, full payment on delivery. Switch to Prepaid for discounts &amp; free delivery ₹799+ after discounts.
                   </span>
 
                   <span id="cod-whatsapp-panel" class="mt-3 hidden block border border-[#18340C]/25 bg-[#F4F9F2] p-3.5">
                     <span class="block text-[12px] leading-snug text-[#1B1C1B]">
-                      COD orders carry <strong class="font-semibold">₹89 shipping</strong> with <strong class="font-semibold">no discounts</strong>. Tap below to send your order on WhatsApp (<strong class="font-mono">+91 90167 03180</strong>) for COD confirmation.
+                      COD orders carry <strong class="font-semibold">₹89 shipping</strong>, <strong class="font-semibold">no discounts</strong>, and <strong class="font-semibold">full payment on delivery</strong> (no advance). Tap below to validate stock and send your order on WhatsApp (<strong class="font-mono">+91 90167 03180</strong>).
                     </span>
                     <button
                       type="button"
@@ -414,7 +414,7 @@ import DPDPNotice from '../components/DPDPNotice';
               </div>
 
               <div id="cod-whatsapp-summary-note" class="hidden border border-[#18340C]/25 bg-[#F4F9F2] px-3 py-2.5 text-[11.5px] leading-snug text-[#18340C]">
-                <strong class="font-semibold">Cash on Delivery:</strong> ₹89 shipping applies and no discounts are valid on COD. Switch to Prepaid for discounts &amp; free delivery ₹799+.
+                <strong class="font-semibold">Cash on Delivery:</strong> ₹89 shipping, no discounts, and full payment on delivery. Switch to Prepaid for discounts &amp; free delivery ₹799+ after discounts.
               </div>
 
               <div id="gift-fee-row" class="hidden">
@@ -750,7 +750,17 @@ import DPDPNotice from '../components/DPDPNotice';
   } from '../stores/cartStore';
   import { ensureCatalog } from '../stores/catalogStore';
   import { addAdminOrder, getSiteSettings, syncSiteSettingsFromCloudflare, syncCouponsFromCloudflare, validateCouponCode, type AdminOrder } from '../stores/adminStore';
-  import { submitOrderToCloudflare } from '../lib/cloudflare';
+  import {
+    createServerRazorpayOrder,
+    submitOrderToCloudflare,
+    validateCodOrderOnServer,
+    verifyServerRazorpayPayment
+  } from '../lib/cloudflare';
+  import {
+    DEFAULT_PRICING_CONFIG,
+    calculateOrderPricing,
+    resolvePricingConfig
+  } from '../lib/pricing';
   import { syncOrderToSupabase } from '../lib/supabase';
   import { trackFunnelEvent } from '../lib/funnel-tracker';
 
@@ -810,7 +820,7 @@ import DPDPNotice from '../components/DPDPNotice';
 
   let currentCreatedOrder: AdminOrder | null = null;
   let items = getCartItems();
-  const GIFT_PACKAGING_FEE_PAISE = 2500; // Optional ₹25 gift packaging
+  const GIFT_PACKAGING_FEE_PAISE = DEFAULT_PRICING_CONFIG.giftPackagingFeePaise;
   const UPI_BONUS_STORAGE_KEY = 'satvastones_upi_bonus_paise_v1';
   let isCodSelected = false;
   let catalogCache: any[] = [];
@@ -1056,14 +1066,13 @@ import DPDPNotice from '../components/DPDPNotice';
   } else {
     syncCouponsFromCloudflare().catch(() => {});
     const readPricingSettings = () => {
-      const s = getSiteSettings();
-      const rawStack = Number(s.stackDiscountPercent);
-      const rawThreshold = Number(s.freeShippingThresholdPaise);
-      const rawShip = Number(s.shippingChargePaise);
+      const cfg = resolvePricingConfig(getSiteSettings());
       return {
-        stackPercent: Number.isFinite(rawStack) ? Math.min(50, Math.max(0, rawStack)) : 15,
-        freeThreshold: Number.isFinite(rawThreshold) && rawThreshold >= 79900 ? rawThreshold : 79900,
-        shipCharge: Number.isFinite(rawShip) && rawShip >= 0 ? rawShip : 4900
+        cfg,
+        stackPercent: cfg.stackDiscountPercent,
+        freeThreshold: cfg.freeShippingThresholdPaise,
+        shipCharge: cfg.prepaidShippingPaise,
+        codShipCharge: cfg.codShippingPaise
       };
     };
 
@@ -1089,7 +1098,7 @@ import DPDPNotice from '../components/DPDPNotice';
     const checkoutCouponMsg = document.getElementById('checkout-coupon-msg');
 
     let postStackSubtotalPaise = Math.max(0, subtotalPaise - autoStackDiscountPaise);
-    let shippingPaise = 4900;
+    let shippingPaise = DEFAULT_PRICING_CONFIG.prepaidShippingPaise;
     let giftPackagingPaise = 0;
     let prepaidDiscountPaise = 0;
     let orderNetPaise = 0;
@@ -1113,19 +1122,19 @@ import DPDPNotice from '../components/DPDPNotice';
         return;
       }
       const catalogById = new Map(catalogCache.map((p) => [p.id, p]));
-      const hasSoldOut = items.some((it) => {
+      const hasUnavailable = catalogCache.length > 0 && items.some((it) => {
         const live = catalogById.get(it.productId);
-        return live && live.inStock === false;
+        return !live || live.inStock === false;
       });
-      if (completeBtn) completeBtn.disabled = hasSoldOut;
-      if (hasSoldOut) {
-        setFormError('One or more items in your bag are out of stock. Remove unavailable items below to continue.');
+      if (completeBtn) completeBtn.disabled = hasUnavailable;
+      if (hasUnavailable) {
+        setFormError('One or more items in your bag are unavailable or out of stock. Remove them below to continue.');
       }
       cartList.innerHTML = items
         .map((item, idx) => {
           const unitPrice = resolveCartItemDisplayPricePaise(item, stackPct, disableStack);
           const liveItem = catalogById.get(item.productId);
-          const itemSoldOut = Boolean(liveItem && liveItem.inStock === false);
+          const itemSoldOut = catalogCache.length > 0 && (!liveItem || liveItem.inStock === false);
           return `
           <div class="flex items-center gap-3 py-3">
             <img src="${escHtml(item.image)}" alt="${escHtml(item.name)}" width="48" height="56" class="h-14 w-12 shrink-0 rounded-lg bg-white object-cover" />
@@ -1213,8 +1222,10 @@ import DPDPNotice from '../components/DPDPNotice';
         bridgeTitle.textContent = `Save ${cfg.stackPercent}% on your bag`;
         bridgeCopy.textContent = `Add 1 more piece to unlock the automatic ${cfg.stackPercent}% 2+ pieces stack discount on Prepaid.`;
       } else {
-        bridgeTitle.textContent = 'Unlock Free Prepaid Delivery (₹799+)';
-        bridgeCopy.textContent = `Add ${formatINR(cfg.freeThreshold - postStackSubtotalPaise)} more to get free Pan-India express shipping on Prepaid.`;
+        const freeShipInr = Math.round(cfg.freeThreshold / 100);
+        const rem = Math.max(0, cfg.freeThreshold - orderNetPaise);
+        bridgeTitle.textContent = `Unlock Free Prepaid Delivery (₹${freeShipInr}+ after discounts)`;
+        bridgeCopy.textContent = `Add ${formatINR(rem)} more (after discounts) to get free Pan-India express shipping on Prepaid.`;
       }
 
       bridgeList.innerHTML = candidates
@@ -1419,34 +1430,49 @@ import DPDPNotice from '../components/DPDPNotice';
       }
     });
 
-    // Compute Prepaid vs Open COD totals (COD = ₹89 shipping, 0 discounts)
+    // Compute Prepaid vs Open COD totals via the single shared pricing function
     function computePaymentComparison() {
-      const COD_SHIPPING_PAISE = 8900; // ₹89 flat COD delivery fee
-      const cfg = readPricingSettings();
-      const prepaidNet = Math.max(0, subtotalPaise - rawDiscountPaise);
-      const maxAllowedBonus = Math.min(20000, Math.floor((prepaidNet * 0.35) / 100) * 100);
-      const effectiveUpiBonus = Math.min(rolledPrepaidBonusPaise, maxAllowedBonus);
-      const prepaidShip = couponFreeShipping || postStackSubtotalPaise >= cfg.freeThreshold ? 0 : cfg.shipCharge;
-      const prepaidTotal = Math.max(0, prepaidNet - effectiveUpiBonus + prepaidShip + giftPackagingPaise);
+      const { cfg } = readPricingSettings();
+      const couponInput = couponIsEligible && appliedCouponCode
+        ? {
+            code: appliedCouponCode,
+            flatDiscountPaise: couponDiscountPaise > 0 ? couponDiscountPaise : undefined,
+            minOrderPaise: 0,
+            minPieces: 1,
+            freeShipping: couponFreeShipping,
+            overrideStackDiscount: couponOverrideStack
+          }
+        : null;
 
-      // Open COD via WhatsApp: ₹89 shipping, zero discounts apply, full amount paid on delivery
-      const codDiscount = 0;
-      const codNet = subtotalPaise;
-      const codShip = COD_SHIPPING_PAISE;
-      const codTotal = Math.max(0, codNet + codShip + giftPackagingPaise);
-      const extraPrepaidSavings = Math.max(0, codTotal - prepaidTotal);
+      const prepaid = calculateOrderPricing({
+        subtotalPaise,
+        totalQty: totalCartQty,
+        isCod: false,
+        config: cfg,
+        coupon: couponInput,
+        requestedPrepaidBonusPaise: rolledPrepaidBonusPaise,
+        giftPackaging: Boolean(giftCheck?.checked)
+      });
+
+      const cod = calculateOrderPricing({
+        subtotalPaise,
+        totalQty: totalCartQty,
+        isCod: true,
+        config: cfg,
+        giftPackaging: Boolean(giftCheck?.checked)
+      });
 
       return {
         cfg,
-        prepaidNet,
-        effectiveUpiBonus,
-        prepaidShip,
-        prepaidTotal,
-        codDiscount,
-        codNet,
-        codShip,
-        codTotal,
-        extraPrepaidSavings
+        prepaidNet: prepaid.netAfterBaseDiscountPaise,
+        effectiveUpiBonus: prepaid.prepaidBonusPaise,
+        prepaidShip: prepaid.shippingPaise,
+        prepaidTotal: prepaid.totalPaise,
+        codDiscount: cod.totalDiscountPaise,
+        codNet: cod.netAfterAllDiscountsPaise,
+        codShip: cod.shippingPaise,
+        codTotal: cod.totalPaise,
+        extraPrepaidSavings: Math.max(0, cod.totalPaise - prepaid.totalPaise)
       };
     }
 
@@ -2127,12 +2153,15 @@ import DPDPNotice from '../components/DPDPNotice';
       clearFormError();
 
       const liveById = new Map(catalogCache.map((p) => [p.id, p]));
-      const soldOutInBag = items.find((it) => {
-        const live = liveById.get(it.productId);
-        return live && live.inStock === false;
-      });
-      if (soldOutInBag) {
-        setFormError(`${soldOutInBag.name} is currently out of stock. Decrease its quantity to remove it before checking out.`);
+      const unavailableInBag =
+        catalogCache.length > 0
+          ? items.find((it) => {
+              const live = liveById.get(it.productId);
+              return !live || live.inStock === false;
+            })
+          : undefined;
+      if (unavailableInBag) {
+        setFormError(`${unavailableInBag.name} is unavailable or out of stock. Remove it before checking out.`);
         return;
       }
 
@@ -2140,6 +2169,7 @@ import DPDPNotice from '../components/DPDPNotice';
       const emailInput = document.getElementById('checkout-email') as HTMLInputElement;
       const phoneInput = document.getElementById('checkout-phone') as HTMLInputElement;
       const addr1Input = document.getElementById('checkout-addr1') as HTMLInputElement;
+      const addr2Input = document.getElementById('checkout-addr2') as HTMLInputElement;
       const cityInput = document.getElementById('checkout-city') as HTMLInputElement;
       const stateInput = document.getElementById('checkout-state') as HTMLSelectElement;
       const pinInput = document.getElementById('checkout-pin') as HTMLInputElement;
@@ -2178,26 +2208,63 @@ import DPDPNotice from '../components/DPDPNotice';
         return;
       }
 
-      // Open COD routes directly to WhatsApp for confirmation (no Razorpay advance)
+      const wantsGiftPackaging = Boolean(giftCheck?.checked);
+      const customerNote = (giftNoteInput?.value || '').trim().slice(0, 240);
+      const fullAddressStr = `${addr1Input?.value.trim()}${addr2Input?.value ? ', ' + addr2Input.value.trim() : ''}`;
+      const orderPayload = {
+        customerName: nameInput.value.trim(),
+        email: cleanEmail,
+        phone: phoneInput.value.trim(),
+        address: fullAddressStr,
+        city: cityInput.value.trim(),
+        state: stateInput.value.trim(),
+        pincode: cleanPin,
+        items: items.map((i) => ({
+          productId: i.productId,
+          variantId: i.variantId,
+          slug: i.slug,
+          name: i.name,
+          quantity: i.quantity,
+          pricePaise: i.pricePaise,
+          image: i.image
+        })),
+        couponCode: couponIsEligible ? appliedCouponCode || undefined : undefined,
+        prepaidBonusPaise: isCodSelected ? 0 : prepaidDiscountPaise,
+        giftPackaging: wantsGiftPackaging,
+        giftNote: customerNote || undefined
+      };
+
+      // Open COD: validate items, stock, and totals on the server FIRST before opening WhatsApp
       if (isCodSelected) {
+        if (completeBtn) completeBtn.disabled = true;
+        if (completeBtnText) completeBtnText.textContent = 'Validating stock…';
+        const codRes = await validateCodOrderOnServer(orderPayload);
+        if (completeBtn) completeBtn.disabled = false;
+        updatePaymentUI();
+        if (!codRes.ok) {
+          setFormError(codRes.error || 'One or more items in your bag are unavailable. Please review your bag.');
+          return;
+        }
+        // Sync verified server totals before opening WhatsApp
+        if (codRes.subtotalPaise !== undefined) subtotalPaise = codRes.subtotalPaise;
+        if (codRes.shippingPaise !== undefined) shippingPaise = codRes.shippingPaise;
+        if (codRes.totalPaise !== undefined) baseTotalPaise = codRes.totalPaise;
+        discountPaise = 0;
         buildAndLaunchWhatsAppCodOrder();
         return;
       }
 
-      // Prepaid (UPI / Cards / Netbanking) runs standard Razorpay online checkout
-      const chargeNowPaise = baseTotalPaise;
-      const currentOrderTotalPaise = baseTotalPaise;
-      const settings = getSiteSettings();
-      const configuredKey = (
-        settings.razorpayKeyId ||
-        (window as any).PUBLIC_RAZORPAY_KEY_ID ||
-        (import.meta as any).env?.PUBLIC_RAZORPAY_KEY_ID ||
-        ''
-      ).trim();
-      const isLiveKey =
-        configuredKey &&
-        (configuredKey.startsWith('rzp_live_') || configuredKey.startsWith('rzp_test_')) &&
-        !configuredKey.includes('AbcDef');
+      // Prepaid: SERVER FIRST — validate stock, compute D1 total, create Razorpay order & store PENDING D1 row
+      completeBtn.disabled = true;
+      if (completeBtnText) completeBtnText.textContent = 'Creating secure order…';
+
+      const srvOrder = await createServerRazorpayOrder(orderPayload);
+      if (!srvOrder.ok || !srvOrder.razorpayOrderId || !srvOrder.amountPaise || !srvOrder.keyId) {
+        completeBtn.disabled = false;
+        updatePaymentUI();
+        setFormError(srvOrder.error || 'Could not initialize payment. Please try again or use WhatsApp COD.');
+        return;
+      }
 
       async function ensureRazorpayLoaded(): Promise<boolean> {
         if (typeof (window as any).Razorpay !== 'undefined') return true;
@@ -2213,70 +2280,125 @@ import DPDPNotice from '../components/DPDPNotice';
         });
       }
 
-      if (isLiveKey) {
-        completeBtn.disabled = true;
-        if (completeBtnText) completeBtnText.textContent = 'Launching Razorpay…';
+      const sdkReady = await ensureRazorpayLoaded();
+      if (!sdkReady || typeof (window as any).Razorpay === 'undefined') {
+        completeBtn.disabled = false;
+        updatePaymentUI();
+        setFormError('Could not load Razorpay checkout. Please check your connection and try again, or choose COD on WhatsApp.');
+        return;
+      }
 
-        const sdkReady = await ensureRazorpayLoaded();
-        if (sdkReady && typeof (window as any).Razorpay !== 'undefined') {
-          const options = {
-            key: configuredKey,
-            amount: chargeNowPaise,
-            currency: 'INR',
-            name: 'Satvastones Jewellery',
-            description: 'Satvastones Everyday Jewellery Order',
-            image: '/satvastones-logo.png',
-            handler: function (response: any) {
-              void finalizeOrder({
-                paymentMethod: `Razorpay Online (${response.razorpay_payment_id || 'Instant'})`,
-                paymentStatus: 'PAID',
-                paymentId: response.razorpay_payment_id || `pay_${Date.now()}`,
-                razorpayOrderId: response.razorpay_order_id,
-                razorpaySignature: response.razorpay_signature,
-                totalAmountPaise: currentOrderTotalPaise,
-                isCod: false
-              });
-            },
-            prefill: {
-              name: nameInput.value,
-              email: emailInput.value,
-              contact: phoneInput.value
-            },
-            theme: {
-              color: '#310924'
-            },
-            modal: {
-              ondismiss: function () {
-                completeBtn.disabled = false;
-                updatePaymentUI();
-              }
-            }
-          };
-
-          try {
-            const rzp = new (window as any).Razorpay(options);
-            rzp.on('payment.failed', function (resp: any) {
-              setFormError('Payment declined: ' + (resp.error?.description || 'please try another UPI app or card.'));
-              completeBtn.disabled = false;
-              updatePaymentUI();
-            });
-            rzp.open();
+      const options = {
+        key: srvOrder.keyId,
+        amount: srvOrder.amountPaise,
+        currency: srvOrder.currency || 'INR',
+        order_id: srvOrder.razorpayOrderId,
+        name: 'Satvastones Jewellery',
+        description: `Order ${srvOrder.orderNumber}`,
+        image: '/satvastones-logo.png',
+        handler: async function (response: any) {
+          if (completeBtnText) completeBtnText.textContent = 'Verifying payment…';
+          const ver = await verifyServerRazorpayPayment({
+            orderId: srvOrder.orderId,
+            orderNumber: srvOrder.orderNumber,
+            razorpayOrderId: response.razorpay_order_id || srvOrder.razorpayOrderId || '',
+            razorpayPaymentId: response.razorpay_payment_id || '',
+            razorpaySignature: response.razorpay_signature || ''
+          });
+          if (!ver.ok) {
+            completeBtn.disabled = false;
+            updatePaymentUI();
+            setFormError(
+              `Your payment (${response.razorpay_payment_id || srvOrder.razorpayOrderId}) is being verified. Please WhatsApp +91 90167 03180 with Order ${srvOrder.orderNumber} if it does not confirm shortly (${ver.error || 'verification pending'}).`
+            );
             return;
-          } catch (e) {
-            console.warn('Razorpay SDK modal error, opening the interactive UPI dialog:', e);
+          }
+          const verifiedOrder: AdminOrder = {
+            id: ver.orderId || srvOrder.orderId || `ord-${Date.now()}`,
+            orderNumber: ver.orderNumber || srvOrder.orderNumber || '',
+            createdAt: new Date().toISOString(),
+            customerName: orderPayload.customerName,
+            email: orderPayload.email,
+            phone: orderPayload.phone,
+            address: orderPayload.address,
+            city: orderPayload.city,
+            state: orderPayload.state,
+            pincode: orderPayload.pincode,
+            items: orderPayload.items,
+            subtotalPaise: ver.subtotalPaise ?? srvOrder.subtotalPaise ?? subtotalPaise,
+            shippingPaise: ver.shippingPaise ?? srvOrder.shippingPaise ?? shippingPaise,
+            discountPaise: ver.discountPaise ?? srvOrder.discountPaise ?? discountPaise,
+            giftPackaging: wantsGiftPackaging,
+            giftPackagingPaise: ver.giftPackagingPaise ?? srvOrder.giftPackagingPaise ?? 0,
+            giftNote: customerNote || undefined,
+            couponCode: orderPayload.couponCode,
+            totalPaise: ver.totalPaise ?? srvOrder.totalPaise ?? srvOrder.amountPaise ?? baseTotalPaise,
+            paymentMethod: `Razorpay Online (${response.razorpay_payment_id})`,
+            paymentStatus: 'PAID',
+            fulfillmentStatus: 'VERIFIED',
+            courierPartner: ver.courierPartner || srvOrder.courierPartner || 'BlueDart Express (Vapi Hub)',
+            trackingNumber: ver.trackingNumber || srvOrder.trackingNumber || ''
+          };
+          orderCompleted = true;
+          currentCreatedOrder = verifiedOrder;
+          addAdminOrder(verifiedOrder);
+          trackFunnelEvent({
+            eventType: 'order_completed',
+            pagePath: '/checkout',
+            orderNumber: verifiedOrder.orderNumber,
+            subtotalPaise: verifiedOrder.subtotalPaise,
+            valuePaise: verifiedOrder.totalPaise,
+            fullName: verifiedOrder.customerName,
+            email: verifiedOrder.email,
+            phone: verifiedOrder.phone,
+            items
+          });
+          syncOrderToSupabase(verifiedOrder).catch(() => {});
+          if (orderNumDisplay) orderNumDisplay.textContent = `Order reference: ${verifiedOrder.orderNumber}`;
+          if (orderAwbDisplay) orderAwbDisplay.textContent = `Courier AWB: ${verifiedOrder.trackingNumber} · ${verifiedOrder.courierPartner}`;
+          if (orderPaymentModeDisplay) {
+            orderPaymentModeDisplay.textContent = `Payment verified via Razorpay (${response.razorpay_payment_id})`;
+            orderPaymentModeDisplay.className = 'inline-block border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-1 text-[10px] font-medium text-[#2f7d5a]';
+          }
+          if (orderSuccessNote) {
+            orderSuccessNote.innerHTML = `Payment of <strong class="font-semibold">${formatINR(verifiedOrder.totalPaise)}</strong> received. Your order will be packed and dispatched from Vapi in 24 to 48 hours.`;
+          }
+          if (successTitle) successTitle.textContent = 'Order confirmed';
+          if (trackOrderLink) trackOrderLink.href = `/track-order?ref=${verifiedOrder.orderNumber}`;
+          if (successModal) successModal.classList.remove('hidden');
+          if (completeBtn) completeBtn.classList.add('hidden');
+          successModal?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          saveCartItems([]);
+          try {
+            localStorage.removeItem('satvastones_applied_coupon');
+          } catch (_) {}
+        },
+        prefill: {
+          name: orderPayload.customerName,
+          email: orderPayload.email,
+          contact: orderPayload.phone
+        },
+        theme: { color: '#310924' },
+        modal: {
+          ondismiss: function () {
             completeBtn.disabled = false;
             updatePaymentUI();
           }
-        } else {
+        }
+      };
+
+      try {
+        const rzp = new (window as any).Razorpay(options);
+        rzp.on('payment.failed', function (resp: any) {
+          setFormError('Payment declined: ' + (resp.error?.description || 'please try another UPI app or card.'));
           completeBtn.disabled = false;
           updatePaymentUI();
-        }
-      }
-
-      // Interactive UPI dialog fallback
-      if (rzpModal && rzpModalAmount) {
-        rzpModalAmount.textContent = formatINR(chargeNowPaise);
-        rzpModal.classList.remove('hidden');
+        });
+        rzp.open();
+      } catch {
+        completeBtn.disabled = false;
+        updatePaymentUI();
+        setFormError('Unable to launch Razorpay checkout. Please try again or select Cash on Delivery.');
       }
     };
 
@@ -2295,21 +2417,11 @@ import DPDPNotice from '../components/DPDPNotice';
       void handleCheckoutSubmit();
     });
 
-    // Interactive UPI Dialog Actions (Prepaid only)
-    function triggerRazorpayUPIPayment(methodName: string) {
-      if (rzpProcessing) rzpProcessing.classList.remove('hidden');
-      setTimeout(() => {
-        if (rzpProcessing) rzpProcessing.classList.add('hidden');
-        if (rzpModal) rzpModal.classList.add('hidden');
-        finalizeOrder({
-          paymentMethod: `Razorpay UPI (${methodName})`,
-          paymentStatus: 'PAID',
-          paymentId: `pay_rzp_${Math.floor(10000000 + Math.random() * 90000000)}`,
-          totalAmountPaise: baseTotalPaise,
-          isCod: false
-        });
-      }, 700);
-    }
+    // Interactive fake UPI fallback disabled — payments must go through server-created Razorpay orders.
+    const triggerRazorpayUPIPayment = (_methodName: string) => {
+      if (rzpModal) rzpModal.classList.add('hidden');
+      setFormError('Please complete payment securely via Razorpay or choose Cash on Delivery on WhatsApp.');
+    };
 
     rzpUpiAppBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
