@@ -68,6 +68,8 @@ function readSignedInCustomer(): { id?: string; fullName?: string; email?: strin
 
 function readCapturedAttribution(): Record<string, string> {
   if (typeof window === 'undefined') return {};
+  const device = window.innerWidth < 768 ? 'mobile' : 'desktop';
+  const referrer = document.referrer ? document.referrer.slice(0, 120) : 'direct';
   try {
     const params = new URLSearchParams(window.location.search);
     const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref', 'creator'];
@@ -82,11 +84,11 @@ function readCapturedAttribution(): Record<string, string> {
     const stored = JSON.parse(sessionStorage.getItem('satva_utm_attr') || '{}');
     return {
       ...stored,
-      device: window.innerWidth < 768 ? 'mobile' : 'desktop',
-      referrer: document.referrer ? document.referrer.slice(0, 120) : 'direct'
+      device,
+      referrer
     };
   } catch {
-    return {};
+    return { device, referrer };
   }
 }
 

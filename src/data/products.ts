@@ -18,15 +18,15 @@ export const PRODUCTS: Product[] = [
     category: 'necklaces',
     collection: 'everyday-luxury',
     headline: 'Silky smooth liquid gold finish that lays flush against your collarbone',
-    description: 'The Aura Snake Chain pairs smooth flat-link drape with Italian chain styling suited for Indian weather. Crafted in nickel-free stainless steel with a waterproof 18K gold plated anti-tarnish finish that resists rain and sweat without turning skin green (apply perfume before wearing).',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    description: 'The Aura Snake Chain pairs smooth flat-link drape with clean everyday styling. Hand-checked in Vapi in a polished gold-tone finish; keep away from water, sweat, and perfume. No material, colour, or shine guarantee.',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'High Polish Liquid Gleam',
     dimensions: '40cm length + 5cm extender chain (3mm width)',
     weightGrams: 8.4,
     careInstructions: [
-      'Waterproof against daily handwashing, rain, and everyday sweat',
-      'Apply perfume, deodorant, and sanitizer before wearing so sprays stay off plating',
-      'Wipe dry with the included microfiber pouch'
+      'Remove before bathing, swimming, workouts, or heavy sweat',
+      'Apply perfume, deodorant, and sanitizer before wearing so sprays stay off the finish',
+      'Wipe dry and store in the included drawstring pouch'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: 34900,
@@ -39,7 +39,7 @@ export const PRODUCTS: Product[] = [
     images: [
       {
         url: '/images/promo/home-necklaces.jpg',
-        alt: 'Aura Herringbone Snake Chain in warm 18K gold on minimalist background',
+        alt: 'Aura Herringbone Snake Chain in warm gold tone on minimalist background',
         isPrimary: true
       },
       {
@@ -57,12 +57,12 @@ export const PRODUCTS: Product[] = [
     collection: 'sculpted-forms',
     headline: 'French vintage inspired ribbed croissant silhouette with organic curves',
     description: 'Fluted contours that catch light from every angle. The Elysian Ring delivers substantial presence with a hollowed comfort-fit interior so you can wear it continuously without finger fatigue.',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'Micro-ribbed satin and mirror contrast',
     dimensions: 'Band width 7mm tapered to 4mm at base',
     weightGrams: 5.2,
     careInstructions: [
-      'Waterproof for everyday handwashing; apply sanitizer and perfume before wearing',
+      'Keep away from water, sweat, sanitizer, and perfume to preserve the finish',
       'Store in individual SatvaStones pouch when not worn'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
@@ -94,8 +94,8 @@ export const PRODUCTS: Product[] = [
     collection: 'coastal-memories',
     headline: 'Organic freeform Baroque freshwater pearl cradled in molten golden bezel',
     description: 'Each natural freshwater pearl is distinct. Set inside an intentionally irregular organic rim, suspended from a delicate rope chain that glimmers subtly.',
-    material: 'Genuine Cultured Freshwater Pearl + Stainless Steel',
-    finish: 'Organic Molten Texture (18K Gold Plated)',
+    material: 'Faux Pearl Accent + Everyday Gold-Tone Metal',
+    finish: 'Organic Molten Gold-Tone Texture',
     dimensions: '45cm + 5cm extender; Pearl ~10-12mm',
     weightGrams: 6.8,
     careInstructions: [
@@ -131,13 +131,13 @@ export const PRODUCTS: Product[] = [
     collection: 'modern-architect',
     headline: 'Substantial interlocking oval links with secure custom lobster lock',
     description: 'A confident everyday staple. Balances clean lines with bold proportions. Heavy enough to feel luxurious, yet engineered with hollow-core steel links to remain comfortable all day.',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'Mirror Polished',
     dimensions: '17cm length + 3cm extender',
     weightGrams: 11.5,
     careInstructions: [
-      'Waterproof for sweat and handwashing; spray perfume before wearing',
-      'No green discoloration on wrists'
+      'Keep away from water, sweat, and sprays; wipe dry after wear',
+      'Store dry in the included SatvaStones pouch'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: 24900,
@@ -168,12 +168,12 @@ export const PRODUCTS: Product[] = [
     collection: 'sculpted-forms',
     headline: 'Snug-fitting chunky huggie hoops with satisfying click-lock closure',
     description: 'Designed to wear through busy days in India. The Chloe Huggies feature an ergonomic curved post that slides smoothly through pierced lobes and snaps shut securely.',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'Fluted Ribbon Polish',
     dimensions: '14mm outer diameter, 6mm width',
     weightGrams: 4.1,
     careInstructions: [
-      'Nickel-free post prevents irritation in sensitive ears',
+      'Wipe posts gently after wear and store dry in your pouch',
       'Spray perfume and hairspray before wearing'
     ],
     warranty: 'Free Transit Damage Replacement (48h Unboxing Video)',
@@ -205,13 +205,13 @@ export const PRODUCTS: Product[] = [
     collection: 'heritage-reimagined',
     headline: 'Architectural twisted rope motif with rounded finial ends',
     description: 'A contemporary Indian staple. Easily slip on and adjust to your wrist size. Strong shape retention that will not deform with regular wear.',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'Braided Cable High Gloss',
     dimensions: '60mm internal diameter (flexible fit)',
     weightGrams: 14.2,
     careInstructions: [
       'Adjust gently by pressing inwards or outwards',
-      'Water & sweat safe; keep direct perfume, lotion, and deodorant sprays off plating'
+      'Keep away from water, sweat, perfume, lotion, and deodorant sprays'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: 24900,
@@ -242,13 +242,13 @@ export const PRODUCTS: Product[] = [
     collection: 'everyday-luxury',
     headline: 'Clean 5A Cubic Zirconia stone held in a low-profile protective bezel',
     description: 'Engineered for active lifestyles. The flush bezel setting ensures the brilliant stone never catches on knit sweaters, hair, or pockets.',
-    material: 'Stainless Steel + 5A Cubic Zirconia',
-    finish: '18K Gold Plated (Anti-Tarnish)',
+    material: 'Everyday Gold-Tone Metal + Cubic Zirconia Accent',
+    finish: 'Polished Gold-Tone',
     dimensions: 'Band 2mm, Bezel 6mm',
     weightGrams: 3.2,
     careInstructions: [
-      'Clean periodically with mild soapy water and soft brush to restore stone sparkle',
-      'Keep direct sanitizer and perfume sprays off plating'
+      'Buff gently with a dry soft cloth to keep the stone bright',
+      'Keep water, sanitizer, and perfume sprays off the finish'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: 9900,
@@ -279,12 +279,12 @@ export const PRODUCTS: Product[] = [
     collection: 'curated-sets',
     headline: 'Our bestselling Aura Snake Chain paired with the Chloe Huggies in a luxury keepsake box',
     description: 'Our signature coordinated pairing. Ships in a velvet-lined chocolate drawer box with satin pull-tab, storage pouch, and custom gifting message.',
-    material: 'Stainless Steel with 18K Gold Plated Finish',
+    material: 'Everyday Gold-Tone Fashion Metal',
     finish: 'Mirror Polish Ensembles',
     dimensions: 'Necklace 40+5cm, Earrings 14mm',
     weightGrams: 12.5,
     careInstructions: [
-      'Both pieces handle everyday water and sweat without turning skin green',
+      'Keep away from water, sweat, and perfume; wipe dry after wear',
       'Includes 2 individual storage pouches'
     ],
     warranty: 'Free Transit Damage Replacement (48h Unboxing Video)',
@@ -309,19 +309,19 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'prod-009',
-    name: 'The Mystery Jewellery Jar (Anti-Tarnish Capsule)',
+    name: 'The Mystery Jewellery Jar',
     slug: 'the-mystery-jewellery-jar',
     sku: 'SAT-MJ-009',
     category: 'mystery-jewellery-jar',
     collection: 'viral-curations',
-    headline: 'Mystery jar containing curated 18K gold plated everyday stainless steel jewellery essentials',
-    description: 'Unbox your curated mix with the SatvaStones Mystery Jewellery Jar. Hand-assembled at our Vapi workshop in Gujarat, each ribbon-tied glass keepsake jar contains wearable everyday stainless steel jewellery pieces such as adjustable rings, nickel-free studs, or bracelets that never turn skin green. Apply perfume or body spray before wearing so chemical sprays stay off the finish.',
-    material: 'Nickel-Free Stainless Steel',
-    finish: '18K Gold Plated & Silver Finishes',
+    headline: 'Keepsake glass jar packed with curated everyday jewellery essentials',
+    description: 'Unbox your curated mix with the SatvaStones Mystery Jewellery Jar. Hand-assembled at our Vapi workshop in Gujarat, each ribbon-tied glass keepsake jar contains wearable everyday jewellery pieces such as adjustable rings, studs, or bracelets. Keep away from water, sweat, and perfume; no material, colour, or shine guarantee.',
+    material: 'Mixed Everyday Fashion Jewellery',
+    finish: 'Gold-Tone & Silver-Tone Finishes',
     dimensions: 'Keepsake Jar with Individually Pouched Pieces',
     weightGrams: 28.5,
     careInstructions: [
-      'Waterproof for everyday handwashing and sweat',
+      'Remove before bathing, swimming, or heavy sweat',
       'Spray perfume, deodorant, and sanitizer before wearing',
       'Store pieces in their dedicated pouches'
     ],
@@ -336,32 +336,32 @@ export const PRODUCTS: Product[] = [
     images: [
       {
         url: '/images/promo/home-mystery-jar.jpg',
-        alt: 'The Mystery Jewellery Jar by SatvaStones with surprise anti-tarnish waterproof pieces',
+        alt: 'The Mystery Jewellery Jar by SatvaStones with surprise everyday jewellery pieces',
         isPrimary: true
       },
       {
         url: '/images/promo/home-most-gifted.jpg',
-        alt: 'Mystery Jewellery Jar unpackaged velvet pouches and 18K gold PVD jewellery'
+        alt: 'Mystery Jewellery Jar unpackaged pouches and gold-tone everyday jewellery'
       }
     ]
   },
   {
     id: 'prod-010',
-    name: 'Royal Heirloom Anti-Tarnish Jewellery Set',
+    name: 'Royal Heirloom Jewellery Set',
     slug: 'royal-heirloom-anti-tarnish-jewellery-set',
     sku: 'SAT-SET-010',
     category: 'jewellery-set',
     collection: 'curated-sets',
-    headline: 'Harmonious 3-piece anti-tarnish necklace, bracelet, and huggie set designed for saree styling and daily wear',
-    description: 'Pair your everyday wardrobe and traditional Indian sarees with the Royal Heirloom Anti Tarnish Jewellery Set. This coordinated trio features a flat herringbone chain, an interlocking link bracelet, and comfort-fit fluted huggie earrings on nickel-free stainless steel that resists rain and sweat without leaving green residue on your skin.',
-    material: 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
-    finish: 'Liquid Gold Polish',
+    headline: 'Coordinated 3-piece necklace, bracelet, and huggie set designed for saree styling and daily wear',
+    description: 'Pair your everyday wardrobe and traditional Indian sarees with the Royal Heirloom Jewellery Set. This coordinated trio features a flat herringbone chain, an interlocking link bracelet, and comfort-fit fluted huggie earrings in polished gold-tone fashion metal. Keep dry and store in pouches; no material, colour, or shine guarantee.',
+    material: 'Everyday Gold-Tone Fashion Metal',
+    finish: 'Liquid Gold-Tone Polish',
     dimensions: 'Necklace 40+5cm, Bracelet 17+3cm, Huggies 14mm',
     weightGrams: 24.0,
     careInstructions: [
       'Ideal companion for cotton, organza, and festive silk sarees',
-      'Apply perfume and body mist before wearing so sprays stay off gold plating',
-      'Clean periodically with mild soapy water and pat dry'
+      'Apply perfume and body mist before wearing so sprays stay off the finish',
+      'Wipe gently with a dry soft cloth and store in individual pouches'
     ],
     warranty: 'Free Transit Replacement & 7-Day Size Exchange',
     pricePaise: 54900,
@@ -374,12 +374,12 @@ export const PRODUCTS: Product[] = [
     images: [
       {
         url: '/images/promo/home-stack-studio.jpg',
-        alt: 'Royal Heirloom Anti-Tarnish Jewellery Set laid out on fine silk saree',
+        alt: 'Royal Heirloom Jewellery Set laid out on fine silk saree',
         isPrimary: true
       },
       {
         url: '/images/promo/home-materials.jpg',
-        alt: 'Matching necklace and bracelet details of anti-tarnish jewellery set'
+        alt: 'Matching necklace and bracelet details of everyday jewellery set'
       }
     ]
   }

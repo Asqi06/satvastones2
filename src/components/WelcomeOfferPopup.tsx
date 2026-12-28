@@ -16,7 +16,6 @@ interface CustomerUser {
 }
 
 type Step = 'auth' | 'whatsapp' | 'done';
-type AuthMode = 'register' | 'login';
 
 interface ResultState {
   promoConsent: boolean;
@@ -24,22 +23,19 @@ interface ResultState {
   alreadyOrdered: boolean;
   couponCode: string | null;
   whatsappNumber: string;
+  discountPercent?: number;
+  freeShipping?: boolean;
   message: string;
 }
 
 export default function WelcomeOfferPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<Step>('auth');
-  const [authMode, setAuthMode] = useState<AuthMode>('register');
 
-  // Auth + WhatsApp fields
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
+  // 1-step low-friction lead fields (no password wall!)
+  const [quickEmail, setQuickEmail] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [password, setPassword] = useState('');
-  const [loginIdentifier, setLoginIdentifier] = useState('');
-  const [loginPassword, setLoginPassword] = useState('');
-  const [promoConsent, setPromoConsent] = useState(false);
+  const [promoConsent, setPromoConsent] = useState(true);
 
   const [signedInUser, setSignedInUser] = useState<CustomerUser | null>(null);
   const [loading, setLoading] = useState(false);
@@ -282,108 +278,98 @@ export default function WelcomeOfferPopup() {
       alreadyOrdered: Boolean(data.alreadyOrdered),
       couponCode: data.couponCode || null,
       whatsappNumber: data.whatsappNumber || number,
+      discountPercent: 15,
+      freeShipping: true,
       message: data.message || ''
     });
     setStep('done');
   };
 
-  const handleRegisterAndClaim = async (e: React.FormEvent) => {
+  const handleQuickUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-
+    const cleanEmail = quickEmail.trim().toLowerCase();
     const cleanWa = whatsappNumber.replace(/[^0-9]/g, '').slice(-10);
-    if (fullName.trim().length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
-    if (!/^[6-9]\d{9}$/.test(cleanWa)) {
-      setError('Please enter a valid 10-digit Indian WhatsApp number.');
+    if (cleanWa && !/^[6-9]\d{9}$/.test(cleanWa)) {
+      setError('Please enter a valid 10-digit Indian WhatsApp number or leave it blank.');
       return;
     }
-    if (password.trim().length < 8) {
-      setError('Password must be at least 8 characters.');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const regRes = await fetch('/api/customer/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim().toLowerCase(),
-          phone: cleanWa,
-          password: password.trim()
-        })
-      });
-      const regData = await regRes.json();
-
-      if (!regRes.ok || !regData?.success || !regData?.token) {
-        if (regRes.status === 409) {
-          setError('An account with this email or mobile already exists. Switch to "Sign in" above to continue.');
-          setLoginIdentifier(email.trim() || cleanWa);
-        } else {
-          setError(regData?.error || 'Registration failed. Please check your details.');
-        }
-        return;
-      }
-
-      localStorage.setItem(CUST_TOKEN_KEY, regData.token);
-      localStorage.setItem(CUST_USER_KEY, JSON.stringify(regData.customer));
-      setSignedInUser(regData.customer);
-
-      await registerWhatsappLead(
-        regData.token,
-        cleanWa,
-        promoConsent,
-        regData.customer?.fullName || fullName.trim(),
-        regData.customer?.email || email.trim()
-      );
-    } catch (err: any) {
-      setError(err?.message || 'Unable to connect right now. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    if (!loginIdentifier.trim() || !loginPassword.trim()) {
-      setError('Enter your email or mobile number and password.');
+    if (!promoConsent) {
+      setError('Please tick the box so we can send your 10% off code.');
       return;
     }
 
     setLoading(true);
     try {
-      const res = await fetch('/api/customer/login', {
+      const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({
-          identifier: loginIdentifier.trim(),
-          password: loginPassword.trim()
+          email: cleanEmail,
+          consent: true,
+          source: 'welcome_popup'
         })
       });
-      const data = await res.json();
-      if (!res.ok || !data?.success || !data?.token) {
-        setError(data?.error || 'Invalid credentials. Please try again.');
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        setError(data?.error || 'Could not save your offer right now. Please try again.');
         return;
       }
 
-      localStorage.setItem(CUST_TOKEN_KEY, data.token);
-      localStorage.setItem(CUST_USER_KEY, JSON.stringify(data.customer));
-      setSignedInUser(data.customer);
-      setWhatsappNumber(String(data.customer?.phone || '').replace(/[^0-9]/g, '').slice(-10));
-      setStep('whatsapp');
+      if (cleanWa) {
+        try {
+          localStorage.setItem('satvastones_captured_wa', cleanWa);
+          fetch('/api/funnel-events', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sessionId: localStorage.getItem('satva_funnel_sid') || `sf-pop-${Date.now().toString(36)}`,
+              eventType: 'lead_captured',
+              email: cleanEmail,
+              whatsappNumber: cleanWa,
+              pagePath: window.location.pathname,
+              metadata: { source: 'welcome_popup_quick' }
+            })
+          }).catch(() => {});
+        } catch {}
+      }
+
+      try {
+        localStorage.setItem(
+          'satvastones_applied_coupon',
+          JSON.stringify({
+            code: 'SATVA10',
+            discountPaise: 0,
+            discountPercent: 10,
+            freeShipping: false,
+            description: '10% OFF on your order'
+          })
+        );
+        window.dispatchEvent(new CustomEvent('satvastones:coupon_applied', { detail: { code: 'SATVA10' } }));
+        localStorage.setItem(
+          POPUP_STATE_KEY,
+          JSON.stringify({ status: 'claimed', at: Date.now(), promoConsent: true, couponCode: 'SATVA10' })
+        );
+      } catch {}
+
+      setResult({
+        promoConsent: true,
+        eligibleForCoupon: true,
+        alreadyOrdered: false,
+        couponCode: 'SATVA10',
+        whatsappNumber: cleanWa,
+        discountPercent: 10,
+        freeShipping: false,
+        message: 'Code SATVA10 (10% OFF) is saved to your bag automatically!'
+      });
+      setStep('done');
     } catch {
-      setError('Network error while signing in. Please try again.');
+      setError('Network error. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -413,8 +399,8 @@ export default function WelcomeOfferPopup() {
         token,
         cleanWa,
         consentValue,
-        user?.fullName || user?.name || fullName,
-        user?.email || email
+        user?.fullName || user?.name || '',
+        user?.email || ''
       );
     } catch (err: any) {
       setError(err?.message || 'Unable to save WhatsApp preference.');
@@ -472,21 +458,21 @@ export default function WelcomeOfferPopup() {
               id="welcome-offer-heading"
               className="font-display mt-3 text-[30px] leading-[1.06] tracking-[-0.015em] text-white sm:text-[36px]"
             >
-              15% off &amp; free delivery.
+              10% off your first bag.
             </h2>
             <p className="mt-3 text-[12.5px] leading-relaxed text-white/80">
-              Create your account or sign in and opt in on WhatsApp to receive your first-order code.
+              No account or password needed. Drop your email to apply code <strong className="font-mono text-white">SATVA10</strong> automatically.
             </p>
           </div>
 
           <div className="relative mt-6 space-y-2 border-t border-white/15 pt-5 text-[11.5px] text-white/85">
-            <div><strong className="font-semibold text-white">15% OFF</strong> your entire first prepaid bag</div>
-            <div><strong className="font-semibold text-white">Free express delivery</strong> on prepaid ₹799+</div>
+            <div><strong className="font-semibold text-white">10% OFF</strong> single piece (or 15% auto on 2+)</div>
+            <div><strong className="font-semibold text-white">Free delivery</strong> on ₹799+ after base discount</div>
             <div>Hand-checked in Vapi · Sheer pouch included</div>
           </div>
 
           <p className="relative mt-5 text-[10px] leading-relaxed text-white/60">
-            Your WhatsApp consent choice is recorded under India's DPDP Act, 2023. Withdraw anytime.
+            DPDP Act, 2023 compliant. Unsubscribe anytime in one click.
           </p>
         </div>
 
@@ -501,188 +487,78 @@ export default function WelcomeOfferPopup() {
             </div>
           )}
 
-          {/* STEP 1: REGISTER OR SIGN IN */}
+          {/* STEP 1: FAST 1-STEP EMAIL (+ OPTIONAL WHATSAPP) — NO PASSWORD WALL */}
           {step === 'auth' && (
             <div>
-              <div className="mb-4 flex border-b border-[#e6e6e6]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMode('register');
-                    setError('');
-                  }}
-                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    authMode === 'register'
-                      ? 'border-[#121212] text-[#121212]'
-                      : 'border-transparent text-[#666666] hover:text-[#121212]'
-                  }`}
-                >
-                  New customer
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMode('login');
-                    setError('');
-                  }}
-                  className={`flex-1 cursor-pointer border-b-2 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    authMode === 'login'
-                      ? 'border-[#121212] text-[#121212]'
-                      : 'border-transparent text-[#666666] hover:text-[#121212]'
-                  }`}
-                >
-                  Sign in
-                </button>
-              </div>
+              <h3 className="font-display text-[24px] leading-tight text-[#121212]">
+                Unlock SATVA10 instantly
+              </h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-[#555555]">
+                Takes 5 seconds — we save your 10% code right to your bag.
+              </p>
 
-              {authMode === 'register' ? (
-                <form onSubmit={handleRegisterAndClaim} className="space-y-3">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="wo-name" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                        Full name *
-                      </label>
-                      <input
-                        id="wo-name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Priya Sharma"
-                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="wo-email" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                        Email address *
-                      </label>
-                      <input
-                        id="wo-email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="priya@gmail.com"
-                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="wo-wa" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                        WhatsApp number *
-                      </label>
-                      <div className="flex">
-                        <span className="flex h-10 items-center rounded-l-lg border border-r-0 border-[#d8d8d8] bg-[#faf7f4] px-2.5 text-[12px] font-medium text-[#555555]">
-                          +91
-                        </span>
-                        <input
-                          id="wo-wa"
-                          type="tel"
-                          inputMode="numeric"
-                          maxLength={10}
-                          required
-                          autoComplete="tel-national"
-                          value={whatsappNumber}
-                          onChange={(e) => setWhatsappNumber(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
-                          placeholder="9876543210"
-                          className="h-10 w-full rounded-r-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label htmlFor="wo-pwd" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                        Create password *
-                      </label>
-                      <input
-                        id="wo-pwd"
-                        type="password"
-                        required
-                        minLength={8}
-                        autoComplete="new-password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Min 8 characters"
-                        className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Explicit DPDP WhatsApp Promotional Consent Checkbox */}
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 text-[11.5px] leading-relaxed text-[#444444]">
-                    <input
-                      type="checkbox"
-                      checked={promoConsent}
-                      onChange={(e) => setPromoConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
-                    />
-                    <span>
-                      <strong className="font-semibold text-[#121212]">
-                        Yes, send me promotional offers &amp; new drops on WhatsApp.
-                      </strong>{' '}
-                      Required for the <strong className="font-semibold text-[#121212]">15% OFF + Free Delivery</strong> code. Your choice is stored per our{' '}
-                      <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
-                        Privacy Policy
-                      </a>.
-                    </span>
+              <form onSubmit={handleQuickUnlock} className="mt-4 space-y-3">
+                <div>
+                  <label htmlFor="wo-email" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    Email address *
                   </label>
+                  <input
+                    id="wo-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={quickEmail}
+                    onChange={(e) => setQuickEmail(e.target.value)}
+                    placeholder="priya@gmail.com"
+                    className="h-11 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[13px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
+                  />
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {loading
-                      ? 'Registering…'
-                      : promoConsent
-                        ? 'Get 15% Off + Free Delivery'
-                        : 'Create Account'}
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={handleLogin} className="space-y-3.5">
-                  <div>
-                    <label htmlFor="wo-login-id" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                      Email or mobile number *
-                    </label>
+                <div>
+                  <label htmlFor="wo-wa" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
+                    WhatsApp number <span className="normal-case tracking-normal">(optional · dispatch &amp; drop alerts)</span>
+                  </label>
+                  <div className="flex">
+                    <span className="flex h-11 items-center rounded-l-lg border border-r-0 border-[#d8d8d8] bg-[#faf7f4] px-3 text-[12px] font-medium text-[#555555]">
+                      +91
+                    </span>
                     <input
-                      id="wo-login-id"
-                      type="text"
-                      required
-                      autoComplete="username"
-                      value={loginIdentifier}
-                      onChange={(e) => setLoginIdentifier(e.target.value)}
-                      placeholder="priya@gmail.com or 9876543210"
-                      className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
+                      id="wo-wa"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      autoComplete="tel-national"
+                      value={whatsappNumber}
+                      onChange={(e) => setWhatsappNumber(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
+                      placeholder="9876543210 (optional)"
+                      className="h-11 w-full rounded-r-lg border border-[#d8d8d8] bg-white px-3 text-[13px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="wo-login-pwd" className="mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-[#555555]">
-                      Password *
-                    </label>
-                    <input
-                      id="wo-login-pwd"
-                      type="password"
-                      required
-                      autoComplete="current-password"
-                      value={loginPassword}
-                      onChange={(e) => setLoginPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="h-10 w-full rounded-lg border border-[#d8d8d8] bg-white px-3 text-[12.5px] text-[#121212] placeholder:text-[#8c8c8c] focus:border-[#121212] focus:outline-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-60"
-                  >
-                    {loading ? 'Signing in…' : 'Sign In & Continue'}
-                  </button>
-                </form>
-              )}
+                </div>
+
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e6e6e6] bg-[#faf7f4] p-3 text-[11.5px] leading-relaxed text-[#444444]">
+                  <input
+                    type="checkbox"
+                    checked={promoConsent}
+                    onChange={(e) => setPromoConsent(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
+                  />
+                  <span>
+                    Send me my <strong className="font-semibold text-[#121212]">SATVA10</strong> code &amp; occasional new drop alerts per our{' '}
+                    <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
+                      Privacy Policy
+                    </a>.
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#000000] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? 'Unlocking…' : 'Apply 10% Off (SATVA10)'}
+                </button>
+              </form>
 
               <button
                 type="button"
@@ -769,10 +645,18 @@ export default function WelcomeOfferPopup() {
                     ✓ First-order offer ready
                   </p>
                   <h3 className="font-display text-[28px] leading-[1.08] text-[#121212]">
-                    15% off + free delivery is yours.
+                    {result.freeShipping === false
+                      ? `${result.discountPercent || 10}% off is saved to your bag.`
+                      : '15% off + free delivery is yours.'}
                   </h3>
                   <p className="text-[13px] leading-relaxed text-[#4a4a4a]">
-                    We have registered <strong className="font-semibold text-[#121212]">+91 {result.whatsappNumber}</strong> with your WhatsApp preference and saved your welcome code to your bag.
+                    {result.whatsappNumber ? (
+                      <>
+                        We have saved <strong className="font-semibold text-[#121212]">+91 {result.whatsappNumber}</strong> and applied your welcome code to your bag.
+                      </>
+                    ) : (
+                      <>Your welcome code is saved and ready to apply in your bag.</>
+                    )}
                   </p>
 
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] px-4 py-3.5">
@@ -792,7 +676,9 @@ export default function WelcomeOfferPopup() {
                   </div>
 
                   <p className="text-[12px] text-[#18603e]">
-                    Applied automatically. Add any piece to your bag to see 15% OFF and ₹0 shipping.
+                    {result.freeShipping === false
+                      ? 'Applied automatically. Buy any 2+ pieces to unlock an automatic 15% stack discount, plus free delivery on ₹799+ after base discount.'
+                      : 'Applied automatically. Add any piece to your bag to see 15% OFF and ₹0 shipping.'}
                   </p>
 
                   <button

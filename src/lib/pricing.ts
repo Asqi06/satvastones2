@@ -279,14 +279,16 @@ export function calculateOrderPricing(input: OrderPricingInput): OrderPricingRes
     };
   }
 
-  // Normal shipping checked strictly on total AFTER all discounts
+  // Normal shipping checked on net total after base discounts (stack/coupon),
+  // BEFORE the random prepaid UPI lucky bonus so a surprise bonus never pushes a
+  // free-shipping bag back under ₹799 and adds ₹49 shipping unexpectedly.
   const effectiveCouponFreeShip = Boolean(couponEligible && couponFreeShipping);
   const freeShippingUnlocked =
     subtotalPaise > 0 &&
-    (effectiveCouponFreeShip || netAfterAllDiscountsPaise >= cfg.freeShippingThresholdPaise);
+    (effectiveCouponFreeShip || netAfterBaseDiscountPaise >= cfg.freeShippingThresholdPaise);
   const freeShippingRemainingPaise = freeShippingUnlocked || subtotalPaise === 0
     ? 0
-    : Math.max(0, cfg.freeShippingThresholdPaise - netAfterAllDiscountsPaise);
+    : Math.max(0, cfg.freeShippingThresholdPaise - netAfterBaseDiscountPaise);
 
   const shippingPaise = subtotalPaise === 0 || freeShippingUnlocked ? 0 : cfg.prepaidShippingPaise;
   const totalPaise = Math.max(0, netAfterAllDiscountsPaise + shippingPaise + giftPackagingPaise);

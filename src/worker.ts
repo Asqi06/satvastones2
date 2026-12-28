@@ -2105,7 +2105,25 @@ export default {
           const otherLive = allLiveProducts.filter((p) => p.id !== String(row.id) && p.slug !== safeSlug && p.inStock);
           const sameCatLive = otherLive.filter((p) => p.category === category);
           const relatedLive = (sameCatLive.length >= 2 ? sameCatLive : otherLive).slice(0, 4);
-          const bundleComp = otherLive.slice(0, 2);
+          // Smart price-matched upsell: never pair a ₹99 ring with a ₹799–₹1,299 birthday hamper.
+          const isGiftOrJarCat = ['gift-sets', 'mystery-jewellery-jar', 'gift-hampers', 'birthday-gift-hampers', 'best-friend-gift-hampers'].includes(category);
+          const smartPool = otherLive.filter((p) => {
+            const pIsGift = ['gift-sets', 'mystery-jewellery-jar', 'gift-hampers', 'birthday-gift-hampers', 'best-friend-gift-hampers'].includes(p.category) || /hamper|mystery|jar|kitkat|perfume|mist/i.test(p.name);
+            if (!isGiftOrJarCat && pricePaise <= 40000) {
+              return !pIsGift && p.pricePaise > 0 && p.pricePaise <= 30000;
+            }
+            return p.pricePaise > 0;
+          });
+          const orderedSmartPool = [...smartPool].sort((a, b) => {
+            const aDiffCat = a.category !== category ? 0 : 1;
+            const bDiffCat = b.category !== category ? 0 : 1;
+            if (aDiffCat !== bDiffCat) return aDiffCat - bDiffCat;
+            const aBest = a.isBestseller ? 0 : 1;
+            const bBest = b.isBestseller ? 0 : 1;
+            if (aBest !== bBest) return aBest - bBest;
+            return a.pricePaise - b.pricePaise;
+          });
+          const bundleComp = (orderedSmartPool.length >= 2 ? orderedSmartPool : otherLive).slice(0, 2);
 
           const stackPartnerMarkup = bundleComp[0]
             ? `<a href="#complete-the-stack" class="group mt-5 flex items-center gap-3.5 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-3 transition-colors hover:border-[#121212]"><img src="${escapeHtml(optimizeSsrImage(bundleComp[0].imageUrl, 160))}" alt="${escapeHtml(bundleComp[0].name)}" width="64" height="80" loading="lazy" class="h-16 w-14 shrink-0 rounded-lg bg-[#f6f6f6] object-cover" /><div class="min-w-0 flex-1"><p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Save With Sets</p><p class="mt-0.5 truncate text-[13px] font-medium text-[#121212]">Pair with ${escapeHtml(bundleComp[0].name)}</p><p class="text-[11px] text-[#555555]">Add any 2+ pieces and save 15% automatically</p></div><span class="text-[#121212] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a>`

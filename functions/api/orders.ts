@@ -1044,7 +1044,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
           id, order_number, customer_name, email, phone, address, city, state, pincode,
           items_json, subtotal_paise, shipping_paise, discount_paise, coupon_code, total_paise,
           payment_method, payment_status, fulfillment_status, courier_partner, tracking_number, internal_notes
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', 'VERIFIED', ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', 'PENDING_PAYMENT', ?, ?, ?)
       `).bind(
         id, orderNumber, customerName, email, phone, address, city, state, pincode,
         itemsJson, pricing.subtotalPaise, pricing.shippingPaise, pricing.totalDiscountPaise,

@@ -7,7 +7,8 @@ import {
   buildBagSavedStep1Email,
   buildBrowseNoteEmail,
   buildFitAndCareStep2Email,
-  buildRespectfulCloseStep3Email
+  buildRespectfulCloseStep3Email,
+  buildReviewRequestEmail
 } from './email-templates';
 
 export interface AisensyCampaignRule {
@@ -1409,6 +1410,7 @@ export async function runAutonomousGrowthCycle(
     urgentOwnerAlerts: 0,
     browseNudges: 0,
     welcomeReminders: 0,
+    reviewRequestsSent: 0,
     nightlyReportStatus: 'NOT_DUE'
   };
 
@@ -1763,6 +1765,95 @@ export async function runAutonomousGrowthCycle(
       }
     } catch {
       /* whatsapp_leads may not exist yet */
+    }
+  }
+
+  // 3b. Automated Post-Delivery Review Request (FREE email via Brevo/Resend + Co-Pilot WA draft)
+  // Fires once per delivered paid order (2 to 21 days after last update) so real buyers leave photo reviews.
+  if (canSendCustomerNow) {
+    try {
+      const deliveredRows = await db
+        .prepare(
+          `SELECT id, order_number, customer_name, email, phone, city, items_json, internal_notes
+           FROM orders
+           WHERE UPPER(payment_status) = 'PAID'
+             AND UPPER(fulfillment_status) = 'DELIVERED'
+             AND datetime(updated_at) <= datetime('now', '-2 days')
+             AND datetime(updated_at) >= datetime('now', '-21 days')
+             AND COALESCE(internal_notes, '') NOT LIKE '%review_req_sent:%'
+           LIMIT 10`
+        )
+        .all();
+
+      for (const ord of deliveredRows?.results || []) {
+        let items: any[] = [];
+        try {
+          items = JSON.parse(String(ord.items_json || '[]'));
+        } catch {
+          items = [];
+        }
+        const firstItem = items.find((i) => i && (i.slug || i.name));
+        if (!firstItem || !firstItem.slug) continue;
+
+        const orderNumber = String(ord.order_number || '');
+        const customerName = String(ord.customer_name || 'there').trim();
+        const email = String(ord.email || '').trim().toLowerCase();
+        const phone10 = normalizePhone10(ord.phone);
+        const city = String(ord.city || '').trim();
+        const stamp = `review_req_sent:${new Date().toISOString().slice(0, 10)}`;
+        const prevNotes = String(ord.internal_notes || '').trim();
+        const nextNotes = [prevNotes, stamp].filter(Boolean).join(' | ');
+
+        // Mark atomically first so a retry can never double-email a buyer
+        const guard: any = await db
+          .prepare(
+            `UPDATE orders SET internal_notes = ?, updated_at = updated_at
+             WHERE id = ? AND COALESCE(internal_notes, '') NOT LIKE '%review_req_sent:%'`
+          )
+          .bind(nextNotes, ord.id)
+          .run();
+        if (Number(guard?.meta?.changes ?? guard?.changes ?? 0) === 0) continue;
+
+        if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          const revEmail = buildReviewRequestEmail({
+            name: customerName,
+            orderNumber,
+            city,
+            itemName: String(firstItem.name || 'your piece'),
+            itemSlug: String(firstItem.slug),
+            itemImage: firstItem.image ? String(firstItem.image) : undefined,
+            itemPricePaise: Number(firstItem.pricePaise || 0)
+          });
+          await dispatchEmail(db, config, {
+            to: email,
+            recipientName: customerName,
+            subject: revEmail.subject,
+            html: revEmail.html,
+            text: revEmail.text,
+            channel: 'email',
+            triggerType: 'post_delivery_review'
+          });
+          summary.reviewRequestsSent++;
+        }
+
+        // Always create a zero-cost Co-Pilot WhatsApp draft if phone exists (or send via Meta if consented)
+        if (phone10) {
+          const params = new URLSearchParams({ review: '1', order: orderNumber, name: customerName });
+          if (city) params.set('city', city);
+          const revLink = `${SITE_URL}/products/${encodeURIComponent(String(firstItem.slug))}?${params.toString()}#reviews`;
+          await logOutreach(db, {
+            channel: 'whatsapp',
+            provider: 'copilot',
+            triggerType: 'post_delivery_review',
+            recipientName: customerName,
+            recipientContact: phone10,
+            messageBody: `Hi ${customerName.split(/\s+/)[0]}! Hope your Satvastones order *${orderNumber}* (${firstItem.name}) arrived safely ✨ Could you share a 30-sec honest review (+ optional wear photo)? Your order # is pre-filled for Verified Buyer badge: ${revLink}`,
+            status: 'COPILOT_DRAFT'
+          });
+        }
+      }
+    } catch {
+      /* non-fatal review request loop */
     }
   }
 

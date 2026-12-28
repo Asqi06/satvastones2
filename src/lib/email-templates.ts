@@ -624,3 +624,50 @@ export function buildOrderConfirmedEmail(opts: {
   const text = `Hi ${firstName},\n\nOrder #${opts.orderNumber} confirmed (${formatEmailRupees(opts.totalPaise)}). Dispatches in 24-48h from Vapi. Track anytime: ${trackUrl}`;
   return { subject, preheader, html, text };
 }
+
+/** Post-Delivery Review Request email (sent automatically 2–14 days after delivery, zero spam). */
+export function buildReviewRequestEmail(opts: {
+  name: string;
+  orderNumber: string;
+  city?: string;
+  itemName: string;
+  itemSlug: string;
+  itemImage?: string;
+  itemPricePaise?: number;
+}): EmailRenderOutput {
+  const firstName = (opts.name || 'there').trim().split(/\s+/)[0] || 'there';
+  const params = new URLSearchParams({
+    review: '1',
+    order: opts.orderNumber,
+    name: opts.name.trim()
+  });
+  if (opts.city?.trim()) params.set('city', opts.city.trim());
+  const reviewUrl = `${SITE_URL}/products/${encodeURIComponent(opts.itemSlug)}?${params.toString()}#reviews`;
+  const subject = `How did you like your ${opts.itemName}?`;
+  const preheader = 'A quick 30-second honest note helps fellow shoppers in India.';
+  const html = renderSatvaEmailHtml({
+    preheader,
+    heroTitle: 'HOW ARE YOU LIKING IT?',
+    heroSubtitle: `Hope your order #${opts.orderNumber} reached you safely. If you have 30 seconds, an honest review (and optional wear photo) helps new shoppers choose with confidence.`,
+    heroCta: { label: 'LEAVE AN HONEST REVIEW', href: reviewUrl },
+    spotlightHeading: 'YOUR DELIVERED PIECE',
+    greetingLine: `Hi ${firstName},`,
+    items: [
+      {
+        name: opts.itemName,
+        pricePaise: Number(opts.itemPricePaise || 0),
+        quantity: 1,
+        image: opts.itemImage,
+        slug: opts.itemSlug
+      }
+    ],
+    calmNoteParagraphs: [
+      'Your order number is already pre-filled so your review earns the Verified Buyer badge automatically once approved.',
+      'Not happy with fit or arrived damaged? Simply reply to this email or WhatsApp +91 90167 03180 and we will help immediately.'
+    ],
+    showFavorites: false,
+    showProofCards: false
+  });
+  const text = `Hi ${firstName},\n\nHope your Satvastones order #${opts.orderNumber} (${opts.itemName}) reached you safely! Could you share a quick honest review? Your order number is pre-filled for the Verified Buyer badge:\n${reviewUrl}\n\nNeed help with fit or anything? Reply or WhatsApp +91 90167 03180.`;
+  return { subject, preheader, html, text };
+}
