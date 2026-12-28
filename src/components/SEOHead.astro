@@ -123,7 +123,7 @@ const organizationSchema = {
   ],
   'currenciesAccepted': 'INR',
   'paymentAccepted': 'UPI, Google Pay, PhonePe, Paytm, BHIM, RuPay, Visa, Mastercard, NetBanking, Wallets, Razorpay',
-  'priceRange': '₹99 – ₹799',
+  'priceRange': '₹49 – ₹1,299',
   'areaServed': [
     { '@type': 'Country', 'name': 'India' },
     { '@type': 'State', 'name': 'Gujarat' },
@@ -253,16 +253,6 @@ const organizationSchema = {
       }
     }
   ],
-  'hasMerchantReturnPolicy': {
-    '@type': 'MerchantReturnPolicy',
-    'applicableCountry': 'IN',
-    'returnPolicyCountry': 'IN',
-    'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    'merchantReturnDays': 7,
-    'returnMethod': 'https://schema.org/ReturnByMail',
-    'returnFees': 'https://schema.org/FreeReturn',
-    'customerRemorseReturnFees': 'https://schema.org/ReturnFeesCustomerResponsibility'
-  }
 };
 
 // WebSite Schema with Sitelinks Searchbox & Language
@@ -296,7 +286,6 @@ const webPageSchema = !noindex ? {
   'name': title,
   'description': description,
   'inLanguage': 'en-IN',
-  'dateModified': '2026-12-24',
   'publisher': { '@id': `${siteUrl}/#store` },
   'author': {
     '@type': 'Person',

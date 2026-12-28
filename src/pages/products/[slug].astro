@@ -103,42 +103,6 @@ const productSchema: Record<string, any> = {
       '@id': 'https://www.satvastones.in/#store',
       name: 'Satvastones Jewellery'
     },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: product.pricePaise >= 79900 ? '0.00' : '49.00',
-        currency: 'INR'
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'IN'
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 1,
-          maxValue: 2,
-          unitCode: 'd'
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 2,
-          maxValue: 4,
-          unitCode: 'd'
-        }
-      }
-    },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'IN',
-      returnPolicyCountry: 'IN',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-      merchantReturnDays: 7,
-      returnMethod: 'https://schema.org/ReturnByMail',
-      returnFees: 'https://schema.org/FreeReturn'
-    }
   }
 };
 
@@ -190,7 +154,7 @@ const pdpFaqSchema = {
       name: `How fast is dispatch and shipping for ${product.name}?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Free shipping on Prepaid ₹799+ (₹49 below ₹799). UPI & Razorpay carries ₹89 shipping with no discounts.'
+        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Standard delivery is ₹49 below ₹799 and free on prepaid orders of ₹799 or more after discounts. UPI and Razorpay are accepted.'
       }
     }
   ]

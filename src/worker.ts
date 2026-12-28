@@ -76,6 +76,16 @@ const ALLOWED_CATEGORIES = new Set([
 ]);
 const FALLBACK_IMAGE = `${SITE_URL}/satvastones-logo.png`;
 
+function getHonestProductDescription(name: string, headline: string, description: string): string {
+  const unsafeClaim = /\b(?:waterproof|water[\s-]?(?:resistant|safe)|sweatproof|sweat[\s-]?(?:proof|safe)|shower[\s-]?safe|anti[\s-]?tarnish|tarnish[\s-]?(?:proof|resistant)|resists?\s+(?:water|sweat|tarnishing)|316l|18k\s*(?:gold\s*)?(?:pvd|plated)|pvd\s*coated|nickel[\s-]?free|lead[\s-]?free|hypoallergenic|cash\s+on\s+delivery|\bcod\b|zero\s+green\s+(?:marks|fingers)|green\s+(?:marks|fingers)|₹\s*89\s+shipping)\b|daily\s+handwashing|handles\s+(?:water|sweat)|(?:sweat|water).{0,30}(?:will not|won't|never).{0,20}(?:stain|tarnish|mark)/i;
+  const cleanDescription = String(description || '').replace(/\s+/g, ' ').trim();
+  if (cleanDescription && !unsafeClaim.test(cleanDescription)) return cleanDescription;
+
+  const cleanHeadline = String(headline || '').replace(/\s+/g, ' ').trim();
+  const productDetail = cleanHeadline && cleanHeadline.toLowerCase() !== name.toLowerCase() ? `${cleanHeadline}. ` : '';
+  return `${name}. ${productDetail}Everyday fashion jewellery hand-checked and packed in Vapi. Keep away from water, sweat, and perfume; wipe dry after wear. No material, colour, or shine guarantee.`;
+}
+
 // SEO-safe Cloudflare Workers Edge Cache (caches.default) helpers
 // - Only caches 200 OK public GET responses (never 404/5xx, never auth/admin/checkout/cart)
 // - Automatically purges affected edge keys on admin product/blog writes
@@ -1625,9 +1635,11 @@ export default {
           const name = escapeHtml(row.name || 'Satvastones Piece');
           const rawName = String(row.name || 'Satvastones Piece');
           const rawSku = String(row.sku || `SAT-${row.id}`);
-          const rawDescription =
-            String(row.description || '').trim() ||
-            `${rawName} — a well-finished everyday jewellery piece that keeps your look polished and bright. No material, colour, or shine guarantee; keep away from water, sweat, and perfume.`;
+          const rawDescription = getHonestProductDescription(
+            rawName,
+            String(row.headline || ''),
+            String(row.description || '')
+          );
           const pricePaise = Number(row.price_paise) || 0;
           const compareAtPricePaise = row.compare_at_price_paise ? Number(row.compare_at_price_paise) : null;
           const priceRupees = Math.round(pricePaise / 100);
