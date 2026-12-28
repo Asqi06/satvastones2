@@ -94,11 +94,15 @@ function escapeXml(value: unknown): string {
     .replace(/'/g, '&apos;');
 }
 
-function toIsoDate(value?: string): string {
-  if (!value) return new Date().toISOString().slice(0, 10);
+function toOptionalIsoDate(value?: string): string | null {
+  if (!value) return null;
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return new Date().toISOString().slice(0, 10);
+  if (Number.isNaN(parsed.getTime())) return null;
   return parsed.toISOString().slice(0, 10);
+}
+
+function toIsoDate(value?: string): string {
+  return toOptionalIsoDate(value) || new Date().toISOString().slice(0, 10);
 }
 
 function mapGoogleProductCategory(category: string): string {
@@ -463,14 +467,15 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   for (const p of products) {
     if (p.isPublished === false || !p.slug) continue;
     const loc = `${SITE_URL}/products/${encodeURIComponent(p.slug)}`;
-    const lastmod = toIsoDate(p.updatedAt);
+    const lastmod = toOptionalIsoDate(p.updatedAt);
+    const lastmodTag = lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '';
     const imgUrl = resolveAbsoluteImage(p.imageUrl);
     const caption = p.headline || p.description || `${p.name} — Satvastones Everyday Jewellery`;
 
     entries.push(
       `  <url>\n` +
         `    <loc>${escapeXml(loc)}</loc>\n` +
-        `    <lastmod>${lastmod}</lastmod>\n` +
+        lastmodTag +
         `    <changefreq>daily</changefreq>\n` +
         `    <priority>0.9</priority>\n` +
         `    <image:image>\n` +
@@ -487,7 +492,8 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   for (const b of blogs) {
     if (b.status === 'draft' || !b.slug || consolidatedBlogSlugs.has(b.slug.toLowerCase())) continue;
     const loc = `${SITE_URL}/journal/${encodeURIComponent(b.slug)}`;
-    const lastmod = toIsoDate(b.updatedAt || b.publishedAt);
+    const lastmod = toOptionalIsoDate(b.updatedAt || b.publishedAt);
+    const lastmodTag = lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '';
     const imageBlock = b.coverImage
       ? `\n    <image:image>\n` +
         `      <image:loc>${escapeXml(resolveAbsoluteImage(b.coverImage))}</image:loc>\n` +
@@ -498,7 +504,7 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     entries.push(
       `  <url>\n` +
         `    <loc>${escapeXml(loc)}</loc>\n` +
-        `    <lastmod>${lastmod}</lastmod>\n` +
+        lastmodTag +
         `    <changefreq>weekly</changefreq>\n` +
         `    <priority>0.85</priority>${imageBlock}\n` +
         `  </url>`

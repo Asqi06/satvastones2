@@ -67,7 +67,7 @@ Not every brand in India uses the same base metal, plating method, or price tier
 
 #### Satvastones: Direct-from-Vapi everyday stainless steel
 - **Base Metal & Finish:** stainless steel with gold-tone, silver-tone, or oxidized silver finish
-- **Typical Price Range:** ₹99–₹599 (everyday [everyday rings from ₹99](/collections/rings), [everyday earrings from ₹99](/collections/earrings), [under ₹250 everyday picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
+- **Typical Price Range:** ₹99–₹599 ([everyday rings from ₹99](/collections/rings), [everyday earrings from ₹99](/collections/earrings), [under ₹250 everyday picks](/collections/anti-tarnish-jewellery-under-250), [₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar), and 15% auto-off on 2+ items)
 - **Best For:** Budget everyday [Korean aesthetic & minimal rings](/collections/korean-jewellery), sensitive-ear earrings, [everyday wearable bracelets](/collections/bracelets), and gifts under ₹500; inspected and dispatched in 24–48h from Chala, Vapi, Gujarat with UPI & Razorpay and GST invoices.
 
 ### ₹300 to ₹1,000: Demi-Fine & Statement Fashion Labels
@@ -115,10 +115,10 @@ Not every brand in India uses the same base metal, plating method, or price tier
 Solid gold, platinum, titanium, and **stainless steel** resist tarnish in water and sweat far better than brass or unplated copper. Always spray perfume or deodorant before wearing plated pieces so chemical sprays do not fade the surface.
 
 ### Can we wear everyday jewellery daily?
-Yes. Stainless steel [daily-wear everyday jewellery](/collections/anti-tarnish-jewellery) handles handwashing, sweat, and office commutes cleanly with honest dry care. Keeping direct perfume sprays and chemical sprays off plated jewellery helps the colour last much longer.
+Yes. Stainless steel [daily-wear everyday jewellery](/collections/anti-tarnish-jewellery) works well for daily college and office outfits when you keep water, heavy sweat, and perfume sprays off plated finishes and store pieces dry in their pouch.
 
 ### How do I start without overspending?
-Explore our complete [Everyday Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Everyday Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free standard shipping on ₹799+ (after discounts), UPI Only & Razorpay checkout, and a 7-day size exchange.`
+Explore our complete [Everyday Jewellery collection](/collections/anti-tarnish-jewellery) or start with our [Everyday Jewellery Under ₹250 edit](/collections/anti-tarnish-jewellery-under-250): backed by free standard shipping on ₹799+ (after discounts), UPI & Razorpay checkout, and a 7-day size exchange.`
  },
  {
  id: 'guide-gujarat-anti-tarnish',
@@ -213,7 +213,7 @@ For daily stacking, look for smooth comfort-fit interiors, bezel-set cubic zirco
 Measure the inside diameter of an existing well-fitting ring in millimetres, or wrap a paper strip around your finger at the end of the day (when fingers are slightly warmer). Satvastones includes a built-in ring sizer and a **7-day easy size exchange** so you never get stuck with the wrong fit.
 
 ### 4. Simple Care Doubles Lifespan
-Even though everyday polished rings handle handwashing and showers, wiping them dry occasionally and avoiding direct bleach or harsh acetone keeps their mirror finish crisp for years. Read our [home jewellery care ritual](/jewellery-care).
+Removing rings before bathing, handwashing, or heavy sweat, wiping them dry after wear, and avoiding direct bleach, sanitizer, or perfume keeps their finish looking fresh longer. Read our [home jewellery care ritual](/jewellery-care).
 
 Browse our [Gold-Tone Everyday Rings collection](/collections/rings) or compare styles in our [Affordable Everyday Jewellery India guide](/affordable-anti-tarnish-jewellery-india).`
  },
@@ -376,15 +376,15 @@ Heavy statement jhumkas stretch piercings and worsen sensitivity. For daily Indi
 
 - **Gold-Tone-Plated Bali Hoops & Huggies:** Classic everyday *sona bali* gold look without the ₹10,000+ solid-gold price tag: secure click-lock hinges that never poke behind your ear.
 - **Korean Crystal Studs & Floral Drops:** Polished enamel and pavé crystal accents mounted on everyday steel posts for weddings, brunches, and gifting.
-- **Everyday Daily Studs:** Small sculptural gold studs you can wear straight through summer humidity and showers.
+- **Everyday Daily Studs:** Small sculptural gold-tone studs you can wear comfortably through college and office days (just remove before showers and keep hairspray off the finish).
 
 ## 3 Quick Habits for Happy Piercings
 
-1. Wipe earring posts occasionally with warm soapy water and pat dry before wearing.
+1. Wipe earring posts gently with a dry soft cloth after wear and store dry.
 2. Keep hairspray and perfume away from earring backs.
 3. Choose lightweight everyday posts for fresh or second/third lobe piercings.
 
-Shop our complete [Everyday Earrings collection](/collections/earrings) starting at ₹99 with UPI Only & Razorpay checkout and free pan-India standard delivery on ₹799+ (after discounts).`
+Shop our complete [Everyday Earrings collection](/collections/earrings) starting at ₹99 with UPI & Razorpay checkout and free pan-India standard delivery on ₹799+ (after discounts).`
  },
  {
  id: 'guide-gifts-under-500-india',
