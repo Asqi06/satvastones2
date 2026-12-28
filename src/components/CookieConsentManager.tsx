@@ -97,6 +97,14 @@ export default function CookieConsentManager() {
         ad_personalization: consent.marketing ? 'granted' : 'denied'
       });
     }
+
+    // Dynamically update Microsoft Clarity Consent v2 if present
+    if ((window as any).clarity) {
+      (window as any).clarity('consentv2', {
+        ad_Storage: consent.marketing ? 'granted' : 'denied',
+        analytics_Storage: consent.analytics ? 'granted' : 'denied'
+      });
+    }
   };
 
   const saveConsent = async (consentSettings: { analytics: boolean; marketing: boolean }) => {
