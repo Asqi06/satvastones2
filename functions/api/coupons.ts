@@ -63,7 +63,7 @@ const DEFAULT_COUPONS = [
     discountPercent: 5,
     minOrderPaise: 0,
     isActive: true,
-    description: '5% OFF Cart Recovery Offer (Max COD Abandonment Cap)'
+    description: '5% OFF Cart Recovery Offer (Prepaid)'
   }
 ];
 

@@ -45,6 +45,8 @@ export default function ProductReviews({
   initialReviews = []
 }: ProductReviewsProps) {
   const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
+  const [resolvedProductId, setResolvedProductId] = useState(productId);
+  const [resolvedProductName, setResolvedProductName] = useState(productName);
   const [isWriting, setIsWriting] = useState(false);
   const [selectedRating, setSelectedRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
@@ -52,6 +54,7 @@ export default function ProductReviews({
   // Form state
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
+  const [orderNumber, setOrderNumber] = useState('');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
@@ -62,7 +65,13 @@ export default function ProductReviews({
   const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; author: string; title: string } | null>(null);
 
   useEffect(() => {
-    const cached = getReviewsForProduct(productId);
+    const addBtn = document.getElementById('pdp-add-to-cart');
+    const liveId = addBtn?.dataset.productId || productId;
+    const liveName = addBtn?.dataset.productName || productName;
+    if (liveId !== resolvedProductId) setResolvedProductId(liveId);
+    if (liveName !== resolvedProductName) setResolvedProductName(liveName);
+
+    const cached = getReviewsForProduct(liveId);
     if (cached.length > 0) setReviews(cached);
 
     // Support 1-click WhatsApp post-delivery review links: ?review=1&name=Priya&city=Surat#reviews
@@ -72,8 +81,10 @@ export default function ProductReviews({
         setIsWriting(true);
         const preName = params.get('name');
         const preCity = params.get('city');
+        const preOrder = params.get('order');
         if (preName) setName(preName.slice(0, 60));
         if (preCity) setCity(preCity.slice(0, 60));
+        if (preOrder) setOrderNumber(preOrder.slice(0, 40));
         setTimeout(() => {
           document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 120);
@@ -83,14 +94,14 @@ export default function ProductReviews({
     }
 
     // Real-time sync from Cloudflare D1
-    syncReviewsFromCloudflare(productId).then((fetched) => {
+    syncReviewsFromCloudflare(liveId).then((fetched) => {
       if (Array.isArray(fetched)) {
-        setReviews(fetched.filter((r) => !r.productId || r.productId === productId));
+        setReviews(fetched.filter((r) => !r.productId || r.productId === liveId));
       }
     });
 
     const handleNewReview = () => {
-      setReviews(getReviewsForProduct(productId));
+      setReviews(getReviewsForProduct(liveId));
     };
 
     window.addEventListener('satvastones:review_added', handleNewReview);
@@ -99,7 +110,7 @@ export default function ProductReviews({
       window.removeEventListener('satvastones:review_added', handleNewReview);
       window.removeEventListener('satvastones:reviews_synced', handleNewReview);
     };
-  }, [productId]);
+  }, [productId, productName]);
 
   useEffect(() => {
     if (!lightboxPhoto) return;
@@ -171,21 +182,23 @@ export default function ProductReviews({
     }
 
     submitCustomerReview({
-      productId,
-      productName,
+      productId: resolvedProductId,
+      productName: resolvedProductName,
       authorName: name.trim(),
       city: city.trim() || 'India',
+      orderNumber: orderNumber.trim().toUpperCase() || undefined,
       rating: selectedRating,
       title: title.trim() || (selectedRating >= 4 ? 'Loved wearing this daily' : 'Honest review'),
       content: content.trim(),
       photoUrl: photoUrl || undefined,
-      // Badges are earned through an order match, never by self-declaration.
+      // Badges are earned through a delivered order match on the server, never by self-declaration.
       verifiedBuyer: false
     });
 
     setIsSubmitted(true);
     setName('');
     setCity('');
+    setOrderNumber('');
     setTitle('');
     setContent('');
     setPhotoUrl('');
@@ -229,7 +242,7 @@ export default function ProductReviews({
             Reviewed honestly.
           </h2>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4a4a4a]">
-            Real feedback on showers, sweat, sizing, and finish from customers wearing our pieces every day.
+            Honest feedback on finish, sizing, delivery, and everyday wear from customers across India.
           </p>
 
           <div className="mt-6 border-y border-[#e6e6e6] py-5">
@@ -284,7 +297,7 @@ export default function ProductReviews({
                     Thank you, your review is submitted.
                   </h3>
                   <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[#4a4a4a]">
-                    Your review for {productName} is pending moderation and will appear once approved.
+                    Your review for {resolvedProductName} is pending moderation and will appear once approved.
                   </p>
                 </div>
               ) : (
@@ -294,10 +307,10 @@ export default function ProductReviews({
                       Your Experience
                     </p>
                     <h3 className="font-display mt-1 text-[24px] leading-tight text-[#121212]">
-                      Review {productName}
+                      Review {resolvedProductName}
                     </h3>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-[#555555]">
-                      Share how it holds up to water, sweat, sizing, and daily wear.
+                      Share how it fits, looks, and feels in everyday wear (plus delivery experience).
                     </p>
                   </div>
 
@@ -331,6 +344,21 @@ export default function ProductReviews({
                         className={INPUT_CLASS}
                       />
                     </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <label htmlFor="review-order-number" className={LABEL_CLASS}>
+                      Order Number <span className="normal-case tracking-normal">(optional · unlocks Verified Buyer badge)</span>
+                    </label>
+                    <input
+                      id="review-order-number"
+                      type="text"
+                      autoComplete="off"
+                      placeholder="e.g. SAT-2026-123456"
+                      value={orderNumber}
+                      onChange={(e) => setOrderNumber(e.target.value)}
+                      className={`${INPUT_CLASS} font-mono uppercase`}
+                    />
                   </div>
 
                   <div className="mt-4">
@@ -387,7 +415,7 @@ export default function ProductReviews({
                       required
                       minLength={10}
                       rows={3}
-                      placeholder="How does the finish feel? How has it held up to water and sweat? Anything on sizing or delivery worth knowing?"
+                      placeholder="How does the finish look? Is sizing comfortable? How was the packaging and delivery?"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       className={`${INPUT_CLASS} resize-y`}

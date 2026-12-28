@@ -1094,9 +1094,14 @@ export default {
         '/product': '/shop',
         '/policies': '/terms-and-conditions',
         '/policies/privacy': '/privacy-policy',
+        '/policies/privacy-policy': '/privacy-policy',
         '/policies/returns': '/refund-policy',
+        '/policies/refund-policy': '/refund-policy',
         '/policies/shipping': '/shipping-policy',
+        '/policies/shipping-policy': '/shipping-policy',
         '/policies/terms': '/terms-and-conditions',
+        '/policies/terms-of-service': '/terms-and-conditions',
+        '/policies/terms-and-conditions': '/terms-and-conditions',
         '/gifts-for-girlfriend-under-500': '/collections/gifts-for-girlfriend-under-500',
         '/blog': '/journal',
         '/blogs': '/journal',
@@ -2045,49 +2050,10 @@ export default {
             reviewCount = liveProductReviews.length;
           }
 
-          // Hydrate ProductReviews Astro island props WITH live approved reviews so SSR never
-          // displays a rating/count alongside "No reviews yet."
-          html = html.replace(
-            /(component-url="[^"]*ProductReviews[^"]*"[^>]*props=")([^"]*)(")/,
-            (_m, before: string, rawProps: string, after: string) => {
-              try {
-                const decoded = rawProps
-                  .replace(/&quot;/g, '"')
-                  .replace(/&amp;/g, '&')
-                  .replace(/&#39;/g, "'")
-                  .replace(/&lt;/g, '<')
-                  .replace(/&gt;/g, '>');
-                const parsed = JSON.parse(decoded);
-                parsed.productId = [0, String(row.id)];
-                parsed.productName = [0, rawName];
-                parsed.averageRating = [0, ratingValue];
-                parsed.totalReviewCount = [0, reviewCount];
-                parsed.initialReviews = [
-                  1,
-                  liveProductReviews.map((r) => [
-                    0,
-                    {
-                      id: [0, r.id],
-                      productId: [0, String(row.id)],
-                      productName: [0, rawName],
-                      authorName: [0, r.authorName],
-                      city: [0, r.city],
-                      rating: [0, r.rating],
-                      title: [0, r.title],
-                      content: [0, r.content],
-                      verifiedBuyer: [0, r.verifiedBuyer],
-                      date: [0, r.date],
-                      createdAt: [0, r.createdAt]
-                    }
-                  ])
-                ];
-                const reencoded = escapeHtml(JSON.stringify(parsed));
-                return `${before}${reencoded}${after}`;
-              } catch {
-                return `${before}${rawProps}${after}`;
-              }
-            }
-          );
+          // Do NOT mutate <astro-island props> for ProductReviews without rewriting its
+          // pre-rendered inner HTML (mismatch triggers React #418 hydration error and breaks
+          // the "Write a Review" button). ProductReviews fetches live D1 reviews in useEffect,
+          // and JSON-LD above already serves live reviews & aggregateRating to search engines.
 
           const nextYearDate = new Date();
           nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);

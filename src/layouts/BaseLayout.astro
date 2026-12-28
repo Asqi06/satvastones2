@@ -107,8 +107,8 @@ const isSensitiveRoute =
     <!-- Footer -->
     <Footer />
 
-    <!-- Mobile Fixed Bottom Navigation Bar -->
-    <MobileBottomNav />
+    <!-- Mobile Fixed Bottom Navigation Bar (hidden on /checkout & /admin for clean focus) -->
+    {!isSensitiveRoute && <MobileBottomNav />}
 
     <!-- Client-side Interactive Islands (Deferred to client:idle to avoid hydration blocking LCP/FCP) -->
     <CartDrawer client:idle />

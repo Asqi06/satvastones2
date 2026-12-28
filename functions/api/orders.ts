@@ -14,12 +14,14 @@ import {
   type OrderPricingCouponInput
 } from '../../src/lib/pricing';
 import {
+  dispatchEmail,
   dispatchWhatsapp,
   ensureGrowthTables,
   formatRupees,
   loadGrowthConfig,
   notifyOwnerUrgent
 } from '../../src/lib/growth-agent';
+import { buildOrderConfirmedEmail } from '../../src/lib/email-templates';
 
 interface Env {
   DB: any; // D1Database
@@ -562,9 +564,10 @@ export async function markOrderPaidIdempotent(
     /* optional tables */
   }
 
-  // Notify owner & send AiSensy WhatsApp confirmation if enabled
+  // Notify owner & send confirmation email / AiSensy WhatsApp if enabled
   try {
     const itemSummary = items.map((i) => `${i.name} × ${i.quantity}`).join(', ').slice(0, 220);
+    const trackUrl = `https://www.satvastones.in/track-order?ref=${encodeURIComponent(orderNumber)}`;
     await notifyOwnerUrgent(db, env, {
       triggerType: 'new_order_confirmed',
       title: `New PAID Order ${orderNumber} — ${formatRupees(totalPaise)}`,
@@ -581,34 +584,58 @@ export async function markOrderPaidIdempotent(
       }
     });
 
-    if (phone) {
-      await ensureGrowthTables(db);
-      const growthCfg = await loadGrowthConfig(db, env);
-      if (
-        growthCfg.enabled &&
-        growthCfg.whatsappProvider === 'aisensy' &&
-        growthCfg.aisensyApiKey &&
-        growthCfg.aisensyCampaigns?.orderConfirmed?.enabled
-      ) {
-        await dispatchWhatsapp(db, growthCfg, {
-          phone10: phone,
-          recipientName: customerName,
-          message: `Thank you ${customerName} ✨ Your Satvastones order *${orderNumber}* (${formatRupees(totalPaise)}) for ${itemSummary} is confirmed! Track anytime: https://www.satvastones.in/track-order`,
-          triggerType: 'order_confirmed',
-          automationKey: 'orderConfirmed',
-          skipIfDisabled: true,
-          metadata: {
-            items,
-            itemSummary,
-            subtotalPaise: totalPaise,
-            totalFormatted: formatRupees(totalPaise),
-            orderNumber,
-            trackingNumber,
-            courierPartner,
-            link: 'https://www.satvastones.in/track-order'
-          }
-        });
-      }
+    await ensureGrowthTables(db);
+    const growthCfg = await loadGrowthConfig(db, env);
+
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      const emailTpl = buildOrderConfirmedEmail({
+        name: customerName,
+        orderNumber,
+        items: items.map((i) => ({
+          name: String(i.name || ''),
+          pricePaise: Number(i.pricePaise || 0),
+          quantity: Number(i.quantity || 1),
+          image: String(i.image || ''),
+          slug: String(i.slug || '')
+        })),
+        totalPaise,
+        paymentMethod: `Razorpay Online (${razorpayPaymentId})`
+      });
+      await dispatchEmail(db, growthCfg, {
+        to: email,
+        recipientName: customerName,
+        subject: emailTpl.subject,
+        html: emailTpl.html,
+        text: emailTpl.text,
+        triggerType: 'order_confirmed'
+      }).catch(() => {});
+    }
+
+    if (
+      phone &&
+      growthCfg.enabled &&
+      growthCfg.whatsappProvider === 'aisensy' &&
+      growthCfg.aisensyApiKey &&
+      growthCfg.aisensyCampaigns?.orderConfirmed?.enabled
+    ) {
+      await dispatchWhatsapp(db, growthCfg, {
+        phone10: phone,
+        recipientName: customerName,
+        message: `Thank you ${customerName} ✨ Your Satvastones order *${orderNumber}* (${formatRupees(totalPaise)}) for ${itemSummary} is confirmed! Track anytime: ${trackUrl}`,
+        triggerType: 'order_confirmed',
+        automationKey: 'orderConfirmed',
+        skipIfDisabled: true,
+        metadata: {
+          items,
+          itemSummary,
+          subtotalPaise: totalPaise,
+          totalFormatted: formatRupees(totalPaise),
+          orderNumber,
+          trackingNumber,
+          courierPartner,
+          link: trackUrl
+        }
+      });
     }
   } catch {
     /* non-fatal notifications */
@@ -997,6 +1024,10 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         );
       }
 
+      const rawBuyerGstin = String(data.buyerGstin || '').trim().toUpperCase();
+      const buyerGstin = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(rawBuyerGstin)
+        ? rawBuyerGstin
+        : '';
       const preferredMode = String(data.paymentMode || '').toUpperCase() === 'UPI' ? 'UPI' : 'RAZORPAY';
       const noteParts: string[] = [`rzp_order:${rzpOrder.id}`];
       if (preferredMode === 'UPI') noteParts.push('Mode: UPI Only');
@@ -1005,6 +1036,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       if (pricing.appliedCouponCode) noteParts.push(`Coupon: ${pricing.appliedCouponCode}`);
       if (pricing.prepaidBonusPaise > 0) noteParts.push(`Prepaid UPI Bonus (-₹${Math.round(pricing.prepaidBonusPaise / 100)})`);
       if (giftPackaging) noteParts.push(`Gift Packaging (+₹${Math.round(pricing.giftPackagingPaise / 100)})`);
+      if (buyerGstin) noteParts.push(`buyer_gstin:${buyerGstin}`);
       if (giftNote) noteParts.push(`Note: ${giftNote}`);
 
       await db.prepare(`
@@ -1665,6 +1697,8 @@ function formatOrderRow(row: any) {
   const giftPackaging = noteSegments.some((seg) => seg.startsWith('Gift Packaging'));
   const giftNoteSeg = noteSegments.find((seg) => seg.startsWith('Note: '));
   const giftNote = giftNoteSeg ? giftNoteSeg.slice(6).trim() : '';
+  const gstinSeg = noteSegments.find((seg) => seg.toLowerCase().startsWith('buyer_gstin:'));
+  const buyerGstin = gstinSeg ? gstinSeg.slice(12).trim().toUpperCase() : '';
 
   return {
     id: row.id,
@@ -1690,6 +1724,7 @@ function formatOrderRow(row: any) {
     trackingNumber: row.tracking_number || '',
     giftPackaging,
     giftPackagingPaise: giftPackaging ? 2500 : 0,
+    ...(buyerGstin ? { buyerGstin } : {}),
     ...(giftNote ? { giftNote } : {})
   };
 }

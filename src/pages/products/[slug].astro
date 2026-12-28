@@ -566,8 +566,8 @@ const pdpFaqSchema = {
             Unused rings &amp; bangles in original packing.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">Prepaid or Prepaid</strong>
-            Instant UPI bonus online · UPI & Razorpay.
+            <strong class="block font-semibold text-[#1B1C1B]">Secure Online Payment</strong>
+            UPI Only or Razorpay (Cards, NetBanking, Wallets) · 15% off 2+ pieces.
           </li>
           <li class="border border-[#D3C2C9] bg-white p-3">
             <strong class="block font-semibold text-[#1B1C1B]">48h Transit Cover</strong>
@@ -781,7 +781,7 @@ const pdpFaqSchema = {
                 <strong class="font-semibold text-[#1B1C1B]">Dispatch:</strong> Hand-checked and shipped from Vapi within 24 to 48 hours via BlueDart, Delhivery, or Xpressbees.
               </p>
               <p>
-                <strong class="font-semibold text-[#1B1C1B]">Shipping:</strong> Free on Prepaid ₹799+ (₹49 below ₹799). UPI & Razorpay carries ₹89 shipping and no discounts.
+                <strong class="font-semibold text-[#1B1C1B]">Shipping:</strong> Free standard delivery on ₹799+ after discounts (₹49 below ₹799). Optional Fast Air courier (₹69 flat) when delivery is needed within 1 week. Pay securely via UPI Only or Razorpay (same 15% off 2+ pieces &amp; rewards).
               </p>
               <p>
                 <strong class="font-semibold text-[#1B1C1B]">Cancellation &amp; Damage:</strong> Cancel anytime before dispatch. Damaged in transit? Share a 360° unboxing video within 48 hours for a free replacement.
@@ -846,8 +846,8 @@ const pdpFaqSchema = {
         client:visible
         productId={product.id}
         productName={product.name}
-        averageRating={product.rating}
-        totalReviewCount={product.reviewCount}
+        averageRating={0}
+        totalReviewCount={0}
       />
     </div>
 
@@ -1025,12 +1025,12 @@ const pdpFaqSchema = {
       jarVibeBtns.forEach((b) => {
         const active = b === btn;
         b.setAttribute('aria-checked', String(active));
-        b.classList.toggle('bg-[#121212]', active);
+        b.classList.toggle('bg-[#111110]', active);
         b.classList.toggle('text-white', active);
-        b.classList.toggle('border-[#121212]', active);
+        b.classList.toggle('border-[#111110]', active);
         b.classList.toggle('bg-white', !active);
-        b.classList.toggle('text-[#121212]', !active);
-        b.classList.toggle('border-[#d8d8d8]', !active);
+        b.classList.toggle('text-[#111110]', !active);
+        b.classList.toggle('border-[#e9e5de]', !active);
       });
     });
   });

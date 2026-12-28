@@ -268,7 +268,7 @@ export function renderSatvaEmailHtml(opts: SatvaEmailShellOptions): string {
     : '';
 
   const proofSection = opts.showProofCards
-    ? renderProofCardsHtml(opts.proofHeading || 'WHY SATVASTONES STEEL LASTS')
+    ? renderProofCardsHtml(opts.proofHeading || 'WHY SHOP WITH SATVASTONES')
     : '';
 
   const bottomCtaSection = opts.bottomCta
@@ -600,13 +600,14 @@ export function buildOrderConfirmedEmail(opts: {
   paymentMethod: string;
 }): EmailRenderOutput {
   const firstName = (opts.name || 'there').trim() || 'there';
+  const trackUrl = `${SITE_URL}/track-order?ref=${encodeURIComponent(opts.orderNumber)}`;
   const subject = `Order confirmed (#${opts.orderNumber}) · Satvastones`;
   const preheader = 'We are inspecting and packing your pieces in Vapi now.';
   const html = renderSatvaEmailHtml({
     preheader,
     heroTitle: `ORDER #${opts.orderNumber} CONFIRMED`,
     heroSubtitle: `Thank you, ${firstName}. Your pieces are being inspected by hand in Chala, Vapi for dispatch within 24 to 48 hours.`,
-    heroCta: { label: 'TRACK MY ORDER', href: `${SITE_URL}/track-order` },
+    heroCta: { label: 'TRACK MY ORDER', href: trackUrl },
     spotlightHeading: 'WHAT WE ARE PACKING',
     items: opts.items,
     subtotalPaise: opts.totalPaise,
@@ -618,8 +619,8 @@ export function buildOrderConfirmedEmail(opts: {
     },
     showFavorites: false,
     showProofCards: true,
-    proofHeading: 'SATVASTONES WORKSHOP PROMISE'
+    proofHeading: 'WHY SHOP WITH SATVASTONES'
   });
-  const text = `Hi ${firstName},\n\nOrder #${opts.orderNumber} confirmed (${formatEmailRupees(opts.totalPaise)}). Dispatches in 24-48h from Vapi. Track anytime: ${SITE_URL}/track-order`;
+  const text = `Hi ${firstName},\n\nOrder #${opts.orderNumber} confirmed (${formatEmailRupees(opts.totalPaise)}). Dispatches in 24-48h from Vapi. Track anytime: ${trackUrl}`;
   return { subject, preheader, html, text };
 }

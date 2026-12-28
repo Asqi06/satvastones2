@@ -10,6 +10,7 @@ export interface CustomerReview {
   photoUrl?: string;
   date: string;
   verifiedBuyer: boolean;
+  orderNumber?: string;
   createdAt: number;
 }
 

@@ -637,27 +637,35 @@ const breadcrumbs = [
     }
 
     if (!matched) {
-      // Allow tracking a raw Delhivery AWB directly even if it's an older offline order
-      const looksLikeAwb = /^[A-Za-z0-9\-]{8,32}$/.test(cleanVal) && !cleanVal.toUpperCase().startsWith('SAT-');
+      // Allow direct Delhivery AWB lookup only when live tracking returns real data.
+      // Never show a fake "Dispatched from Vapi" timeline for an unverified string or phone number.
+      const looksLikeAwb =
+        /^[A-Za-z0-9\-]{10,32}$/.test(cleanVal) &&
+        !cleanVal.toUpperCase().startsWith('SAT-') &&
+        !/^[6-9]\d{9}$/.test(cleanVal);
       if (looksLikeAwb) {
-        currentMatchedOrder = null;
-        if (orderNumDisplay) orderNumDisplay.textContent = `AWB ${cleanVal.toUpperCase()}`;
-        if (patronInfoDisplay) patronInfoDisplay.textContent = 'Direct Delhivery shipment lookup';
-        if (courierDetailsDisplay) courierDetailsDisplay.textContent = `Tracking AWB: ${cleanVal.toUpperCase()} via Delhivery.`;
-        if (invoiceBtn) invoiceBtn.classList.add('hidden');
-        if (itemsSection) itemsSection.classList.add('hidden');
-        applyTimelineStepRank('DISPATCHED_FROM_VAPI');
-        placeholder?.classList.add('hidden');
-        resultBox?.classList.remove('hidden');
-        const hasLive = await fetchAndRenderLiveTracking(cleanVal);
-        if (hasLive) {
-          resultBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
+        try {
+          const probeRes = await fetch(`/api/tracking?awb=${encodeURIComponent(cleanVal.toUpperCase())}`);
+          const probeData = await probeRes.json().catch(() => null);
+          if (probeData?.success && probeData?.tracking) {
+            currentMatchedOrder = null;
+            if (orderNumDisplay) orderNumDisplay.textContent = `AWB ${cleanVal.toUpperCase()}`;
+            if (patronInfoDisplay) patronInfoDisplay.textContent = 'Verified Delhivery shipment lookup';
+            if (courierDetailsDisplay) courierDetailsDisplay.textContent = `Tracking AWB: ${cleanVal.toUpperCase()} via Delhivery.`;
+            if (invoiceBtn) invoiceBtn.classList.add('hidden');
+            if (itemsSection) itemsSection.classList.add('hidden');
+            applyTimelineStepRank(probeData.mappedFulfillmentStatus || 'IN_TRANSIT');
+            placeholder?.classList.add('hidden');
+            resultBox?.classList.remove('hidden');
+            await fetchAndRenderLiveTracking(cleanVal);
+            resultBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        } catch {
+          /* fall through to honest not-found message */
         }
-        resultBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
       }
-      showError('No order found for that reference. Check the number from your confirmation SMS, or contact support and we will look it up for you.');
+      showError('No order or shipment found for that reference. Please enter your exact Order Number (e.g. SAT-2026-XXXXXX) or courier AWB, or WhatsApp +91 90167 03180 for help.');
       return;
     }
 

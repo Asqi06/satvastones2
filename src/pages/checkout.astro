@@ -1083,16 +1083,59 @@ import DPDPNotice from '../components/DPDPNotice';
   } catch {}
 
   if (items.length === 0) {
-    if (cartList) {
-      cartList.innerHTML = `
-        <div class="py-8 text-center">
-          <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
-          <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the everyday pieces customers reorder most.</p>
-          <a href="/collections/bestsellers" class="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
-        </div>
-      `;
+    // Preserve confirmation screen if buyer refreshes /checkout right after payment
+    let restoredConfirm = false;
+    try {
+      const urlRef = new URLSearchParams(window.location.search).get('confirmed') || '';
+      const rawSaved = sessionStorage.getItem('satvastones_last_confirmed_order');
+      if (rawSaved) {
+        const saved = JSON.parse(rawSaved);
+        if (saved?.order?.orderNumber && (!urlRef || urlRef === saved.order.orderNumber)) {
+          const ord = saved.order as AdminOrder;
+          currentCreatedOrder = ord;
+          if (orderNumDisplay) orderNumDisplay.textContent = `Order reference: ${ord.orderNumber}`;
+          if (orderAwbDisplay) {
+            orderAwbDisplay.textContent = ord.trackingNumber
+              ? `Courier AWB: ${ord.trackingNumber} · ${ord.courierPartner || 'Delhivery'}`
+              : `Dispatch: ${ord.courierPartner || 'Standard Air Dispatch (Vapi Hub)'} · AWB shared on WhatsApp & tracking page after pickup`;
+          }
+          if (orderPaymentModeDisplay) {
+            orderPaymentModeDisplay.textContent = saved.paymentId
+              ? `Payment verified via Razorpay (${saved.paymentId})`
+              : 'Payment verified via Razorpay';
+            orderPaymentModeDisplay.className = 'inline-block border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-1 text-[10px] font-medium text-[#2f7d5a]';
+          }
+          if (orderSuccessNote) {
+            orderSuccessNote.innerHTML = `Payment of <strong class="font-semibold">${formatINR(ord.totalPaise)}</strong> received. Your order will be packed and dispatched from Vapi in 24 to 48 hours.`;
+          }
+          if (successTitle) successTitle.textContent = 'Order confirmed';
+          if (trackOrderLink) trackOrderLink.href = `/track-order?ref=${encodeURIComponent(ord.orderNumber)}`;
+          if (cartList) {
+            cartList.innerHTML = `<p class="py-4 text-[12.5px] font-medium text-[#051E00]">Payment received for order <span class="font-mono font-semibold">${ord.orderNumber}</span>. View your confirmation below.</p>`;
+          }
+          if (successModal) successModal.classList.remove('hidden');
+          if (completeBtn) completeBtn.classList.add('hidden');
+          viewInvoiceBtn?.addEventListener('click', () => {
+            if (currentCreatedOrder) {
+              window.dispatchEvent(new CustomEvent('satvastones:open_invoice', { detail: currentCreatedOrder }));
+            }
+          });
+          restoredConfirm = true;
+        }
+      }
+    } catch {}
+    if (!restoredConfirm) {
+      if (cartList) {
+        cartList.innerHTML = `
+          <div class="py-8 text-center">
+            <p class="font-display text-[22px] text-[#121212]">Your bag is empty.</p>
+            <p class="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-relaxed text-[#555555]">Start with the everyday pieces customers reorder most.</p>
+            <a href="/collections/bestsellers" class="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[#000000] px-5 text-[12px] font-semibold text-white">Shop Best Sellers</a>
+          </div>
+        `;
+      }
+      if (completeBtn) completeBtn.disabled = true;
     }
-    if (completeBtn) completeBtn.disabled = true;
   } else {
     syncCouponsFromCloudflare().catch(() => {});
     const readPricingSettings = () => {
@@ -1223,7 +1266,7 @@ import DPDPNotice from '../components/DPDPNotice';
       }
       const cfg = readPricingSettings();
       const needsFreeShip = !expressAirShipping && shippingPaise > 0 && postStackSubtotalPaise < cfg.freeThreshold;
-      const needsStack = totalCartQty === 1 && cfg.stackPercent > 0;
+      const needsStack = totalCartQty === 1 && cfg.stackDiscountPercent > 0;
 
       if ((!needsFreeShip && !needsStack) || catalogCache.length === 0) {
         bridgeBox.classList.add('hidden');
@@ -1249,8 +1292,8 @@ import DPDPNotice from '../components/DPDPNotice';
       }
 
       if (needsStack) {
-        bridgeTitle.textContent = `Save ${cfg.stackPercent}% on your bag`;
-        bridgeCopy.textContent = `Add 1 more piece to unlock the automatic ${cfg.stackPercent}% 2+ pieces stack discount on Prepaid.`;
+        bridgeTitle.textContent = `Save ${cfg.stackDiscountPercent}% on your bag`;
+        bridgeCopy.textContent = `Add 1 more piece to unlock the automatic ${cfg.stackDiscountPercent}% 2+ pieces stack discount on Prepaid.`;
       } else {
         const freeShipInr = Math.round(cfg.freeThreshold / 100);
         const rem = Math.max(0, cfg.freeThreshold - orderNetPaise);
@@ -1308,7 +1351,7 @@ import DPDPNotice from '../components/DPDPNotice';
         return;
       }
 
-      const rawBase = calculateCartPricing(items, cfg.stackPercent, false);
+      const rawBase = calculateCartPricing(items, cfg.stackDiscountPercent, false);
       const probe = validateCouponCode(appliedCouponCode, rawBase.baseSubtotalPaise, totalCartQty);
       const checkSubtotal = probe.overrideStackDiscount ? rawBase.baseSubtotalPaise : rawBase.rawSubtotalPaise;
       const res = validateCouponCode(appliedCouponCode, checkSubtotal, totalCartQty);
@@ -1322,7 +1365,7 @@ import DPDPNotice from '../components/DPDPNotice';
           checkoutCouponMsg.textContent = couponOverrideStack
             ? `Creator code ${appliedCouponCode} applied (${res.coupon?.discountPercent || 10}% OFF on ${totalCartQty} pieces).`
             : rawBase.autoStackDiscountPaise > couponDiscountPaise && !couponFreeShipping
-              ? `${appliedCouponCode} saved, and your ${cfg.stackPercent}% 2+ pieces stack discount already gives a bigger saving.`
+              ? `${appliedCouponCode} saved, and your ${cfg.stackDiscountPercent}% 2+ pieces stack discount already gives a bigger saving.`
               : `Code ${appliedCouponCode} applied.`;
           checkoutCouponMsg.className = 'mt-1.5 block text-[11px] font-medium text-[#2f7d5a]';
         }
@@ -1342,7 +1385,7 @@ import DPDPNotice from '../components/DPDPNotice';
       evaluateActiveCoupon();
       const cfg = readPricingSettings();
       const disableStack = couponIsEligible && couponOverrideStack;
-      const priced = calculateCartPricing(items, cfg.stackPercent, disableStack);
+      const priced = calculateCartPricing(items, cfg.stackDiscountPercent, disableStack);
       subtotalPaise = priced.rawSubtotalPaise;
       baseSubtotalPaise = priced.baseSubtotalPaise;
       autoStackDiscountPaise = priced.autoStackDiscountPaise;
@@ -1353,7 +1396,7 @@ import DPDPNotice from '../components/DPDPNotice';
       rawDiscountPaise = disableStack ? couponDiscountPaise : Math.max(autoStackDiscountPaise, couponDiscountPaise);
       giftPackagingPaise = giftCheck?.checked ? GIFT_PACKAGING_FEE_PAISE : 0;
 
-      renderCheckoutItems(cfg.stackPercent, disableStack);
+      renderCheckoutItems(cfg.stackDiscountPercent, disableStack);
       giftFeeRow?.classList.toggle('hidden', giftPackagingPaise === 0);
       if (subtotalEl) subtotalEl.textContent = formatINR(subtotalPaise);
 
@@ -1417,7 +1460,7 @@ import DPDPNotice from '../components/DPDPNotice';
       if (!rawCode) return;
 
       const cfg = readPricingSettings();
-      const rawBase = calculateCartPricing(items, cfg.stackPercent, false);
+      const rawBase = calculateCartPricing(items, cfg.stackDiscountPercent, false);
       let probe = validateCouponCode(rawCode, rawBase.baseSubtotalPaise, totalCartQty);
       if (!probe.valid && !probe.coupon) {
         await syncCouponsFromCloudflare().catch(() => {});
@@ -1544,7 +1587,7 @@ import DPDPNotice from '../components/DPDPNotice';
           if (disableStack) {
             couponCodeEl.textContent = `Creator code ${appliedCouponCode}`;
           } else if (autoStackDiscountPaise >= couponDiscountPaise) {
-            couponCodeEl.textContent = `2+ pieces · ${cfg.stackPercent}% off`;
+            couponCodeEl.textContent = `2+ pieces · ${cfg.stackDiscountPercent}% off`;
           } else if (couponFreeShipping && !expressAirShipping) {
             couponCodeEl.textContent = `${appliedCouponCode} · Free Delivery`;
           } else {
@@ -1676,7 +1719,8 @@ import DPDPNotice from '../components/DPDPNotice';
       const alreadyHasBetterOffer = discountPaise >= tenPercentPaise;
 
       if (alreadyHasBetterOffer) {
-        const offerName = appliedCouponCode || '15% Stack Savings';
+        const usingStack = !couponIsEligible || (autoStackDiscountPaise >= couponDiscountPaise && !couponOverrideStack);
+        const offerName = usingStack ? '15% Stack Savings' : (appliedCouponCode || '15% Stack Savings');
         if (exitHeading) exitHeading.textContent = `Your ${offerName} savings are active.`;
         if (exitCopy) {
           exitCopy.innerHTML = `You already unlocked <strong class="font-medium text-[#2f7d5a]">${formatINR(discountPaise)} OFF${couponFreeShipping && !expressAirShipping ? ' + Free Express Delivery' : ''}</strong> on this order. Complete your order before leaving.`;
@@ -1740,11 +1784,6 @@ import DPDPNotice from '../components/DPDPNotice';
       }, 1500);
 
       if (idleRescueTimer) window.clearTimeout(idleRescueTimer);
-      idleRescueTimer = window.setTimeout(() => {
-        if (!orderCompleted && !exitModalShown && hasTypedCheckoutInfo) {
-          openExitRescueModal();
-        }
-      }, 45000);
     };
     watchedFields.forEach((fid) => {
       const el = document.getElementById(fid);
@@ -2128,7 +2167,8 @@ import DPDPNotice from '../components/DPDPNotice';
         giftNote: customerNote || undefined,
         paymentMode: selectedPaymentMode,
         expectedDeliveryDate: expectedDeliveryDate || undefined,
-        expressAirShipping
+        expressAirShipping,
+        buyerGstin: gstinVal || undefined
       };
 
       // SERVER FIRST — validate stock, compute D1 total, create Razorpay order & store PENDING D1 row
@@ -2237,12 +2277,22 @@ import DPDPNotice from '../components/DPDPNotice';
             paymentMethod: `Razorpay Online (${response.razorpay_payment_id})`,
             paymentStatus: 'PAID',
             fulfillmentStatus: 'VERIFIED',
-            courierPartner: ver.courierPartner || srvOrder.courierPartner || 'BlueDart Express (Vapi Hub)',
-            trackingNumber: ver.trackingNumber || srvOrder.trackingNumber || ''
-          };
+            courierPartner: ver.courierPartner || srvOrder.courierPartner || 'Delhivery (Vapi Hub)',
+            trackingNumber: ver.trackingNumber || srvOrder.trackingNumber || '',
+            ...(gstinVal ? { buyerGstin: gstinVal } : {})
+          } as AdminOrder & { buyerGstin?: string };
           orderCompleted = true;
           currentCreatedOrder = verifiedOrder;
           addAdminOrder(verifiedOrder);
+          try {
+            sessionStorage.setItem('satvastones_last_confirmed_order', JSON.stringify({
+              order: verifiedOrder,
+              paymentId: response.razorpay_payment_id || ''
+            }));
+            const confirmUrl = new URL(window.location.href);
+            confirmUrl.searchParams.set('confirmed', verifiedOrder.orderNumber);
+            window.history.replaceState({}, '', confirmUrl.toString());
+          } catch {}
           trackFunnelEvent({
             eventType: 'order_completed',
             pagePath: '/checkout',
@@ -2256,7 +2306,11 @@ import DPDPNotice from '../components/DPDPNotice';
           });
           syncOrderToSupabase(verifiedOrder).catch(() => {});
           if (orderNumDisplay) orderNumDisplay.textContent = `Order reference: ${verifiedOrder.orderNumber}`;
-          if (orderAwbDisplay) orderAwbDisplay.textContent = `Courier AWB: ${verifiedOrder.trackingNumber} · ${verifiedOrder.courierPartner}`;
+          if (orderAwbDisplay) {
+            orderAwbDisplay.textContent = verifiedOrder.trackingNumber
+              ? `Courier AWB: ${verifiedOrder.trackingNumber} · ${verifiedOrder.courierPartner}`
+              : `Dispatch: ${verifiedOrder.courierPartner} · AWB shared on WhatsApp & tracking page after pickup`;
+          }
           if (orderPaymentModeDisplay) {
             orderPaymentModeDisplay.textContent = `Payment verified via Razorpay (${response.razorpay_payment_id})`;
             orderPaymentModeDisplay.className = 'inline-block border border-[#cfe3d6] bg-[#f0f7f2] px-3 py-1 text-[10px] font-medium text-[#2f7d5a]';
@@ -2265,7 +2319,7 @@ import DPDPNotice from '../components/DPDPNotice';
             orderSuccessNote.innerHTML = `Payment of <strong class="font-semibold">${formatINR(verifiedOrder.totalPaise)}</strong> received. Your order will be packed and dispatched from Vapi in 24 to 48 hours.`;
           }
           if (successTitle) successTitle.textContent = 'Order confirmed';
-          if (trackOrderLink) trackOrderLink.href = `/track-order?ref=${verifiedOrder.orderNumber}`;
+          if (trackOrderLink) trackOrderLink.href = `/track-order?ref=${encodeURIComponent(verifiedOrder.orderNumber)}`;
           if (successModal) successModal.classList.remove('hidden');
           if (completeBtn) completeBtn.classList.add('hidden');
           successModal?.scrollIntoView({ behavior: 'smooth', block: 'center' });

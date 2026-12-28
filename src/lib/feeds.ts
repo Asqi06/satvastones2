@@ -690,7 +690,7 @@ export function generateLlmsTxt(products: FeedProduct[], blogs: FeedBlog[]): str
 ## Quick Answers (AEO Citation Reference)
 - **What is Satvastones jewellery made of?** Fashion jewellery with gold-tone, silver-tone, or oxidized finishes; stainless steel is listed only on pieces whose product record confirms it.
 - **Do you guarantee material, colour, or shine?** No. Sweat, perfumes, humidity, and storage affect fashion jewellery differently, so Satvastones does not offer any guarantee or warranty on material, colour, or shine. Keep away from water, sweat, and perfume, wipe dry after wear, and store inside the included sheer pouch.
-- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). Prepaid checkout via UPI & Razorpay only (UPI & Razorpay only).
+- **What is the 15% Bundle Discount & Shipping Policy?** Add any 2+ pieces on Prepaid for an automatic 15% discount. Express shipping is FREE on Prepaid orders ₹799+ checked on the total after discounts (₹49 below ₹799). Prepaid checkout via UPI & Razorpay only.
 - **What are the Exchange & Return Rules?** Satvastones offers a 7-Day Size Exchange on unused rings, bracelets, bangles, and necklaces plus free transit damage replacement (with unedited 360-degree unboxing video within 48 hours of delivery).
 
 ## High-Intent Pillar Guides & Collections

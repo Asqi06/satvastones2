@@ -511,7 +511,7 @@ Korean-inspired jewellery: open heart rings, olive laurel wrap bands, dainty flo
 
 - **Check the base metal:** Look clearly for **stainless steel** (not "mixed alloy", "fashion metal", or unsealed brass).
 - **Prefer adjustable open bands for gifting:** Adjustable Korean rings eliminate sizing guesswork and still include a **7-day easy exchange** at Satvastones.
-- **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Everyday edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount**: or build a 5-piece ₹99 ring + earring bundle to unlock **Free Prepaid Express Delivery ₹799+** with UPI & UPI & Razorpay.`
+- **Stack smart to save:** Pick any **2+ pieces** across our [Korean Aesthetic Everyday edit](/collections/korean-jewellery) to unlock an **automatic 15% Stack Studio discount**: or build a 5-piece ₹99 ring + earring bundle to unlock **Free Prepaid Express Delivery ₹799+** with UPI & Razorpay.`
  },
  {
  id: 'guide-mystery-jewellery-jar-india',

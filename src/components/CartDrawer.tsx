@@ -761,7 +761,7 @@ export default function CartDrawer() {
                 {waLeadSaved ? (
                   <div className="flex items-center justify-between gap-2 text-[11.5px] text-[#18603e]">
                     <span>
-                      <strong className="font-semibold">✓ Bag saved &amp; UPI reward locked</strong> for +91 {waLeadSaved}
+                      <strong className="font-semibold">✓ Number saved</strong> for +91 {waLeadSaved} (dispatch &amp; cart reminders)
                     </span>
                     <button
                       type="button"
@@ -774,7 +774,7 @@ export default function CartDrawer() {
                 ) : (
                   <form onSubmit={handleSaveWhatsappLead} className="space-y-2">
                     <p className="text-[11px] font-semibold text-[#18603e]">
-                      Save bag on WhatsApp &amp; lock instant UPI reward (up to ₹200)
+                      Save your bag &amp; get dispatch updates on WhatsApp (optional)
                     </p>
                     <div className="flex gap-1.5">
                       <span className="flex h-9 items-center rounded-lg border border-[#cfe3d6] bg-white px-2 text-[11.5px] font-medium text-[#433f3b]">
