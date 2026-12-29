@@ -88,27 +88,13 @@ const guideSchema = {
   },
   mainEntityOfPage: 'https://www.satvastones.in/affordable-anti-tarnish-jewellery-india'
 };
-
-const indiaFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.satvastones.in/affordable-anti-tarnish-jewellery-india#faq',
-  mainEntity: indiaFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
 ---
 
 <BaseLayout
   title="Affordable Everyday Jewellery India ₹99+ | Satvastones"
   description="Shop everyday rings, earrings, cuffs & hampers in India from ₹99. Hand-checked in Vapi, 15% off 2+ Prepaid & UPI/Razorpay."
   ogImage="/images/og/og-home.jpg"
-  schema={[guideSchema, indiaFaqSchema]}
+  schema={[guideSchema]}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">

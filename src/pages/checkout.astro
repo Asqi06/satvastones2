@@ -774,7 +774,6 @@ import DPDPNotice from '../components/DPDPNotice';
     isDateWithinOneWeek,
     resolvePricingConfig
   } from '../lib/pricing';
-  import { syncOrderToSupabase } from '../lib/supabase';
   import { trackFunnelEvent } from '../lib/funnel-tracker';
 
   declare global {
@@ -1978,9 +1977,6 @@ import DPDPNotice from '../components/DPDPNotice';
         items
       });
 
-      // Optional secondary mirror to Supabase if configured
-      syncOrderToSupabase(newOrder).catch((e) => console.warn('Supabase background sync notice:', e));
-
       // Update Confirmation Screen
       if (orderNumDisplay) {
         orderNumDisplay.textContent = `Order reference: ${orderNumber}`;
@@ -2304,7 +2300,6 @@ import DPDPNotice from '../components/DPDPNotice';
             phone: verifiedOrder.phone,
             items
           });
-          syncOrderToSupabase(verifiedOrder).catch(() => {});
           if (orderNumDisplay) orderNumDisplay.textContent = `Order reference: ${verifiedOrder.orderNumber}`;
           if (orderAwbDisplay) {
             orderAwbDisplay.textContent = verifiedOrder.trackingNumber

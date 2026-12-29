@@ -129,43 +129,13 @@ const formatSeoDesc = (name: string, pricePaise: number) => {
 const productMetaTitle = formatSeoTitle(product.name);
 const productMetaDescription = formatSeoDesc(product.name, product.pricePaise);
 const productPriceDisplay = formatPrice(product.pricePaise);
-const pdpFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: `What is ${product.name} made of, and how should I care for it?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${product.name} is made on ${product.material} with a ${product.finish} tone for everyday wear. Keep perfume, deodorant, hairspray, and sanitiser off the finish and wipe it dry after water contact. Please note: we do not provide a guarantee or warranty on material, colour, or shine.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `Is a size exchange or transit replacement available for ${product.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Unused rings, bracelets, bangles, and necklaces kept in original packaging qualify for a 7-day size exchange, and damaged parcels are replaced free when you share a continuous 48-hour unboxing video.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `How fast is dispatch and shipping for ${product.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Hand-checked and dispatched from Chala, Vapi within 24 to 48 hours. Standard delivery is ₹49 below ₹799 and free on prepaid orders of ₹799 or more after discounts. UPI and Razorpay are accepted.'
-      }
-    }
-  ]
-};
 ---
 
 <BaseLayout
   title={productMetaTitle}
   description={productMetaDescription}
   ogImage={product.images[0]?.url}
-  schema={[productSchema, pdpFaqSchema]}
+  schema={[productSchema]}
   breadcrumbs={productBreadcrumbs}
 >
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">

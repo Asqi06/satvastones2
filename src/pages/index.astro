@@ -94,27 +94,13 @@ const homeItemListSchema = {
   numberOfItems: 0,
   itemListElement: [] as Array<Record<string, any>>
 };
-
-const homeFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.satvastones.in/#faq',
-  mainEntity: FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
 ---
 
 <BaseLayout
   title="Everyday Stainless Steel Jewellery ₹99+ | Satvastones"
   description="Shop everyday rings from ₹99, earrings, chains & gift hampers packed in Vapi. 15% off 2+ pieces, free standard delivery ₹799+ after discounts, UPI & Razorpay."
   ogImage={OG_IMAGES.home}
-  schema={[homeItemListSchema, homeFaqSchema]}
+  schema={[homeItemListSchema]}
 >
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <!-- 1. Stitch 7:5 Asymmetric Editorial Hero -->

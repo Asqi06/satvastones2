@@ -7,7 +7,6 @@ import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer';
 import QuickViewModal from '../components/QuickViewModal';
 import SearchModal from '../components/SearchModal';
-import SocialProofToast from '../components/SocialProofToast';
 import RingSizeModal from '../components/RingSizeModal';
 import GSTInvoiceModal from '../components/GSTInvoiceModal';
 import CookieConsentManager from '../components/CookieConsentManager';
@@ -32,6 +31,11 @@ export interface Props {
 const props = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index';
 const isSensitiveRoute =
+  Astro.url.pathname.startsWith('/checkout') ||
+  Astro.url.pathname.startsWith('/admin');
+const isInvoiceRoute =
+  Astro.url.pathname.startsWith('/account') ||
+  Astro.url.pathname.startsWith('/track-order') ||
   Astro.url.pathname.startsWith('/checkout') ||
   Astro.url.pathname.startsWith('/admin');
 ---
@@ -126,9 +130,8 @@ const isSensitiveRoute =
     <CartDrawer client:idle />
     <QuickViewModal client:idle />
     <SearchModal client:idle />
-    <SocialProofToast client:idle />
     <RingSizeModal client:idle />
-    <GSTInvoiceModal client:idle />
+    {isInvoiceRoute && <GSTInvoiceModal client:idle />}
     <CookieConsentManager client:idle />
     {!isSensitiveRoute && <WelcomeOfferPopup client:idle />}
 

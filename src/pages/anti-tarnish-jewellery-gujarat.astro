@@ -150,27 +150,13 @@ const gujaratStoreSchema = {
     { '@type': 'City', name: 'Bhavnagar' }
   ]
 };
-
-const gujaratFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-gujarat#faq',
-  mainEntity: gujaratFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
 ---
 
 <BaseLayout
   title="Everyday Jewellery Online in Gujarat From ₹99 | Satvastones"
   description="Shop direct retail everyday rings (₹99), earrings, cuffs & gift hampers in Gujarat. Fast dispatch from Vapi to Ahmedabad, Surat, Vadodara & Rajkot."
   ogImage="/images/og/og-gifts.jpg"
-  schema={[gujaratStoreSchema, gujaratFaqSchema]}
+  schema={[gujaratStoreSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Gujarat, India"
 >

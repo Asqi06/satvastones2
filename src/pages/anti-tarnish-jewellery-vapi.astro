@@ -91,27 +91,13 @@ const localStoreSchema = {
     }
   ]
 };
-
-const vapiFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.satvastones.in/anti-tarnish-jewellery-vapi#faq',
-  mainEntity: vapiFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
 ---
 
 <BaseLayout
   title="Everyday Jewellery Shop in Vapi From ₹99 | Satvastones"
   description="Shop affordable rings (₹99), earrings, cuffs & gift hampers from Satvastones in Chala, Vapi 396191. Fast delivery across Vapi, Daman, Silvassa, Valsad & Surat."
   ogImage="/images/og/og-home.jpg"
-  schema={[localStoreSchema, vapiFaqSchema]}
+  schema={[localStoreSchema]}
   breadcrumbs={breadcrumbs}
   geoPlacename="Chala, Vapi, Gujarat, India"
 >

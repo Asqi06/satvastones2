@@ -37,15 +37,16 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
       settings = JSON.parse((row as any).value_json);
     }
 
-    // Never serve legacy mock Unsplash URLs from D1 settings
+    // Never serve legacy mock Unsplash URLs or raw base64 blobs from D1 settings
     const isMockUnsplash = (u: unknown) => typeof u === 'string' && /images\.unsplash\.com|unsplash\.com/i.test(u);
-    if (isMockUnsplash(settings.heroImage)) {
+    const isInlineBase64 = (u: unknown) => typeof u === 'string' && /^data:image\//i.test(u.trim());
+    if (isMockUnsplash(settings.heroImage) || isInlineBase64(settings.heroImage)) {
       settings.heroImage = '/images/promo/hero-poster.jpg';
     }
     if (settings.categoryImages && typeof settings.categoryImages === 'object') {
       const cleanMap: Record<string, string> = {};
       for (const [k, v] of Object.entries(settings.categoryImages)) {
-        if (typeof v === 'string' && v.trim() && !isMockUnsplash(v)) {
+        if (typeof v === 'string' && v.trim() && !isMockUnsplash(v) && !isInlineBase64(v)) {
           cleanMap[k] = v.trim();
         }
       }
@@ -53,7 +54,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     }
     if (Array.isArray(settings.categories)) {
       settings.categories = settings.categories.map((cat: any) =>
-        cat && isMockUnsplash(cat.image) ? { ...cat, image: '' } : cat
+        cat && (isMockUnsplash(cat.image) || isInlineBase64(cat.image)) ? { ...cat, image: '' } : cat
       );
     }
 
@@ -137,6 +138,25 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     if (looksMasked) {
       if (existing.razorpayKeySecret) incoming.razorpayKeySecret = existing.razorpayKeySecret;
       else delete incoming.razorpayKeySecret;
+    }
+
+    // Guardrail: never allow raw base64 data:image/* blobs to be persisted inside global_config
+    if (typeof incoming.heroImage === 'string' && /^data:image\//i.test(incoming.heroImage.trim())) {
+      incoming.heroImage = '/images/promo/hero-poster.jpg';
+    }
+    if (incoming.categoryImages && typeof incoming.categoryImages === 'object') {
+      for (const [k, v] of Object.entries(incoming.categoryImages)) {
+        if (typeof v === 'string' && /^data:image\//i.test(v.trim())) {
+          delete incoming.categoryImages[k];
+        }
+      }
+    }
+    if (Array.isArray(incoming.categories)) {
+      incoming.categories = incoming.categories.map((cat: any) =>
+        cat && typeof cat.image === 'string' && /^data:image\//i.test(cat.image.trim())
+          ? { ...cat, image: '' }
+          : cat
+      );
     }
 
     const jsonStr = JSON.stringify(incoming);

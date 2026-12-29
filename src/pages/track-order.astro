@@ -301,7 +301,6 @@ const breadcrumbs = [
 <script>
   import { getAdminOrders, findOrderByRef, type AdminOrder } from '../stores/adminStore';
   import { fetchOrderFromCloudflare } from '../lib/cloudflare';
-  import { getSupabase } from '../lib/supabase';
 
   const form = document.getElementById('track-order-form');
   const resultBox = document.getElementById('tracking-result');
@@ -581,49 +580,7 @@ const breadcrumbs = [
       }
     }
 
-    // 3. Supabase PostgreSQL cloud if configured
-    if (!matched) {
-      try {
-        const sb = getSupabase();
-        if (sb) {
-          const { data } = await sb
-            .from('orders')
-            .select('*')
-            .or(`order_number.ilike.%${cleanVal}%,tracking_number.ilike.%${cleanVal}%,phone.ilike.%${cleanVal}%`)
-            .limit(1);
-
-          if (data && data[0]) {
-            const d = data[0];
-            matched = {
-              id: d.id,
-              orderNumber: d.order_number,
-              createdAt: d.created_at,
-              customerName: d.customer_name,
-              email: d.email,
-              phone: d.phone,
-              address: d.address,
-              city: d.city,
-              state: d.state,
-              pincode: d.pincode,
-              items: d.items,
-              subtotalPaise: d.subtotal_paise,
-              shippingPaise: d.shipping_paise,
-              discountPaise: d.discount_paise,
-              totalPaise: d.total_paise,
-              paymentMethod: d.payment_method,
-              paymentStatus: d.payment_status,
-              fulfillmentStatus: d.fulfillment_status,
-              courierPartner: d.courier_partner,
-              trackingNumber: d.tracking_number
-            };
-          }
-        }
-      } catch (err) {
-        console.warn('Cloud track query notice:', err);
-      }
-    }
-
-    // 4. Local order history: exact reference or exact phone match only.
+    // 3. Local order history: exact reference or exact phone match only.
     // Never fall back to an unrelated order.
     if (!matched) {
       const orders = getAdminOrders();

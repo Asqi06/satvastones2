@@ -15,7 +15,6 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",
     "@astrojs/react": "^7.0.1",
-    "@supabase/supabase-js": "^2.119.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

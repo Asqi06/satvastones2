@@ -421,10 +421,13 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
   const seenCollectionSignatures = new Set<string>();
 
   for (const col of collectionSlugs) {
+    // Keep pure mirror/overlapping virtual collections out of sitemap.xml to prevent
+    // keyword cannibalization on a small catalog (routes still resolve HTTP 200).
+    if (col.isMirror) continue;
     const colProducts = filterCollectionProducts(products, col.slug);
     if (colProducts.length > 0) {
       const signature = colProducts.map((p) => p.id).sort().join(',');
-      if (col.isMirror && seenCollectionSignatures.has(signature)) {
+      if (seenCollectionSignatures.has(signature)) {
         continue;
       }
       seenCollectionSignatures.add(signature);

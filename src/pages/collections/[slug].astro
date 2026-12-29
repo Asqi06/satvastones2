@@ -864,20 +864,7 @@ const isBraceletCluster = ['bracelets', 'bangles'].includes(category.slug);
 const isEarringCluster = category.slug === 'earrings';
 const isKoreanCluster = category.slug === 'korean-jewellery';
 const isMysteryJar = category.slug === 'mystery-jewellery-jar';
-const faqPageSchema = {
- '@context': 'https://schema.org',
- '@type': 'FAQPage',
- mainEntity: categoryFaqs.map((faq) => ({
- '@type': 'Question',
- name: faq.q,
- acceptedAnswer: {
- '@type': 'Answer',
- text: faq.a
- }
- }))
-};
-
-const collectionSchemas: Record<string, any>[] = [collectionPageSchema, itemListSchema, faqPageSchema];
+const collectionSchemas: Record<string, any>[] = [collectionPageSchema, itemListSchema];
 
 const staticSignature = products.map((p) => `${p.id}:${p.pricePaise}`).join('|');
 const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug).slice(0, 4);

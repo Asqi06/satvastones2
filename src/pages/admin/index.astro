@@ -2894,7 +2894,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     fetchClaimsFromCloudflare,
     updateClaimStatusInCloudflare
   } from '../../lib/cloudflare';
-  import { getSupabaseConfig, saveSupabaseConfig, fetchOrdersFromSupabase } from '../../lib/supabase';
 
   const TOKEN_KEY = 'satvastones_admin_token';
   let inactivityTimer: any = null;
@@ -4519,15 +4518,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       toastCheck.checked = settings.enableSocialProofToast !== false;
     }
 
-    // Supabase DB Credentials
-    const sbConfig = getSupabaseConfig();
-    const sbUrlInput = document.getElementById('setting-supabase-url') as HTMLInputElement;
-    const sbKeyInput = document.getElementById('setting-supabase-anon-key') as HTMLInputElement;
-    if (sbConfig) {
-      if (sbUrlInput) sbUrlInput.value = sbConfig.url;
-      if (sbKeyInput) sbKeyInput.value = sbConfig.anonKey;
-    }
-
     const cats = ['rings', 'necklaces', 'bracelets', 'earrings', 'bangles', 'gift-sets'];
     cats.forEach((cat) => {
       const el = document.getElementById(`cat-img-${cat}`) as HTMLInputElement;
@@ -4598,20 +4588,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span>Test Connection</span>
         `;
       }
-    }
-  });
-
-  // Supabase Credentials Save Handler
-  document.getElementById('save-supabase-config-btn')?.addEventListener('click', () => {
-    const urlInput = document.getElementById('setting-supabase-url') as HTMLInputElement;
-    const keyInput = document.getElementById('setting-supabase-anon-key') as HTMLInputElement;
-    const feedback = document.getElementById('supabase-config-feedback');
-
-    saveSupabaseConfig(urlInput?.value.trim() || '', keyInput?.value.trim() || '');
-
-    if (feedback) {
-      feedback.classList.remove('hidden');
-      setTimeout(() => feedback.classList.add('hidden'), 3000);
     }
   });
 

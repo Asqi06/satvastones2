@@ -122,20 +122,6 @@ const faqWebPageSchema = {
   dateModified: '2026-12-20'
 };
 
-const faqPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://www.satvastones.in/faqs#faq',
-  mainEntity: allFaqItems.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
-
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Help & FAQs', url: '/faqs' }
@@ -145,7 +131,7 @@ const breadcrumbs = [
 <BaseLayout
   title="Jewellery FAQs, Care, Vapi Dispatch & Exchange | Satvastones"
   description="Quick answers on Satvastones care tips, no-warranty transparency, Vapi dispatch, ₹799+ free delivery, optional ₹69 Fast Air courier, UPI & Razorpay, and 7-day size exchange."
-  schema={[faqWebPageSchema, faqPageSchema]}
+  schema={[faqWebPageSchema]}
   breadcrumbs={breadcrumbs}
 >
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">
