@@ -74,7 +74,12 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
       .catch(() => {
         if (!cancelled) setSyncError(true);
       });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
+  useEffect(() => {
     const syncWishlist = () => {
       const next = new Set<string>();
       products.forEach((p) => {
@@ -86,10 +91,9 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
     syncWishlist();
     window.addEventListener('satvastones:wishlist_updated', syncWishlist);
     return () => {
-      cancelled = true;
       window.removeEventListener('satvastones:wishlist_updated', syncWishlist);
     };
-  }, [products.length]);
+  }, [products]);
 
   const filteredProducts = useMemo(() => {
     const inStock = products.filter((p) => p.inStock !== false);

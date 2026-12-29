@@ -842,7 +842,7 @@ function isSilverOnlyProduct(p: FeedProduct): boolean {
   return haystack.includes('silver') && !haystack.includes('gold');
 }
 
-function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd = false): string {
+function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd = false, eager = false): string {
   const priceRupees = Math.round(p.pricePaise / 100);
   const compareRupees = p.compareAtPricePaise ? Math.round(p.compareAtPricePaise / 100) : null;
   const discountPercent =
@@ -900,7 +900,7 @@ function renderSsrProductCard(p: FeedProduct, badgeText = '', _includeQuickAdd =
         <div class="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#f5f2ed]">
           <a href="/products/${encodeURIComponent(p.slug)}" class="block h-full w-full" aria-label="${escapeHtml(p.name)}">
             ${singleBadgeHtml}
-            <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hasDistinctSecondary ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" />
+            <img src="${img360}" srcset="${srcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)}" width="400" height="500" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${hasDistinctSecondary ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" />
             ${
               hasDistinctSecondary
                 ? `<img src="${sec360}" srcset="${secSrcset}" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px" alt="${escapeHtml(p.name)} worn view" width="400" height="500" loading="lazy" decoding="async" class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />`
@@ -2886,24 +2886,9 @@ export default {
                   }
                 );
 
-              const serializedLive = liveInStock.slice(0, 24).map(feedToIslandProduct);
-              html = updateIslandProps(html, 'HomeMostWanted', (parsed) => {
-                parsed.initialProducts = encodeAstroValue(serializedLive);
-              });
-
-              const ringPick = liveInStock.find((p) => p.category === 'rings');
-              const earringPick = liveInStock.find((p) => p.category === 'earrings');
-              const thirdPick =
-                liveInStock.find((p) => p.category === 'bracelets' || p.category === 'necklaces') ||
-                liveInStock.find((p) => p !== ringPick && p !== earringPick);
-              const stackPicks = [ringPick, earringPick, thirdPick].filter((p): p is FeedProduct => Boolean(p));
-              if (stackPicks.length === 3) {
-                const encodedStack = encodeAstroValue(stackPicks.map(feedToIslandProduct));
-                html = updateIslandProps(html, 'HomeStackStudio', (parsed) => {
-                  parsed.initialItems = encodedStack;
-                  parsed.stackDiscountPercent = [0, livePricingConfig.stackDiscountPercent];
-                });
-              }
+              // Do NOT mutate <astro-island props> for HomeMostWanted or HomeStackStudio without
+              // rewriting their SSR inner HTML — doing so triggers React hydration error #418 on
+              // every homepage load and degrades INP. Both islands sync live D1 products in useEffect.
 
               // Update ItemList JSON-LD on / strictly with live published in-stock D1 bestsellers
               const homeBest = [
@@ -3003,11 +2988,12 @@ export default {
             const buildCards = (items: FeedProduct[]) =>
               items.length
                 ? items
-                    .map((p) =>
+                    .map((p, idx) =>
                       renderSsrProductCard(
                         p,
                         cardBadgeFor(p),
-                        normalizedPath === '/' || normalizedPath === '/shop' || Boolean(colSlug)
+                        normalizedPath === '/' || normalizedPath === '/shop' || Boolean(colSlug),
+                        idx < 2 && (Boolean(colSlug) || normalizedPath === '/shop')
                       )
                     )
                     .join('')
