@@ -15,7 +15,12 @@ import {
   calculateOrderPricing,
   resolvePricingConfig
 } from '../lib/pricing';
-import { validateCouponCode, syncCouponsFromCloudflare, syncSiteSettingsFromCloudflare, getSiteSettings } from '../stores/adminStore';
+import {
+  validateStorefrontCouponCode as validateCouponCode,
+  syncStorefrontCoupons as syncCouponsFromCloudflare,
+  syncStorefrontPricingSettings as syncSiteSettingsFromCloudflare,
+  getStorefrontPricingSettings as getSiteSettings
+} from '../lib/storefrontSettings';
 import { ensureCatalog } from '../stores/catalogStore';
 import { estimateDeliveryForPincode } from '../utils/deliveryEta';
 import { trackFunnelEvent } from '../lib/funnel-tracker';

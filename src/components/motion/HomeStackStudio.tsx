@@ -10,18 +10,7 @@ import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
 import { Spotlight } from '@/components/motion-primitives/spotlight';
 import { TextMorph } from '@/components/motion-primitives/text-morph';
 import { Tilt } from '@/components/motion-primitives/tilt';
-
-function optimizeStackThumb(url?: string, width = 450): string {
-  if (!url) return '/images/promo/home-most-gifted.jpg';
-  if (url.includes('res.cloudinary.com') && url.includes('/image/upload/')) {
-    const parts = url.split('/image/upload/');
-    if (parts.length === 2) {
-      const rest = parts[1].replace(/^(?:[^/]*,)?(?:f_auto|q_auto|w_\d+|c_limit)[^/]*\//, '');
-      return `${parts[0]}/image/upload/f_auto,q_auto,w_${width},c_limit/${rest}`;
-    }
-  }
-  return url;
-}
+import { getOptimizedImageUrl } from '@/lib/images';
 
 export interface HomeStackStudioProps {
   initialItems: Product[];
@@ -191,7 +180,7 @@ export default function HomeStackStudio({
                 />
                 <div className='relative z-10 mb-3 aspect-square overflow-hidden border border-[#D3C2C9]/60 bg-[#F6F3F1]'>
                   <img
-                    src={optimizeStackThumb(item.images?.[0]?.url, 450)}
+                    src={getOptimizedImageUrl(item.images?.[0]?.url, 450)}
                     alt={item.name}
                     width={400}
                     height={400}
