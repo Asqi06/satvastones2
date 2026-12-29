@@ -304,6 +304,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <p class="text-xs text-gray-500">Live order fulfillment, AWB tracking assignment, and official GST tax invoices</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-1.5 text-[11px] font-semibold text-amber-900 select-none">
+                  <input id="toggle-unpaid-orders" type="checkbox" class="h-3.5 w-3.5 accent-[#8d3f3d] cursor-pointer" />
+                  <span>Show Unpaid (<span id="unpaid-orders-count">0</span>)</span>
+                </label>
                 <input
                   id="order-search-input"
                   type="text"
@@ -3173,19 +3177,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const pendingEl = document.getElementById('metric-pending');
     const aovEl = document.getElementById('metric-aov');
     const tbody = document.getElementById('admin-orders-tbody');
+    const showUnpaidToggle = document.getElementById('toggle-unpaid-orders') as HTMLInputElement | null;
+    const unpaidCountEl = document.getElementById('unpaid-orders-count');
 
-    if (countEl) countEl.textContent = String(orders.length);
+    const isUnpaidAttempt = (o: AdminOrder) => {
+      const pay = String(o.paymentStatus || '').toUpperCase();
+      const ful = String(o.fulfillmentStatus || '').toUpperCase();
+      return (pay === 'PENDING' && pay !== 'PENDING_ON_DELIVERY') || (ful === 'PENDING_PAYMENT' && pay !== 'PAID');
+    };
 
-    const totalSales = orders.reduce((sum, o) => sum + o.totalPaise, 0);
-    const pendingCount = orders.filter((o) => o.fulfillmentStatus !== 'DELIVERED').length;
-    const aov = orders.length > 0 ? Math.round(totalSales / orders.length) : 0;
+    const confirmedOrders = orders.filter((o) => !isUnpaidAttempt(o));
+    const unpaidOrders = orders.filter((o) => isUnpaidAttempt(o));
+    if (unpaidCountEl) unpaidCountEl.textContent = String(unpaidOrders.length);
+    if (countEl) countEl.textContent = String(confirmedOrders.length);
+
+    const totalSales = confirmedOrders.reduce((sum, o) => sum + o.totalPaise, 0);
+    const pendingCount = confirmedOrders.filter((o) => o.fulfillmentStatus !== 'DELIVERED').length;
+    const aov = confirmedOrders.length > 0 ? Math.round(totalSales / confirmedOrders.length) : 0;
 
     if (salesEl) salesEl.textContent = formatINR(totalSales);
-    if (ordersEl) ordersEl.textContent = String(orders.length);
+    if (ordersEl) ordersEl.textContent = String(confirmedOrders.length);
     if (pendingEl) pendingEl.textContent = String(pendingCount);
     if (aovEl) aovEl.textContent = formatINR(aov);
 
-    const filtered = orders.filter((o) => {
+    const visiblePool = showUnpaidToggle?.checked ? orders : confirmedOrders;
+    const filtered = visiblePool.filter((o) => {
       const q = filterText.toLowerCase();
       return (
         o.orderNumber.toLowerCase().includes(q) ||
@@ -3204,7 +3220,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       tbody.innerHTML = filtered
         .map((o) => {
           let statusBadge = '';
-          if (o.fulfillmentStatus === 'VERIFIED') {
+          if (o.fulfillmentStatus === 'PENDING_PAYMENT') {
+            statusBadge = '<span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-bold">Unpaid Attempt</span>';
+          } else if (o.fulfillmentStatus === 'VERIFIED') {
             statusBadge = '<span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-bold">Verified</span>';
           } else if (o.fulfillmentStatus === 'PACKING_AT_VAPI') {
             statusBadge = '<span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-bold">Packing at Vapi</span>';
@@ -3212,8 +3230,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             statusBadge = '<span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-bold">Dispatched</span>';
           } else if (o.fulfillmentStatus === 'OUT_FOR_DELIVERY') {
             statusBadge = '<span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full font-bold">Out for Delivery</span>';
-          } else {
+          } else if (o.fulfillmentStatus === 'DELIVERED') {
             statusBadge = '<span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-bold">Delivered</span>';
+          } else {
+            statusBadge = `<span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-bold">${escapeAdminHtml(o.fulfillmentStatus || 'Pending')}</span>`;
           }
 
           let orderDateLabel = '';
@@ -5179,6 +5199,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const orderSearchInput = document.getElementById('order-search-input') as HTMLInputElement;
   orderSearchInput?.addEventListener('input', () => {
     renderOrders(orderSearchInput.value.trim());
+  });
+  document.getElementById('toggle-unpaid-orders')?.addEventListener('change', () => {
+    renderOrders();
   });
 
   const productSearchInput = document.getElementById('product-search-input') as HTMLInputElement;

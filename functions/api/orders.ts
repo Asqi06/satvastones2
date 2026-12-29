@@ -388,6 +388,10 @@ export async function markOrderPaidIdempotent(
     .prepare(
       `UPDATE orders
        SET payment_status = 'PAID',
+           fulfillment_status = CASE
+             WHEN UPPER(COALESCE(fulfillment_status, '')) = 'PENDING_PAYMENT' THEN 'VERIFIED'
+             ELSE fulfillment_status
+           END,
            payment_method = CASE WHEN payment_method LIKE '%Razorpay%' THEN payment_method ELSE 'Razorpay Online (' || ? || ')' END,
            internal_notes = ?,
            updated_at = datetime('now', 'utc')
