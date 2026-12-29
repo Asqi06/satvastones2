@@ -203,7 +203,7 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                     aria-selected={isActive}
                     className={`home-filter-pill min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                       isActive
-                        ? 'border-[#310924] text-white'
+                        ? 'border-[#310924] bg-[#310924] text-white'
                         : 'border-[#D3C2C9] text-[#1B1C1B] hover:border-[#310924]'
                     }`}
                   >

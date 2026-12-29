@@ -102,46 +102,10 @@ import HeroEditorialCta from './motion/HeroEditorialCta';
 </section>
 
 <style>
-  .hero-bg-img {
-    animation: hero-subtle-settle 0.9s cubic-bezier(0.2, 0, 0, 1) both;
-  }
-
+  /* Keep LCP hero image and headline immediately painted with zero render delay */
+  .hero-bg-img,
   .hero-fade {
-    animation: hero-rise 0.5s cubic-bezier(0.2, 0, 0, 1) both;
-  }
-
-  .hero-fade--delay {
-    animation-delay: 0.06s;
-  }
-
-  .hero-fade--late {
-    animation-delay: 0.12s;
-  }
-
-  @keyframes hero-subtle-settle {
-    from {
-      transform: scale(1.03);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-bg-img,
-    .hero-fade {
-      animation: none;
-    }
+    opacity: 1;
+    transform: none;
   }
 </style>

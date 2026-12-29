@@ -9,7 +9,7 @@ export default defineConfig({
   site: 'https://www.satvastones.in',
   integrations: [react()],
   build: {
-    inlineStylesheets: 'auto'
+    inlineStylesheets: 'always'
   },
   vite: {
     plugins: [tailwindcss(), devApi()]
