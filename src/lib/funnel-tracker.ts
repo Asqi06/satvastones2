@@ -106,6 +106,15 @@ export function trackFunnelEvent(payload: FunnelEventPayload, useBeacon = false)
   const path = window.location.pathname;
   if (path.startsWith('/admin')) return;
 
+  // Mirror first-party funnel milestones into Clarity so recordings can be filtered by real actions.
+  // Do not send customer fields, order numbers, product names, or cart contents to Clarity.
+  try {
+    const clarity = (window as Window & { clarity?: (command: string, value: string) => void }).clarity;
+    clarity?.('event', `satva_${payload.eventType}`);
+  } catch {
+    /* analytics must never block storefront interactions */
+  }
+
   const cust = readSignedInCustomer();
   const capturedWa = readCapturedWhatsapp();
   const attr = readCapturedAttribution();
