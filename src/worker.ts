@@ -1098,6 +1098,8 @@ export default {
       const policyAliasMap: Record<string, string> = {
         '/saved': '/wishlist',
         '/saved-items': '/wishlist',
+        '/returns': '/refund-policy',
+        '/return-policy': '/refund-policy',
         '/collections': '/shop',
         '/collections/all': '/shop',
         '/products': '/shop',
@@ -1124,10 +1126,12 @@ export default {
         '/products/mystery-jewellery-jar': '/collections/mystery-jewellery-jar'
       };
 
+      const hasDuplicateSlash = /\/{2,}/.test(url.pathname);
+      const collapsedPath = url.pathname.replace(/\/{2,}/g, '/');
       const cleanPath =
-        url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
+        collapsedPath.length > 1 && collapsedPath.endsWith('/') ? collapsedPath.slice(0, -1) : collapsedPath;
       const lowerCleanPath = cleanPath.toLowerCase();
-      const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith('/');
+      const hasTrailingSlash = collapsedPath.length > 1 && collapsedPath.endsWith('/');
 
       let legacyTarget: string | null = policyAliasMap[lowerCleanPath] || null;
       let stripSearch = false;
@@ -1193,7 +1197,7 @@ export default {
         stripSearch = true;
       }
 
-      if (isNonCanonicalHost || legacyTarget || hasTrailingSlash) {
+      if (isNonCanonicalHost || legacyTarget || hasTrailingSlash || hasDuplicateSlash) {
         const targetHost = isNonCanonicalHost ? 'www.satvastones.in' : url.host;
         const targetPath = legacyTarget || cleanPath;
         // Resolve legacy /product/* AND discontinued /products/* (host + trailing slash + slug) in ONE hop
