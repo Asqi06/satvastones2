@@ -61,10 +61,10 @@ const secondaryCategories = [
 ];
 
 const workshopLinks = [
-  { title: 'Vapi Workshop', href: '/about' },
+  { title: 'Our Story', href: '/about' },
   { title: 'Build a Set', href: '/stack-builder' },
-  { title: 'The Journal', href: '/journal' },
-  { title: 'Materials & Care', href: '/materials' }
+  { title: 'Style Journal', href: '/journal' },
+  { title: 'Care Guide', href: '/materials' }
 ];
 
 const FAQS = [
@@ -97,8 +97,8 @@ const homeItemListSchema = {
 ---
 
 <BaseLayout
-  title="Everyday Stainless Steel Jewellery ₹99+ | Satvastones"
-  description="Shop everyday rings from ₹99, earrings, chains & gift hampers packed in Vapi. 15% off 2+ pieces, free standard delivery ₹799+ after discounts, UPI & Razorpay."
+  title="Everyday Jewellery & Gift Hampers From ₹99 | Satvastones"
+  description="Shop adjustable rings from ₹99, lightweight earrings, chains & birthday gift hampers across India. 15% off 2+ pieces, free delivery ₹799+, UPI & Razorpay."
   ogImage={OG_IMAGES.home}
   schema={[homeItemListSchema]}
 >
@@ -124,8 +124,8 @@ const homeItemListSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
           </svg>
           <div>
-            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Checked in Vapi</p>
-            <p class="text-[12px] text-[#4F4349]">Hand-packed in Chala, Gujarat</p>
+            <p class="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B]">Free Storage Pouch</p>
+            <p class="text-[12px] text-[#4F4349]">Safe, gift-ready packaging</p>
           </div>
         </div>
 
@@ -223,14 +223,14 @@ const homeItemListSchema = {
     <!-- 4. Stitch Most Wanted Grid (placed above Plain Facts / How We Pack for immediate product discovery) -->
     <HomeMostWanted client:visible initialProducts={[]} />
 
-    <!-- 5. Stitch Honest Material & Care Context Band (Zero guarantees on material, shine, or color) -->
+    <!-- 5. Care, Quality & Transparency Band -->
     <section id="proof" class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-12 sm:py-16 lg:py-18" aria-label="Material notes and care">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
         <div class="lg:col-span-5">
           <div class="overflow-hidden border border-[#D3C2C9] bg-white">
             <PromoPicture
               src={PROMO_IMAGES.homeMaterials}
-              alt="Satvastones stainless steel everyday jewellery pieces prepared at our Vapi workshop"
+              alt="Satvastones everyday gold-tone rings, bracelets, and earrings styled for daily wear"
               width="768"
               height="576"
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -244,34 +244,34 @@ const homeItemListSchema = {
         <div class="flex flex-col gap-5 lg:col-span-7">
           <div>
             <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#051E00]">
-              Plain Facts · Vapi Workshop
+              Care &amp; Transparency
             </p>
             <h2 class="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[44px]">
-              How we pick and pack our everyday pieces.
+              Made to wear often, easy to care for.
             </h2>
             <p data-speakable class="aeo-answer mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-[#4F4349]">
-              Hand-checked everyday fashion jewellery from Vapi. We share clear care habits and do not offer any guarantee on material, colour, or shine.
+              Thoughtfully selected fashion jewellery with simple storage and care habits. Every piece arrives in its own pouch so it stays neat between wears.
             </p>
           </div>
 
           <div class="overflow-x-auto border border-[#D3C2C9] bg-white">
             <div class="grid min-w-[460px] grid-cols-3 border-b border-[#D3C2C9] bg-[#F0EDEB] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.08em]">
               <span class="text-[#4F4349]">Detail</span>
-              <span class="text-[#310924]">Satvastones</span>
-              <span class="text-[#4F4349]">Care Reminder</span>
+              <span class="text-[#310924]">What You Get</span>
+              <span class="text-[#4F4349]">Good to Know</span>
             </div>
             <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">Base &amp; Finish</span>
-              <span class="text-[#051E00]">Stainless steel with gold or silver plating</span>
-              <span class="text-[#4F4349]">Keep perfumes &amp; sprays away</span>
+              <span class="font-semibold text-[#1B1C1B]">Finish &amp; Feel</span>
+              <span class="text-[#051E00]">Polished gold-tone &amp; silver-tone pieces</span>
+              <span class="text-[#4F4349]">Apply perfume before wearing</span>
             </div>
             <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">After Wear</span>
-              <span class="text-[#051E00]">Free sheer pouch with every parcel</span>
-              <span class="text-[#4F4349]">Pat dry and store separately</span>
+              <span class="font-semibold text-[#1B1C1B]">Storage</span>
+              <span class="text-[#051E00]">Drawstring pouch with every order</span>
+              <span class="text-[#4F4349]">Keep dry and store separately</span>
             </div>
             <div class="grid min-w-[460px] grid-cols-3 items-center px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">Warranty Policy</span>
+              <span class="font-semibold text-[#1B1C1B]">Support &amp; Exchange</span>
               <span class="text-[#051E00]">7-day size exchange + 48h transit cover</span>
               <span class="text-[#4F4349]">No colour, shine, or material warranty</span>
             </div>
@@ -282,7 +282,7 @@ const homeItemListSchema = {
               href="/materials"
               class="inline-flex min-h-[44px] items-center gap-2 border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]"
             >
-              <span>Read Full Materials &amp; Care Notes</span>
+              <span>Read Care Guide &amp; Details</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -300,31 +300,31 @@ const homeItemListSchema = {
       giftHampersImage={PROMO_IMAGES.homeGiftHampers}
     />
 
-    <!-- 8. Stitch Vapi Workshop Inspection & Common Answers Side-by-Side (5:7) -->
+    <!-- 8. Brand Promise & Common Answers Side-by-Side (5:7) -->
     <section class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-14 sm:py-18" aria-labelledby="home-answers-heading">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
-        <!-- Left 5 cols: Vapi Workshop Checks -->
+        <!-- Left 5 cols: Brand Promise -->
         <div class="flex flex-col gap-6 lg:col-span-5">
           <div>
             <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]">
-              Chala, Vapi Workshop
+              The Satvastones Promise
             </p>
             <h2 class="font-display text-[32px] leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] sm:text-[42px]">
-              Checked by hand before dispatch.
+              Easy to wear. Ready to gift.
             </h2>
           </div>
 
           <div class="flex flex-col gap-4 border-t border-[#D3C2C9] pt-4">
             <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
-              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Clasp &amp; Finish Check</span>
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Curated Quality</span>
               <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
-                Checked by hand before packing.
+                Every piece is inspected for finish and clasp before it ships.
               </span>
             </div>
             <div class="flex items-start justify-between gap-4 border-b border-[#D3C2C9] pb-4">
-              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Neat Packing</span>
+              <span class="text-[14.5px] font-semibold text-[#1B1C1B]">Gift-Ready Packaging</span>
               <span class="max-w-xs text-right text-[13px] text-[#4F4349]">
-                Sheer pouch, cushioned mailer &amp; GST invoice.
+                Drawstring pouch, protective box &amp; GST invoice included.
               </span>
             </div>
             <div class="flex items-start justify-between gap-4">
@@ -339,7 +339,7 @@ const homeItemListSchema = {
             href="/about"
             class="inline-flex min-h-[44px] w-fit items-center border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]"
           >
-            About Our Vapi Studio →
+            About Satvastones →
           </a>
         </div>
 

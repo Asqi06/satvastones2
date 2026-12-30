@@ -83,7 +83,7 @@ function getHonestProductDescription(name: string, headline: string, description
 
   const cleanHeadline = String(headline || '').replace(/\s+/g, ' ').trim();
   const productDetail = cleanHeadline && cleanHeadline.toLowerCase() !== name.toLowerCase() ? `${cleanHeadline}. ` : '';
-  return `${name}. ${productDetail}Everyday fashion jewellery hand-checked and packed in Vapi. Keep away from water, sweat, and perfume; wipe dry after wear. No material, colour, or shine guarantee.`;
+  return `${name}. ${productDetail}Everyday fashion jewellery styled for daily wear and gifting. Keep away from water, sweat, and perfume; wipe dry after wear. No material, colour, or shine guarantee.`;
 }
 
 // SEO-safe Cloudflare Workers Edge Cache (caches.default) helpers

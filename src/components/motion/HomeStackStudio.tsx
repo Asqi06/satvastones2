@@ -95,7 +95,7 @@ export default function HomeStackStudio({
             The 3-Piece <em className='italic text-[#F4B4D7]'>Stack</em>
           </h2>
           <p className='text-[14.5px] leading-relaxed text-[#F4B4D7]/90'>
-            Three ready-to-wear picks from Vapi. Add all three in one tap for {stackDiscountPercent}% off on Prepaid.
+            Three easy-to-pair pieces styled together. Add all three in one tap for {stackDiscountPercent}% off on Prepaid.
           </p>
 
           {bundlePicks.length >= 3 && (

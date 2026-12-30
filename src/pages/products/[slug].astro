@@ -333,11 +333,11 @@ const productPriceDisplay = formatPrice(product.pricePaise);
           </span>
         </div>
 
-        <!-- Honest Vapi dispatch notice (no fake countdown) -->
+        <!-- Express dispatch notice -->
         <div class="mt-4 flex items-start gap-2.5 border border-[#D3C2C9] bg-[#F6F3F1] p-3.5 text-[12.5px] leading-relaxed text-[#4F4349]">
           <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#051E00]" aria-hidden="true"></span>
           <p>
-            <strong class="font-semibold text-[#1B1C1B]">Hand-packed in Chala, Vapi.</strong> Dispatched within 24-48 hours via BlueDart or Delhivery Air (typical delivery 2-4 business days).
+            <strong class="font-semibold text-[#1B1C1B]">Ships in 24-48 hours.</strong> Express air delivery via BlueDart or Delhivery across India (usually 2-4 business days).
           </p>
         </div>
 
@@ -485,7 +485,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
           </div>
 
           <p data-pdp-shipping-note class="mt-3 text-center font-mono text-[11px] text-[#4F4349]">
-            Free Prepaid Delivery ₹799+ · 7-day size exchange · Sheer pouch included
+            Free Prepaid Delivery ₹799+ · 7-day size exchange · Gift-ready pouch
           </p>
         </div>
 
@@ -551,13 +551,11 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#e6e6e6] pt-4 text-[11px] text-[#555555]">
-          <span>Razorpay UPI &amp; Cards</span>
+          <span>UPI &amp; Cards via Razorpay</span>
           <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>UPI & Razorpay</span>
+          <span>GST Invoice Included</span>
           <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>Official GST Invoice</span>
-          <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>Vapi Workshop Dispatch</span>
+          <span>Pan-India Express Delivery</span>
         </div>
       </div>
     </section>
@@ -644,7 +642,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               Add all 3 to bag (15% off)
             </button>
             <p class="mt-2 text-center text-[11px] text-[#4F4349] sm:text-left">
-              Free prepaid shipping ₹799+ · Sheer pouch included
+              Free prepaid shipping ₹799+ · Gift-ready pouch included
             </p>
           </div>
         </div>
@@ -757,13 +755,13 @@ const productPriceDisplay = formatPrice(product.pricePaise);
       </div>
     </section>
 
-    <!-- Stitch Deep Plum Workshop Ledger Strip -->
-    <section class="bg-[#4A1E3A] text-white" aria-label="How we pack and ship">
+    <!-- Brand Promise Strip -->
+    <section class="bg-[#4A1E3A] text-white" aria-label="Brand standards">
       <div class="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {[
-          { kicker: '01 · Vapi Check', title: 'Hand-checked in Vapi', copy: 'Every clasp and finish is checked before packing in a sheer pouch.' },
-          { kicker: '02 · Clear Pricing', title: 'Honest prices from ₹99', copy: 'GST invoice included, auto 15% off 2+ Prepaid pieces via UPI & Razorpay.' },
-          { kicker: '03 · Real Support', title: '7-day exchange & 48h cover', copy: 'Swap unused sizes within 7 days; free transit replacement with unboxing video.' }
+          { kicker: '01 · Curated Style', title: 'Made for everyday wear', copy: 'Lightweight gold-tone and silver-tone designs that pair easily with daily outfits.' },
+          { kicker: '02 · Save More', title: 'Auto 15% off 2+ pieces', copy: 'Mix rings, earrings, or cuffs in your bag. GST invoice and gift pouch included.' },
+          { kicker: '03 · Easy Support', title: '7-day exchange & 48h cover', copy: 'Swap unused sizes within 7 days, plus free transit replacement with an unboxing video.' }
         ].map((item) => (
           <div class="px-6 py-8 sm:px-8 sm:py-10">
             <span class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#F4B4D7]">{item.kicker}</span>

@@ -822,7 +822,7 @@ export default function CartDrawer() {
                       <span className="text-[#4a090c]">+₹25</span>
                     </span>
                     <span className="mt-0.5 block text-[11px] text-[#555555]">
-                      Free sheer pouch already included.
+                      Free gift pouch included.
                     </span>
                   </span>
                 </label>

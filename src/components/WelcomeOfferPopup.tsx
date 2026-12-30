@@ -468,7 +468,7 @@ export default function WelcomeOfferPopup() {
           <div className="relative mt-6 space-y-2 border-t border-white/15 pt-5 text-[11.5px] text-white/85">
             <div><strong className="font-semibold text-white">10% OFF</strong> single piece (or 15% auto on 2+)</div>
             <div><strong className="font-semibold text-white">Free delivery</strong> on ₹799+ after base discount</div>
-            <div>Hand-checked in Vapi · Sheer pouch included</div>
+            <div>Ships in 24-48h · Gift-ready pouch included</div>
           </div>
 
           <p className="relative mt-5 text-[10px] leading-relaxed text-white/60">
