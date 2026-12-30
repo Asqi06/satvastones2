@@ -231,7 +231,7 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                   {syncError
                     ? 'Could not load live stock right now. Open the shop page to browse.'
                     : products.length === 0
-                      ? 'Loading live pieces from our Vapi workshop…'
+                      ? 'Loading live pieces…'
                       : 'No pieces currently stocked in this filter.'}
                 </p>
                 <a

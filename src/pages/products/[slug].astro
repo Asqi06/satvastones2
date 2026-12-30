@@ -77,7 +77,7 @@ const productSchema: Record<string, any> = {
   '@type': 'Product',
   name: product.name,
   image: product.images.map((i) => i.url),
-  description: `${product.description} Hand-checked and dispatched from our Vapi workshop in 24-48 hours. No material, colour, or shine guarantee.`,
+  description: `${product.description} Everyday fashion jewellery dispatched across India in 24-48 hours. No material, colour, or shine guarantee.`,
   sku: product.sku,
   mpn: product.sku,
   ...(product.material ? { material: product.material } : {}),
@@ -658,7 +658,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             Details, care<br class="hidden sm:block" /> &amp; delivery.
           </h2>
           <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-[#4F4349]">
-            Plain facts on what this piece is made of, how to keep it looking neat, and how we pack and ship it from Vapi.
+            Clear details on finish, care tips, and delivery across India.
           </p>
           <div class="mt-5 flex flex-col gap-2 text-[12px] font-medium">
             <a href="/materials" class="self-start text-[#1B1C1B] underline underline-offset-4 hover:text-[#310924]">Materials &amp; workshop notes</a>
