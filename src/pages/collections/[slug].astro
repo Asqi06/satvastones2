@@ -43,7 +43,7 @@ export function getStaticPaths() {
  name: 'New Arrivals',
  slug: 'new-arrivals',
  tagline: 'New Everyday Arrivals',
- description: 'Fresh everyday gold and silver rings, earrings, bracelets, and cuffs inspected at our Vapi workshop.',
+ description: 'Fresh everyday gold and silver tone rings, earrings, bracelets, and cuffs checked before dispatch.',
  image: PROMO_IMAGES.heroPoster,
  itemCount: PRODUCTS.filter((p) => p.isNewArrival).length
  },
@@ -61,7 +61,7 @@ export function getStaticPaths() {
  slug: 'anti-tarnish-jewellery',
  tagline: 'Gold-Tone · Everyday Stainless Steel · Starting at ₹99',
  description:
- 'Everyday rings, earrings, necklaces, bracelets, and sets from ₹99 packed in Vapi. Free standard delivery ₹799+, optional ₹69 Fast Air courier & 7-day size exchange.',
+ 'Everyday rings, earrings, necklaces, bracelets, and sets from ₹99. Free standard delivery ₹799+, optional ₹69 Fast Air courier & 7 day size exchange.',
  image: PROMO_IMAGES.homeBracelets,
  itemCount: 0
  },
@@ -89,11 +89,11 @@ export function getStaticPaths() {
  props: {
  category: {
  id: 'daily-wear-anti-tarnish-jewellery',
- name: 'Daily Wear Everyday Jewellery',
+ name: 'Daily Wear Jewellery',
  slug: 'daily-wear-anti-tarnish-jewellery',
- tagline: 'Water, Sweat & Office Safe · Stainless Steel',
+ tagline: 'Lightweight Office & Everyday Picks · Starting at ₹99',
  description:
- 'Everyday jewellery for daily use in India, best kept away from water, sweat, and perfume with honest dry care.',
+ 'Everyday jewellery for daily wear in India, best kept away from perfume and moisture with simple dry storage.',
  image: PROMO_IMAGES.homeMostGifted,
  itemCount: 0
  },
@@ -109,7 +109,7 @@ export function getStaticPaths() {
  slug: 'rings-under-100',
  tagline: 'Gold & Silver Steel Rings at ₹99 · Adjustable & Stackable',
  description:
- 'Shop gold and silver rings under ₹100 (₹99 each) for girls and women in India. Everyday, everyday adjustable and stackable stainless steel rings that keep your look neat with dry care. Save 15% on any 2+ rings & UPI/Razorpay.',
+ 'Shop gold and silver tone rings under ₹100 (₹99 each) for girls and women in India. Adjustable and stackable everyday styles with auto 15% off 2+ pieces & UPI/Razorpay.',
  image: PROMO_IMAGES.homeRings,
  itemCount: 0
  },
@@ -1138,7 +1138,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  </div>
 
  <!-- Sticky Filter, Facets & Sort Toolbar -->
- <div class="sticky top-[122px] z-30 border-b border-[#D3C2C9] bg-[#FCF9F7] lg:top-[74px]">
+ <div class="sticky top-[60px] z-30 border-b border-[#D3C2C9] bg-[#FCF9F7] lg:top-[74px]">
  <div class="mx-auto flex max-w-[1440px] flex-col gap-1.5 px-4 py-2 sm:gap-2.5 sm:px-6 sm:py-2.5 lg:px-10">
  <div class="flex flex-wrap items-center justify-between gap-2">
  <p id="collection-count-badge" class="tabular-price text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6760]">
@@ -1191,7 +1191,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  type="button"
  data-gift-occasion-btn={occ.key}
  aria-pressed={idx === 0 ? 'true' : 'false'}
- class="gift-occasion-btn min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] px-3.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#111110] transition-colors hover:border-[#111110] aria-pressed:border-[#4a090c] aria-pressed:bg-[#4a090c] aria-pressed:text-white"
+ class="gift-occasion-btn min-h-[44px] shrink-0 cursor-pointer rounded-sm border border-[#D3C2C9] bg-[#F6F3F1] px-3.5 text-xs font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] aria-pressed:border-[#310924] aria-pressed:bg-[#310924] aria-pressed:text-white"
  >
  {occ.label}
  </button>
@@ -1226,7 +1226,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  type="button"
  id="facet-adjustable-btn"
  aria-pressed="false"
- class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+ class="min-h-[44px] shrink-0 cursor-pointer rounded-sm border border-[#D3C2C9] bg-[#F6F3F1] px-3.5 text-xs font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] aria-pressed:border-[#310924] aria-pressed:bg-[#310924] aria-pressed:text-white"
  >
  Adjustable Fit
  </button>
@@ -1235,7 +1235,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  type="button"
  id="facet-style-korean-btn"
  aria-pressed="false"
- class="min-h-[44px] shrink-0 cursor-pointer rounded-full border border-[#d8d8d8] bg-[#faf7f4] px-3.5 text-[12px] font-medium text-[#121212] transition-colors aria-pressed:border-[#121212] aria-pressed:bg-[#121212] aria-pressed:text-white"
+ class="min-h-[44px] shrink-0 cursor-pointer rounded-sm border border-[#D3C2C9] bg-[#F6F3F1] px-3.5 text-xs font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] aria-pressed:border-[#310924] aria-pressed:bg-[#310924] aria-pressed:text-white"
  >
  Korean / Minimal
  </button>
@@ -1310,38 +1310,38 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Gold ring price transparency guide">
  <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
  <div class="lg:col-span-7">
- <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Real-gold look for daily wear · Honest prices</p>
- <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
- Everyday rings for ₹99, without green fingers.
+ <p class="text-xs font-semibold text-[#310924]">Everyday rings · Honest prices</p>
+ <h2 class="font-display mt-1.5 text-xl text-[#1B1C1B] sm:text-2xl">
+ Everyday rings from ₹99, styled for daily wear.
  </h2>
- <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
- Want a <strong>simple daily ring for women at a low price</strong>? All our everyday stainless steel rings start at <strong data-collection-low-inline>₹99</strong>. You can wash your hands, commute, or travel without green marks, and adding any 2+ pieces gives you <strong>15% off automatically in your bag</strong>.
+ <p class="mt-2 text-sm leading-relaxed text-[#4F4349] text-pretty">
+ Looking for a <strong>simple daily ring for women at an honest price</strong>? Our adjustable and stackable rings start at <strong data-collection-low-inline>₹99</strong>, arrive in a free storage pouch, and unlock <strong>15% off automatically when you add 2+ pieces</strong>.
  </p>
  </div>
  <div class="overflow-x-auto lg:col-span-5">
- <table class="w-full border-collapse border border-[#e6e6e6] bg-white text-left text-[11.5px]">
+ <table class="w-full border-collapse border border-[#D3C2C9] bg-white text-left text-xs">
  <thead>
- <tr class="border-b border-[#e6e6e6] bg-[#faf7f4] text-[10px] uppercase tracking-[0.1em] text-[#555555]">
- <th scope="col" class="px-3 py-2">Ring Type</th>
+ <tr class="border-b border-[#D3C2C9] bg-[#F6F3F1] text-xs font-semibold text-[#4F4349]">
+ <th scope="col" class="px-3 py-2">Option</th>
  <th scope="col" class="px-3 py-2">Typical Price</th>
- <th scope="col" class="px-3 py-2">Daily Wear</th>
+ <th scope="col" class="px-3 py-2">Value</th>
  </tr>
  </thead>
- <tbody class="divide-y divide-[#ececec]">
- <tr class="font-medium text-[#121212]">
- <td class="px-3 py-2 text-[#4a090c]">Satvastones Stainless Steel</td>
+ <tbody class="divide-y divide-[#D3C2C9]/60">
+ <tr class="font-medium text-[#1B1C1B]">
+ <td class="px-3 py-2 text-[#310924]">Satvastones Rings</td>
  <td class="px-3 py-2">₹99 – ₹499</td>
- <td class="px-3 py-2">Everyday · Anti-tarnish</td>
+ <td class="px-3 py-2">Pouch + 7 day exchange</td>
  </tr>
- <tr class="text-[#555555]">
+ <tr class="text-[#4F4349]">
  <td class="px-3 py-2">Branded Demi-Fine</td>
  <td class="px-3 py-2">₹999 – ₹2,499</td>
- <td class="px-3 py-2">3×–10× higher markup</td>
+ <td class="px-3 py-2">Higher retail markup</td>
  </tr>
- <tr class="text-[#555555]">
- <td class="px-3 py-2">Local Brass Ring</td>
+ <tr class="text-[#4F4349]">
+ <td class="px-3 py-2">Street Market Brass</td>
  <td class="px-3 py-2">₹50 – ₹99</td>
- <td class="px-3 py-2">Turns finger green</td>
+ <td class="px-3 py-2">No exchange or pouch</td>
  </tr>
  </tbody>
  </table>
