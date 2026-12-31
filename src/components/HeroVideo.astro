@@ -1,101 +1,104 @@
 ---
-// HeroVideo.astro - Stitch 7:5 Asymmetric Editorial Hero with eager high-priority LCP image + Mystery Jar Keepsake Stamp
+// HeroVideo.astro - Full-bleed campaign background hero with eager LCP image, warm-plum readability scrim & Mystery Jar card
 import { PROMO_IMAGES } from '../data/promoImages';
 import HeroEditorialCta from './motion/HeroEditorialCta';
 ---
 
-<section class="border-b border-[#D3C2C9] bg-[#FCF9F7] text-[#1B1C1B]" aria-label="Satvastones featured campaign">
-  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-stretch lg:grid-cols-12">
-    <!-- Left 7 Columns: Editorial Typography, CTAs & Honest Trust Ledger -->
-    <div class="flex flex-col justify-between gap-8 border-b border-[#D3C2C9] px-4 py-8 sm:px-6 sm:py-12 lg:col-span-7 lg:gap-10 lg:border-b-0 lg:border-r lg:px-12 lg:py-16">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D3C2C9] pb-4">
-        <div class="inline-flex items-center gap-2">
-          <span class="h-2 w-2 shrink-0 rounded-full bg-[#051E00]" aria-hidden="true"></span>
-          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#4F4349]">
-            Everyday Jewellery &amp; Gift Boxes · Ships in 24-48h
-          </span>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#855233] tabular-nums">
-          Starting at ₹99
+<section
+  class="relative overflow-hidden border-b border-[#310924] bg-[#180a13] text-white"
+  aria-label="Satvastones featured campaign"
+>
+  <!-- Full-bleed Background Image (eager, high-priority LCP) -->
+  <picture class="pointer-events-none absolute inset-0 h-full w-full">
+    <source
+      type="image/avif"
+      srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
+      sizes="100vw"
+    />
+    <source
+      type="image/webp"
+      srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
+      sizes="100vw"
+    />
+    <img
+      src={PROMO_IMAGES.heroPoster}
+      srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
+      sizes="100vw"
+      alt="Indian women wearing Satvastones gold-tone everyday rings, hoops, necklaces, and bangles"
+      width="1024"
+      height="576"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-bg-img h-full w-full object-cover object-[50%_26%]"
+    />
+  </picture>
+
+  <!-- Readability Scrim (keeps left copy & bottom ledger WCAG AA crisp while letting the courtyard photo shine) -->
+  <div class="hero-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <!-- Foreground Editorial Content -->
+  <div class="relative z-10 mx-auto flex min-h-[500px] max-w-[1440px] flex-col justify-between gap-8 px-4 py-7 sm:min-h-[540px] sm:px-6 sm:py-10 lg:min-h-[600px] lg:gap-10 lg:px-12 lg:py-12 xl:min-h-[640px]">
+    <!-- Top Meta Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/25 pb-3.5">
+      <div class="inline-flex items-center gap-2">
+        <span class="h-2 w-2 shrink-0 rounded-full bg-[#C9EDB3]" aria-hidden="true"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-white/95">
+          Everyday Jewellery &amp; Gift Boxes · Ships in 24-48h
         </span>
       </div>
-
-      <div class="flex max-w-2xl flex-col gap-5">
-        <h1 class="hero-fade font-display text-[38px] leading-[1.04] tracking-[-0.025em] text-[#1B1C1B] text-balance sm:text-[54px] lg:text-[68px]">
-          Jewellery that finishes <em class="italic text-[#310924]">every</em> outfit.
-        </h1>
-        <p data-speakable class="aeo-answer hero-fade hero-fade--delay max-w-xl text-[15px] leading-relaxed text-[#4F4349] sm:text-[16px]">
-          Adjustable rings, lightweight hoops, minimal chains, and ready-to-gift hampers made for daily wear and birthdays.
-        </p>
-
-        <HeroEditorialCta client:idle />
-      </div>
-
-      <!-- Key Storefront Details -->
-      <div class="grid grid-cols-2 gap-5 border-t border-[#D3C2C9] pt-6 sm:grid-cols-4 sm:gap-6 sm:pt-7">
-        <div>
-          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] tabular-nums sm:text-[28px]">₹99+</p>
-          <p class="mt-0.5 text-[12px] text-[#4F4349]">Rings, studs &amp; daily picks</p>
-        </div>
-        <div>
-          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[28px]">15% Off</p>
-          <p class="mt-0.5 text-[12px] text-[#4F4349]">Auto savings on 2+ pieces</p>
-        </div>
-        <div>
-          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] tabular-nums sm:text-[28px]">2-4 Days</p>
-          <p class="mt-0.5 text-[12px] text-[#4F4349]">Express delivery across India</p>
-        </div>
-        <div>
-          <p class="font-display text-[26px] leading-tight text-[#1B1C1B] sm:text-[28px]">7-Day</p>
-          <p class="mt-0.5 text-[12px] text-[#4F4349]">Easy size exchange</p>
-        </div>
-      </div>
+      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#F4B4D7] tabular-nums">
+        Starting at ₹99
+      </span>
     </div>
 
-    <!-- Right 5 Columns: Campaign Photography + Floating Signature Keepsake Stamp -->
-    <div class="relative flex flex-col bg-[#F6F3F1] lg:col-span-5">
-      <div class="relative aspect-[4/4.6] flex-1 overflow-hidden lg:aspect-auto lg:min-h-[540px]">
-        <picture class="contents">
-          <source
-            type="image/avif"
-            srcset="/images/promo/hero-poster-480w.avif 480w, /images/promo/hero-poster.avif 1024w"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-          />
-          <source
-            type="image/webp"
-            srcset="/images/promo/hero-poster-480w.webp 480w, /images/promo/hero-poster.webp 1024w"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-          />
-          <img
-            src={PROMO_IMAGES.heroPoster}
-            srcset="/images/promo/hero-poster-480w.jpg 480w, /images/promo/hero-poster.jpg 1024w"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            alt="Indian women wearing Satvastones gold-tone everyday rings, hoops, necklaces, and bangles"
-            width="1024"
-            height="576"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="hero-bg-img h-full w-full object-cover object-[50%_22%]"
-          />
-        </picture>
+    <!-- Main Headline & CTAs (left-anchored so the portrait photography breathes on the right) -->
+    <div class="my-auto flex max-w-xl flex-col gap-4 py-2 sm:gap-5">
+      <h1 class="hero-fade font-display text-[40px] leading-[1.03] tracking-[-0.025em] text-white text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] sm:text-[56px] lg:text-[68px]">
+        Jewellery that finishes <em class="italic text-[#F4B4D7]">every</em> outfit.
+      </h1>
+      <p data-speakable class="aeo-answer hero-fade hero-fade--delay max-w-md text-[15px] leading-relaxed text-white/92 drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)] sm:text-[16.5px]">
+        Adjustable rings, lightweight hoops, minimal chains, and ready-to-gift hampers made for daily wear and birthdays.
+      </p>
 
-        <!-- Floating Linen Keepsake Card -->
-        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 border border-[#D3C2C9] bg-[#FCF9F7]/96 p-3.5 sm:bottom-5 sm:left-5 sm:right-5 sm:p-4">
-          <div class="min-w-0">
-            <p class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#855233]">Signature Keepsake</p>
-            <a href="/collections/mystery-jewellery-jar" class="block truncate text-[14.5px] font-semibold text-[#1B1C1B] hover:text-[#310924] hover:underline">
-              Mystery Jewellery Jar
-            </a>
-            <p class="truncate text-[12px] text-[#4F4349]">Hand-picked mix in a reusable glass jar</p>
-          </div>
-          <a
-            href="/collections/mystery-jewellery-jar"
-            class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#310924] px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#4A1E3A] tabular-nums"
-          >
-            ₹599 · View
+      <HeroEditorialCta client:idle />
+    </div>
+
+    <!-- Bottom Ledger + Compact Mystery Jar Card -->
+    <div class="flex flex-col gap-4 border-t border-white/25 pt-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:pt-6">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-8">
+        <div>
+          <p class="font-display text-[24px] leading-tight text-white tabular-nums sm:text-[28px]">₹99+</p>
+          <p class="mt-0.5 text-[11.5px] text-white/85">Rings, studs &amp; daily picks</p>
+        </div>
+        <div>
+          <p class="font-display text-[24px] leading-tight text-white sm:text-[28px]">15% Off</p>
+          <p class="mt-0.5 text-[11.5px] text-white/85">Auto savings on 2+ pieces</p>
+        </div>
+        <div>
+          <p class="font-display text-[24px] leading-tight text-white tabular-nums sm:text-[28px]">2-4 Days</p>
+          <p class="mt-0.5 text-[11.5px] text-white/85">Express delivery across India</p>
+        </div>
+        <div>
+          <p class="font-display text-[24px] leading-tight text-white sm:text-[28px]">7-Day</p>
+          <p class="mt-0.5 text-[11.5px] text-white/85">Easy size exchange</p>
+        </div>
+      </div>
+
+      <!-- Compact Signature Keepsake Card -->
+      <div class="flex items-center justify-between gap-3 border border-white/25 bg-[#180a13]/72 px-4 py-3 backdrop-blur-sm sm:min-w-[300px] lg:shrink-0">
+        <div class="min-w-0">
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#F4B4D7]">Signature Keepsake</p>
+          <a href="/collections/mystery-jewellery-jar" class="block truncate text-[14px] font-semibold text-white hover:underline">
+            Mystery Jewellery Jar
           </a>
         </div>
+        <a
+          href="/collections/mystery-jewellery-jar"
+          class="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-[2px] bg-[#FCF9F7] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#1B1C1B] transition-colors hover:bg-[#F0EDEB] tabular-nums"
+        >
+          ₹599 · View
+        </a>
       </div>
     </div>
   </div>
@@ -107,5 +110,18 @@ import HeroEditorialCta from './motion/HeroEditorialCta';
   .hero-fade {
     opacity: 1;
     transform: none;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(24, 10, 19, 0.56) 0%, rgba(24, 10, 19, 0.34) 38%, rgba(24, 10, 19, 0.78) 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-scrim {
+      background:
+        linear-gradient(95deg, rgba(24, 10, 19, 0.84) 0%, rgba(24, 10, 19, 0.56) 44%, rgba(24, 10, 19, 0.16) 76%, rgba(24, 10, 19, 0.12) 100%),
+        linear-gradient(180deg, rgba(24, 10, 19, 0.32) 0%, rgba(24, 10, 19, 0) 30%, rgba(24, 10, 19, 0.62) 100%);
+    }
   }
 </style>

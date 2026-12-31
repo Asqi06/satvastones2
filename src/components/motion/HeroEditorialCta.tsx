@@ -13,7 +13,7 @@ export default function HeroEditorialCta() {
       >
         <a
           href='/collections/bestsellers'
-          className='inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[2px] bg-[#310924] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:bg-[#4A1E3A] sm:w-auto'
+          className='inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[2px] bg-[#FCF9F7] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors duration-150 hover:bg-[#F0EDEB] sm:w-auto'
         >
           <span>Shop Bestsellers</span>
           <svg className='h-4 w-4 stroke-[1.7]' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
@@ -23,7 +23,7 @@ export default function HeroEditorialCta() {
       </Magnetic>
       <a
         href='/stack-builder'
-        className='inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#1B1C1B] bg-transparent px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors duration-150 hover:bg-[#F0EDEB] sm:w-auto'
+        className='inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-white/75 bg-[#180a13]/35 px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-[2px] transition-colors duration-150 hover:bg-white/15 sm:w-auto'
       >
         <span>Build 3-Piece Stack · 15% Off</span>
       </a>
