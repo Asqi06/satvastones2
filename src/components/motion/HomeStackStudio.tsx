@@ -7,9 +7,7 @@ import { DEFAULT_PRICING_CONFIG, roundToWholeRupeePaise } from '@/lib/pricing';
 import { InView } from '@/components/motion-primitives/in-view';
 import { Magnetic } from '@/components/motion-primitives/magnetic';
 import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
-import { Spotlight } from '@/components/motion-primitives/spotlight';
 import { TextMorph } from '@/components/motion-primitives/text-morph';
-import { Tilt } from '@/components/motion-primitives/tilt';
 import { getOptimizedImageUrl } from '@/lib/images';
 
 export interface HomeStackStudioProps {
@@ -88,14 +86,14 @@ export default function HomeStackStudio({
           viewOptions={{ margin: '0px 0px -60px 0px' }}
           once
         >
-          <span className='font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#F4B4D7]'>
-            Auto {stackDiscountPercent}% Off · House Edit
+          <span className='text-xs font-medium text-[#F4B4D7]'>
+            Auto {stackDiscountPercent}% off · Curated trio
           </span>
-          <h2 className='font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-white sm:text-[50px]'>
-            The 3-Piece <em className='italic text-[#F4B4D7]'>Stack</em>
+          <h2 className='font-display text-3xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl'>
+            The 3 piece <span className='text-[#F4B4D7]'>stack</span>
           </h2>
-          <p className='text-[14.5px] leading-relaxed text-[#F4B4D7]/90'>
-            Three easy-to-pair pieces styled together. Add all three in one tap for {stackDiscountPercent}% off on Prepaid.
+          <p className='text-sm leading-relaxed text-[#F4B4D7]/90 text-pretty sm:text-base'>
+            Three easy to pair pieces styled together. Add all three in one tap for {stackDiscountPercent}% off on Prepaid.
           </p>
 
           {bundlePicks.length >= 3 && (
@@ -131,30 +129,30 @@ export default function HomeStackStudio({
                   id='home-add-bundle-btn'
                   type='button'
                   onClick={handleAddBundle}
-                  className={`min-h-[48px] cursor-pointer rounded-[2px] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                  className={`min-h-[48px] cursor-pointer rounded-sm px-6 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                     added
                       ? 'bg-[#18340C] text-[#C9EDB3]'
                       : 'bg-[#FCF9F7] text-[#1B1C1B] hover:bg-[#F0EDEB]'
                   }`}
                 >
                   <TextMorph as='span'>
-                    {added ? '3-Piece Stack Added' : `Add All 3 · ₹${discountedRupees}`}
+                    {added ? '3 piece stack added' : `Add all 3 · ₹${discountedRupees}`}
                   </TextMorph>
                 </button>
               </Magnetic>
             ) : (
               <a
                 href='/stack-builder'
-                className='inline-flex min-h-[48px] items-center rounded-[2px] bg-[#FCF9F7] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:bg-[#F0EDEB]'
+                className='inline-flex min-h-[48px] items-center rounded-sm bg-[#FCF9F7] px-6 py-3 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]'
               >
-                Open Stack Builder
+                Open stack builder
               </a>
             )}
             <a
               href='/stack-builder'
-              className='inline-flex min-h-[44px] items-center border-b border-[#F4B4D7] pb-0.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:text-[#F4B4D7]'
+              className='inline-flex min-h-[44px] items-center border-b border-[#F4B4D7] pb-0.5 text-sm font-medium text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#F4B4D7]'
             >
-              Build Your Own
+              Build your own
             </a>
           </div>
         </InView>
@@ -164,39 +162,29 @@ export default function HomeStackStudio({
           className='grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7'
         >
           {bundlePicks.map((item) => (
-            <Tilt
+            <a
               key={item.id}
-              rotationFactor={3}
-              springOptions={{ stiffness: 260, damping: 24 }}
+              href={`/products/${item.slug}`}
+              className='group relative block border border-[#D3C2C9] bg-[#FCF9F7] p-3 text-[#1B1C1B] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white'
             >
-              <a
-                href={`/products/${item.slug}`}
-                className='group relative block border border-[#D3C2C9] bg-[#FCF9F7] p-3 text-[#1B1C1B] transition-colors hover:border-white'
-              >
-                <Spotlight
-                  size={200}
-                  className='from-[#C59B38]/20 via-[#B87D5B]/10 to-transparent'
-                  springOptions={{ bounce: 0 }}
+              <div className='relative z-10 mb-3 aspect-square overflow-hidden border border-[#D3C2C9]/60 bg-[#F6F3F1]'>
+                <img
+                  src={getOptimizedImageUrl(item.images?.[0]?.url, 450)}
+                  alt={item.name}
+                  width={400}
+                  height={400}
+                  loading='lazy'
+                  decoding='async'
+                  className='h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]'
                 />
-                <div className='relative z-10 mb-3 aspect-square overflow-hidden border border-[#D3C2C9]/60 bg-[#F6F3F1]'>
-                  <img
-                    src={getOptimizedImageUrl(item.images?.[0]?.url, 450)}
-                    alt={item.name}
-                    width={400}
-                    height={400}
-                    loading='lazy'
-                    decoding='async'
-                    className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]'
-                  />
-                </div>
-                <p className='relative z-10 truncate text-[14px] font-semibold text-[#1B1C1B]'>
-                  {item.name}
-                </p>
-                <p className='relative z-10 mt-0.5 font-mono text-[12px] text-[#4F4349] tabular-nums'>
-                  ₹{Math.round(item.pricePaise / 100)}
-                </p>
-              </a>
-            </Tilt>
+              </div>
+              <p className='relative z-10 truncate text-sm font-medium text-[#1B1C1B]'>
+                {item.name}
+              </p>
+              <p className='relative z-10 mt-0.5 font-mono text-xs text-[#4F4349] tabular-nums'>
+                ₹{Math.round(item.pricePaise / 100)}
+              </p>
+            </a>
           ))}
         </div>
       </div>

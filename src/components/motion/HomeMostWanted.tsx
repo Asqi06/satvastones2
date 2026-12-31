@@ -226,21 +226,44 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
             className='grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6'
           >
         {filteredProducts.length === 0 ? (
-              <div className='col-span-full border border-[#D3C2C9] bg-white py-12 text-center'>
-                <p className='text-[14px] text-[#4F4349]'>
-                  {syncError
-                    ? 'Could not load live stock right now. Open the shop page to browse.'
-                    : products.length === 0
-                      ? 'Loading live pieces…'
+              products.length === 0 && !syncError ? (
+                <>
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <div
+                      key={`skeleton-${idx}`}
+                      aria-hidden='true'
+                      className='flex flex-col justify-between border border-[#D3C2C9] bg-white'
+                    >
+                      <div>
+                        <div className='aspect-square animate-pulse border-b border-[#D3C2C9] bg-[#F0EDEB]' />
+                        <div className='space-y-2 p-3 sm:p-4'>
+                          <div className='h-3 w-16 animate-pulse rounded-sm bg-[#F0EDEB]' />
+                          <div className='h-4 w-4/5 animate-pulse rounded-sm bg-[#EAE8E6]' />
+                          <div className='h-4 w-3/5 animate-pulse rounded-sm bg-[#F0EDEB]' />
+                        </div>
+                      </div>
+                      <div className='flex items-center justify-between border-t border-[#D3C2C9] p-3 sm:p-4'>
+                        <div className='h-4 w-14 animate-pulse rounded-sm bg-[#EAE8E6]' />
+                        <div className='h-10 w-24 animate-pulse rounded-sm bg-[#F0EDEB]' />
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <div className='col-span-full border border-[#D3C2C9] bg-white py-12 text-center'>
+                  <p className='text-sm text-[#4F4349]'>
+                    {syncError
+                      ? 'Could not load live stock right now. Open the shop page to browse.'
                       : 'No pieces currently stocked in this filter.'}
-                </p>
-                <a
-                  href='/shop'
-                  className='mt-3 inline-flex min-h-[44px] items-center text-[12px] font-semibold uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4'
-                >
-                  Browse All Pieces
-                </a>
-              </div>
+                  </p>
+                  <a
+                    href='/shop'
+                    className='mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#310924] underline underline-offset-4'
+                  >
+                    Browse all pieces
+                  </a>
+                </div>
+              )
             ) : (
               filteredProducts.map((product) => {
                 const rawPrimary = product.images?.[0]?.url || '/images/promo/home-most-gifted.jpg';
@@ -327,8 +350,8 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                       </div>
 
                       <div className='p-3 sm:p-4'>
-                        <div className='mb-1 flex items-center justify-between gap-2'>
-                          <span className='font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#855233]'>
+                        <div className='mb-1.5 flex items-center justify-between gap-2'>
+                          <span className='text-xs font-medium text-[#855233]'>
                             {tag}
                           </span>
                           <span
@@ -339,40 +362,37 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                             <span className='h-full w-full rounded-full' style={{ background: finish.swatch }} />
                           </span>
                         </div>
-                        <h3 className='line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#1B1C1B] sm:text-[15px]'>
+                        <h3 className='line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-base'>
                           <a href={`/products/${product.slug}`} className='hover:text-[#310924] hover:underline'>
                             {product.name}
                           </a>
                         </h3>
-                        <p className='mt-1 line-clamp-1 text-[11.5px] text-[#4F4349]'>
-                          {finish.label} · Sheer pouch included
-                        </p>
                       </div>
                     </div>
 
                     <footer className='flex flex-wrap items-center justify-between gap-2 border-t border-[#D3C2C9] p-3 pt-2.5 sm:p-4 sm:pt-3'>
                       <div className='flex items-baseline gap-1.5'>
-                        <span className='font-mono text-[14px] font-semibold text-[#1B1C1B] tabular-nums sm:text-[15px]'>
+                        <span className='font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base'>
                           {formatPrice(product.pricePaise)}
                         </span>
                         {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-                          <span className='font-mono text-[11.5px] text-[#817379] line-through tabular-nums'>
+                          <span className='font-mono text-xs text-[#817379] line-through tabular-nums'>
                             {formatPrice(product.compareAtPricePaise)}
                           </span>
                         )}
                       </div>
 
                       {product.inStock === false ? (
-                        <span className='font-mono text-[11px] uppercase text-[#817379]'>Sold Out</span>
+                        <span className='text-xs font-medium text-[#817379]'>Sold out</span>
                       ) : (
                         <button
                           type='button'
                           onClick={(e) => handleAddToBag(e, product, primaryImage)}
-                          className={`min-h-[40px] cursor-pointer rounded-[2px] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors sm:px-3.5 ${
+                          className={`min-h-[40px] cursor-pointer rounded-sm px-3 py-2 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] sm:px-3.5 ${
                             isAdded ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
                           }`}
                         >
-                          <TextMorph as='span'>{isAdded ? 'Added' : 'Add to Bag'}</TextMorph>
+                          <TextMorph as='span'>{isAdded ? 'Added' : 'Add to bag'}</TextMorph>
                         </button>
                       )}
                     </footer>

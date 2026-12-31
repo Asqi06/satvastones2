@@ -144,19 +144,19 @@ export default function HomeGiftingDiptych({
           </div>
           <div className='flex flex-col justify-between gap-6 p-6 sm:p-8'>
             <div>
-              <p className='mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#855233]'>
-                Signature Keepsake
+              <p className='mb-2 text-xs font-medium text-[#855233]'>
+                Signature keepsake
               </p>
-              <h2 className='font-display text-[32px] leading-[1.08] text-[#1B1C1B] sm:text-[36px]'>
-                Mystery Jewellery <em className='italic text-[#310924]'>Jar</em>
+              <h2 className='font-display text-3xl leading-[1.08] text-[#1B1C1B] sm:text-4xl'>
+                Mystery Jewellery <span className='text-[#310924]'>Jar</span>
               </h2>
-              <p id='home-jar-subtitle' className='mt-3 text-[14px] leading-relaxed text-[#4F4349]'>
+              <p id='home-jar-subtitle' className='mt-3 text-sm leading-relaxed text-[#4F4349] text-pretty'>
                 A surprise mix of everyday pieces in a reusable glass jar with satin ribbon.
               </p>
             </div>
             <div className='flex flex-wrap items-center gap-4'>
               <Magnetic
-                intensity={0.16}
+                intensity={0.14}
                 range={72}
                 springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
               >
@@ -164,16 +164,16 @@ export default function HomeGiftingDiptych({
                   id='home-add-jar-btn'
                   type='button'
                   onClick={handleAddJar}
-                  className={`min-h-[44px] cursor-pointer rounded-[2px] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors tabular-nums ${
+                  className={`min-h-[44px] cursor-pointer rounded-sm px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] tabular-nums ${
                     jarAdded ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
                   }`}
                 >
-                  <TextMorph as='span'>{jarAdded ? 'Added to Bag' : `Add Jar · ${jarPriceText}`}</TextMorph>
+                  <TextMorph as='span'>{jarAdded ? 'Added to bag' : `Add jar · ${jarPriceText}`}</TextMorph>
                 </button>
               </Magnetic>
               <a
                 href='/collections/mystery-jewellery-jar'
-                className='inline-flex min-h-[44px] items-center border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]'
+                className='inline-flex min-h-[44px] items-center border-b border-[#1B1C1B] pb-0.5 text-sm font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] hover:text-[#310924]'
               >
                 Customize
               </a>
@@ -204,22 +204,22 @@ export default function HomeGiftingDiptych({
           </div>
           <div className='flex flex-col justify-between gap-6 p-6 sm:p-8'>
             <div>
-              <p className='mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#855233]'>
-                Ready to Gift
+              <p className='mb-2 text-xs font-medium text-[#855233]'>
+                Ready to gift
               </p>
-              <h2 className='font-display text-[32px] leading-[1.08] text-[#1B1C1B] sm:text-[36px]'>
-                Gift <em className='italic text-[#310924]'>Hampers</em>
+              <h2 className='font-display text-3xl leading-[1.08] text-[#1B1C1B] sm:text-4xl'>
+                Gift <span className='text-[#310924]'>Hampers</span>
               </h2>
-              <p className='mt-3 text-[14px] leading-relaxed text-[#4F4349]'>
-                Ready-to-gift birthday and best-friend boxes with space for your personal note.
+              <p className='mt-3 text-sm leading-relaxed text-[#4F4349] text-pretty'>
+                Curated birthday and best friend boxes with space for your personal note.
               </p>
             </div>
             <div>
               <a
                 href='/collections/gift-hampers'
-                className='inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#1B1C1B] bg-transparent px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:bg-[#F0EDEB]'
+                className='inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#1B1C1B] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]'
               >
-                <span>Shop Hampers</span>
+                <span>Shop hampers</span>
                 <svg className='h-4 w-4 stroke-[1.6]' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
                   <path strokeLinecap='round' strokeLinejoin='round' d='M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3' />
                 </svg>

@@ -8,6 +8,7 @@ export interface Props {
 }
 
 const { showScrollProgress = true } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const primaryNavLinks = [
   { name: 'Rings', href: '/collections/rings', highlight: false },
@@ -45,18 +46,31 @@ const primaryNavLinks = [
       </a>
 
       <nav class="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-7" aria-label="Primary categories">
-        {primaryNavLinks.map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              'group/nav relative inline-flex min-h-[44px] items-center text-[12.5px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150',
-              link.highlight ? 'text-[#855233] hover:text-[#310924]' : 'text-[#1B1C1B] hover:text-[#310924]'
-            ]}
-          >
-            <span>{link.name}</span>
-            <span class="absolute bottom-2.5 left-0 right-0 h-[1.5px] origin-left scale-x-0 bg-[#310924] transition-transform duration-150 ease-out group-hover/nav:scale-x-100"></span>
-          </a>
-        ))}
+        {primaryNavLinks.map((link) => {
+          const isCurrent = currentPath === link.href || currentPath.startsWith(`${link.href}/`);
+          return (
+            <a
+              href={link.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'group/nav relative inline-flex min-h-[44px] items-center text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                isCurrent
+                  ? 'text-[#310924]'
+                  : link.highlight
+                    ? 'text-[#855233] hover:text-[#310924]'
+                    : 'text-[#1B1C1B] hover:text-[#310924]'
+              ]}
+            >
+              <span>{link.name}</span>
+              <span
+                class:list={[
+                  'absolute bottom-2.5 left-0 right-0 h-[1.5px] origin-left bg-[#310924] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  isCurrent ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'
+                ]}
+              ></span>
+            </a>
+          );
+        })}
       </nav>
     </div>
 
@@ -71,35 +85,32 @@ const primaryNavLinks = [
       </a>
     </div>
 
-    <!-- Right: Editorial Search Bar + Utility Icons + Signature Deep Plum Bag Button -->
+    <!-- Right: Search + Utility Icons + Signature Deep Plum Bag Button -->
     <div class="flex items-center justify-end gap-1 sm:gap-2 lg:gap-3">
+      <button
+        id="mobile-search-btn"
+        type="button"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#310924] active:scale-[0.98] lg:hidden"
+        aria-label="Search rings, earrings, necklaces, gift hampers"
+        title="Search jewellery"
+      >
+        <svg class="h-[20px] w-[20px] stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+      </button>
+
       <button
         id="desktop-search-btn"
         type="button"
-        class="group hidden min-h-[40px] cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] px-3 text-left transition-colors hover:border-[#310924] lg:inline-flex xl:w-[232px] xl:justify-between"
+        class="group hidden min-h-[40px] cursor-pointer items-center gap-2 rounded-sm border border-[#D3C2C9] bg-[#FFFFFF] px-3 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] active:scale-[0.98] lg:inline-flex xl:w-[216px]"
         aria-label="Search jewellery"
-        title="Search jewellery (Ctrl+K)"
+        title="Search jewellery"
       >
-        <span class="flex min-w-0 items-center gap-2">
-          <svg class="h-[15px] w-[15px] shrink-0 stroke-[1.7] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-          </svg>
-          <span class="truncate text-[12px] text-[#4F4349] transition-colors group-hover:text-[#1B1C1B]">Search rings, jars...</span>
-        </span>
-        <kbd class="hidden shrink-0 rounded-[2px] border border-[#D3C2C9] bg-[#F6F3F1] px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-[#855233] xl:inline-block">
-          ⌘K
-        </kbd>
-      </button>
-
-      <a
-        href="/materials"
-        class="hidden 2xl:inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[#D3C2C9] px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#051E00] transition-colors hover:border-[#051E00] hover:bg-[#F6F3F1]"
-      >
-        <svg class="h-3.5 w-3.5 stroke-[1.7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        <svg class="h-[15px] w-[15px] shrink-0 stroke-[1.7] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
         </svg>
-        <span>Care &amp; Craft</span>
-      </a>
+        <span class="truncate text-xs text-[#4F4349] transition-colors group-hover:text-[#1B1C1B]">Search rings, hampers...</span>
+      </button>
 
       <a
         href="/account"
@@ -134,36 +145,16 @@ const primaryNavLinks = [
       <button
         id="header-cart-toggle"
         type="button"
-        class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] bg-[#310924] px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A]"
+        class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm bg-[#310924] px-3.5 py-2 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98]"
         aria-label="Open Shopping Bag"
         title="Shopping Bag"
       >
         <svg class="h-[17px] w-[17px] stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
         </svg>
-        <span id="header-cart-count" class="font-mono text-[12px] tabular-nums">0</span>
+        <span id="header-cart-count" class="font-mono text-xs tabular-nums">0</span>
       </button>
     </div>
-  </div>
-
-  <!-- Mobile Editorial Search Strip -->
-  <div id="mobile-pill-search-wrap" class="border-t border-[#D3C2C9] bg-[#F6F3F1] px-4 py-2 lg:hidden">
-    <button
-      id="mobile-search-btn"
-      type="button"
-      class="group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-[2px] border border-[#D3C2C9] bg-[#FFFFFF] pl-3 pr-2 text-left transition-colors hover:border-[#310924]"
-      aria-label="Search rings, earrings, necklaces, gift hampers"
-    >
-      <span class="flex min-w-0 items-center gap-2.5">
-        <svg class="h-[16px] w-[16px] shrink-0 stroke-[1.7] text-[#310924]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-        </svg>
-        <span class="truncate text-[12.5px] text-[#4F4349]">Search rings ₹99, hoops, Mystery Jar...</span>
-      </span>
-      <span class="shrink-0 rounded-[2px] border border-[#D3C2C9] bg-[#F6F3F1] px-2 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-[#855233]">
-        Search
-      </span>
-    </button>
   </div>
 
   {showScrollProgress && <ReadingScrollProgress client:idle />}

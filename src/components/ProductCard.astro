@@ -91,34 +91,33 @@ const savePct =
 
     <!-- Card Metadata -->
     <div class="p-3 sm:p-4">
-      <div class="mb-1 flex items-center justify-between gap-2">
-        <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#855233]">{microTag}</span>
+      <div class="mb-1.5 flex items-center justify-between gap-2">
+        <span class="text-xs font-medium text-[#855233]">{microTag}</span>
         <span class="flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#817379] p-[1.5px]" title={finishLabel} aria-hidden="true">
           <span class="h-full w-full rounded-full" style={`background:${swatchColor}`}></span>
         </span>
       </div>
-      <h3 class="line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#1B1C1B] sm:text-[15px]">
+      <h3 class="line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-base">
         <a href={`/products/${product.slug}`} class="hover:text-[#310924] hover:underline">{product.name}</a>
       </h3>
-      <p class="mt-1 line-clamp-1 text-[11.5px] text-[#4F4349]">{finishLabel} · Gift-ready pouch</p>
     </div>
   </div>
 
   <!-- Card Footer: Monospace Price + Deep Plum Add to Bag -->
   <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D3C2C9] p-3 pt-2.5 sm:p-4 sm:pt-3">
     <div class="flex items-baseline gap-1.5">
-      <span class="font-mono text-[14px] font-semibold text-[#1B1C1B] tabular-nums sm:text-[15px]">
+      <span class="font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base">
         {formatPrice(product.pricePaise)}
       </span>
       {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-        <span class="font-mono text-[11.5px] text-[#817379] line-through tabular-nums">
+        <span class="font-mono text-xs text-[#817379] line-through tabular-nums">
           {formatPrice(product.compareAtPricePaise)}
         </span>
       )}
     </div>
 
     {product.inStock === false ? (
-      <span class="font-mono text-[11px] uppercase text-[#817379]">Sold Out</span>
+      <span class="text-xs font-medium text-[#817379]">Sold out</span>
     ) : (
       <button
         type="button"
@@ -127,9 +126,9 @@ const savePct =
         data-product-slug={product.slug}
         data-product-price={product.pricePaise}
         data-product-image={primaryImage}
-        class="card-add-bag-btn min-h-[40px] cursor-pointer rounded-[2px] bg-[#310924] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4A1E3A] sm:px-3.5"
+        class="card-add-bag-btn min-h-[40px] cursor-pointer rounded-sm bg-[#310924] px-3 py-2 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98] sm:px-3.5"
       >
-        Add to Bag
+        Add to bag
       </button>
     )}
   </footer>

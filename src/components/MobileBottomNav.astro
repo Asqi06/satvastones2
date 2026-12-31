@@ -1,5 +1,6 @@
 ---
-// MobileBottomNav.astro — crisp gallery-white mobile thumb dock (44px+ targets + safe-area inset)
+// MobileBottomNav.astro — crisp mobile thumb dock with active-page state (44px+ targets + safe-area inset)
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const items = [
   {
     href: '/',
@@ -31,21 +32,34 @@ const items = [
   aria-label="Mobile navigation"
 >
   <div class="grid grid-cols-5">
-    {items.map((item) => (
-      <a
-        href={item.href}
-        rel={item.nofollow ? 'nofollow' : undefined}
-        class="group flex min-h-[56px] flex-col items-center justify-center gap-0.5 py-2 text-[#1B1C1B] transition-colors active:bg-[#F0EDEB]"
-        aria-label={item.label}
-      >
-        <svg class="h-[18px] w-[18px] stroke-[1.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d={item.d} />
-        </svg>
-        <span class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4F4349] group-active:text-[#310924]">
-          {item.label}
-        </span>
-      </a>
-    ))}
+    {items.map((item) => {
+      const isCurrent =
+        item.href === '/' ? currentPath === '/' : currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+      return (
+        <a
+          href={item.href}
+          rel={item.nofollow ? 'nofollow' : undefined}
+          aria-current={isCurrent ? 'page' : undefined}
+          class:list={[
+            'group flex min-h-[56px] flex-col items-center justify-center gap-0.5 py-2 transition-colors active:bg-[#F0EDEB]',
+            isCurrent ? 'text-[#310924]' : 'text-[#1B1C1B]'
+          ]}
+          aria-label={item.label}
+        >
+          <svg class="h-[18px] w-[18px] stroke-[1.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d={item.d} />
+          </svg>
+          <span
+            class:list={[
+              'text-[10px] font-semibold tracking-[0.02em]',
+              isCurrent ? 'text-[#310924]' : 'text-[#4F4349] group-active:text-[#310924]'
+            ]}
+          >
+            {item.label}
+          </span>
+        </a>
+      );
+    })}
 
     <button
       id="mobile-dock-cart-btn"
