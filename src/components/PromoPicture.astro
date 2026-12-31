@@ -37,12 +37,14 @@ const {
   class: className = ''
 } = Astro.props;
 
+const PROMO_VERSION = 'v=2';
 const isPromoJpg = src.startsWith('/images/promo/') && /\.jpg$/i.test(src);
 const base = src.replace(/\.jpg$/i, '');
 const fullWidth = FULL_WIDTHS[src] ?? 900;
-const avifSrcset = isPromoJpg ? `${base}-480w.avif 480w, ${base}.avif ${fullWidth}w` : undefined;
-const webpSrcset = isPromoJpg ? `${base}-480w.webp 480w, ${base}.webp ${fullWidth}w` : undefined;
-const jpgSrcset = isPromoJpg ? `${base}-480w.jpg 480w, ${src} ${fullWidth}w` : undefined;
+const avifSrcset = isPromoJpg ? `${base}-480w.avif?${PROMO_VERSION} 480w, ${base}.avif?${PROMO_VERSION} ${fullWidth}w` : undefined;
+const webpSrcset = isPromoJpg ? `${base}-480w.webp?${PROMO_VERSION} 480w, ${base}.webp?${PROMO_VERSION} ${fullWidth}w` : undefined;
+const jpgSrcset = isPromoJpg ? `${base}-480w.jpg?${PROMO_VERSION} 480w, ${src}?${PROMO_VERSION} ${fullWidth}w` : undefined;
+const versionedSrc = isPromoJpg ? `${src}?${PROMO_VERSION}` : src;
 ---
 
 {isPromoJpg ? (
@@ -50,7 +52,7 @@ const jpgSrcset = isPromoJpg ? `${base}-480w.jpg 480w, ${src} ${fullWidth}w` : u
     <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
     <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
     <img
-      src={src}
+      src={versionedSrc}
       srcset={jpgSrcset}
       sizes={sizes}
       alt={alt}

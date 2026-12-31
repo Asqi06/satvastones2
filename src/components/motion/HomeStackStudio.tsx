@@ -129,7 +129,7 @@ export default function HomeStackStudio({
                   id='home-add-bundle-btn'
                   type='button'
                   onClick={handleAddBundle}
-                  className={`min-h-[48px] cursor-pointer rounded-sm px-6 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+                  className={`min-h-[48px] cursor-pointer rounded-full px-7 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                     added
                       ? 'bg-[#18340C] text-[#C9EDB3]'
                       : 'bg-[#FCF9F7] text-[#1B1C1B] hover:bg-[#F0EDEB]'
@@ -143,7 +143,7 @@ export default function HomeStackStudio({
             ) : (
               <a
                 href='/stack-builder'
-                className='inline-flex min-h-[48px] items-center rounded-sm bg-[#FCF9F7] px-6 py-3 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]'
+                className='inline-flex min-h-[48px] items-center rounded-full bg-[#FCF9F7] px-7 py-3 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]'
               >
                 Open stack builder
               </a>
@@ -165,14 +165,14 @@ export default function HomeStackStudio({
             <a
               key={item.id}
               href={`/products/${item.slug}`}
-              className='group relative block border border-[#D3C2C9] bg-[#FCF9F7] p-3 text-[#1B1C1B] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white'
+              className='group relative block overflow-hidden rounded-2xl bg-[#FAF7F4] p-3 text-[#1B1C1B] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1'
             >
-              <div className='relative z-10 mb-3 aspect-square overflow-hidden border border-[#D3C2C9]/60 bg-[#F6F3F1]'>
+              <div className='relative z-10 mb-3 aspect-[4/5] overflow-hidden rounded-xl bg-[#EFEAE4]'>
                 <img
                   src={getOptimizedImageUrl(item.images?.[0]?.url, 450)}
                   alt={item.name}
                   width={400}
-                  height={400}
+                  height={500}
                   loading='lazy'
                   decoding='async'
                   className='h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]'

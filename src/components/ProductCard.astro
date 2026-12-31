@@ -30,17 +30,17 @@ const savePct =
     : 0;
 ---
 
-<article class="product-card group relative flex flex-col justify-between border border-[#D3C2C9] bg-white" data-product-card>
+<article class="product-card group relative flex flex-col justify-between bg-transparent" data-product-card>
   <div>
-    <!-- Stitch Architectural 1:1 Sharp Frame -->
-    <div class="relative aspect-square overflow-hidden border-b border-[#D3C2C9] bg-[#F6F3F1]">
+    <!-- Borderless Luxury 4:5 Portrait Frame (Palmonas / GIVA style) -->
+    <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#F3EFEA]">
       <a href={`/products/${product.slug}`} class="block h-full w-full" aria-label={product.name}>
         {product.inStock === false ? (
-          <span class="absolute left-2.5 top-2.5 z-10 bg-[#1B1C1B] px-2 py-0.5 font-mono text-[10.5px] uppercase text-white">
-            Sold Out
+          <span class="absolute left-3 top-3 z-10 rounded-full bg-[#1B1C1B] px-2.5 py-1 text-[11px] font-medium text-white">
+            Sold out
           </span>
         ) : savePct >= 10 ? (
-          <span class="absolute left-2.5 top-2.5 z-10 border border-[#310924] bg-white px-2 py-0.5 font-mono text-[10.5px] uppercase text-[#310924]">
+          <span class="absolute left-3 top-3 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#310924] shadow-2xs">
             Save {savePct}%
           </span>
         ) : null}
@@ -51,26 +51,26 @@ const savePct =
           sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 320px"
           alt={product.images[0]?.alt || product.name}
           width="400"
-          height="400"
+          height="500"
           loading={eager ? 'eager' : 'lazy'}
           fetchpriority={eager ? 'high' : undefined}
           decoding="async"
-          class="product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out group-hover:opacity-0"
+          class="product-card-image absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:opacity-0"
         />
         <img
           src={secondaryImage}
           srcset={`${getOptimizedImageUrl(rawSecondaryImage, 300)} 300w, ${getOptimizedImageUrl(rawSecondaryImage, 450)} 450w, ${getOptimizedImageUrl(rawSecondaryImage, 600)} 600w`}
           sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 320px"
-          alt={product.images[1]?.alt || product.name}
+          alt={product.images[1]?.alt || `${product.name} alternate angle`}
           width="400"
-          height="400"
+          height="500"
           loading="lazy"
           decoding="async"
-          class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+          class="product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:opacity-100"
         />
       </a>
 
-      <!-- Wishlist Button -->
+      <!-- Circular Wishlist Button -->
       <button
         type="button"
         data-wishlist-id={product.id}
@@ -78,7 +78,7 @@ const savePct =
         data-wishlist-slug={product.slug}
         data-wishlist-price={product.pricePaise}
         data-wishlist-image={primaryImage}
-        class="card-wishlist-btn absolute right-2 top-2 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border border-[#D3C2C9] bg-white/95 text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
+        class="card-wishlist-btn absolute right-2.5 top-2.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#1B1C1B] shadow-2xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:text-[#310924] active:scale-95"
         title="Save to wishlist"
         aria-label={`Save ${product.name} to wishlist`}
         aria-pressed="false"
@@ -89,35 +89,36 @@ const savePct =
       </button>
     </div>
 
-    <!-- Card Metadata -->
-    <div class="p-3 sm:p-4">
-      <div class="mb-1.5 flex items-center justify-between gap-2">
+    <!-- Clean Editorial Metadata -->
+    <div class="pt-3">
+      <div class="mb-1 flex items-center justify-between gap-2">
         <span class="text-xs font-medium text-[#855233]">{microTag}</span>
-        <span class="flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#817379] p-[1.5px]" title={finishLabel} aria-hidden="true">
+        <span class="flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#C9BEB4] p-[1.5px]" title={finishLabel} aria-hidden="true">
           <span class="h-full w-full rounded-full" style={`background:${swatchColor}`}></span>
         </span>
       </div>
-      <h3 class="line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-base">
-        <a href={`/products/${product.slug}`} class="hover:text-[#310924] hover:underline">{product.name}</a>
+      <h3 class="line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-[15px]">
+        <a href={`/products/${product.slug}`} class="hover:text-[#310924] hover:underline underline-offset-4">{product.name}</a>
       </h3>
+      <div class="mt-1.5 flex items-baseline gap-2">
+        <span class="font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base">
+          {formatPrice(product.pricePaise)}
+        </span>
+        {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
+          <span class="font-mono text-xs text-[#817379] line-through tabular-nums">
+            {formatPrice(product.compareAtPricePaise)}
+          </span>
+        )}
+      </div>
     </div>
   </div>
 
-  <!-- Card Footer: Monospace Price + Deep Plum Add to Bag -->
-  <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D3C2C9] p-3 pt-2.5 sm:p-4 sm:pt-3">
-    <div class="flex items-baseline gap-1.5">
-      <span class="font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base">
-        {formatPrice(product.pricePaise)}
-      </span>
-      {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-        <span class="font-mono text-xs text-[#817379] line-through tabular-nums">
-          {formatPrice(product.compareAtPricePaise)}
-        </span>
-      )}
-    </div>
-
+  <!-- Full-Width Tactile Pill Add to Bag -->
+  <div class="pt-3">
     {product.inStock === false ? (
-      <span class="text-xs font-medium text-[#817379]">Sold out</span>
+      <span class="inline-flex min-h-[42px] w-full items-center justify-center rounded-full bg-[#EFEAE4] text-xs font-medium text-[#817379]">
+        Sold out
+      </span>
     ) : (
       <button
         type="button"
@@ -126,19 +127,19 @@ const savePct =
         data-product-slug={product.slug}
         data-product-price={product.pricePaise}
         data-product-image={primaryImage}
-        class="card-add-bag-btn min-h-[40px] cursor-pointer rounded-sm bg-[#310924] px-3 py-2 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98] sm:px-3.5"
+        class="card-add-bag-btn min-h-[42px] w-full cursor-pointer rounded-full border border-[#310924] bg-white px-4 py-2 text-xs font-semibold text-[#310924] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#310924] hover:text-white active:scale-[0.98]"
       >
         Add to bag
       </button>
     )}
-  </footer>
+  </div>
 </article>
 
 <script>
   import { addToCart } from '../stores/cartStore';
   import { toggleWishlist, isInWishlist } from '../stores/wishlistStore';
 
-  const savedClasses = ['bg-[#310924]', 'text-white', 'border-[#310924]'];
+  const savedClasses = ['bg-[#310924]', 'text-white'];
 
   document.querySelectorAll<HTMLElement>('.product-card[data-product-card]').forEach((card) => {
     if (card.dataset.bound === 'true') return;
@@ -151,6 +152,7 @@ const savePct =
       const id = wishlistBtn.dataset.wishlistId || '';
       if (id && isInWishlist(id)) {
         wishlistBtn.classList.add(...savedClasses);
+        wishlistBtn.classList.remove('bg-white/95', 'text-[#1B1C1B]');
         wishlistBtn.setAttribute('aria-pressed', 'true');
         wishlistBtn.querySelector('svg')?.classList.add('fill-current');
       }
@@ -177,6 +179,8 @@ const savePct =
           inStock: true
         });
         savedClasses.forEach((cls) => wishlistBtn.classList.toggle(cls, isSaved));
+        wishlistBtn.classList.toggle('bg-white/95', !isSaved);
+        wishlistBtn.classList.toggle('text-[#1B1C1B]', !isSaved);
         wishlistBtn.querySelector('svg')?.classList.toggle('fill-current', isSaved);
         wishlistBtn.setAttribute('aria-pressed', String(isSaved));
       });
@@ -196,12 +200,12 @@ const savePct =
         });
         const originalText = cardAddBtn.textContent;
         cardAddBtn.textContent = 'Added';
-        cardAddBtn.classList.add('bg-[#18340C]', 'text-[#C9EDB3]');
-        cardAddBtn.classList.remove('bg-[#310924]');
+        cardAddBtn.classList.add('bg-[#18340C]', 'border-[#18340C]', 'text-[#C9EDB3]');
+        cardAddBtn.classList.remove('bg-white', 'text-[#310924]', 'border-[#310924]');
         setTimeout(() => {
-          cardAddBtn.textContent = originalText || 'Add to Bag';
-          cardAddBtn.classList.remove('bg-[#18340C]', 'text-[#C9EDB3]');
-          cardAddBtn.classList.add('bg-[#310924]');
+          cardAddBtn.textContent = originalText || 'Add to bag';
+          cardAddBtn.classList.remove('bg-[#18340C]', 'border-[#18340C]', 'text-[#C9EDB3]');
+          cardAddBtn.classList.add('bg-white', 'text-[#310924]', 'border-[#310924]');
         }, 1000);
       });
     });

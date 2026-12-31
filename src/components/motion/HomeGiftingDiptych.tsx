@@ -46,11 +46,11 @@ function OptimizedPromoPicture({
   const fullWidth = FULL_WIDTHS[src] ?? 900;
   return (
     <picture className='contents'>
-      <source type='image/avif' srcSet={`${base}-480w.avif 480w, ${base}.avif ${fullWidth}w`} sizes={sizes} />
-      <source type='image/webp' srcSet={`${base}-480w.webp 480w, ${base}.webp ${fullWidth}w`} sizes={sizes} />
+      <source type='image/avif' srcSet={`${base}-480w.avif?v=2 480w, ${base}.avif?v=2 ${fullWidth}w`} sizes={sizes} />
+      <source type='image/webp' srcSet={`${base}-480w.webp?v=2 480w, ${base}.webp?v=2 ${fullWidth}w`} sizes={sizes} />
       <img
-        src={src}
-        srcSet={`${base}-480w.jpg 480w, ${src} ${fullWidth}w`}
+        src={`${src}?v=2`}
+        srcSet={`${base}-480w.jpg?v=2 480w, ${src}?v=2 ${fullWidth}w`}
         sizes={sizes}
         alt={alt}
         width={width}
@@ -119,27 +119,27 @@ export default function HomeGiftingDiptych({
   };
 
   return (
-    <section className='border-b border-[#D3C2C9] bg-[#FCF9F7] py-14 sm:py-18' aria-label='Featured gifting'>
-      <div className='mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-12'>
-        {/* Stitch Split Card 1: Mystery Jewellery Jar */}
+    <section className='bg-white py-14 sm:py-20' aria-label='Featured gifting'>
+      <div className='mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-12'>
+        {/* Editorial Gifting Card 1: Mystery Jewellery Jar */}
         <InView
-          className='grid grid-cols-1 border border-[#D3C2C9] bg-[#F6F3F1] sm:grid-cols-2'
+          className='grid grid-cols-1 overflow-hidden rounded-3xl bg-[#FAF7F4] sm:grid-cols-2'
           variants={{
             hidden: { opacity: 0, y: 16 },
             visible: { opacity: 1, y: 0 },
           }}
-          transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           viewOptions={{ margin: '0px 0px -50px 0px' }}
           once
         >
-          <div className='min-h-[280px] overflow-hidden border-b border-[#D3C2C9] sm:min-h-[320px] sm:border-b-0 sm:border-r'>
+          <div className='min-h-[280px] overflow-hidden sm:min-h-[340px]'>
             <OptimizedPromoPicture
               src={mysteryJarImage}
               alt='Satvastones Mystery Jewellery Jar packed in a glass keepsake jar'
               width={640}
               height={720}
               sizes='(min-width: 1024px) 25vw, 100vw'
-              className='h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]'
+              className='h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]'
             />
           </div>
           <div className='flex flex-col justify-between gap-6 p-6 sm:p-8'>
@@ -156,7 +156,7 @@ export default function HomeGiftingDiptych({
             </div>
             <div className='flex flex-wrap items-center gap-4'>
               <Magnetic
-                intensity={0.14}
+                intensity={0.12}
                 range={72}
                 springOptions={{ stiffness: 220, damping: 18, mass: 0.25 }}
               >
@@ -164,7 +164,7 @@ export default function HomeGiftingDiptych({
                   id='home-add-jar-btn'
                   type='button'
                   onClick={handleAddJar}
-                  className={`min-h-[44px] cursor-pointer rounded-sm px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] tabular-nums ${
+                  className={`min-h-[44px] cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] tabular-nums ${
                     jarAdded ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
                   }`}
                 >
@@ -173,7 +173,7 @@ export default function HomeGiftingDiptych({
               </Magnetic>
               <a
                 href='/collections/mystery-jewellery-jar'
-                className='inline-flex min-h-[44px] items-center border-b border-[#1B1C1B] pb-0.5 text-sm font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] hover:text-[#310924]'
+                className='inline-flex min-h-[44px] items-center border-b border-[#1B1C1B]/40 pb-0.5 text-sm font-medium text-[#1B1C1B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] hover:text-[#310924]'
               >
                 Customize
               </a>
@@ -181,25 +181,25 @@ export default function HomeGiftingDiptych({
           </div>
         </InView>
 
-        {/* Stitch Split Card 2: Gift Hampers */}
+        {/* Editorial Gifting Card 2: Gift Hampers */}
         <InView
-          className='grid grid-cols-1 border border-[#D3C2C9] bg-[#F6F3F1] sm:grid-cols-2'
+          className='grid grid-cols-1 overflow-hidden rounded-3xl bg-[#FAF7F4] sm:grid-cols-2'
           variants={{
             hidden: { opacity: 0, y: 16 },
             visible: { opacity: 1, y: 0 },
           }}
-          transition={{ duration: 0.45, delay: 0.06, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           viewOptions={{ margin: '0px 0px -50px 0px' }}
           once
         >
-          <div className='min-h-[280px] overflow-hidden border-b border-[#D3C2C9] sm:min-h-[320px] sm:border-b-0 sm:border-r'>
+          <div className='min-h-[280px] overflow-hidden sm:min-h-[340px]'>
             <OptimizedPromoPicture
               src={giftHampersImage}
               alt='Satvastones ready to gift birthday and best friend jewellery hampers'
               width={640}
               height={720}
               sizes='(min-width: 1024px) 25vw, 100vw'
-              className='h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]'
+              className='h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]'
             />
           </div>
           <div className='flex flex-col justify-between gap-6 p-6 sm:p-8'>
@@ -217,7 +217,7 @@ export default function HomeGiftingDiptych({
             <div>
               <a
                 href='/collections/gift-hampers'
-                className='inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#1B1C1B] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]'
+                className='inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1B1C1B] bg-white px-6 py-2.5 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1B1C1B] hover:text-white active:scale-[0.98]'
               >
                 <span>Shop hampers</span>
                 <svg className='h-4 w-4 stroke-[1.6]' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>

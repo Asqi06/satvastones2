@@ -150,29 +150,29 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
   };
 
   return (
-    <section id='live-catalog' className='border-b border-[#D3C2C9] bg-[#FCF9F7] py-14 sm:py-18'>
+    <section id='live-catalog' className='bg-white py-14 sm:py-20'>
       <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12'>
         <div className='mb-8 flex flex-wrap items-end justify-between gap-4'>
           <div>
-            <p className='mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#855233]'>
-              Daily Staples &amp; Gifting
+            <p className='mb-1.5 text-xs font-medium text-[#855233]'>
+              Daily staples &amp; gifting
             </p>
-            <h2 className='font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] sm:text-[46px]'>
-              Most Wanted
+            <h2 className='font-display text-3xl leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] sm:text-5xl'>
+              Most wanted
             </h2>
           </div>
 
-          {/* Stitch Filter Pills powered by Motion Primitives AnimatedBackground */}
+          {/* Rounded Pill Filter Bar (Palmonas / Salty style) */}
           <div
             id='home-catalog-filters'
-            className='scrollbar-none flex max-w-full items-center gap-1.5 overflow-x-auto pb-1'
+            className='scrollbar-none flex max-w-full items-center gap-2 overflow-x-auto pb-1'
             role='tablist'
             aria-label='Filter most wanted jewellery by category'
           >
             <AnimatedBackground
               defaultValue='bestsellers'
               onValueChange={handleFilterChange}
-              className='rounded-[2px] bg-[#310924]'
+              className='rounded-full bg-[#310924]'
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
             >
               {FILTER_TABS.map((tab) => {
@@ -185,10 +185,10 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                     data-home-filter={tab.key}
                     role='tab'
                     aria-selected={isActive}
-                    className={`home-filter-pill min-h-[44px] shrink-0 cursor-pointer rounded-[2px] border px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                    className={`home-filter-pill min-h-[42px] shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                       isActive
                         ? 'border-[#310924] bg-[#310924] text-white'
-                        : 'border-[#D3C2C9] text-[#1B1C1B] hover:border-[#310924]'
+                        : 'border-[#E6DFD8] bg-[#FAF7F4] text-[#1B1C1B] hover:border-[#310924]'
                     }`}
                   >
                     {tab.label}
@@ -282,19 +282,19 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                 return (
                   <article
                     key={product.id}
-                    className='product-card group flex flex-col justify-between border border-[#D3C2C9] bg-white'
+                    className='product-card group flex flex-col justify-between bg-transparent'
                   >
                     <div>
-                      <div className='relative aspect-square overflow-hidden border-b border-[#D3C2C9] bg-[#F6F3F1]'>
+                      <div className='relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#F3EFEA]'>
                         <a href={`/products/${product.slug}`} className='block h-full w-full' aria-label={product.name}>
                           {savePct >= 10 && (
-                            <span className='absolute left-2.5 top-2.5 z-10 border border-[#310924] bg-white px-2 py-0.5 font-mono text-[10.5px] uppercase text-[#310924]'>
+                            <span className='absolute left-3 top-3 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#310924] shadow-2xs'>
                               Save {savePct}%
                             </span>
                           )}
                           {product.inStock === false && (
-                            <span className='absolute left-2.5 top-2.5 z-10 bg-[#1B1C1B] px-2 py-0.5 font-mono text-[10.5px] uppercase text-white'>
-                              Sold Out
+                            <span className='absolute left-3 top-3 z-10 rounded-full bg-[#1B1C1B] px-2.5 py-1 text-[11px] font-medium text-white'>
+                              Sold out
                             </span>
                           )}
 
@@ -304,10 +304,10 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                             sizes='(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 320px'
                             alt={product.images?.[0]?.alt || product.name}
                             width={400}
-                            height={400}
+                            height={500}
                             loading='lazy'
                             decoding='async'
-                            className='product-card-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out group-hover:opacity-0'
+                            className='product-card-image absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:opacity-0'
                           />
                           <img
                             src={secondaryImage}
@@ -315,20 +315,20 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                             sizes='(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 320px'
                             alt={product.images?.[1]?.alt || `${product.name} alternate angle`}
                             width={400}
-                            height={400}
+                            height={500}
                             loading='lazy'
                             decoding='async'
-                            className='product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100'
+                            className='product-card-image absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:opacity-100'
                           />
                         </a>
 
                         <button
                           type='button'
                           onClick={(e) => handleToggleWishlist(e, product)}
-                          className={`absolute right-2 top-2 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border transition-colors ${
+                          className={`absolute right-2.5 top-2.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-2xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 ${
                             isSaved
-                              ? 'border-[#310924] bg-[#310924] text-white'
-                              : 'border-[#D3C2C9] bg-white/95 text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]'
+                              ? 'bg-[#310924] text-white'
+                              : 'bg-white/95 text-[#1B1C1B] hover:text-[#310924]'
                           }`}
                           title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                           aria-label={isSaved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
@@ -349,53 +349,56 @@ export default function HomeMostWanted({ initialProducts }: HomeMostWantedProps)
                         </button>
                       </div>
 
-                      <div className='p-3 sm:p-4'>
-                        <div className='mb-1.5 flex items-center justify-between gap-2'>
+                      <div className='pt-3'>
+                        <div className='mb-1 flex items-center justify-between gap-2'>
                           <span className='text-xs font-medium text-[#855233]'>
                             {tag}
                           </span>
                           <span
-                            className='flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#817379] p-[1.5px]'
+                            className='flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#C9BEB4] p-[1.5px]'
                             title={finish.label}
                             aria-hidden='true'
                           >
                             <span className='h-full w-full rounded-full' style={{ background: finish.swatch }} />
                           </span>
                         </div>
-                        <h3 className='line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-base'>
-                          <a href={`/products/${product.slug}`} className='hover:text-[#310924] hover:underline'>
+                        <h3 className='line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-[15px]'>
+                          <a href={`/products/${product.slug}`} className='hover:text-[#310924] hover:underline underline-offset-4'>
                             {product.name}
                           </a>
                         </h3>
+                        <div className='mt-1.5 flex items-baseline gap-2'>
+                          <span className='font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base'>
+                            {formatPrice(product.pricePaise)}
+                          </span>
+                          {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
+                            <span className='font-mono text-xs text-[#817379] line-through tabular-nums'>
+                              {formatPrice(product.compareAtPricePaise)}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 
-                    <footer className='flex flex-wrap items-center justify-between gap-2 border-t border-[#D3C2C9] p-3 pt-2.5 sm:p-4 sm:pt-3'>
-                      <div className='flex items-baseline gap-1.5'>
-                        <span className='font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base'>
-                          {formatPrice(product.pricePaise)}
-                        </span>
-                        {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-                          <span className='font-mono text-xs text-[#817379] line-through tabular-nums'>
-                            {formatPrice(product.compareAtPricePaise)}
-                          </span>
-                        )}
-                      </div>
-
+                    <div className='pt-3'>
                       {product.inStock === false ? (
-                        <span className='text-xs font-medium text-[#817379]'>Sold out</span>
+                        <span className='inline-flex min-h-[42px] w-full items-center justify-center rounded-full bg-[#EFEAE4] text-xs font-medium text-[#817379]'>
+                          Sold out
+                        </span>
                       ) : (
                         <button
                           type='button'
                           onClick={(e) => handleAddToBag(e, product, primaryImage)}
-                          className={`min-h-[40px] cursor-pointer rounded-sm px-3 py-2 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] sm:px-3.5 ${
-                            isAdded ? 'bg-[#18340C] text-[#C9EDB3]' : 'bg-[#310924] hover:bg-[#4A1E3A]'
+                          className={`min-h-[42px] w-full cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+                            isAdded
+                              ? 'border-[#18340C] bg-[#18340C] text-[#C9EDB3]'
+                              : 'border-[#310924] bg-white text-[#310924] hover:bg-[#310924] hover:text-white'
                           }`}
                         >
                           <TextMorph as='span'>{isAdded ? 'Added' : 'Add to bag'}</TextMorph>
                         </button>
                       )}
-                    </footer>
+                    </div>
                   </article>
                 );
               })

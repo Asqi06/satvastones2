@@ -1944,7 +1944,8 @@ export default {
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Care Habits</th><td class="px-3.5 py-2.5 text-[#555555]">Keep away from water, sweat &amp; perfume; wipe dry and store in pouch</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Guarantee</th><td class="px-3.5 py-2.5 text-[#555555]">No material, colour, or shine guarantee (7-day size exchange &amp; 48h damage replacement)</td></tr>`,
             `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">24–48h from Vapi, Gujarat · ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'} · UPI & Razorpay</td></tr>`
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">Ships in 24 to 48 hours across India · ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'} · UPI &amp; Razorpay</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Verified Seller</th><td class="px-3.5 py-2.5 font-mono text-[#121212] tabular-nums">GSTIN 24DDAPV4074H1ZF</td></tr>`
           ].join('');
           html = html.replace(
             /(<tbody[^>]*data-pdp-quick-specs[^>]*>)[\s\S]*?(<\/tbody>)/,

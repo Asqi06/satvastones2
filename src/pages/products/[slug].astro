@@ -189,7 +189,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
       <!-- Gallery (Missoma rounded-2xl light studio showcase) -->
       <div class="lg:col-span-7">
         <div class="lg:sticky lg:top-20">
-          <div class="media-frame relative aspect-square overflow-hidden rounded-[2px] bg-[#f5f2ed] sm:aspect-[4/5]">
+          <div class="media-frame relative aspect-square overflow-hidden rounded-2xl bg-[#f5f2ed] sm:aspect-[4/5]">
             <img
               id="pdp-main-image"
               src={product.images[0]?.url}
@@ -248,7 +248,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
                 data-img-src={img.url}
                 data-img-alt={img.alt}
                 data-active={idx === 0 ? 'true' : 'false'}
-                class="pdp-thumb aspect-[4/5] cursor-pointer overflow-hidden rounded-[2px] border border-transparent bg-[#f5f2ed] transition-opacity hover:opacity-80"
+                class="pdp-thumb aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-transparent bg-[#f5f2ed] transition-opacity hover:opacity-80"
                 aria-label={`View image ${idx + 1} of ${product.name}`}
               >
                 <img
@@ -437,18 +437,18 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         <!-- Quantity + add -->
         <div class="mt-6">
           <div class="flex items-stretch gap-3">
-            <div class="flex items-center rounded-[2px] border border-[#d8d3ca] bg-white">
+            <div class="flex items-center rounded-full border border-[#d8d3ca] bg-white px-1">
               <button
                 id="pdp-qty-minus"
                 type="button"
-                class="flex h-12 w-10 cursor-pointer items-center justify-center text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
+                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
                 aria-label="Decrease quantity"
               >−</button>
               <span id="pdp-qty-val" class="tabular-price w-8 text-center text-sm font-medium text-[#111110]" aria-live="polite">1</span>
               <button
                 id="pdp-qty-plus"
                 type="button"
-                class="flex h-12 w-10 cursor-pointer items-center justify-center text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
+                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
                 aria-label="Increase quantity"
               >+</button>
             </div>
@@ -462,7 +462,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               data-product-image={product.images[0]?.url}
               data-in-stock={product.inStock === false ? 'false' : 'true'}
               disabled={product.inStock === false}
-              class={`flex h-12 flex-1 items-center justify-center rounded-sm px-5 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              class={`flex h-12 flex-1 items-center justify-center rounded-full px-6 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 product.inStock === false
                   ? 'cursor-not-allowed bg-[#E5E2E0] text-[#4F4349]'
                   : 'cursor-pointer bg-[#310924] text-white hover:bg-[#4A1E3A] active:scale-[0.98]'
@@ -477,7 +477,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               id="pdp-buy-now"
               type="button"
               disabled
-              class="mt-2.5 flex h-12 w-full cursor-not-allowed items-center justify-center rounded-sm bg-[#E5E2E0] px-5 text-sm font-semibold text-[#4F4349]"
+              class="mt-2.5 flex h-12 w-full cursor-not-allowed items-center justify-center rounded-full bg-[#E5E2E0] px-6 text-sm font-semibold text-[#4F4349]"
             >
               Currently out of stock
             </button>
@@ -485,7 +485,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             <a
               id="pdp-buy-now"
               href="/checkout"
-              class="mt-2.5 flex h-12 w-full items-center justify-center rounded-sm border border-[#1B1C1B] bg-transparent px-5 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F0EDEB] active:scale-[0.98]"
+              class="mt-2.5 flex h-12 w-full items-center justify-center rounded-full border border-[#1B1C1B] bg-white px-6 text-sm font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1B1C1B] hover:text-white active:scale-[0.98]"
             >
               Buy now · Express checkout
             </a>

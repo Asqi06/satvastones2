@@ -107,31 +107,31 @@ const homeItemListSchema = {
     <!-- 1. Full-Bleed Campaign Hero -->
     <HeroVideo />
 
-    <!-- 2. Compact Single-Row Category Strip (immediately below hero for fast discovery) -->
-    <section class="border-b border-[#D3C2C9] py-6 sm:py-9" aria-label="Shop by category">
+    <!-- 2. Rounded Visual Category Strip + Shop-by-Occasion Rail (Palmonas / GIVA / Salty pattern) -->
+    <section class="bg-white py-10 sm:py-14" aria-label="Shop by category">
       <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
-        <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="mb-5 flex items-center justify-between gap-3">
           <div class="flex items-baseline gap-3">
             <MotionSectionHeading
               client:visible
-              text="Shop by Category"
+              text="Shop by category"
               as="h2"
-              className="font-display text-[24px] leading-tight tracking-[-0.02em] text-[#1B1C1B] sm:text-[32px]"
+              className="font-display text-2xl leading-tight tracking-[-0.02em] text-[#1B1C1B] sm:text-3xl"
             />
-            <span class="hidden font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#855233] sm:inline">
+            <span class="hidden text-xs font-medium text-[#855233] sm:inline">
               From ₹99
             </span>
           </div>
           <a
             href="/shop"
-            class="inline-flex min-h-[38px] shrink-0 items-center gap-1 border-b border-[#1B1C1B] pb-0.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
+            class="inline-flex min-h-[38px] shrink-0 items-center gap-1 border-b border-[#1B1C1B]/40 pb-0.5 text-xs font-semibold text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
           >
-            <span>View All</span>
+            <span>View all</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[31%] grid-flow-col gap-2.5 overflow-x-auto pb-1 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-5 sm:gap-3.5 sm:overflow-visible sm:pb-0">
+        <div class="scrollbar-none grid snap-x snap-mandatory auto-cols-[36%] grid-flow-col gap-3.5 overflow-x-auto pb-2 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-5 sm:gap-5 sm:overflow-visible sm:pb-0">
           {[
             {
               id: 'rings',
@@ -148,28 +148,47 @@ const homeItemListSchema = {
               href={cat.href}
               data-reveal
               style={`--reveal-delay: ${idx * 40}ms`}
-              class="group snap-start flex flex-col overflow-hidden border border-[#D3C2C9] bg-white transition-colors hover:border-[#310924]"
+              class="group snap-start flex flex-col gap-2.5"
             >
-              <div class="aspect-square overflow-hidden bg-[#F6F3F1] sm:aspect-[4/3]">
+              <div class="aspect-square overflow-hidden rounded-2xl bg-[#F3EFEA]">
                 <PromoPicture
                   src={cat.image}
                   alt={cat.alt}
                   width="480"
-                  height="360"
-                  sizes="(min-width: 640px) 19vw, 31vw"
+                  height="480"
+                  sizes="(min-width: 640px) 19vw, 36vw"
                   loading="lazy"
                   decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
               </div>
-              <div class="flex items-center justify-between gap-1.5 border-t border-[#D3C2C9] px-2.5 py-2 sm:px-3 sm:py-2.5">
-                <h3 class="font-display truncate text-[16px] leading-tight text-[#1B1C1B] sm:text-[20px]">
+              <div class="flex items-baseline justify-between gap-1.5 px-0.5">
+                <h3 class="font-display truncate text-lg leading-tight text-[#1B1C1B] group-hover:text-[#310924] sm:text-xl">
                   {cat.title}
                 </h3>
-                <span class="shrink-0 font-mono text-[10.5px] text-[#855233] tabular-nums sm:text-[11px]">
+                <span class="shrink-0 font-mono text-xs text-[#855233] tabular-nums">
                   {cat.priceNote}
                 </span>
               </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Shop by Occasion & Budget Quick Pills (Salty / GIVA conversion driver) -->
+        <div class="mt-7 flex items-center gap-2 overflow-x-auto scrollbar-none pt-1" aria-label="Shop by occasion and budget">
+          {[
+            { label: 'Under ₹150', href: '/collections/rings-under-100' },
+            { label: 'Birthday gift hampers', href: '/collections/birthday-gift-hampers' },
+            { label: 'Best friend gifts', href: '/collections/best-friend-gift-hampers' },
+            { label: 'Korean minimal edit', href: '/collections/korean-jewellery' },
+            { label: 'Gifts under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
+            { label: 'Mystery Jar ₹599', href: '/collections/mystery-jewellery-jar' }
+          ].map((pill) => (
+            <a
+              href={pill.href}
+              class="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-[#E6DFD8] bg-[#FAF7F4] px-4 text-xs font-medium text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924] hover:bg-[#310924] hover:text-white active:scale-[0.98]"
+            >
+              {pill.label}
             </a>
           ))}
         </div>
@@ -182,14 +201,14 @@ const homeItemListSchema = {
     <!-- 4. Scroll-Driven Tagline Reveal (B11) -->
     <HomeTaglineReveal client:visible />
 
-    <!-- 5. Care, Quality & Transparency Band -->
-    <section id="proof" class="border-b border-[#D3C2C9] bg-[#F6F3F1] py-12 sm:py-16 lg:py-18" aria-label="Material notes and care">
-      <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
+    <!-- 5. Care, Quality & Transparency Band (rounded editorial showcase) -->
+    <section id="proof" class="bg-[#FAF7F4] py-14 sm:py-20" aria-label="Material notes and care">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
         <div class="lg:col-span-5">
-          <div class="overflow-hidden border border-[#D3C2C9] bg-white">
+          <div class="overflow-hidden rounded-3xl bg-white">
             <PromoPicture
               src={PROMO_IMAGES.homeMaterials}
-              alt="Satvastones everyday gold-tone rings, bracelets, and earrings styled for daily wear"
+              alt="Satvastones modern gold-tone chain, cuff, rings, drawstring pouch, and care cloth on warm stone"
               width="768"
               height="576"
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -202,46 +221,41 @@ const homeItemListSchema = {
 
         <div class="flex flex-col gap-5 lg:col-span-7">
           <div>
-            <p class="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#051E00]">
-              Care &amp; Transparency
+            <p class="mb-1.5 text-xs font-medium text-[#051E00]">
+              Care &amp; transparency
             </p>
-            <h2 class="font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[44px]">
+            <h2 class="font-display text-3xl leading-[1.06] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-5xl">
               Made to wear often, easy to care for.
             </h2>
-            <p data-speakable class="aeo-answer mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-[#4F4349]">
+            <p data-speakable class="aeo-answer mt-2.5 max-w-xl text-sm leading-relaxed text-[#4F4349] text-pretty sm:text-base">
               Thoughtfully selected fashion jewellery with simple storage and care habits. Every piece arrives in its own pouch so it stays neat between wears.
             </p>
           </div>
 
-          <div class="overflow-x-auto border border-[#D3C2C9] bg-white">
-            <div class="grid min-w-[460px] grid-cols-3 border-b border-[#D3C2C9] bg-[#F0EDEB] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.08em]">
-              <span class="text-[#4F4349]">Detail</span>
-              <span class="text-[#310924]">What You Get</span>
-              <span class="text-[#4F4349]">Good to Know</span>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white p-4">
+              <p class="text-xs font-semibold text-[#310924]">01 · Finish &amp; feel</p>
+              <p class="mt-1 text-sm font-medium text-[#1B1C1B]">Polished gold &amp; silver tones</p>
+              <p class="mt-1 text-xs text-[#4F4349]">Apply perfume first, then wear your jewellery.</p>
             </div>
-            <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">Finish &amp; Feel</span>
-              <span class="text-[#051E00]">Polished gold-tone &amp; silver-tone pieces</span>
-              <span class="text-[#4F4349]">Apply perfume before wearing</span>
+            <div class="rounded-2xl bg-white p-4">
+              <p class="text-xs font-semibold text-[#310924]">02 · Storage included</p>
+              <p class="mt-1 text-sm font-medium text-[#1B1C1B]">Free pouch with every order</p>
+              <p class="mt-1 text-xs text-[#4F4349]">Wipe dry and store separately after wear.</p>
             </div>
-            <div class="grid min-w-[460px] grid-cols-3 items-center border-b border-[#D3C2C9] px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">Storage</span>
-              <span class="text-[#051E00]">Drawstring pouch with every order</span>
-              <span class="text-[#4F4349]">Keep dry and store separately</span>
-            </div>
-            <div class="grid min-w-[460px] grid-cols-3 items-center px-4 py-3.5 text-[13.5px]">
-              <span class="font-semibold text-[#1B1C1B]">Support &amp; Exchange</span>
-              <span class="text-[#051E00]">7-day size exchange + 48h transit cover</span>
-              <span class="text-[#4F4349]">No colour, shine, or material warranty</span>
+            <div class="rounded-2xl bg-white p-4">
+              <p class="text-xs font-semibold text-[#310924]">03 · Buyer protection</p>
+              <p class="mt-1 text-sm font-medium text-[#1B1C1B]">7 day exchange + 48h cover</p>
+              <p class="mt-1 text-xs text-[#4F4349]">GSTIN 24DDAPV4074H1ZF · No shine warranty.</p>
             </div>
           </div>
 
           <div>
             <a
               href="/materials"
-              class="inline-flex min-h-[44px] items-center gap-2 border-b border-[#1B1C1B] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1B1C1B] hover:border-[#310924] hover:text-[#310924]"
+              class="inline-flex min-h-[44px] items-center gap-2 border-b border-[#1B1C1B]/40 pb-0.5 text-sm font-medium text-[#1B1C1B] transition-colors hover:border-[#310924] hover:text-[#310924]"
             >
-              <span>Read Care Guide &amp; Details</span>
+              <span>Read care guide &amp; details</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -350,7 +364,7 @@ const homeItemListSchema = {
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
           <a
             href="/collections/bestsellers"
-            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#310924] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98]"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#310924] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98]"
           >
             <span>Shop bestsellers</span>
             <svg class="h-4 w-4 stroke-[1.7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
