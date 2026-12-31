@@ -266,189 +266,209 @@ const productPriceDisplay = formatPrice(product.pricePaise);
         </div>
       </div>
 
-      <!-- Buy box (Missoma PDP exact styling) -->
+      <!-- Buy box (Clean Palmonas / GIVA airy conversion hierarchy) -->
       <div class="lg:col-span-5">
-        <div data-pdp-badges class="flex flex-wrap items-center gap-2">
-          {product.isBestseller && (
-            <span class="bg-[#18340C] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#C9EDB3]">
-              Best Seller
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div data-pdp-badges class="flex flex-wrap items-center gap-2">
+            {product.isBestseller && (
+              <span class="rounded-full bg-[#18340C] px-3 py-1 text-xs font-medium text-[#C9EDB3]">
+                Best seller
+              </span>
+            )}
+            <span class="rounded-full bg-[#F3EFEA] px-3 py-1 text-xs font-medium text-[#4F4349]">
+              {/\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish}`)
+                ? 'Oxidized silver tone'
+                : /\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
+                  ? 'Silver tone · Everyday steel'
+                  : 'Gold tone · Everyday steel'}
             </span>
-          )}
-          <span class="border border-[#D3C2C9] bg-[#F6F3F1] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#4F4349]">
-            {/\boxidi[sz]ed\b/i.test(`${product.name} ${product.finish}`)
-              ? 'Oxidized Silver Tone'
-              : /\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '')
-                ? 'Silver Tone · Stainless Steel'
-                : 'Gold Tone · Stainless Steel'}
-          </span>
-        </div>
+          </div>
 
-        <h1 id="pdp-title" class="font-display mt-3.5 text-[32px] leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-[42px]">
-          {product.name}
-        </h1>
-
-        <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#555555]">
-          <div data-pdp-rating class="flex items-center gap-1.5">
+          <div data-pdp-rating class="flex items-center gap-1.5 text-xs text-[#4F4349]">
             {product.reviewCount > 0 ? (
-              <a href="#reviews" class="flex items-center gap-1.5" aria-label="Read verified customer reviews">
-                <span class="flex gap-0.5 text-[#121212]">
+              <a href="#reviews" class="flex items-center gap-1.5 hover:text-[#310924]" aria-label="Read verified customer reviews">
+                <span class="flex gap-0.5 text-[#310924]">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <svg class={`h-3.5 w-3.5 ${i < Math.round(product.rating) ? 'fill-current' : 'fill-[#e2e2e2]'}`} viewBox="0 0 20 20" aria-hidden="true">
+                    <svg class={`h-3.5 w-3.5 ${i < Math.round(product.rating) ? 'fill-current' : 'fill-[#E6DFD8]'}`} viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
                 </span>
-                <span class="font-semibold text-[#121212]">{product.rating}</span>
-                <span class="underline underline-offset-2">({product.reviewCount} reviews)</span>
+                <span class="font-semibold text-[#1B1C1B]">{product.rating}</span>
+                <span class="underline underline-offset-2">({product.reviewCount})</span>
               </a>
             ) : (
-              <a href="#reviews" class="text-[11px] font-medium uppercase tracking-[0.1em] text-[#4a090c] underline underline-offset-2">
-                Be the first to review
+              <a href="#reviews" class="text-xs font-medium text-[#310924] underline underline-offset-4">
+                Write a review
               </a>
             )}
           </div>
-          <span class="hidden h-3 w-px bg-[#dcdcdc] sm:block" aria-hidden="true"></span>
-          <span class="text-[11px] uppercase tracking-[0.1em] text-[#666666]">SKU {product.sku}</span>
         </div>
 
-        <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-[#e9e5de] py-4">
-          <span data-pdp-price class="tabular-price text-[26px] font-semibold tracking-tight text-[#111110] sm:text-[30px]">
+        <h1 id="pdp-title" class="font-display mt-3 text-3xl leading-[1.08] tracking-[-0.02em] text-[#1B1C1B] text-balance sm:text-4xl">
+          {product.name}
+        </h1>
+
+        <!-- Price & Tax Row -->
+        <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span data-pdp-price class="tabular-price font-mono text-2xl font-semibold tracking-tight text-[#1B1C1B] sm:text-3xl">
             {formatPrice(product.pricePaise)}
           </span>
           {product.compareAtPricePaise && (
-            <span data-pdp-compare class="tabular-price text-[14px] text-[#8a857e] line-through">{formatPrice(product.compareAtPricePaise)}</span>
+            <span data-pdp-compare class="tabular-price font-mono text-sm text-[#817379] line-through">{formatPrice(product.compareAtPricePaise)}</span>
           )}
           {discountPercent > 0 && (
-            <span data-pdp-discount class="rounded-[2px] bg-[#4a090c] px-2.5 py-0.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-white">Save {discountPercent}%</span>
+            <span data-pdp-discount class="rounded-full bg-[#310924] px-2.5 py-0.5 text-xs font-semibold text-white">Save {discountPercent}%</span>
           )}
-          <span class="ml-auto text-[11.5px] text-[#6b6760]">Incl. all taxes</span>
+          <span class="ml-auto text-xs text-[#6E6067]">Incl. all taxes</span>
         </div>
 
-        <p data-speakable class="mt-4 text-[14px] leading-relaxed text-[#444444]">{product.headline}</p>
+        <p data-speakable class="mt-3 text-sm leading-relaxed text-[#4F4349] text-pretty">{product.headline}</p>
 
-        <!-- Finish & Fit Selector Spec Box -->
-        <div
-          id="pdp-finish-fit-box"
-          data-pdp-finish-fit
-          class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] px-4 py-3 text-[12px] text-[#111110]"
-        >
-          <div class="flex items-center gap-2.5">
-            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#121212]/45 p-[2px]" aria-hidden="true">
-              <span
-                class="h-full w-full rounded-full"
-                style={`background:${/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '') ? '#cfd3d8' : '#e2cc8c'}`}
-              ></span>
-            </span>
-            <span>
-              <strong class="font-semibold">Finish:</strong>{' '}
-              <span>{product.finish || 'Polished Finish'}</span>
+        <!-- Clean Single-Line Finish, Fit & Size Guide Pill Row -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-[#F3EFEA] px-4 py-3 text-xs text-[#1B1C1B]">
+          <div
+            id="pdp-finish-fit-box"
+            data-pdp-finish-fit
+            class="flex flex-1 flex-wrap items-center justify-between gap-2.5"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#1B1C1B]/35 p-[2px]" aria-hidden="true">
+                <span
+                  class="h-full w-full rounded-full"
+                  style={`background:${/\bsilver\b/i.test(`${product.name} ${product.finish}`) && !/\bgold\b/i.test(product.finish || '') ? '#cfd3d8' : '#e2cc8c'}`}
+                ></span>
+              </span>
+              <span>
+                <strong class="font-semibold">Finish:</strong>{' '}
+                <span>{product.finish || 'Polished Finish'}</span>
+              </span>
+            </div>
+            <span class="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#1B1C1B]">
+              {product.category === 'rings' && /\badjustable|open|wrap\b/i.test(`${product.name} ${product.dimensions || ''}`)
+                ? 'Adjustable · Indian sizes 6–12'
+                : product.dimensions
+                  ? product.dimensions.split(';')[0].trim()
+                  : 'Comfort Free Size'}
             </span>
           </div>
-          <span class="rounded-full border border-[#dcdcdc] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#121212]">
-            {product.category === 'rings' && /\badjustable|open|wrap\b/i.test(`${product.name} ${product.dimensions || ''}`)
-              ? 'Adjustable · Fits Indian sizes 6–12'
-              : product.dimensions
-                ? product.dimensions.split(';')[0].trim()
-                : 'Comfort Free Size'}
-          </span>
-        </div>
-
-        <!-- Express dispatch notice (clean, zero SaaS status dot) -->
-        <div class="mt-4 border border-[#D3C2C9] bg-[#F6F3F1] px-4 py-3 text-xs leading-relaxed text-[#4F4349] text-pretty">
-          <strong class="font-semibold text-[#1B1C1B]">Ships in 24 to 48 hours.</strong> Express delivery via BlueDart or Delhivery across India (usually 2 to 4 business days).
-        </div>
-
-        <!-- Stacking nudge -->
-        <div data-pdp-stack-partner>
-          {stackPartner && (
-            <a
-              href="#complete-the-stack"
-              class="group mt-4 flex items-center gap-3.5 rounded-sm border border-[#D3C2C9] bg-[#F6F3F1] p-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#310924]"
-            >
-              <img
-                src={stackPartner.images[0]?.url}
-                alt={stackPartner.name}
-                width="64"
-                height="80"
-                loading="lazy"
-                class="h-16 w-14 shrink-0 rounded-sm bg-white object-cover"
-              />
-              <div class="min-w-0 flex-1">
-                <p class="text-xs font-semibold text-[#310924]">Save with sets</p>
-                <p class="mt-0.5 truncate text-sm font-medium text-[#1B1C1B]">Pair with {stackPartner.name}</p>
-                <p class="text-xs text-[#4F4349]">Add any 2+ pieces and save 15%</p>
-              </div>
-              <span class="text-[#310924] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" aria-hidden="true">→</span>
-            </a>
-          )}
-        </div>
-
-        {showSizeGuide && (
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-y border-[#e9e5de] py-3 text-[12px]">
-            <span class="text-[#6b6760]">Not sure of your size?</span>
+          {showSizeGuide && (
             <button
               id="pdp-ring-sizer-trigger"
               type="button"
-              class="flex cursor-pointer items-center gap-1.5 font-medium text-[#111110] underline underline-offset-4 transition-colors hover:text-[#4a090c]"
+              class="cursor-pointer text-xs font-semibold text-[#310924] underline underline-offset-4 hover:text-[#855233]"
             >
-              Open size calculator
-              <span aria-hidden="true">↗</span>
+              Size guide ↗
             </button>
-          </div>
-        )}
-
-        <div
-          id="jar-vibe-selector"
-          class={product.category === 'mystery-jewellery-jar'
-            ? 'mt-5 rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-4'
-            : 'hidden mt-5 rounded-[2px] border border-[#e9e5de] bg-[#f8f5f0] p-4'}
-        >
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a090c]">
-              Choose Your Jar Vibe
-            </p>
-            <span class="text-[11px] text-[#6b6760]">Packed to match your preference</span>
-          </div>
-          <div class="mt-2.5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Mystery jar style preference">
-            {[
-              { id: 'vibe-minimal-gold', label: 'Minimal Gold' },
-              { id: 'vibe-statement-bold', label: 'Statement & Bold' },
-              { id: 'vibe-mix', label: 'Mix of Both' }
-            ].map((vibe, idx) => (
-              <button
-                type="button"
-                role="radio"
-                aria-checked={idx === 2 ? 'true' : 'false'}
-                data-jar-vibe-id={vibe.id}
-                data-jar-vibe-label={vibe.label}
-                class:list={[
-                  'jar-vibe-btn min-h-[44px] cursor-pointer rounded-[2px] border px-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors',
-                  idx === 2
-                    ? 'border-[#111110] bg-[#111110] text-white'
-                    : 'border-[#e9e5de] bg-white text-[#111110] hover:border-[#111110]'
-                ]}
-              >
-                {vibe.label}
-              </button>
-            ))}
-          </div>
+          )}
         </div>
 
-        <!-- Quantity + add -->
+        <!-- Free Hamper & Mystery Jar Customizer (visible on hampers, gift sets, and mystery jars) -->
+        <div
+          id="hamper-customizer-box"
+          class={/hamper|gift|jar/i.test(`${product.category} ${product.slug} ${product.name}`)
+            ? 'mt-5 rounded-2xl border border-[#E6DFD8] bg-[#FAF7F4] p-4 sm:p-5'
+            : 'hidden mt-5 rounded-2xl border border-[#E6DFD8] bg-[#FAF7F4] p-4 sm:p-5'}
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm font-semibold text-[#1B1C1B]">Customize this gift</p>
+            <span class="rounded-full bg-[#18340C] px-2.5 py-0.5 text-[11px] font-medium text-[#C9EDB3]">
+              Included free
+            </span>
+          </div>
+
+          <!-- 1. Occasion Greeting Card -->
+          <div class="mt-3.5">
+            <p class="mb-2 text-xs font-medium text-[#4F4349]">1. Choose occasion card</p>
+            <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Choose gift occasion card">
+              {['Birthday', 'Best Friend', 'Anniversary', 'Just Because'].map((occ, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 0 ? 'true' : 'false'}
+                  data-hamper-occasion={occ}
+                  class:list={[
+                    'hamper-occasion-btn min-h-[38px] cursor-pointer rounded-full border px-3.5 text-xs font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]',
+                    idx === 0
+                      ? 'border-[#310924] bg-[#310924] text-white'
+                      : 'border-[#E6DFD8] bg-white text-[#1B1C1B] hover:border-[#310924]'
+                  ]}
+                >
+                  {occ}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- 2. Jewellery Vibe / Style Preference -->
+          <div class="mt-4">
+            <p class="mb-2 text-xs font-medium text-[#4F4349]">2. Choose jewellery style vibe</p>
+            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose jewellery style preference">
+              {[
+                { id: 'vibe-minimal-gold', label: 'Minimal Gold' },
+                { id: 'vibe-statement-bold', label: 'Bold & Festive' },
+                { id: 'vibe-mix', label: 'Mix of Both' }
+              ].map((vibe, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 2 ? 'true' : 'false'}
+                  data-jar-vibe-id={vibe.id}
+                  data-jar-vibe-label={vibe.label}
+                  class:list={[
+                    'jar-vibe-btn min-h-[40px] cursor-pointer rounded-full border px-2.5 text-xs font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]',
+                    idx === 2
+                      ? 'border-[#310924] bg-[#310924] text-white'
+                      : 'border-[#E6DFD8] bg-white text-[#1B1C1B] hover:border-[#310924]'
+                  ]}
+                >
+                  {vibe.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- 3. Personal Gift Note -->
+          <div class="mt-4">
+            <label for="hamper-gift-note" class="mb-1.5 block text-xs font-medium text-[#4F4349]">
+              3. Personal message for the note card (optional)
+            </label>
+            <textarea
+              id="hamper-gift-note"
+              rows="2"
+              maxlength="140"
+              placeholder="e.g. Happy Birthday Ananya! Hope you love these."
+              class="w-full resize-none rounded-xl border border-[#E6DFD8] bg-white px-3.5 py-2.5 text-xs text-[#1B1C1B] placeholder:text-[#817379] focus:border-[#310924] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <a
+            id="hamper-wa-custom-link"
+            href={`https://wa.me/919016703180?text=${encodeURIComponent(`Hi Satvastones! I want to customize this hamper: ${product.name}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#310924] underline underline-offset-4 hover:text-[#855233]"
+          >
+            <span>Want to swap pieces or build a custom box? Chat on WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Quantity + Primary CTAs -->
         <div class="mt-6">
           <div class="flex items-stretch gap-3">
-            <div class="flex items-center rounded-full border border-[#d8d3ca] bg-white px-1">
+            <div class="flex items-center rounded-full border border-[#E6DFD8] bg-white px-1">
               <button
                 id="pdp-qty-minus"
                 type="button"
-                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
+                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#1B1C1B] transition-colors hover:bg-[#FAF7F4]"
                 aria-label="Decrease quantity"
               >−</button>
-              <span id="pdp-qty-val" class="tabular-price w-8 text-center text-sm font-medium text-[#111110]" aria-live="polite">1</span>
+              <span id="pdp-qty-val" class="tabular-price w-8 text-center text-sm font-medium text-[#1B1C1B]" aria-live="polite">1</span>
               <button
                 id="pdp-qty-plus"
                 type="button"
-                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#111110] transition-colors hover:bg-[#f8f5f0]"
+                class="flex h-12 w-10 cursor-pointer items-center justify-center rounded-full text-lg text-[#1B1C1B] transition-colors hover:bg-[#FAF7F4]"
                 aria-label="Increase quantity"
               >+</button>
             </div>
@@ -491,62 +511,21 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             </a>
           )}
 
-          <!-- Inline AOV stack savings nudge -->
-          <div class="mt-3 flex items-center justify-between gap-3 border border-[#D3C2C9] bg-[#F6F3F1] px-3.5 py-2.5 text-[12px] text-[#1B1C1B]">
+          <!-- Single Clean AOV Stack Offer Row -->
+          <div class="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-[#FAF7F4] px-4 py-2.5 text-xs text-[#1B1C1B]">
             <span>
-              <strong class="font-semibold text-[#310924]">Save 15% automatically</strong> on any 2+ pieces (Prepaid).
+              <strong class="font-semibold text-[#310924]">Auto 15% off</strong> on any 2+ pieces (Prepaid)
             </span>
-            <a href="#complete-the-stack" class="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[#310924] underline underline-offset-4">
-              Style It With
+            <a href="#complete-the-stack" class="shrink-0 font-semibold text-[#310924] underline underline-offset-4 hover:text-[#855233]">
+              Style it with →
             </a>
           </div>
-
-          <p data-pdp-shipping-note class="mt-3 text-center font-mono text-[11px] text-[#4F4349]">
-            Free Prepaid Delivery ₹799+ · 7-day size exchange · Gift-ready pouch
-          </p>
         </div>
 
-        <!-- Honest Buyer Protection & Care Highlights (No material/shine/color guarantees) -->
-        <ul data-pdp-highlights class="mt-7 grid grid-cols-2 gap-3 border-y border-[#D3C2C9] py-5 text-[12px] text-[#4F4349]">
-          <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">Everyday Steel Base</strong>
-            Keep sprays off plating; no colour or shine warranty.
-          </li>
-          <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">7-Day Size Exchange</strong>
-            Unused rings &amp; bangles in original packing.
-          </li>
-          <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">Secure Online Payment</strong>
-            UPI Only or Razorpay (Cards, NetBanking, Wallets) · 15% off 2+ pieces.
-          </li>
-          <li class="border border-[#D3C2C9] bg-white p-3">
-            <strong class="block font-semibold text-[#1B1C1B]">48h Transit Cover</strong>
-            Free replacement with unboxing video.
-          </li>
-        </ul>
-
-        <!-- Always-visible Honest Quick Specifications Table -->
-        <div class="mt-6 overflow-hidden border border-[#D3C2C9] bg-white">
-          <table class="w-full border-collapse text-left text-[12px]">
-            <caption class="border-b border-[#D3C2C9] bg-[#F6F3F1] px-3.5 py-2.5 text-left font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#310924]">
-              Quick Details
-            </caption>
-            <tbody data-pdp-quick-specs class="divide-y divide-[#D3C2C9]/70">
-              <tr><th scope="row" class="w-[42%] bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Base Metal</th><td class="px-3.5 py-2 text-[#4F4349]">{product.material}</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Finish</th><td class="px-3.5 py-2 text-[#4F4349]">{product.finish}</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Care Note</th><td class="px-3.5 py-2 text-[#4F4349]">Keep sprays off; wipe dry. No colour or shine warranty.</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Offer</th><td class="px-3.5 py-2 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off 2+ (Prepaid)</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Dispatch</th><td class="px-3.5 py-2 text-[#4F4349]">Ships in 24 to 48 hours · Free prepaid delivery ₹799+</td></tr>
-              <tr><th scope="row" class="bg-[#F6F3F1] px-3.5 py-2 font-medium text-[#1B1C1B]">Verified Seller</th><td class="px-3.5 py-2 font-mono text-[#1B1C1B] tabular-nums">GSTIN 24DDAPV4074H1ZF</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- PIN checker -->
-        <div class="mt-6">
+        <!-- Clean PIN Delivery Checker (GIVA pattern) -->
+        <div class="mt-5 border-t border-[#EAE3DC] pt-5">
           <label for="pincode-input" class="mb-2 block text-xs font-medium text-[#4F4349]">
-            Check delivery to your PIN code
+            Check delivery date to your PIN code
           </label>
           <div class="flex gap-2">
             <input
@@ -555,25 +534,40 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               inputmode="numeric"
               maxlength="6"
               placeholder="Enter 6 digit PIN code"
-              class="h-11 flex-1 rounded-sm border border-[#D3C2C9] bg-white px-3.5 text-sm text-[#1B1C1B] placeholder:text-[#817379] focus:border-[#310924] focus:outline-none"
+              class="h-11 flex-1 rounded-full border border-[#E6DFD8] bg-white px-4 text-sm text-[#1B1C1B] placeholder:text-[#817379] focus:border-[#310924] focus:outline-none"
             />
             <button
               id="check-pincode-btn"
               type="button"
-              class="h-11 cursor-pointer rounded-sm border border-[#310924] px-5 text-sm font-semibold text-[#310924] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#310924] hover:text-white active:scale-[0.98]"
+              class="h-11 cursor-pointer rounded-full border border-[#310924] bg-white px-5 text-xs font-semibold text-[#310924] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#310924] hover:text-white active:scale-[0.98]"
             >
               Check
             </button>
           </div>
           <p id="pincode-msg" class="mt-2 hidden text-xs font-medium" role="status"></p>
+          <p data-pdp-shipping-note class="mt-2 text-xs text-[#6E6067]">
+            Ships in 24 to 48 hours · Free prepaid delivery ₹799+ · UPI &amp; Razorpay
+          </p>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#e6e6e6] pt-4 text-[11px] text-[#555555]">
-          <span>UPI &amp; Cards via Razorpay</span>
-          <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>GST Invoice Included</span>
-          <span aria-hidden="true" class="text-[#cccccc]">·</span>
-          <span>Pan-India Express Delivery</span>
+        <!-- Minimal 4-Icon Trust Row (Palmonas / GIVA standard — zero bulky box clutter) -->
+        <div class="mt-5 grid grid-cols-2 gap-3 border-t border-[#EAE3DC] pt-5 text-xs text-[#4F4349] sm:grid-cols-4">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-semibold text-[#1B1C1B]">48h dispatch</span>
+            <span>Pan India courier</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-semibold text-[#1B1C1B]">7 day exchange</span>
+            <span>Easy size swap</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-semibold text-[#1B1C1B]">Free pouch</span>
+            <span>Gift ready pack</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-semibold text-[#1B1C1B]">GST verified</span>
+            <span class="font-mono text-[11px] tabular-nums">24DDAPV4074H1ZF</span>
+          </div>
         </div>
       </div>
     </section>
@@ -655,12 +649,12 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             <button
               id="bundle-add-btn"
               type="button"
-              class="flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#310924] px-8 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#4A1E3A] sm:w-auto"
+              class="flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#310924] px-8 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4A1E3A] active:scale-[0.98] sm:w-auto"
             >
               Add all 3 to bag (15% off)
             </button>
-            <p class="mt-2 text-center text-[11px] text-[#4F4349] sm:text-left">
-              Free prepaid shipping ₹799+ · Gift-ready pouch included
+            <p class="mt-2 text-center text-xs text-[#4F4349] sm:text-left">
+              Free prepaid shipping ₹799+ · Free storage pouch included
             </p>
           </div>
         </div>
@@ -698,6 +692,27 @@ const productPriceDisplay = formatPrice(product.pricePaise);
               <p class="mt-2">
                 Easy to pair with workwear, college outfits, or weekend plans without feeling heavy.
               </p>
+            </div>
+          </details>
+
+          <details class="group border-b border-[#E6DFD8] py-5 [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <h3 class="font-display text-xl leading-snug text-[#1B1C1B]">Quick specifications &amp; verified seller</h3>
+              <span class="text-lg text-[#4F4349] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="pt-3">
+              <div class="overflow-hidden rounded-xl border border-[#E6DFD8] bg-white">
+                <table class="w-full border-collapse text-left text-xs">
+                  <tbody data-pdp-quick-specs class="divide-y divide-[#EAE3DC]">
+                    <tr><th scope="row" class="w-[40%] bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Material</th><td class="px-3.5 py-2.5 text-[#4F4349]">{product.material}</td></tr>
+                    <tr><th scope="row" class="bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Finish</th><td class="px-3.5 py-2.5 text-[#4F4349]">{product.finish}</td></tr>
+                    <tr><th scope="row" class="bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Care Note</th><td class="px-3.5 py-2.5 text-[#4F4349]">Keep sprays off; wipe dry. No colour or shine warranty.</td></tr>
+                    <tr><th scope="row" class="bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Offer</th><td class="px-3.5 py-2.5 font-mono font-medium text-[#1B1C1B] tabular-nums">{productPriceDisplay} · 15% off 2+ (Prepaid)</td></tr>
+                    <tr><th scope="row" class="bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Dispatch</th><td class="px-3.5 py-2.5 text-[#4F4349]">Ships in 24 to 48 hours · Free prepaid delivery ₹799+</td></tr>
+                    <tr><th scope="row" class="bg-[#FAF7F4] px-3.5 py-2.5 font-medium text-[#1B1C1B]">Verified Seller</th><td class="px-3.5 py-2.5 font-mono text-[#1B1C1B] tabular-nums">GSTIN 24DDAPV4074H1ZF</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </details>
 
@@ -847,20 +862,20 @@ const productPriceDisplay = formatPrice(product.pricePaise);
           id="sticky-add-btn"
           type="button"
           disabled={product.inStock === false}
-          class={`flex h-11 items-center justify-center rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+          class={`flex h-11 items-center justify-center rounded-full text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
             product.inStock === false
               ? 'cursor-not-allowed bg-[#E5E2E0] text-[#4F4349]'
               : 'cursor-pointer bg-[#310924] text-white hover:bg-[#4A1E3A]'
           }`}
         >
-          {product.inStock === false ? 'Out of Stock' : 'Add to Bag'}
+          {product.inStock === false ? 'Out of stock' : 'Add to bag'}
         </button>
         {product.inStock === false ? (
           <button
             id="pdp-sticky-buy-btn"
             type="button"
             disabled
-            class="flex h-11 cursor-not-allowed items-center justify-center rounded-[2px] bg-[#E5E2E0] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4F4349]"
+            class="flex h-11 cursor-not-allowed items-center justify-center rounded-full bg-[#E5E2E0] text-xs font-semibold text-[#4F4349]"
           >
             Unavailable
           </button>
@@ -868,9 +883,9 @@ const productPriceDisplay = formatPrice(product.pricePaise);
           <a
             id="pdp-sticky-buy-btn"
             href="/checkout"
-            class="flex h-11 items-center justify-center rounded-[2px] border border-[#1B1C1B] bg-[#FFFFFF] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1B1C1B] transition-colors hover:bg-[#F6F3F1]"
+            class="flex h-11 items-center justify-center rounded-full border border-[#1B1C1B] bg-white text-xs font-semibold text-[#1B1C1B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1B1C1B] hover:text-white active:scale-[0.98]"
           >
-            Buy Now
+            Buy now
           </a>
         )}
       </div>
@@ -915,7 +930,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
 <script>
   import { addToCart, addMultipleToCart } from '../../stores/cartStore';
   import { toggleWishlist, isInWishlist } from '../../stores/wishlistStore';
-  import { getSiteSettings } from '../../stores/adminStore';
+  import { getStorefrontPricingSettings } from '../../lib/storefrontSettings';
   import { recordRecentlyViewed } from '../../stores/recentlyViewedStore';
   import { estimateDeliveryForPincode } from '../../utils/deliveryEta';
 
@@ -961,12 +976,49 @@ const productPriceDisplay = formatPrice(product.pricePaise);
     }
   });
 
-  // Mystery Jar Vibe preference (active whenever selector is visible on jar PDPs)
-  const jarSelectorWrap = document.getElementById('jar-vibe-selector');
+  // Hamper & Mystery Jar Customizer (auto-active on any hamper, gift set, or jar PDP)
+  const addBtn = document.getElementById('pdp-add-to-cart');
+  const stickyAddBtn = document.getElementById('sticky-add-btn');
+  const hamperBox = document.getElementById('hamper-customizer-box');
+  const pdpSlugOrName = `${addBtn?.dataset.productSlug || ''} ${addBtn?.dataset.productName || ''}`;
+  const isHamperOrJar = /hamper|gift|jar|box/i.test(pdpSlugOrName) || Boolean(hamperBox && !hamperBox.classList.contains('hidden'));
+  if (isHamperOrJar && hamperBox) {
+    hamperBox.classList.remove('hidden');
+  }
+
+  const hamperOccBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.hamper-occasion-btn'));
   const jarVibeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.jar-vibe-btn'));
-  const isJarVisible = Boolean(jarSelectorWrap && !jarSelectorWrap.classList.contains('hidden'));
-  let selectedJarVibeId: string | undefined = isJarVisible && jarVibeBtns.length > 0 ? 'vibe-mix' : undefined;
-  let selectedJarVibeLabel = isJarVisible && jarVibeBtns.length > 0 ? 'Mix of Both' : '';
+  const hamperNoteInput = document.getElementById('hamper-gift-note') as HTMLTextAreaElement | null;
+  const hamperWaLink = document.getElementById('hamper-wa-custom-link') as HTMLAnchorElement | null;
+
+  let selectedOccasion = isHamperOrJar ? 'Birthday' : '';
+  let selectedJarVibeId: string | undefined = isHamperOrJar ? 'vibe-mix' : undefined;
+  let selectedJarVibeLabel = isHamperOrJar ? 'Mix of Both' : '';
+
+  const updateHamperWaHref = () => {
+    if (!hamperWaLink || !addBtn?.dataset.productName) return;
+    const notePreview = hamperNoteInput?.value.trim() ? ` | Note: "${hamperNoteInput.value.trim()}"` : '';
+    const msg = `Hi Satvastones! I want to customize "${addBtn.dataset.productName}" (${selectedOccasion}, ${selectedJarVibeLabel}${notePreview}).`;
+    hamperWaLink.href = `https://wa.me/919016703180?text=${encodeURIComponent(msg)}`;
+  };
+  updateHamperWaHref();
+
+  hamperOccBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedOccasion = btn.dataset.hamperOccasion || 'Birthday';
+      hamperOccBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-checked', String(active));
+        b.classList.toggle('bg-[#310924]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-[#310924]', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-[#1B1C1B]', !active);
+        b.classList.toggle('border-[#E6DFD8]', !active);
+      });
+      updateHamperWaHref();
+    });
+  });
 
   jarVibeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -975,19 +1027,18 @@ const productPriceDisplay = formatPrice(product.pricePaise);
       jarVibeBtns.forEach((b) => {
         const active = b === btn;
         b.setAttribute('aria-checked', String(active));
-        b.classList.toggle('bg-[#111110]', active);
+        b.classList.toggle('bg-[#310924]', active);
         b.classList.toggle('text-white', active);
-        b.classList.toggle('border-[#111110]', active);
+        b.classList.toggle('border-[#310924]', active);
         b.classList.toggle('bg-white', !active);
-        b.classList.toggle('text-[#111110]', !active);
-        b.classList.toggle('border-[#e9e5de]', !active);
+        b.classList.toggle('text-[#1B1C1B]', !active);
+        b.classList.toggle('border-[#E6DFD8]', !active);
       });
+      updateHamperWaHref();
     });
   });
 
-  // Add to cart
-  const addBtn = document.getElementById('pdp-add-to-cart');
-  const stickyAddBtn = document.getElementById('sticky-add-btn');
+  hamperNoteInput?.addEventListener('input', updateHamperWaHref);
 
   const handleAddCurrent = (e?: Event) => {
     if (addBtn?.dataset.inStock === 'false' || (addBtn as HTMLButtonElement | null)?.disabled) {
@@ -995,10 +1046,19 @@ const productPriceDisplay = formatPrice(product.pricePaise);
       return;
     }
     const baseName = addBtn?.dataset.productName || '';
+    const customNote = hamperNoteInput?.value.trim() || '';
+    if (isHamperOrJar && customNote) {
+      try {
+        localStorage.setItem('satvastones_gift_note', customNote);
+      } catch {}
+    }
+    const customSummary = isHamperOrJar
+      ? `${selectedOccasion} · ${selectedJarVibeLabel}${customNote ? ' · Custom note' : ''}`
+      : '';
     addToCart({
       productId: addBtn?.dataset.productId || '',
-      variantId: selectedJarVibeId,
-      name: selectedJarVibeId ? `${baseName} (${selectedJarVibeLabel})` : baseName,
+      variantId: isHamperOrJar ? `${selectedOccasion.toLowerCase().replace(/\s+/g, '-')}-${selectedJarVibeId || 'mix'}` : undefined,
+      name: customSummary ? `${baseName} (${customSummary})` : baseName,
       slug: addBtn?.dataset.productSlug || '',
       pricePaise: parseInt(addBtn?.dataset.productPrice || '0', 10),
       image: addBtn?.dataset.productImage || '',
@@ -1036,7 +1096,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
 
   const getActiveBundleDiscount = () => {
     try {
-      const settings = getSiteSettings();
+      const settings = getStorefrontPricingSettings();
       return typeof settings.stackDiscountPercent === 'number' ? settings.stackDiscountPercent : 15;
     } catch {
       return 15;

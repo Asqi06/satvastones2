@@ -2086,9 +2086,9 @@ export default {
                 : `<span class="rounded-full bg-[#faf7f4] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4a090c]">${escapeHtml(metalFinishLabel)}</span><span class="rounded-full border border-[#e6e6e6] bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#121212]">Everyday Finish</span>`;
           html = replaceBalancedDiv(html, /<div[^>]*data-pdp-badges[^>]*>/, pdpBadgesHtml);
 
-          if (category === 'mystery-jewellery-jar' || /mystery|jar/i.test(safeSlug)) {
+          if (category === 'mystery-jewellery-jar' || /hamper|gift|jar|box/i.test(`${category} ${safeSlug} ${name}`)) {
             html = html.replace(
-              /(id="jar-vibe-selector"[^>]*\bclass=")\s*hidden\s+/g,
+              /(id="hamper-customizer-box"[^>]*\bclass=")\s*hidden\s+/g,
               '$1'
             );
           }
