@@ -12,9 +12,17 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 Whenever committing, pushing, or deploying changes, always ship to **both GitHub and Cloudflare at the same time**:
 
-1. Run `npm run build` and verify zero errors.
+1. Run `npm run build` and verify zero errors (this automatically runs `scripts/verify-seo-guardrails.mjs` and blocks any build with broken schemas, duplicate/long titles, garbled regex copy, or unverified claims).
 2. Commit and push to GitHub (`git push origin main`).
 3. Deploy the built site + Worker to Cloudflare (`npx wrangler deploy`).
+4. Run `npm run verify:live` against live production (`https://www.satvastones.in`) and verify **Exit Code 0** before declaring the task done.
+
+## 3-Layer Architecture & D1-First Override Lock (Read Before Editing SEO / Copy)
+
+- **Live Cloudflare D1 Overrides Static Files:** `src/worker.ts` dynamically rewrites PDPs (`/products/*`), Journal guides (`/journal/*`), collections, `/sitemap.xml`, and `/feeds/google-merchant.xml` from live Cloudflare D1 tables (`products`, `product_meta`, `blogs`) FIRST, falling back to static `.ts`/`.astro` files only when no D1 row/override exists. Whenever updating titles, descriptions, or blog guides, always inspect live D1 (`blogs`, `product_meta`, `products`) and verify the live rendered URL via `npm run verify:live`.
+- **Never Run Blind Global Find-and-Replace on Copy or Meta Tags:** Never run context-free global regex replacements across `.astro`/`.ts`/D1 copy (which previously produced `"everyday, everyday"`, `"UPI/Razorpay and UPI"`, and `"& UPI/Razorpay"` CTR friction in meta descriptions). Edit sentences intentionally and let `npm run build` verify every page.
+- **Keep Merchant Listings Schema Intact:** Every PDP `Product` JSON-LD `Offer` (in both `src/pages/products/[slug].astro` and `src/worker.ts`) MUST include complete `shippingDetails` (`OfferShippingDetails` with `shippingRate` `MonetaryAmount` in `INR`) and `hasMerchantReturnPolicy` (`IN`, 7-day window). Never delete these blocks.
+- **Strict Title Uniqueness (Zero Keyword Cannibalization):** Every indexable page, collection, and journal guide must have a distinct `<title>` (`<= 60` chars) and `<meta name="description">` (`<= 155` chars) matched to its exact search intent (transactional PDP vs assortment collection vs informational journal guide).
 
 ## Anti-Bloat, Performance & SEO Guardrails (Mandatory)
 
