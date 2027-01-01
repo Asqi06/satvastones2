@@ -84,22 +84,40 @@ const keyRoutes = [
   '/',
   '/shop',
   '/collections/rings-under-100',
+  '/collections/adjustable-rings-for-women',
   '/collections/earrings-under-200',
   '/collections/bracelets-for-women-under-300',
-  '/collections/birthday-gift-hampers'
+  '/collections/gift-hampers',
+  '/collections/birthday-gift-hampers',
+  '/collections/gifts-for-girlfriend-under-500',
+  '/journal/best-anti-tarnish-jewellery-gifts-for-girlfriend-under-500-india'
 ];
 for (const route of keyRoutes) {
   const r = await fetch(`${SITE}${route}`);
   const h = await r.text();
   const t = decodeEntities((h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').trim();
   const d = decodeEntities((h.match(/<meta name="description" content="([\s\S]*?)"/) || [])[1] || '').trim();
+  const h1 = decodeEntities(((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
   assert(r.status === 200 && t.length <= 60, `${route} <title> <= 60 chars (${t.length}): "${t}"`);
-  assert(d.length <= 155 && !/UPI\/Razorpay/i.test(d), `${route} <meta desc> <= 155 chars (${d.length}) & no UPI/Razorpay friction`);
+  assert(d.length <= 155 && !/UPI\s*(?:\/|&|and)\s*Razorpay/i.test(d), `${route} <meta desc> <= 155 chars (${d.length}) & no UPI/Razorpay friction`);
   assert(
     !/everyday,\s*everyday|Silver-Tone-Tone|UPI\/Razorpay and UPI|Everyday &(?:amp;)? Everyday/i.test(h),
     `${route} has zero garbled regex copy`
   );
+  if (route === '/collections/gift-hampers') {
+    assert(/Gift Box/i.test(t) && /Gift Box/i.test(h1), `/collections/gift-hampers targets "Gift Box" in title & H1`);
+  }
+  if (route === '/collections/earrings-under-200') {
+    assert(h1.includes('₹49'), `/collections/earrings-under-200 H1 shows live ₹49 starting price`);
+  }
+  if (route === '/collections/rings-under-100') {
+    assert(/Ring Sets?/i.test(t) && /₹84/.test(h), `/collections/rings-under-100 targets "Ring Set" + ₹84 combo math`);
+  }
 }
+assert(
+  colJarHtml.includes('Under ₹100') && colJarHtml.includes('Under ₹300') && colJarHtml.includes('Under ₹500') && !/UPI\s*(?:\/|&|and)\s*Razorpay/i.test(colJarHtml),
+  '/collections/mystery-jewellery-jar shows honest Under ₹100 / ₹300 / ₹500 budget pickers'
+);
 
 // 4. Live Sitemap & Google Merchant Center XML Feed Check
 const [smRes, gmcRes] = await Promise.all([

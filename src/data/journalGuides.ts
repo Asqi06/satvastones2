@@ -388,23 +388,25 @@ Shop our complete [Everyday Earrings collection](/collections/earrings) starting
  },
  {
  id: 'guide-gifts-under-500-india',
- title: 'Best Everyday Jewellery Gifts for Girlfriend Under ₹500 in India',
+ title: '12 Jewellery Gift Ideas for Girlfriend Under ₹500 in India (Size-Free Guide)',
  slug: 'best-anti-tarnish-jewellery-gifts-for-girlfriend-under-500-india',
  excerpt:
- 'Thoughtful, everyday gold-tone birthday and anniversary jewellery gifts under ₹500 in India that she will actually wear every day: no ring-size guesswork required.',
+ 'Practical birthday, anniversary, and just-because jewellery gift ideas under ₹500 in India that skip ring-size guesswork, plus how to bundle 2+ pieces for 15% off.',
  category: 'Gifting',
- tags: ['gifts for girlfriend under 500', 'jewellery gifts india', 'birthday gift under 500', 'mystery jewellery jar', 'everyday gifts'],
+ tags: ['gift ideas for girlfriend under 500', 'jewellery gifts india', 'birthday gift under 500', 'mystery jewellery jar', 'everyday gifts'],
  author: 'Satvastones Editorial',
  status: 'published',
  isFeatured: false,
- seoTitle: 'Best Gifts for Girlfriend Under ₹500',
+ seoTitle: '12 Gift Ideas for Girlfriend Under ₹500 | Satvastones',
  seoDescription:
- 'Find thoughtful everyday gold-tone jewellery gifts for your girlfriend under ₹500 in India. earrings, cuffs & rings with UPI & Razorpay.',
+ 'Size-free jewellery gift ideas for your girlfriend under ₹500: ₹49 enamel drops, ₹79 butterfly chains, ₹99 adjustable rings & free custom gift notes.',
  coverImage: 'https://www.satvastones.in/images/og/og-gifts.jpg',
  readTimeMinutes: 4,
  publishedAt: '2026-11-20T10:00:00.000Z',
- updatedAt: '2026-11-28T09:00:00.000Z',
- content: `## Why Everyday Jewellery Beats Generic ₹500 Gifts
+ updatedAt: '2027-01-01T07:20:00.000Z',
+ content: `> **Ready to shop directly?** Browse all 60+ picks in our **[Gifts for Girlfriend Under ₹500 Collection](/collections/gifts-for-girlfriend-under-500)**, explore ready-to-unbox **[Birthday Gift Hampers for Girls](/collections/birthday-gift-hampers)**, or customize a **[₹599 Mystery Jewellery Jar](/collections/mystery-jewellery-jar)**.
+
+## Why Everyday Jewellery Beats Generic ₹500 Gifts
 
 When shopping for a birthday, anniversary, or surprise gift for your girlfriend under ₹500 in India, most novelty items end up forgotten in a drawer: and cheap market jewellery turns black before the month ends.
 
@@ -487,9 +489,9 @@ Build your custom 3-piece combination in [Build a Set](/stack-builder) and enjoy
  author: 'Satvastones Editorial',
  status: 'published',
  isFeatured: true,
- seoTitle: 'Korean Everyday Rings & Earrings India (₹99+)',
+ seoTitle: 'Korean Everyday Rings & Earrings India (₹49+) | Satvastones',
  seoDescription:
- 'Shop everyday Korean aesthetic rings (₹99) & floral earrings (₹129-₹325) in India. stainless steel + gold-tone gold with UPI & Razorpay & 15% stack off.',
+ 'Korean aesthetic enamel drops & huggies (₹49+), butterfly chains (₹79) & adjustable heart rings (₹99) in India. Free pouch & auto 15% off 2+ pieces.',
  coverImage: 'https://www.satvastones.in/images/og/og-korean.jpg',
  readTimeMinutes: 5,
  publishedAt: '2026-12-02T08:00:00.000Z',

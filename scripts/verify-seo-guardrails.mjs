@@ -111,8 +111,8 @@ for (const file of htmlFiles) {
     if (desc.length > 155) {
       fail(`[DESC_TOO_LONG] ${rel} <meta description> is ${desc.length} chars (max 155): "${desc}"`);
     }
-    if (/UPI\/Razorpay/i.test(desc)) {
-      fail(`[CTR_FRICTION] ${rel} <meta description> contains "UPI/Razorpay" SERP friction: "${desc}"`);
+    if (/UPI\s*(?:\/|&|and)\s*Razorpay/i.test(desc)) {
+      fail(`[CTR_FRICTION] ${rel} <meta description> contains "UPI/Razorpay" or "UPI & Razorpay" SERP friction: "${desc}"`);
     }
     if (bannedMetaClaimRe.test(`${title} ${desc}`)) {
       fail(`[UNVERIFIED_CLAIM] ${rel} title/meta contains a banned claim (COD/316L/18K PVD/waterproof/guaranteed): "${title}" | "${desc}"`);

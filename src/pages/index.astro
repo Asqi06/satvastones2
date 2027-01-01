@@ -174,14 +174,16 @@ const homeItemListSchema = {
           ))}
         </div>
 
-        <!-- Shop by Occasion & Budget Quick Pills (Salty / GIVA conversion driver) -->
+        <!-- Shop by Occasion & Budget Quick Pills (Salty / GIVA conversion driver + internal link authority) -->
         <div class="mt-7 flex items-center gap-2 overflow-x-auto scrollbar-none pt-1" aria-label="Shop by occasion and budget">
           {[
-            { label: 'Under ₹150', href: '/collections/rings-under-100' },
-            { label: 'Birthday gift hampers', href: '/collections/birthday-gift-hampers' },
-            { label: 'Best friend gifts', href: '/collections/best-friend-gift-hampers' },
-            { label: 'Korean minimal edit', href: '/collections/korean-jewellery' },
-            { label: 'Gifts under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
+            { label: 'Ring Sets Under ₹100', href: '/collections/rings-under-100' },
+            { label: 'Adjustable Rings', href: '/collections/adjustable-rings-for-women' },
+            { label: 'Earrings Under ₹200', href: '/collections/earrings-under-200' },
+            { label: 'Bracelets Under ₹300', href: '/collections/bracelets-for-women-under-300' },
+            { label: 'Birthday Hampers for Girls', href: '/collections/birthday-gift-hampers' },
+            { label: 'Gift Boxes for Women', href: '/collections/gift-hampers' },
+            { label: 'Gifts Under ₹500', href: '/collections/gifts-for-girlfriend-under-500' },
             { label: 'Mystery Jar ₹599', href: '/collections/mystery-jewellery-jar' }
           ].map((pill) => (
             <a
