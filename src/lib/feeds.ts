@@ -143,8 +143,12 @@ export function inferProductGender(p: FeedProduct): GmcGender {
 export function buildMerchantFeedTitle(p: FeedProduct): string {
   const customTitle = sanitizeMerchantText(p.merchantTitle || '');
   const hasStaleDuplication =
-    /\b(?:304|316l?)\b/i.test(customTitle) ||
+    /\b(?:304|316l?|guaranteed)\b/i.test(customTitle) ||
     /\bstainless steel\b.*\bstainless steel\b/i.test(customTitle) ||
+    /\beveryday\b.*\beveryday\b/i.test(customTitle) ||
+    /\beveryday\s+(?:gold|silver|steel|pieces|gift)\b/.test(customTitle) ||
+    /[₹$]|\/$/.test(customTitle) ||
+    /,\s*&/.test(customTitle) ||
     /\badjustable free$/i.test(customTitle);
   if (customTitle.length >= 20 && !hasStaleDuplication) {
     return customTitle.slice(0, 150).trim();
@@ -203,11 +207,14 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
     const bday = allProducts.filter(
       (p) =>
         p.inStock &&
-        (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
-        /\b(birthday|fairy|teddy|luxury|lavender|perfume|jar|hamper)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+        (p.category === 'gift-hampers' || p.category === 'gift-sets') &&
+        /\b(birthday|fairy|teddy|kitkat|scarlet|crispello|lavender|perfume)\b/i.test(
+          `${p.name} ${p.slug} ${p.headline || ''}`
+        )
     );
     return bday.sort((a, b) => {
-      const rank = (p: FeedProduct) => (/\bbirthday\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+      const rank = (p: FeedProduct) =>
+        /\bbirthday\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2;
       return rank(a) - rank(b) || a.pricePaise - b.pricePaise;
     });
   }
@@ -215,11 +222,14 @@ export function filterCollectionProducts(allProducts: FeedProduct[], colSlug: st
     const bff = allProducts.filter(
       (p) =>
         p.inStock &&
-        (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
-        /\b(best friend|bestie|aesthetic|jhumka|scrunchie|claw|hamper|jar)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+        (p.category === 'gift-hampers' || p.category === 'gift-sets') &&
+        /\b(best friend|bestie|jhumka|scrunchie|claw|aesthetic)\b/i.test(
+          `${p.name} ${p.slug} ${p.headline || ''}`
+        )
     );
     return bff.sort((a, b) => {
-      const rank = (p: FeedProduct) => (/\bbest friend\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
+      const rank = (p: FeedProduct) =>
+        /\bbest friend\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2;
       return rank(a) - rank(b) || a.pricePaise - b.pricePaise;
     });
   }

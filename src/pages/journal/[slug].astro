@@ -40,14 +40,14 @@ const breadcrumbs = [
   { name: guide?.title || 'Article', url: guide ? `/journal/${guide.slug}` : '/journal' }
 ];
 
-const articleSchema = {
+const articleSchema: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: guide?.title || title,
   description,
   image: [ogImage],
-  datePublished: guide?.publishedAt || new Date().toISOString(),
-  dateModified: guide?.updatedAt || guide?.publishedAt || new Date().toISOString(),
+  ...(guide?.publishedAt ? { datePublished: guide.publishedAt } : {}),
+  ...((guide?.updatedAt || guide?.publishedAt) ? { dateModified: guide?.updatedAt || guide?.publishedAt } : {}),
   articleSection: guide?.category || 'Styling Guide',
   keywords: guide?.tags?.join(', ') || 'everyday jewellery, gold-tone jewellery, gift guide',
   author: {
@@ -75,19 +75,7 @@ const guideFaqs = getJournalGuideFaqs(
 );
 
 const isMysteryJarGuide = guide?.slug === 'mystery-jewellery-jar-india-whats-inside-guide';
-const guideFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: guideFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a
-    }
-  }))
-};
-const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
+const journalSchemas: Record<string, any>[] = [articleSchema];
 
 ---
 
@@ -180,7 +168,7 @@ const journalSchemas: Record<string, any>[] = [articleSchema, guideFaqSchema];
               <button
                 type="button"
                 data-add-to-bag="prod-1795778558126"
-                data-name="Mystery Jewellery Jar ₹599 | 5+ Pieces"
+                data-name="Mystery Jewellery Jar (5+ Everyday Pieces)"
                 data-slug="anti-tarnish-mystery-jewellery-jar-gift-set"
                 data-price="59900"
                 data-image="https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_400,c_limit/v1797164499/satvastones_catalog/nruiq1m2lulupi18qb0e.png"

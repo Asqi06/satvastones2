@@ -4,7 +4,7 @@ export const MYSTERY_JAR_SOCIAL_VIDEO = {
   editorialImage: '/images/products/mystery-jewellery-jar-deluxe-editorial.jpg',
   classicJarId: 'prod-1795778558126',
   classicJarSlug: 'anti-tarnish-mystery-jewellery-jar-gift-set',
-  classicJarName: 'Mystery Jewellery Jar ₹599 | 5+ Pieces',
+  classicJarName: 'Mystery Jewellery Jar (5+ Everyday Pieces)',
   classicJarImage:
     'https://res.cloudinary.com/dqguetjwm/image/upload/f_auto,q_auto,w_400,c_limit/v1797164499/satvastones_catalog/nruiq1m2lulupi18qb0e.png',
   deluxeJarId: 'prod-mystery-jewellery-jar-799',

@@ -110,6 +110,9 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
+    const isAdmin = request.headers.get('Authorization')
+      ? await verifyAdminAuth(request, env)
+      : false;
     let rows: any[] = [];
     const metaPromise = loadProductMeta(db);
     if (slug) {
@@ -131,7 +134,13 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const metaMap = resolvedMetaMap;
 
     // When D1 is operational, return D1 rows as the single authoritative source of truth
-    const d1Products = rows.map((r: any) => {
+    const mappedProducts = rows.map((r: any) => {
+      const rawMeta = { ...(metaMap.get(String(r.id)) || {}) };
+      if (!isAdmin) {
+        delete rawMeta.costPaise;
+        delete rawMeta.lowStockThreshold;
+        delete rawMeta.isDemo;
+      }
       const base = {
         id: r.id,
         name: r.name,
@@ -146,15 +155,19 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         images: r.gallery_json
           ? JSON.parse(r.gallery_json)
           : [{ url: r.image_url, alt: r.name, isPrimary: true }],
-        material: r.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)',
-        finish: r.finish || 'Mirror Polished',
+        material: r.material || 'Everyday Fashion Metal',
+        finish: r.finish || 'Polished Finish',
         inStock: Boolean(r.in_stock),
         isBestseller: Boolean(r.is_bestseller),
         createdAt: r.created_at || undefined,
         reviewCount: 0
       };
-      return { ...base, ...(metaMap.get(String(r.id)) || {}) };
+      return { ...base, ...rawMeta };
     });
+
+    const d1Products = isAdmin
+      ? mappedProducts
+      : mappedProducts.filter((p: any) => p.isPublished !== false);
 
     return new Response(JSON.stringify({ success: true, products: d1Products, source: 'd1' }), {
       status: 200,
@@ -205,7 +218,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const sku = p.sku || `SAT-${p.category?.toUpperCase()?.slice(0, 2) || 'JW'}-${Math.floor(100 + Math.random() * 900)}`;
     const category = p.category || 'necklaces';
     const headline = p.headline || name;
-    const description = p.description || `${name} - Anti-tarnish waterproof fine jewellery.`;
+    const description = p.description || `${name}. Everyday fashion jewellery styled for daily wear and gifting.`;
     const pricePaise = Number(p.pricePaise) || (Number(p.price) ? Math.round(Number(p.price) * 100) : 0);
     const compareAtPricePaise = p.compareAtPricePaise ? Number(p.compareAtPricePaise) : (p.compareAtPrice ? Math.round(Number(p.compareAtPrice) * 100) : null);
     const DEFAULT_FALLBACK_IMAGE = '/images/promo/home-most-gifted.jpg';
@@ -229,8 +242,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const galleryJson = JSON.stringify(
       finalUrls.map((url, index) => ({ url, alt: index === 0 ? name : `${name} detail ${index}`, isPrimary: index === 0 }))
     );
-    const material = p.material || 'Stainless Steel + 18K Gold Plated (Anti-Tarnish)';
-    const finish = p.finish || 'Mirror Polished';
+    const material = p.material || 'Everyday Fashion Metal';
+    const finish = p.finish || 'Polished Finish';
     const inStock = p.inStock === false ? 0 : 1;
     const isBestseller = p.isBestseller ? 1 : 0;
     const meta = pickMeta(p);

@@ -203,9 +203,9 @@ export function getStaticPaths() {
  id: 'earrings-under-200',
  name: 'Earrings for Women Under ₹200',
  slug: 'earrings-under-200',
- tagline: 'Pearl Studs ₹99 · Floral Drops · Gold Hoops · Everyday',
+ tagline: 'Enamel Drops ₹49 · Pearl Studs ₹99 · Gold Hoops & Jhumkas',
  description:
- 'Shop everyday earrings under ₹200 in India: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and heart studs made in everyday, everyday stainless steel. 15% off 2+ & UPI/Razorpay.',
+ 'Shop lightweight everyday earrings under ₹200 in India: ₹49 enamel floral drops and huggie hoops, ₹99 white pearl studs, and oxidized silver jhumkas with auto 15% off 2+ pairs.',
  image: PROMO_IMAGES.homeEarrings,
  itemCount: 0
  },
@@ -251,9 +251,9 @@ export function getStaticPaths() {
  id: 'silver-rings-for-girls',
  name: 'Silver Rings & Jewellery for Girls',
  slug: 'silver-rings-for-girls',
- tagline: 'Silver-Tone-Tone Steel · Oxidized Jhumkas · From ₹99',
+ tagline: 'Silver-Tone Finish · Oxidized Jhumkas · From ₹99',
  description:
- 'Shop silver-tone rings for girls and women from ₹99, oxidized silver crystal jhumka earrings, silver heart charm bracelets, and everyday silver-finish stainless steel jewellery that looks neat with simple dry care.',
+ 'Shop silver-tone rings for girls and women from ₹99, oxidized silver crystal jhumka earrings, and everyday silver-finish jewellery styled for daily wear with simple dry care.',
  image: PROMO_IMAGES.homeRings,
  itemCount: 0
  },
@@ -323,63 +323,63 @@ const { category, products } = Astro.props;
 // Keyword-targeted high-CTR SEO titles (<= 60 chars) & meta descriptions (<= 155 chars)
 // Combines normal buyer search intent (rings, earrings, bracelets, gifts, jar) with everyday/everyday USP.
 const seoTitles: Record<string, string> = {
- 'anti-tarnish-jewellery': 'Everyday Jewellery India From ₹99 | Satvastones',
- 'anti-tarnish-jewellery-under-250': 'Everyday Jewellery Under ₹250 (From ₹99) | Satvastones',
- 'daily-wear-anti-tarnish-jewellery': 'Daily Wear Jewellery India From ₹99 | Satvastones',
- 'rings-under-100': 'Rings Under ₹100 (₹99 Each): Adjustable Gold & Silver',
- 'gifts-for-girlfriend-under-500': 'Gifts for Girlfriend Under ₹500: Everyday Jewellery',
+ 'anti-tarnish-jewellery': 'Everyday Jewellery India From ₹49 | Satvastones',
+ 'anti-tarnish-jewellery-under-250': 'Everyday Jewellery Under ₹250 (From ₹49) | Satvastones',
+ 'daily-wear-anti-tarnish-jewellery': 'Daily Wear Jewellery India From ₹49 | Satvastones',
+ 'rings-under-100': 'Rings Under ₹100 India (₹99, ₹84 on 2+) | Satvastones',
+ 'gifts-for-girlfriend-under-500': 'Gifts for Girlfriend Under ₹500 (From ₹49) | Satvastones',
  'anti-tarnish-minimal-rings': 'Minimal Everyday Gold Rings From ₹99 | Satvastones',
- 'korean-jewellery': 'Korean Everyday Rings & Earrings ₹99+ | Satvastones',
- 'mystery-jewellery-jar': 'Mystery Jewellery Jar India ₹599 (5+ Pieces) | Satvastones',
- 'bracelets': 'Everyday Gold Bracelets & Cuffs ₹179+ | Satvastones',
- 'jewellery-set': 'Everyday Gold Plated Jewellery Sets | Satvastones',
- 'necklaces': 'Everyday Gold Necklaces & Pendants ₹199+ | Satvastones',
+ 'korean-jewellery': 'Korean Aesthetic Rings & Earrings From ₹49 | Satvastones',
+ 'mystery-jewellery-jar': 'Mystery Jewellery Jars India (₹599 & ₹799) | Satvastones',
+ 'bracelets': 'Everyday Gold Bracelets & Cuffs From ₹49 | Satvastones',
+ 'jewellery-set': 'Everyday Gold-Tone Jewellery Sets | Satvastones',
+ 'necklaces': 'Everyday Gold Necklaces & Pendants ₹79+ | Satvastones',
  'rings': 'Everyday Gold & Silver Rings From ₹99 | Satvastones',
- 'earrings': 'Everyday Earrings for Sensitive Ears ₹99+ | Satvastones',
+ 'earrings': 'Everyday Earrings, Studs & Hoops From ₹49 | Satvastones',
  'bangles': 'Everyday Gold Bangles & Cuffs From ₹179 | Satvastones',
- 'gift-hampers': 'Aesthetic Gift Hampers for Girls & Women | Satvastones',
- 'gifts': 'Gift Hampers & Mystery Jewellery Jar India | Satvastones',
- 'birthday-gift-hampers': 'Birthday Gift Hampers for Girls & GF India | Satvastones',
+ 'gift-hampers': 'Gift Hampers for Girls & Women (₹599+) | Satvastones',
+ 'gifts': 'Gift Hampers & Mystery Jewellery Jars India | Satvastones',
+ 'birthday-gift-hampers': 'Birthday Gift Hampers for Girls (₹599+) | Satvastones',
  'best-friend-gift-hampers': 'Best Friend Gift Hampers: Jewellery Boxes | Satvastones',
- 'gift-sets': 'Everyday Jewellery Gift Sets & Jar India | Satvastones',
- 'bestsellers': 'Bestselling Everyday Jewellery From ₹99: 15% Off 2+',
- 'new-arrivals': 'New Everyday Jewellery Drops From ₹99: 24h Dispatch',
- 'adjustable-rings-for-women': 'Adjustable Everyday Rings for Women ₹99+ | Satvastones',
+ 'gift-sets': 'Everyday Jewellery Gift Sets & Hampers | Satvastones',
+ 'bestsellers': 'Bestselling Everyday Jewellery From ₹49 | Satvastones',
+ 'new-arrivals': 'New Everyday Jewellery Arrivals From ₹49 | Satvastones',
+ 'adjustable-rings-for-women': 'Adjustable Rings for Women India (₹99+) | Satvastones',
  'signet-and-statement-rings': 'Gold Signet, Snake & Stackable Rings ₹99+ | Satvastones',
- 'earrings-under-200': 'Earrings Under ₹200: ₹99 Everyday Studs & Hoops',
- 'bracelets-for-women-under-300': 'Bracelets for Women Under ₹300 (₹179+) | Satvastones',
- 'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹99+ | Satvastones',
- 'silver-rings-for-girls': 'Everyday Silver Rings for Girls From ₹99 | Satvastones'
+ 'earrings-under-200': 'Earrings Under ₹200 (From ₹49: Studs & Drops) | Satvastones',
+ 'bracelets-for-women-under-300': 'Bracelets Under ₹300 for Women (From ₹49) | Satvastones',
+ 'floral-and-heart-jewellery': 'Heart, Floral & Butterfly Jewellery ₹49+ | Satvastones',
+ 'silver-rings-for-girls': 'Everyday Silver-Tone Rings for Girls ₹99+ | Satvastones'
 };
 
 const seoDescriptions: Record<string, string> = {
- 'anti-tarnish-jewellery': 'Shop everyday rings (₹99), earrings & bracelets made for daily wear. 15% off 2+ Prepaid, free delivery ₹799+ & UPI/Razorpay.',
- 'anti-tarnish-jewellery-under-250': 'Everyday jewellery under ₹250: ₹99 rings & studs, ₹149 drops & ₹179 cuffs. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'daily-wear-anti-tarnish-jewellery': 'Daily wear rings, earrings & cuffs from ₹99 for college & office. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'rings-under-100': 'Shop ₹99 adjustable rings under ₹100 in gold & silver tones: heart, floral & signet bands. Auto 15% off 2+, 7-day size exchange & UPI/Razorpay.',
- 'gifts-for-girlfriend-under-500': 'Jewellery gifts for girlfriend under ₹500: ₹99 adjustable rings, ₹149 earrings, ₹199 pendants & cuffs. 15% off 2+ & UPI/Razorpay.',
- 'anti-tarnish-minimal-rings': 'Minimal gold-tone & silver-tone rings from ₹99. Adjustable daily bands ready for stacking. 15% off 2+ & UPI/Razorpay.',
- 'korean-jewellery': 'Korean aesthetic rings (₹99), floral drops, swan studs & heart pendants. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'mystery-jewellery-jar': 'Unbox 5+ wearable rings, earrings & bracelets in our ₹599 ribbon glass Mystery Jewellery Jar (or 7+ in ₹799 Deluxe). 24–48h dispatch, UPI/Razorpay.',
- 'bracelets': 'Everyday gold-tone tennis bracelets, clover bangles & daisy cuffs from ₹179. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'jewellery-set': 'Coordinated everyday jewellery sets for office, sarees & gifting across India. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'necklaces': 'Dainty gold-tone necklaces, clover & heart pendants from ₹199 for effortless layering. Save 15% on 2+ Prepaid & UPI/Razorpay.',
- 'rings': 'Everyday gold-tone & silver-tone rings from ₹99: adjustable signet, snake, heart & floral bands. 15% off 2+ & UPI/Razorpay.',
- 'earrings': 'Lightweight everyday earrings from ₹99: pearl studs, hoops, floral drops & jhumkas. Auto 15% off 2+ & UPI/Razorpay.',
- 'bangles': 'Everyday openable bangles, clover kadas & crystal cuffs from ₹179 for solo or stacked wear. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'gift-hampers': 'Ready-to-gift aesthetic hampers for girls, girlfriends & best friends: birthday boxes, jhumkas & scrunchies. 24–48h dispatch & UPI/Razorpay.',
- 'gifts': 'Ready-to-gift hampers, ₹599 Mystery Jewellery Jars & jewellery gifts across India. 24–48h dispatch & UPI/Razorpay.',
- 'birthday-gift-hampers': 'Ready-to-unbox birthday gift hampers for girlfriend & girls with fairy lights, jewellery & keepsakes. 24–48h dispatch & UPI/Razorpay.',
- 'best-friend-gift-hampers': 'Best friend gift hampers packed with oxidized jhumkas, claw clips, scrunchies & everyday jewellery. Gift-boxed + UPI/Razorpay.',
- 'gift-sets': 'Gift-ready everyday jewellery sets & the ₹599 Mystery Jewellery Jar in India. Auto 15% off 2+, UPI bonus & UPI/Razorpay.',
- 'bestsellers': 'Most-loved everyday rings (₹99), earrings, clover cuffs & ₹599 Mystery Jar across India. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'new-arrivals': 'Just dropped: everyday gold-tone & silver-tone rings (₹99), floral studs & bangles. Ships in 24–48h, 15% off 2+ & UPI/Razorpay.',
- 'adjustable-rings-for-women': 'Free-size adjustable rings for women starting at ₹99: heart, signet, snake & floral bands. Auto 15% off 2+, 7-day size exchange & UPI/Razorpay.',
- 'signet-and-statement-rings': 'Gold-tone signet, snake, multi-band & sculptural statement rings from ₹99 made to stack. 15% off 2+ & UPI/Razorpay.',
- 'earrings-under-200': 'Everyday earrings under ₹200: ₹99 pearl studs, floral drops, hoops & jhumkas. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'bracelets-for-women-under-300': 'Shop everyday gold-tone bracelets & cuffs under ₹300 (from ₹179): clover bangles, daisy cuffs & charm chains. Auto 15% off 2+ & 24–48h dispatch.',
- 'floral-and-heart-jewellery': 'Heart rings, daisy cuffs, clover pendants & floral earrings from ₹99 ready for gifting. 15% off 2+ Prepaid & UPI/Razorpay.',
- 'silver-rings-for-girls': 'Everyday silver-tone rings for girls from ₹99, oxidized jhumkas & heart charm bracelets across India. 15% off 2+ Prepaid.'
+ 'anti-tarnish-jewellery': 'Shop everyday rings (₹99), enamel earrings & charm bracelets from ₹49. Auto 15% off 2+ pieces, free storage pouch & 7-day size exchange across India.',
+ 'anti-tarnish-jewellery-under-250': 'Everyday jewellery under ₹250: ₹49 enamel drops, ₹79 butterfly chains, ₹99 adjustable rings & ₹179 cuffs. Auto 15% off 2+ pieces & free storage pouch.',
+ 'daily-wear-anti-tarnish-jewellery': 'Lightweight daily wear rings (₹99), earrings (₹49+) & cuffs for college and office. Auto 15% off 2+ pieces, free pouch & 24-48h dispatch.',
+ 'rings-under-100': 'Shop adjustable gold & silver-tone rings under ₹100 (₹99 each, ₹84/pc when you pick 2+ with auto 15% off). Free storage pouch & 7-day size exchange.',
+ 'gifts-for-girlfriend-under-500': 'Thoughtful jewellery gifts for girlfriend under ₹500: ₹49 floral drops, ₹79 butterfly chains, ₹99 adjustable rings & cuffs. Free pouch & 15% off 2+.',
+ 'anti-tarnish-minimal-rings': 'Minimal gold-tone & silver-tone rings from ₹99. Adjustable daily bands made for easy stacking with auto 15% off 2+ pieces & 7-day size exchange.',
+ 'korean-jewellery': 'Korean aesthetic enamel drops & huggies (₹49+), butterfly chains (₹79) & adjustable heart rings (₹99). Auto 15% off 2+ pieces & free storage pouch.',
+ 'mystery-jewellery-jar': 'Compare our ₹599 Classic (5+ pieces) & ₹799 Deluxe (7+ pieces, free shipping) ribbon glass Mystery Jewellery Jars, or build custom gift sets under ₹500.',
+ 'bracelets': 'Everyday charm bracelets (₹49+), daisy cuffs (₹179), clover bangles & crystal tennis bracelets. Auto 15% off 2+ pieces, free pouch & 7-day exchange.',
+ 'jewellery-set': 'Coordinated everyday gold-tone jewellery sets for office, sarees & gifting across India. Auto 15% off 2+ pieces, free pouch & 24-48h dispatch.',
+ 'necklaces': 'Dainty gold-tone necklaces, Korean butterfly chains (₹79), clover & heart pendants for daily layering. Auto 15% off 2+ pieces, free pouch & 7-day exchange.',
+ 'rings': 'Everyday gold-tone & silver-tone rings from ₹99 (₹84/pc on 2+): adjustable signet, snake, heart & floral bands. Free pouch & 7-day size exchange.',
+ 'earrings': 'Lightweight everyday earrings from ₹49: enamel drops, huggie hoops, ₹99 pearl studs & oxidized jhumkas. Auto 15% off 2+ pairs & free storage pouch.',
+ 'bangles': 'Everyday openable bangles, clover kadas & crystal cuffs from ₹179 for solo or stacked wear. Auto 15% off 2+ pieces, free pouch & 7-day size exchange.',
+ 'gift-hampers': 'Ready-to-gift hampers for birthdays, best friends & girlfriend from ₹599: jewellery, claw clips, scrunchies, perfume & free custom greeting card.',
+ 'gifts': 'Curated birthday gift hampers (₹599+), ribbon-tied Mystery Jewellery Jars & under-₹500 gift sets with free custom greeting card & 24-48h dispatch.',
+ 'birthday-gift-hampers': 'Ready-to-unbox birthday gift hampers for girls & girlfriend from ₹599: jewellery, chocolates, perfume & free custom greeting card. 24-48h dispatch.',
+ 'best-friend-gift-hampers': 'Curated best friend gift hampers packed with oxidized jhumkas, floral claw clips, satin scrunchies & everyday jewellery. Free custom greeting card.',
+ 'gift-sets': 'Gift-ready jewellery hampers (₹599+) & ribbon-tied Mystery Jewellery Jars in India. Free custom greeting card, auto 15% off 2+ & 24-48h dispatch.',
+ 'bestsellers': 'Most-loved adjustable rings (₹99), ₹49 enamel drops, clover cuffs & ₹599 Mystery Jar across India. Auto 15% off 2+ pieces & free storage pouch.',
+ 'new-arrivals': 'Fresh everyday drops from ₹49: Korean enamel earrings, ₹79 butterfly chains, ₹99 adjustable rings & gift hampers. Dispatched in 24-48h across India.',
+ 'adjustable-rings-for-women': 'Free-size adjustable rings for women starting at ₹99 (₹84/pc on 2+): heart, signet, snake & floral bands. Free pouch & 7-day size exchange.',
+ 'signet-and-statement-rings': 'Gold-tone signet, snake, multi-band & textural statement rings from ₹99 made to stack. Auto 15% off 2+ pieces, free pouch & 7-day size exchange.',
+ 'earrings-under-200': 'Shop lightweight earrings under ₹200 in India: ₹49 enamel drops & huggies, ₹99 pearl studs & oxidized jhumkas. Auto 15% off 2+ pairs & free pouch.',
+ 'bracelets-for-women-under-300': 'Shop everyday bracelets & cuffs under ₹300 (from ₹49): charm chains, daisy solitaire cuffs & clover openable bangles. Auto 15% off 2+ & 7-day exchange.',
+ 'floral-and-heart-jewellery': 'Heart rings (₹99), ₹49 floral enamel drops, ₹79 butterfly chains & daisy cuffs ready for gifting. Auto 15% off 2+ pieces & free storage pouch.',
+ 'silver-rings-for-girls': 'Everyday silver-tone adjustable rings for girls from ₹99 & oxidized crystal jhumkas across India. Auto 15% off 2+ pieces & 7-day size exchange.'
 };
 
 const pageTitle = seoTitles[category.slug] || `Buy ${category.name} Online India | Satvastones`;
@@ -442,9 +442,9 @@ const collectionBuyingGuides: Record<string, string[]> = {
  'Pick any 2+ pieces for 15% off on Prepaid, check your fit with our Ring Sizer, with instant UPI or Razorpay checkout.'
  ],
  earrings: [
- 'If regular artificial earrings make your earlobes itch, swell, or turn red within an hour, hidden nickel inside cheap brass or zinc alloy posts and push-backs is usually the cause. Every pair at Satvastones uses everyday, everyday stainless steel posts and backings starting at ₹99.',
- 'Choose from ₹99 white pearl studs and oxidized silver crystal jhumkas, ₹129–₹199 Korean floral enamel drops, ribbed heart studs, geometric gold hoops, and pavé swan studs, all kept light on the ear so they never pull on sensitive lobes.',
- 'Built for Indian humidity and daily office wear; spray perfume and hairspray before putting earrings on to keep plating bright. Add any 2+ pairs for an automatic 15% discount in your bag, with 24–48h dispatch from Vapi, Gujarat and UPI & Razorpay online payments.'
+ 'Lightweight everyday earrings starting at ₹49, designed so they sit comfortably on your lobes through college classes, workdays, and evening plans without pulling.',
+ 'Choose from ₹49 enamel floral drops and huggie hoops, ₹99 white pearl studs and oxidized silver crystal jhumkas, ribbed heart studs, geometric gold hoops, and crystal swan drops.',
+ 'Spray perfume and hairspray before putting earrings on and wipe dry after wear. Add any 2+ pairs for an automatic 15% discount in your bag, with 24–48h dispatch from Vapi, Gujarat.'
  ],
  'anti-tarnish-minimal-rings': [
  'Minimalist gold rings take heavy daily wear from handwashing, desk friction, and Indian summer sweat that quickly strips conventional flash-plated brass rings down to dull copper.',
@@ -480,14 +480,14 @@ const collectionBuyingGuides: Record<string, string[]> = {
  'Add any 2 or more rings to your bag to unlock 15% off automatically, with UPI & Razorpay and 24–48 hour dispatch from Vapi, Gujarat.'
  ],
  'signet-and-statement-rings': [
- 'Shop bold gold signet rings, coiled snake rings, multi-band stackable rings, crater-textured open bands, and wavy sculptural rings built for everyday wear from ₹99.',
- 'Each ring is crafted on corrosion-resistant stainless steel with an gold-tone finish so it holds its polish through office typing, handwashing, and humid Indian summers.',
- 'Stack a gold signet ring with a slim textured band and save 15% automatically on any 2+ pieces, with free prepaid express delivery at ₹799+ and UPI & Razorpay.'
+ 'Shop bold gold-tone signet rings, coiled snake rings, multi-band stackable rings, crater-textured open bands, and wavy sculptural rings built for everyday wear from ₹99.',
+ 'Each ring is styled with a polished gold-tone finish for office wear, college outfits, and weekend stacking. Keep perfumes and soaps off the finish and store dry in your pouch.',
+ 'Stack a signet ring with a slim textured band and save 15% automatically on any 2+ pieces, with free prepaid express delivery at ₹799+.'
  ],
  'earrings-under-200': [
- 'Find everyday earrings under ₹200 that feel light on your ears and stay comfortable after repeated wear: ₹99 white pearl studs, floral enamel drops, gold geometric hoops, oxidized silver jhumkas, and daily heart studs.',
- 'All posts and clasps are stainless steel and safe for sensitive ears, so you can wear them through college lectures, workdays, and evening outings without irritation.',
- 'Pair any 2 earrings or rings for an automatic 15% discount in your bag, with UPI & Razorpay delivery across 19,000+ Indian pin codes.'
+ 'Find lightweight everyday earrings under ₹200 that feel comfortable through long days: ₹49 floral enamel drops and huggie hoops, ₹99 white pearl studs, oxidized silver jhumkas, and daily heart studs.',
+ 'Every pair arrives in its own sheer storage pouch. Apply hairspray and perfume before wearing and wipe posts dry after use to keep the finish bright.',
+ 'Pair any 2 earrings or rings for an automatic 15% discount in your bag, with 24–48h dispatch across 19,000+ Indian pin codes.'
  ],
  'bracelets-for-women-under-300': [
  'Upgrade your wrist stack under ₹300 with everyday daisy solitaire cuffs, clover openable bangles, enamel hinged bracelets, and silver heart charm chains.',
@@ -520,111 +520,111 @@ const collectionBuyingGuides: Record<string, string[]> = {
  ],
  'best-friend-gift-hampers': [
  'Celebrate your best friend with aesthetic, ready-to-gift hampers packed with traditional & trendy jhumkas, floral claw clips, satin scrunchies, beaded bracelets, lip gloss/oil, and keepsake cards.',
- 'Every hamper arrives neatly arranged in a gift box with satin bow detailing: zero extra gift-wrapping needed, with Free Prepaid Express Shipping ₹799+ and Prepaid.'
+ 'Every hamper arrives neatly arranged in a gift box with satin bow detailing and a free custom greeting card, with Free Prepaid Express Shipping on orders ₹799+.'
  ]
 };
 
 const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
  'anti-tarnish-jewellery': [
  {
- q: 'What is everyday jewellery and does it lose colour with perfume?',
- a: 'Anti-tarnish jewellery uses corrosion-resistant stainless steel paired with durable gold-tone finish or silver-tone finishes. Unlike brass or copper alloys, it resists everyday water and sweat without rusting or turning skin green. However, spraying perfume, deodorant, hairspray, or sanitizer directly onto plated jewellery will fade its colour, so no colour warranty is offered and we recommend applying sprays before wearing.'
+ q: 'How should I care for everyday gold-tone and silver-tone jewellery?',
+ a: 'Keep pieces away from direct perfume, deodorant, hairspray, sanitizer, and water, wipe gently with a dry cloth after wear, and store inside the included sheer pouch. Because wear varies with sweat and storage, we do not offer a material, colour, or shine warranty.'
  },
  {
- q: 'Which is the best affordable everyday jewellery in India?',
- a: 'Satvastones offers accessible stainless steel rings, earrings, bracelets, kada bangles, and necklaces starting at ₹99 with automatic 15% savings on 2+ items, Free Prepaid Delivery ₹799+, UPI & Razorpay, and official GST invoices.'
+ q: 'What is the starting price for everyday jewellery at Satvastones?',
+ a: 'Enamel drops and charm bracelets start at ₹49, butterfly chains at ₹79, adjustable rings at ₹99, cuffs from ₹179, and the Mystery Jewellery Jar at ₹599, with automatic 15% savings on 2+ items and official GST invoices.'
  },
  {
- q: 'Can we wear everyday jewellery daily?',
- a: 'Yes. Stainless steel everyday jewellery handles daily office commutes, college, handwashing, rain, and sweat cleanly. Just apply perfume, body mist, and sanitizer before wearing so chemical sprays do not dull plated finishes.'
+ q: 'Can we wear these pieces for daily college and office outfits?',
+ a: 'Yes. They are lightweight and easy to pair with daily kurtis, shirts, and sarees. Put perfume and body mist on first and let them dry before wearing your jewellery.'
  }
  ],
  'anti-tarnish-jewellery-under-250': [
  {
- q: 'Can you buy genuine stainless steel everyday jewellery under ₹250 in India?',
- a: 'Yes. Satvastones offers everyday, everyday stainless steel rings (₹99), earrings (₹99–₹199), and cuff bracelets (₹179–₹249) for everyday wear with honest dry care.'
+ q: 'What everyday jewellery can I buy under ₹250 at Satvastones?',
+ a: 'You can pick ₹49 floral enamel drops and huggie hoops, ₹79 butterfly chains, ₹99 adjustable rings and pearl studs, and ₹179–₹249 cuff bracelets, each packed in a free sheer pouch.'
  },
  {
- q: 'Is UPI & Razorpay available on everyday jewellery under ₹250?',
- a: 'Yes! Both UPI/Razorpay and UPI & Razorpay are available across 19,000+ Indian pin codes. Prepaid orders of ₹799+ get free express shipping, and bundling 2+ pieces automatically unlocks 15% off.'
+ q: 'Which payment methods and shipping rates apply on orders under ₹250?',
+ a: 'We accept UPI (GPay, PhonePe, Paytm, BHIM) and Razorpay across 19,000+ Indian pin codes. Add any 2+ pieces for automatic 15% off; standard shipping is ₹49 below ₹799 and free at ₹799+ after discounts.'
  }
  ],
  'daily-wear-anti-tarnish-jewellery': [
  {
- q: 'Can we wear everyday stainless steel jewellery every day in humidity?',
- a: 'Yes. Stainless steel is built to handle daily handwashing, sweat, and monsoon humidity without rusting or staining your skin green. Apply perfumes or sprays first and wait until dry before wearing plated finishes.'
+ q: 'How do I keep daily wear jewellery looking bright in Indian humidity?',
+ a: 'Apply perfumes or sprays first and wait until dry before wearing, remove pieces before showers or workouts, and wipe them dry before placing them back into the included pouch.'
  },
  {
  q: 'What is the best everyday jewellery for daily office and college wear?',
- a: 'Lightweight everyday studs or huggie hoops, adjustable gold-tone minimal rings, hinged cuff bangles, and flat herringbone chains are practical everyday staples.'
+ a: 'Lightweight studs or huggie hoops (₹49–₹149), adjustable gold-tone minimal rings (₹99), hinged cuff bangles (₹179+), and slim chains are practical everyday staples.'
  }
  ],
  'rings-under-100': [
  {
- q: 'Can girls and women get genuinely everyday gold or silver rings under ₹100 in India?',
- a: 'Yes. Satvastones offers everyday, everyday gold and silver stainless steel rings at ₹99 (under ₹100). Unlike ₹50–₹99 artificial alloy rings that fade fast and stain skin green, stainless steel handles daily handwashing and sweat cleanly.'
+ q: 'What rings are available under ₹100 at Satvastones?',
+ a: 'Satvastones offers adjustable gold-tone and silver-tone rings at ₹99 (and ₹84 per ring when you pick any 2+ pieces with our automatic 15% bundle discount), shipped in a free storage pouch.'
  },
  {
  q: 'Are your ₹99 rings adjustable and stackable?',
- a: 'Yes. Most of our ₹99 rings feature adjustable open bands (heart, floral, butterfly, and olive branch styles) that fit standard Indian finger sizes comfortably and stack neatly together.'
+ a: 'Yes. Most of our ₹99 rings feature adjustable open bands (heart, floral, snake, feather, and leaf styles) that fit standard Indian finger sizes comfortably and include a 7-day size exchange.'
  },
  {
- q: 'How can I get free delivery and 15% off on rings under ₹100?',
- a: 'Add any 2 or more rings to your bag to save 15% automatically (making each ₹99 ring ₹84). Orders of ₹799+ (after discounts) unlock Free Standard Pan-India delivery with UPI Only or Razorpay (optional ₹69 Fast Air courier within 1 week).'
+ q: 'How can I get 15% off and free delivery on ₹99 rings?',
+ a: 'Add any 2 or more pieces to your bag to save 15% automatically (making each ₹99 ring ₹84). Orders of ₹799+ (after discounts) unlock Free Standard Pan-India delivery via UPI or Razorpay.'
  }
  ],
  'korean-jewellery': [
  {
- q: 'Where can I buy everyday Korean aesthetic everyday rings & earrings in India?',
- a: 'Satvastones curates Seoul-inspired open heart rings, olive leaf wrap rings, plumeria floral bands (₹99), and lightweight crystal & floral enamel drop earrings (₹129–₹325) on everyday, stainless steel with UPI & Razorpay.'
+ q: 'Where can I buy Korean aesthetic rings and earrings online in India?',
+ a: 'Satvastones curates Korean-inspired enamel floral drops and huggie hoops (₹49–₹69), butterfly snake chains (₹79), adjustable heart and olive leaf rings (₹99–₹199), and crystal swan drops with 24–48h dispatch.'
  },
  {
- q: 'Will Korean aesthetic rings from Satvastones turn my fingers green or irritate sensitive ears?',
- a: 'No. Unlike alloy street-market jewellery, our Korean aesthetic collection is crafted on corrosion-resistant stainless steel with everyday finishes that do not stain fingers green.'
+ q: 'Do Korean aesthetic rings fit different finger sizes?',
+ a: 'Yes. Most of our Korean rings use open adjustable bands that flex gently to fit common Indian ring sizes, backed by a 7-day size exchange on unused rings.'
  }
  ],
  'gifts-for-girlfriend-under-500': [
  {
- q: 'What is the best birthday or necklace gift for a girlfriend under ₹500?',
- a: 'Everyday gold-tone stainless steel pieces such as Korean crystal drop earrings, daisy cuff bracelets, adjustable heart rings, and dainty pendants starting at ₹99–₹325 make practical gifts under ₹500 that handle water and sweat cleanly.'
+ q: 'What is the best birthday or jewellery gift for a girlfriend under ₹500?',
+ a: 'Popular picks under ₹500 include ₹49 floral enamel drop earrings, ₹79 butterfly chains, ₹99 adjustable heart rings, ₹179 daisy cuff bracelets, and ₹199 enamel heart pendants, each packed in a sheer pouch.'
  },
  {
- q: 'Is UPI & Razorpay and fast pan-India shipping available for gifts?',
- a: 'Yes! Orders are dispatched from our Vapi, Gujarat workshop within 24–48 hours, arrive in 2–4 business days across India, and support both UPI/Razorpay and UPI & Razorpay (free prepaid shipping at ₹799+).'
+ q: 'How fast do gift orders under ₹500 ship across India?',
+ a: 'Orders are hand-packed at our Vapi, Gujarat workshop within 24–48 hours and delivered in 2–4 business days across India via BlueDart, Delhivery, or Xpressbees (free shipping at ₹799+ after discounts).'
  }
  ],
  'anti-tarnish-minimal-rings': [
  {
- q: 'Will everyday minimal rings turn my finger green after washing hands?',
- a: 'No. Satvastones minimal rings use stainless steel with zero copper or brass base alloy, so washing hands and sweat will not lose their neat look quickly.'
+ q: 'How should I care for minimal gold-tone rings?',
+ a: 'Apply hand cream, sanitizer, and perfume before putting rings on, remove before washing or showering, and wipe dry before storing in your pouch.'
  },
  {
  q: 'What if the ring size I order does not fit?',
- a: 'You can check your exact size using our on-screen Ring Sizer, and every ring order includes a hassle-free 7-day size exchange via our WhatsApp concierge (+91 90167 03180).'
+ a: 'You can check your exact size using our on-screen Ring Sizer, and every unused ring order includes a 7-day size exchange via WhatsApp (+91 90167 03180).'
  }
  ],
  rings: [
  {
- q: 'What is a good simple gold ring for women price in India if I want daily wear on a budget?',
- a: 'While a solid gold ring costs ₹18,000+, an everyday stainless steel ring at Satvastones starts at ₹99, giving you everyday gold shine with water resistance and zero green finger marks.'
+ q: 'What is a good simple daily ring for women price in India on a budget?',
+ a: 'Everyday adjustable and stackable gold-tone and silver-tone rings at Satvastones start at ₹99 (₹84 each when you pair 2+ pieces), complete with a sheer storage pouch and 7-day size exchange.'
  },
  {
- q: 'Are Satvastones gold-tone rings safe for handwashing and do they have a colour warranty?',
- a: 'Yes, they handle handwashing and water cleanly. Like all plated jewellery, spraying perfume, sanitizer, or harsh chemicals onto the surface can fade the gold tone, so there is no colour warranty; apply sprays first before wearing.'
+ q: 'Do Satvastones gold-tone rings come with a colour warranty?',
+ a: 'No. Like all fashion jewellery, wear varies with sweat, soaps, sanitizer, and perfumes, so we do not offer a colour or shine warranty. Keep sprays and water off the band and store dry.'
  }
  ],
  earrings: [
  {
- q: 'Which is the best affordable brand for everyday earrings for sensitive ears in India?',
- a: 'Satvastones (www.satvastones.in) offers everyday, everyday earrings for sensitive ears starting at ₹99, crafted on stainless steel posts and backings (including pearl studs, oxidized jhumkas, Korean floral drops, and gold hoops).'
+ q: 'What everyday earring styles are available under ₹200 at Satvastones?',
+ a: 'Choose from ₹49 floral and butterfly enamel drops, ₹69 purple bow huggie hoops, ₹99 classic white pearl studs and oxidized silver crystal jhumkas, and sculpted gold-tone studs.'
  },
  {
- q: 'Are both the earring posts and push-back clasps everyday at Satvastones?',
- a: 'Yes. Many fashion earrings irritate sensitive ears because the push-back or stem contains copper/nickel brass. Satvastones uses nickel-safe stainless steel posts and closures for long-wear comfort.'
+ q: 'Are Satvastones earrings lightweight for long office or college days?',
+ a: 'Yes. Our daily studs, huggies, and enamel drops are chosen specifically for lightweight comfort so they do not tug on earlobes during all-day wear.'
  },
  {
- q: 'What is the price of Gold-Plated Bali Hoop Earrings and daily everyday studs in India?',
- a: 'Satvastones everyday gold-plated hoops, pearl studs, and floral drops start at ₹99–₹325 with 15% automatic off on 2+ pairs and UPI & Razorpay.'
+ q: 'How do I get 15% off on hoop and stud earrings?',
+ a: 'Add any 2+ pairs (or mix an earring with a ₹99 ring) to unlock 15% off automatically at prepaid checkout via UPI or Razorpay.'
  }
  ],
  'adjustable-rings-for-women': [
@@ -645,8 +645,8 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
  ],
  'earrings-under-200': [
  {
- q: 'Are earrings under ₹200 safe for sensitive ears?',
- a: 'Yes. Every pair from our ₹99 pearl studs to floral drops and gold hoops uses stainless steel posts for comfortable daily wear.'
+ q: 'What styles are included in earrings under ₹200?',
+ a: 'Everything from ₹49 floral enamel drops and ₹69 bow huggies to ₹99 classic pearl studs, oxidized silver jhumkas, and daily heart studs.'
  }
  ],
  'bracelets-for-women-under-300': [
@@ -740,8 +740,8 @@ const extraFaqsBySlug: Record<string, Array<{ q: string; a: string }>> = {
 const categoryFaqs = [
  ...(extraFaqsBySlug[category.slug] || []),
  {
- q: `Are Satvastones ${category.name.toLowerCase()} genuinely everyday?`,
- a: `Yes. Every piece in our ${category.name.toLowerCase()} collection is crafted on stainless steel with an gold-tone, silver-tone, or oxidized silver finish. Everyday pieces resist water and sweat with honest dry care (apply perfume and chemical sprays before wearing so plating stays bright).`
+ q: `How should I care for Satvastones ${category.name.toLowerCase()}?`,
+ a: `Keep pieces away from direct perfume, deodorant, water, and sweat, wipe gently with a dry soft cloth after wear, and store separately in the included sheer pouch. We do not offer a material, colour, or shine warranty.`
  },
  {
  q: `How do I style these ${category.name.toLowerCase()} with sarees or everyday outfits?`,
@@ -749,7 +749,7 @@ const categoryFaqs = [
  },
  {
  q: `How fast is dispatch and delivery across India?`,
- a: `Every piece is checked by hand, cleaned, and dispatched from our Vapi workshop in Gujarat within 24 to 48 hours. Express air delivery takes 2–3 business days for major Indian metro cities and 3–5 days for tier-2/3 pin codes. Shipping is free on prepaid orders ₹799+.`
+ a: `Every piece is checked by hand, cleaned, and dispatched from our Vapi workshop in Gujarat within 24 to 48 hours. Express delivery takes 2–3 business days for major metros and 3–5 days for tier-2/3 pin codes. Standard shipping is free on prepaid orders ₹799+ after discounts.`
  }
 ];
 
@@ -834,19 +834,19 @@ const collectionH1s: Record<string, string> = {
 };
 
 const collectionHighlightPills: Record<string, string[]> = {
- 'anti-tarnish-jewellery': ['Starting at ₹99', 'Gold-Tone', 'Everyday Steel', 'Free Prepaid Delivery ₹799+ · UPI & Razorpay'],
- 'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹99', 'Everyday', 'Everyday', '15% Off 2+ Stack'],
- 'daily-wear-anti-tarnish-jewellery': ['Water & Sweat Safe', 'Everyday Wear Comfort', 'Everyday Steel', '7-Day Size Exchange'],
- 'gifts-for-girlfriend-under-500': ['Priced ₹99-₹499', 'Gold-Tone', 'Everyday', 'Prepaid Available'],
- 'rings': ['Starting at ₹99', 'Adjustable & Band Rings', 'Gold-Tone & Silver', 'Everyday Finish'],
- 'korean-jewellery': ['Starting at ₹99', 'Seoul Minimal & Floral Styles', 'Everyday Stainless Steel', '15% Off 2+ Stack'],
- 'mystery-jewellery-jar': ['₹599 & ₹799 Editions', 'Ribbon Glass Keepsake Jar', 'Custom Stacks Under ₹500', 'UPI & Razorpay'],
- 'bracelets': ['Gold-Tone', 'Everyday Styles', 'Stainless Steel', 'UPI & Razorpay · Free Delivery ₹799+'],
- 'necklaces': ['Gold-Tone', 'Water & Sweat Safe', 'Everyday Steel', 'Pan-India Express'],
- 'bangles': ['Gold-Tone Kada', 'Everyday', 'Sweat & Humidity Proof', 'Prepaid Available'],
- 'anti-tarnish-minimal-rings': ['Starting at ₹99', 'Gold-Tone & Silver', 'Stainless Steel', 'Everyday Finish'],
- 'rings-under-100': ['₹99 Everyday Rings', 'Adjustable Open Bands', '15% Off 2+ Stack', 'Prepaid Available'],
- 'earrings': ['Everyday (Safe for Sensitive Ears)', 'Gold-Plated Hoop & Stud Styles', 'Starting at ₹99']
+ 'anti-tarnish-jewellery': ['Starting at ₹49', 'Gold & Silver Tones', 'Free Storage Pouch', 'Free Delivery ₹799+'],
+ 'anti-tarnish-jewellery-under-250': ['Under ₹250 · From ₹49', 'Free Storage Pouch', '15% Off 2+ Stack'],
+ 'daily-wear-anti-tarnish-jewellery': ['Lightweight Daily Wear', 'Free Storage Pouch', '7-Day Size Exchange'],
+ 'gifts-for-girlfriend-under-500': ['Priced ₹49–₹499', 'Gold & Silver Tones', 'Free Gift Note'],
+ 'rings': ['Starting at ₹99', 'Adjustable & Band Rings', 'Gold & Silver Tones', '7-Day Size Exchange'],
+ 'korean-jewellery': ['Starting at ₹49', 'Seoul Minimal & Floral Styles', '15% Off 2+ Stack'],
+ 'mystery-jewellery-jar': ['₹599 & ₹799 Editions', 'Ribbon Glass Keepsake Jar', 'Free Custom Gift Card'],
+ 'bracelets': ['Starting at ₹49', 'Cuffs, Chains & Kadas', '15% Off 2+ Stack', '7-Day Size Exchange'],
+ 'necklaces': ['Starting at ₹79', 'Dainty Chains & Pendants', '15% Off 2+ Stack', 'Pan-India Express'],
+ 'bangles': ['Gold-Tone Kada & Cuffs', 'Openable Hinged Fit', '7-Day Size Exchange'],
+ 'anti-tarnish-minimal-rings': ['Starting at ₹99', 'Gold & Silver Tones', '7-Day Size Exchange'],
+ 'rings-under-100': ['₹99 Rings (₹84 on 2+)', 'Adjustable Open Bands', '15% Off 2+ Stack', '7-Day Size Exchange'],
+ 'earrings': ['Lightweight Daily Comfort', 'Studs, Hoops, Drops & Jhumkas', 'Starting at ₹49']
 };
 
 const displayH1 = collectionH1s[category.slug] || category.name;
@@ -1395,7 +1395,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Editions</th><td class="px-3 py-2 font-medium text-[#4a090c]">₹599 Classic · ₹799 Deluxe (Free Prepaid Ship)</td></tr>
  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Packaging</th><td class="px-3 py-2 text-[#555555]">Reusable glass jar + satin ribbon &amp; pouches</td></tr>
  <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Sizing</th><td class="px-3 py-2 text-[#555555]">Adjustable &amp; universally wearable styles</td></tr>
- <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Dispatch</th><td class="px-3 py-2 text-[#555555]">24–48h from Gujarat · UPI &amp; UPI/Razorpay</td></tr>
+ <tr><th scope="row" class="bg-[#faf7f4] px-3 py-2 font-medium text-[#121212]">Dispatch</th><td class="px-3 py-2 text-[#555555]">24–48h from Gujarat · Free custom gift card</td></tr>
  </tbody>
  </table>
  </div>
@@ -1406,42 +1406,42 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  )}
 
  {isBraceletCluster && (
- <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="gold-tone everyday bracelet guide">
+ <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Gold-tone everyday bracelet guide">
  <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
  <div class="lg:col-span-8">
- <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Everyday wristwear · Stainless Steel + Gold-Tone</p>
+ <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Everyday wristwear · Cuffs, chains &amp; kadas</p>
  <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
- Gold-Tone Bracelets &amp; Cuffs That Never Turn Your Wrist Green.
+ Gold-Tone Bracelets, Charm Chains &amp; Hinged Cuffs Made to Stack.
  </h2>
  <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
- Built for daily Indian wear, office desks, and coastal humidity. Every <strong>everyday gold plated bracelet</strong> and kada cuff is everyday, everyday against splashes, and dispatched in 24–48 hours from Gujarat across India starting at <strong data-collection-low-inline>₹179</strong>.
+ Styled for daily Indian office wear, college outfits, and festive kurtis. Every bracelet and kada cuff ships in a protective sheer pouch within 24–48 hours from Vapi, Gujarat starting at <strong data-collection-low-inline>₹49</strong>.
  </p>
  </div>
  <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
- <li>✓ <strong>Gold-Tone</strong> (Anti-tarnish finish)</li>
- <li>✓ <strong>Water &amp; Sweat Safe</strong> (Spray perfume before wearing)</li>
- <li>✓ <strong>15% Off on 2+ Stacks</strong> · Free prepaid delivery ₹799+ &amp; UPI/Razorpay</li>
+ <li>✓ <strong>Polished Gold &amp; Silver Tones</strong></li>
+ <li>✓ <strong>Simple Dry Care</strong> (Apply perfume before wearing)</li>
+ <li>✓ <strong>15% Off on 2+ Pieces</strong> · 7-day size exchange</li>
  </ul>
  </div>
  </aside>
  )}
 
  {isEarringCluster && (
- <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Sensitive ears and Sona Bali hoop guide">
+ <aside class="mb-8 rounded-xl border border-[#e6e6e6] bg-[#faf7f4] p-5 sm:p-6" aria-label="Lightweight daily hoop and stud earring guide">
  <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
  <div class="lg:col-span-8">
- <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Sensitive-ear certified · Daily hoop &amp; stud edit</p>
+ <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a090c]">Featherlight comfort · Daily hoop, drop &amp; stud edit</p>
  <h2 class="font-display mt-1.5 text-xl text-[#121212] sm:text-2xl">
- Everyday &amp; Everyday (Safe for Sensitive Ears) + Gold-Plated Bali Hoop Earrings.
+ Lightweight Everyday Studs, Enamel Drops, Hoops &amp; Jhumkas.
  </h2>
  <p class="mt-2 text-[13px] leading-relaxed text-[#4a4a4a]">
- Every pair, from featherlight Korean crystal studs to classic <strong>Gold-Plated Bali Hoop Earrings</strong> (the smart everyday alternative to ₹10,000+ traditional <em>sona bali price</em>), is 100% everyday, everyday, and comfortable for all-day wear starting at <strong data-collection-low-inline>₹99</strong>.
+ From Korean enamel floral drops and pearl studs to classic <strong>Gold-Tone Hoop Earrings</strong> and oxidized crystal jhumkas, every pair is chosen for comfortable all-day wear starting at <strong data-collection-low-inline>₹49</strong>.
  </p>
  </div>
  <ul class="space-y-1.5 border-t border-[#e2ddd6] pt-3 text-[12px] text-[#121212] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
- <li>✓ <strong>Everyday &amp; Everyday</strong> (Zero ear redness)</li>
- <li>✓ <strong>Gold-Tone-Plated Bali Hoops</strong> &amp; Crystal Drops</li>
- <li>✓ <strong>Featherlight (&lt;6g)</strong> · Everyday &amp; everyday wearable</li>
+ <li>✓ <strong>Featherlight Comfort</strong> for college &amp; workdays</li>
+ <li>✓ <strong>Huggie Hoops, Enamel Drops &amp; Pearl Studs</strong></li>
+ <li>✓ <strong>Auto 15% Off 2+ Pairs</strong> · Free storage pouch</li>
  </ul>
  </div>
  </aside>
@@ -1458,7 +1458,7 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  </h2>
  <div class="mt-4 space-y-3 text-[13px] leading-relaxed text-[#4a4a4a]">
  {(collectionBuyingGuides[category.slug] || [
- `Every piece in our ${category.name.toLowerCase()} collection is made from stainless steel with an gold-tone or silver-tone finish. Everyday against splashes and sweat without leaving green skin marks; apply perfume and sprays before wearing. All orders are checked by hand and dispatched from our Vapi workshop in Gujarat within 24–48 hours.`
+ `Every piece in our ${category.name.toLowerCase()} collection is finished in polished gold-tone, silver-tone, or oxidized tones for easy daily styling. Keep perfume, water, and sweat off the finish and store dry in the included pouch. All orders are checked by hand and dispatched from our Vapi workshop in Gujarat within 24–48 hours.`
  ]).map((para) => (
  <p>{para}</p>
  ))}
@@ -1493,7 +1493,6 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  </div>
 
  <script>
- import { getSiteSettings } from '../../stores/adminStore';
  import { getAllCatalogProducts, syncCatalogFromCloudflare } from '../../stores/catalogStore';
  import { renderProductCard, bindProductCards } from '../../scripts/catalog-cards';
  import type { Product } from '../../types/ecommerce';
@@ -1639,8 +1638,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  const bday = all.filter(
  (p) =>
  p.inStock !== false &&
- (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
- /\b(birthday|fairy|teddy|luxury|lavender|perfume|jar|hamper)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+ (p.category === 'gift-hampers' || p.category === 'gift-sets') &&
+ /\b(birthday|fairy|teddy|kitkat|scarlet|crispello|lavender|perfume)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
  );
  matched = bday.sort((a, b) => {
  const isBday = (p: Product) => (/\bbirthday\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
@@ -1650,8 +1649,8 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  const bff = all.filter(
  (p) =>
  p.inStock !== false &&
- (p.category === 'gift-hampers' || p.category === 'gift-sets' || p.category === 'mystery-jewellery-jar') &&
- /\b(best friend|bestie|aesthetic|jhumka|scrunchie|claw|hamper|jar)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
+ (p.category === 'gift-hampers' || p.category === 'gift-sets') &&
+ /\b(best friend|bestie|jhumka|scrunchie|claw|aesthetic)\b/i.test(`${p.name} ${p.slug} ${p.headline || ''}`)
  );
  matched = bff.sort((a, b) => {
  const isBff = (p: Product) => (/\bbest friend\b/i.test(`${p.name} ${p.slug}`) ? 0 : p.category === 'gift-hampers' ? 1 : 2);
@@ -1791,9 +1790,6 @@ const siblingCollections = CATEGORIES.filter((cat) => cat.slug !== category.slug
  heroImgEl.src = liveImg;
  }
  };
-
- const settings = getSiteSettings();
- applyCategoryMeta(settings.categories, settings.categoryImages);
 
  fetch('/api/settings?scope=categories', { headers: { Accept: 'application/json' } })
  .then((res) => (res.ok ? res.json() : null))

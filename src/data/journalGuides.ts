@@ -32,7 +32,7 @@ export const STATIC_JOURNAL_GUIDES: BlogPost[] = [
  updatedAt: '2026-12-03T00:00:00.000Z',
  content: `## What Is Everyday Jewellery?
 
-**Anti-tarnish jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with durable gold-tone finish or everyday finishes so pieces resist everyday water, sweat, and Indian humidity with honest dry care. (Note: even everyday stainless steel plating loses colour if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
+**Everyday fashion jewellery** uses corrosion-resistant base metals such as **stainless steel**, **titanium**, or **925 sterling silver** paired with gold-tone or silver-tone finishes for daily wear with simple dry care. (Note: even stainless steel plating fades if sprayed directly with perfume, deodorant, or chemical sprays, so always spray fragrances before wearing.)
 
 Not every brand in India uses the same base metal, plating method, or price tier. Below is an objective 2026 side-by-side comparison of popular everyday and demi-fine jewellery brands in India ordered alphabetically by price bracket so you can choose based on material and budget.
 
@@ -47,7 +47,7 @@ Not every brand in India uses the same base metal, plating method, or price tier
 | **Palmonas** | ₹700 | Stainless Steel & 925 Silver Vermeil | Yes | Celebrity-backed demi-fine office staples |
 | **Rubans** | ₹400 | Coated Brass / Fashion Alloy | No (Occasional wear) | Heavy festive & wedding-guest Kundan sets |
 | **Salty** | ₹300 | Stainless Steel & Fashion Alloy | Selected SKUs only | Trendy Gen-Z charm necklaces & packs |
-| **Satvastones** | ₹99 | Everyday Stainless Steel (Gold-Tone / Silver) | Yes (Water & sweat safe; keep perfume off) | Budget everyday rings (₹99), everyday earrings, ₹599 Mystery Jar |
+| **Satvastones** | ₹49 | Stainless Steel & Fashion Finishes (Gold / Silver) | Yes (Keep water, sweat & perfume off) | Budget rings (₹99), earrings (₹49+), ₹599 Mystery Jar |
 | **Swashaa** | ₹500 | Stainless Steel & Silver-Base | Yes (Steel lines) | Slim everyday bands & minimal rings |
 | **Zaisha** | ₹600 | Stainless Steel (Gold-Tone) | Yes | Sculptural zircon rings & geometric cuffs |
 
@@ -325,7 +325,7 @@ If you want affordable everyday pieces that handle daily water cleanly without g
 Because "everyday jewellery" is one of the fastest-growing searches in India, many resellers slap the phrase onto ordinary ₹80 brass pieces and sell them for ₹599. Use this quick 6-point checklist before clicking Buy Now:
 
 ### 1. Check Whether the Exact Base Metal Is Named
-Genuine everyday sellers clearly state **Stainless Steel** or **Titanium**. If the specs only say *"Alloy"*, *"Mixed Metal"*, or *"Gold-Tone Brass"*, it will lose their neat look quickly quickly.
+Genuine everyday sellers clearly state **Stainless Steel** or **Titanium** where confirmed. If the specs only say *"Alloy"*, *"Mixed Metal"*, or *"Gold-Tone Brass"*, it will dull much faster in humid weather.
 
 ### 2. Look for Zero-Brass Stainless Steel Core
 Standard plated brass flakes fast with handwashing and sweat once water reaches the copper core underneath. Stainless steel will not corrode green in water.
@@ -515,31 +515,33 @@ Korean-inspired jewellery: open heart rings, olive laurel wrap bands, dainty flo
  },
  {
  id: 'guide-mystery-jewellery-jar-india',
- title: 'Mystery Jewellery Jar in India (₹599): What’s Inside, Real Value & Gifting Guide',
+ title: 'What’s Inside a Mystery Jewellery Jar in India? Honest Unboxing & Value Guide',
  slug: 'mystery-jewellery-jar-india-whats-inside-guide',
  excerpt:
- 'Everything you need to know about the viral Satvastones Mystery Jewellery Jar in India: what everyday pieces come inside, total retail value, gift readiness, and Prepaid delivery.',
+ 'An honest breakdown of what comes inside the ₹599 (5+ pieces) and ₹799 (7+ pieces) Satvastones Mystery Jewellery Jars vs typical sub-₹500 marketplace jars, plus custom under-₹500 gift stacks.',
  category: 'Gifting Guide',
  tags: [
- 'mystery jewellery jar india',
- 'mystery jewelry jar gift',
- 'everyday mystery box india',
+ 'mystery jewellery jar guide',
+ 'whats inside mystery jewellery jar',
+ 'mystery jar unboxing india',
  'gift for girlfriend under 600',
- 'everyday jewellery hamper'
+ 'jewellery hamper guide'
  ],
  author: 'Satvastones Editorial',
  status: 'published',
  isFeatured: true,
- seoTitle: 'Mystery Jewellery Jar India: Under ₹500 & ₹599 Guide',
+ seoTitle: 'What’s Inside a Mystery Jewellery Jar? Guide | Satvastones',
  seoDescription:
- 'What is inside our ₹599 Mystery Jewellery Jar vs typical under-₹500 alloy jars, plus how to build custom stainless steel gift stacks under ₹500.',
+ 'Unbox what comes inside our ₹599 (5+ pcs) & ₹799 (7+ pcs) Mystery Jewellery Jars vs sub-₹500 market jars, plus how to build gift stacks under ₹500.',
  coverImage: 'https://www.satvastones.in/images/og/og-mystery-jar.jpg',
  readTimeMinutes: 4,
  publishedAt: '2026-12-02T09:00:00.000Z',
- updatedAt: '2026-12-03T00:00:00.000Z',
- content: `## What Is Inside the Satvastones Mystery Jewellery Jar (₹599)?
+ updatedAt: '2026-12-31T10:00:00.000Z',
+ content: `> **Ready to order directly?** Shop the **[₹599 Classic Mystery Jewellery Jar (5+ Pieces)](/products/anti-tarnish-mystery-jewellery-jar-gift-set)**, upgrade to the **[₹799 Deluxe Mystery Jar (7+ Pieces, Free Delivery)](/products/deluxe-anti-tarnish-mystery-jewellery-jar)**, or customize metal tones in our **[Mystery Jewellery Jar Collection](/collections/mystery-jewellery-jar)**.
 
-Unlike generic mystery boxes filled with leftover plastic or tarnishing brass trinkets, the **[Satvastones Mystery Jewellery Jar (₹599)](/collections/mystery-jewellery-jar)** is a hand-curated keepsake hexagonal glass jar tied with a red satin ribbon and a "For You" gift tag: packed with **wearable, everyday, everyday jewellery**.
+## What Is Inside the Satvastones Mystery Jewellery Jar (₹599 & ₹799)?
+
+Unlike generic mystery boxes filled with leftover plastic or hair-tie fillers, the **[Satvastones Mystery Jewellery Jar (₹599)](/products/anti-tarnish-mystery-jewellery-jar-gift-set)** is a hand-curated hexagonal glass keepsake jar tied with a red satin ribbon and a "For You" gift tag, packed with **5+ wearable everyday jewellery pieces** (or **7+ pieces** in the **[₹799 Deluxe Edition](/products/deluxe-anti-tarnish-mystery-jewellery-jar)**).
 
 ### Quick Comparison: Satvastones ₹599 Zero-Junk Jar vs Typical Sub-₹500 Alloy Jars
 
@@ -608,7 +610,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, GuideFaqItem[]> = {
  'mystery-jewellery-jar-india-whats-inside-guide': [
  {
  q: 'What comes inside the ₹599 Satvastones Mystery Jewellery Jar?',
- a: 'Each hexagonal glass keepsake jar is tied with a red satin ribbon and packed with a hand-curated mix of wearable, everyday, everyday jewellery (such as adjustable rings, dainty earrings, bracelets, or pendants) whose combined value exceeds ₹599.'
+ a: 'Each hexagonal glass keepsake jar is tied with a red satin ribbon and packed with 5+ curated everyday jewellery pieces (such as adjustable rings, dainty earrings, bracelets, or pendants) whose combined retail value exceeds ₹599.'
  },
  {
  q: 'Does the Mystery Jewellery Jar qualify for free delivery in India?',

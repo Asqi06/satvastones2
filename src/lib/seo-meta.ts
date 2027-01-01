@@ -133,7 +133,7 @@ export function cleanSeoProductCoreName(rawName: string): string {
     .replace(/\b(?:316l|304)\s*(?:surgical\s*)?(?:stainless\s*)?steel\b/gi, '')
     .replace(/\b(?:surgical\s*)?stainless\s*steel\b/gi, '')
     .replace(/\bpvd\s*coated\b/gi, '')
-    .replace(/\b(?:anti[- ]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[- ]?free|lead[- ]?free|hypoallergenic)\b/gi, '')
+    .replace(/\b(?:anti[- ]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[- ]?free|lead[- ]?free|hypoallergenic|guaranteed)\b/gi, '')
     .replace(/\b18k\s*(?:gold\s*)?(?:vacuum\s*)?(?:pvd\s*)?plated\b/gi, '')
     .replace(/\bfree\s*size\b/gi, '')
     .replace(/\bfor\s+women(?:\s+and\s+girls)?\b/gi, '')
@@ -234,7 +234,7 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     /\b(waterproof\s+waterproof|generic|brass|jewelry|lightweight 6g|1 pair)\b/i.test(s);
 
   const hasUnprovenClaim = (s: string) =>
-    /\b(?:anti[\s\-]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[\s\-]?free|lead[\s\-]?free|hypoallergenic|pvd|304|316l?|surgical\s+steel|guaranteed)\b/i.test(s);
+    /\b(?:anti[\s\-]?tarnish|water[\s\-]?proof|sweat[\s\-]?proof|nickel[\s\-]?free|lead[\s\-]?free|hypoallergenic|pvd|304|316l?|surgical\s+steel|guaranteed|\bcod\b|cash\s+on\s+delivery)\b/i.test(s);
 
   // Validate custom title strictly: must match live price, no unproven claims, no double brand
   const rawCustomTitle = String(input.customSeoTitle || '').trim();
@@ -262,10 +262,18 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
 
   if (!finalTitle) {
     if (input.category === 'mystery-jewellery-jar') {
+      const isMiniJar = (priceRupees > 0 && priceRupees <= 499) || /\b(mini|2\+)\b/i.test(input.name);
       const isDeluxeJar = priceRupees >= 750 || /\b(deluxe|luxe|7\+)\b/i.test(input.name);
-      finalTitle = isDeluxeJar
-        ? 'Deluxe Mystery Jewellery Jar ₹799 | 7+ Pieces | Satvastones'
-        : 'Mystery Jewellery Jar ₹599 | 5+ Pieces | Satvastones';
+      finalTitle = isMiniJar
+        ? `Buy Mini Mystery Jewellery Jar ${priceText} (2+ Pcs) | Satvastones`
+        : isDeluxeJar
+          ? `Buy Deluxe Mystery Jewellery Jar ${priceText} (7+ Pcs) | Satvastones`
+          : `Buy Mystery Jewellery Jar ${priceText} (5+ Pieces) | Satvastones`;
+      if (finalTitle.length > 60) {
+        finalTitle = isDeluxeJar
+          ? `Deluxe Mystery Jewellery Jar ${priceText} (7+ Pcs) | Satvastones`
+          : `Buy Mystery Jewellery Jar ${priceText} (5+ Pcs) | Satvastones`;
+      }
     } else {
       const maxCoreBudget = Math.max(16, 60 - priceSuffix.length);
       const bestCore = shortenPreservingCategory(coreName, input.category, maxCoreBudget);
@@ -298,31 +306,39 @@ export function buildProductSeoMeta(input: ProductSeoInput): ProductSeoMeta {
     const candidates: string[] = [];
 
     if (input.category === 'mystery-jewellery-jar') {
+      const isMiniJar = (priceRupees > 0 && priceRupees <= 499) || /\b(mini|2\+)\b/i.test(input.name);
       const isDeluxeJar = priceRupees >= 750 || /\b(deluxe|luxe|7\+)\b/i.test(input.name);
       candidates.push(
-        isDeluxeJar
-          ? `Deluxe Mystery Jewellery Jar (${priceText}): 7+ everyday pieces in a keepsake glass jar. Free prepaid shipping ₹799+ after discounts & UPI/Razorpay.`
-          : `Mystery Jewellery Jar (${priceText}): 5+ everyday pieces in a keepsake glass jar. Prepaid free shipping ₹799+ after discounts & UPI/Razorpay.`
+        isMiniJar
+          ? `Mini Mystery Jewellery Jar (${priceText}): 2+ curated everyday pieces in a keepsake jar. Free gift note, auto 15% off 2+ & 24-48h dispatch.`
+          : isDeluxeJar
+            ? `Unbox 7+ curated rings, earrings, bracelets & chains in a ribbon glass jar at ${priceText}. Free delivery included, free gift card & 24-48h dispatch.`
+            : `Unbox 5+ curated rings, earrings & bracelets in a ribbon-tied glass keepsake jar at ${priceText}. Free custom gift card, 15% off 2+ & 24-48h dispatch.`
+      );
+    } else if (input.category === 'gift-sets' || /\bhamper\b/i.test(input.name)) {
+      candidates.push(
+        `Order ${shortDescName} at ${priceText}. Ready-to-unbox gift box with free custom greeting card & pouch. ${priceRupees >= 799 ? 'Free delivery' : 'Auto 15% off 2+'} & 24-48h dispatch.`,
+        `Order ${shortDescName} at ${priceText}. Gift-ready box with free greeting card & pouch from Satvastones. Dispatched in 24-48h across India.`
       );
     } else if (input.category === 'earrings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings packed in Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
+        `Shop ${shortDescName} at ${priceText}. Lightweight ${materialSpec.descMetalPhrase} earrings with free storage pouch, auto 15% off 2+ & 24-48h dispatch.`,
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} earrings with free pouch & auto 15% off 2+ pieces.`
       );
     } else if (input.category === 'rings') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring packed in Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring with free pouch, auto 15% off 2+ pieces & 7-day size exchange.`,
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} ring with free pouch & 7-day size exchange.`
       );
     } else if (input.category === 'bracelets' || input.category === 'bangles') {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear with free pouch, auto 15% off 2+ & 7-day size exchange.`,
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} wristwear with free pouch & 7-day size exchange.`
       );
     } else {
       candidates.push(
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Vapi. 15% off 2+ Prepaid & UPI/Razorpay.`,
-        `Buy ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery from Satvastones. Save 15% on 2+ & UPI/Razorpay.`
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery with free pouch, auto 15% off 2+ & 7-day size exchange.`,
+        `Shop ${shortDescName} at ${priceText}. Everyday ${materialSpec.descMetalPhrase} jewellery with free pouch & 7-day size exchange.`
       );
     }
 

@@ -101,7 +101,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v46';
+const EDGE_CACHE_VERSION = 'v47';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
@@ -2234,10 +2234,16 @@ export default {
               suggestedMinAge: gmcAgeGroup === 'adult' ? 13 : gmcAgeGroup === 'kids' ? 5 : 1
             };
             node.offers = node.offers && typeof node.offers === 'object' ? node.offers : {};
-            const validFromIso = toHttpDate(row.created_at) ? new Date(row.created_at).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+            const hasRealCreatedAt = Boolean(toHttpDate(row.created_at));
+            node.offers['@type'] = 'Offer';
             node.offers.url = canonicalPdpUrl;
+            node.offers.priceCurrency = 'INR';
             node.offers.price = (pricePaise / 100).toFixed(2);
-            node.offers.validFrom = validFromIso;
+            if (hasRealCreatedAt) {
+              node.offers.validFrom = new Date(row.created_at).toISOString().slice(0, 10);
+            } else {
+              delete node.offers.validFrom;
+            }
             node.offers.priceValidUntil = priceValidUntil;
             node.offers.itemCondition =
               gmcCondition === 'refurbished'
@@ -2249,11 +2255,32 @@ export default {
               Number(row.in_stock) === 0
                 ? 'https://schema.org/OutOfStock'
                 : 'https://schema.org/InStock';
-            if (node.offers.shippingDetails?.shippingRate) {
-              node.offers.shippingDetails.shippingRate.value = (
-                calculateSingleProductShippingPaise(pricePaise, livePricingConfig) / 100
-              ).toFixed(2);
-            }
+            node.offers.shippingDetails = {
+              '@type': 'OfferShippingDetails',
+              shippingRate: {
+                '@type': 'MonetaryAmount',
+                value: (calculateSingleProductShippingPaise(pricePaise, livePricingConfig) / 100).toFixed(2),
+                currency: 'INR'
+              },
+              shippingDestination: {
+                '@type': 'DefinedRegion',
+                addressCountry: 'IN'
+              },
+              deliveryTime: {
+                '@type': 'ShippingDeliveryTime',
+                handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+                transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 4, unitCode: 'DAY' }
+              }
+            };
+            node.offers.hasMerchantReturnPolicy = {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: 'IN',
+              returnPolicyCountry: 'IN',
+              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+              merchantReturnDays: 7,
+              returnMethod: 'https://schema.org/ReturnByMail',
+              returnFees: 'https://schema.org/FreeReturn'
+            };
             if (Number.isFinite(ratingValue) && ratingValue > 0 && reviewCount > 0) {
               node.aggregateRating = {
                 '@type': 'AggregateRating',
@@ -2307,43 +2334,6 @@ export default {
               { '@type': 'ListItem', position: 2, name: 'Everyday Jewellery', item: `${SITE_URL}/collections/anti-tarnish-jewellery` },
               { '@type': 'ListItem', position: 3, name: category.replace(/-/g, ' '), item: `${SITE_URL}/collections/${category}` },
               { '@type': 'ListItem', position: 4, name: rawName, item: `${SITE_URL}/products/${safeSlug}` }
-            ];
-          });
-
-          html = updateJsonLdNodes(html, 'FAQPage', (node) => {
-            node.mainEntity = [
-              {
-                '@type': 'Question',
-                name: `Does ${rawName} come with a guarantee, and how should I care for it?`,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: `Satvastones does not offer any guarantee or warranty on material, colour, or shine. ${rawName} is a well-finished everyday piece designed to keep your look polished and bright — keep it away from water, sweat, perfume, and sprays, wipe gently with a dry cloth after wear, and store inside the included sheer pouch. We provide 7-day size exchange (rings, bracelets, bangles, necklaces) and 48-hour transit damage replacement with an unboxing video.`
-                }
-              },
-              {
-                '@type': 'Question',
-                name: `What is ${rawName} made of?`,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: `${rawName} is listed with ${materialRaw} (${finishRaw}). We state material honestly on each product record without unproven claims.`
-                }
-              },
-              {
-                '@type': 'Question',
-                name: `What is the price, UPI & Razorpay availability & delivery time for ${rawName} in India?`,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: `${rawName} is priced at ${priceText}. Dispatched from Vapi, Gujarat in 24–48 hours (1–2 days across Gujarat, 2–4 days pan-India). ${pricePaise >= 79900 ? 'Free Standard Delivery is included' : 'Free Standard Delivery on orders ₹799+ after discounts (₹49 below ₹799)'}, or optional Fast Air courier (₹69 flat) within 1 week. Pay securely online via UPI Only or Razorpay.`
-                }
-              },
-              {
-                '@type': 'Question',
-                name: 'How do I unlock 15% off and free shipping?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Add any 2 or more Satvastones pieces to your bag (or use Build a Set) for an automatic 15% bundle discount on Prepaid. Prepaid orders of ₹799+ qualify for Free Express Pan-India Shipping.'
-                }
-              }
             ];
           });
 
@@ -2447,9 +2437,13 @@ export default {
               ? safeHttpUrl(rawCoverInput, pickBrandJournalOg(slug))
               : pickBrandJournalOg(slug);
           const readTime = Number(row.read_time_minutes) || estimateReadTimeMinutes(row.content || '');
-          const publishedIso = row.published_at || row.created_at || new Date().toISOString();
-          const modifiedIso = row.updated_at || publishedIso;
-          const publishedDisplay = formatReadableDate(publishedIso);
+          const publishedIso = toHttpDate(row.published_at || row.created_at)
+            ? new Date(row.published_at || row.created_at).toISOString()
+            : '';
+          const modifiedIso = toHttpDate(row.updated_at)
+            ? new Date(row.updated_at).toISOString()
+            : publishedIso;
+          const publishedDisplay = publishedIso ? formatReadableDate(publishedIso) : '';
           const canonical = `${SITE_URL}/journal/${encodeURIComponent(slug)}`;
 
           let tags: string[] = [];
@@ -2636,7 +2630,7 @@ export default {
             );
           }
 
-          // Hydrate visible FAQs + FAQPage JSON-LD for AI Overviews extraction
+          // Hydrate visible FAQs (keep visible accordion + speakable for shoppers/AEO; omit restricted FAQPage JSON-LD)
           const liveFaqs = getJournalGuideFaqs(slug, rawTitle, rawCategory);
           const faqsMarkup = liveFaqs
             .map(
@@ -2646,23 +2640,15 @@ export default {
             .join('');
           html = replaceBalancedDiv(html, /<div[^>]*data-blog-faqs-list[^>]*>/, faqsMarkup);
 
-          // Update BlogPosting, FAQPage & BreadcrumbList JSON-LD
-          html = updateJsonLdNodes(html, 'FAQPage', (node) => {
-            node.mainEntity = liveFaqs.map((faq) => ({
-              '@type': 'Question',
-              name: faq.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: faq.a
-              }
-            }));
-          });
+          // Update BlogPosting & BreadcrumbList JSON-LD
           html = updateJsonLdNodes(html, 'BlogPosting', (node) => {
             node.headline = rawTitle;
             node.description = rawSeoDesc;
             node.image = [rawCover];
-            node.datePublished = publishedIso;
-            node.dateModified = modifiedIso;
+            if (publishedIso) node.datePublished = publishedIso;
+            else delete node.datePublished;
+            if (modifiedIso) node.dateModified = modifiedIso;
+            else delete node.dateModified;
             node.articleSection = rawCategory;
             node.keywords = tags.join(', ');
             node.author = { '@type': 'Person', name: rawAuthor };
