@@ -8,42 +8,54 @@ import HeroEditorialCta from './motion/HeroEditorialCta';
   class="relative flex min-h-[600px] items-end overflow-hidden bg-[#FAF7F4] text-[#1B1C1B] md:min-h-[580px] md:items-center lg:min-h-[640px]"
   aria-label="Satvastones featured campaign"
 >
-  <!-- Full-Bleed Background Campaign Image (kept as native <img> for optimal LCP & preload matching) -->
-  <picture class="pointer-events-none absolute inset-x-0 top-0 block h-[340px] w-full select-none sm:h-[390px] md:inset-0 md:h-full" aria-hidden="true">
+  <!-- Full-Bleed Background Campaign Image (dedicated portrait crop for mobile, bespoke sunlit 16:9 composition for desktop) -->
+  <picture class="pointer-events-none absolute inset-x-0 top-0 block h-[360px] w-full select-none sm:h-[410px] md:inset-0 md:h-full" aria-hidden="true">
+    <source
+      media="(max-width: 767px)"
+      type="image/avif"
+      srcset="/images/promo/hero-poster-mobile-480w.avif?v=3 480w, /images/promo/hero-poster-mobile.avif?v=3 720w"
+      sizes="100vw"
+    />
+    <source
+      media="(max-width: 767px)"
+      type="image/webp"
+      srcset="/images/promo/hero-poster-mobile-480w.webp?v=3 480w, /images/promo/hero-poster-mobile.webp?v=3 720w"
+      sizes="100vw"
+    />
     <source
       type="image/avif"
-      srcset="/images/promo/hero-poster-480w.avif?v=2 480w, /images/promo/hero-poster.avif?v=2 1280w"
+      srcset="/images/promo/hero-poster-480w.avif?v=3 480w, /images/promo/hero-poster.avif?v=3 1280w"
       sizes="100vw"
     />
     <source
       type="image/webp"
-      srcset="/images/promo/hero-poster-480w.webp?v=2 480w, /images/promo/hero-poster.webp?v=2 1280w"
+      srcset="/images/promo/hero-poster-480w.webp?v=3 480w, /images/promo/hero-poster.webp?v=3 1280w"
       sizes="100vw"
     />
     <img
-      src={`${PROMO_IMAGES.heroPoster}?v=2`}
-      srcset="/images/promo/hero-poster-480w.jpg?v=2 480w, /images/promo/hero-poster.jpg?v=2 1280w"
+      src={`${PROMO_IMAGES.heroPoster}?v=3`}
+      srcset="/images/promo/hero-poster-480w.jpg?v=3 480w, /images/promo/hero-poster.jpg?v=3 1280w"
       sizes="100vw"
-      alt="Smiling Indian woman wearing Satvastones layered minimal gold-tone necklaces, sculptural hoops, and stacked everyday rings"
+      alt="Sunlit portrait of an Indian woman wearing Satvastones layered gold-tone bracelets and gemstone ring"
       width="1280"
       height="720"
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="h-full w-full object-cover object-[74%_22%] sm:object-[70%_20%] md:object-[68%_20%] lg:object-[64%_20%]"
+      class="h-full w-full object-cover object-top md:object-[78%_20%] lg:object-[70%_18%]"
     />
     <!-- Mobile seamless bottom fade into #FAF7F4 background -->
-    <span class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FAF7F4] via-[#FAF7F4]/75 to-transparent md:hidden"></span>
+    <span class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FAF7F4] via-[#FAF7F4]/70 to-transparent md:hidden"></span>
   </picture>
 
-  <!-- Desktop Directional Warm-Alabaster Readability Scrim (left-to-right so model on right stays bright & unobstructed) -->
+  <!-- Desktop Directional Warm-Alabaster Readability Scrim (keeps left headline crisp while right portrait stays vivid) -->
   <div
-    class="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-[#FAF7F4]/96 md:via-[#FAF7F4]/80 md:via-48% md:to-transparent"
+    class="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-[#FAF7F4]/88 md:via-[#FAF7F4]/45 md:via-42% md:to-transparent"
     aria-hidden="true"
   ></div>
 
   <!-- Editorial Foreground Copy & Primary CTA -->
-  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-[296px] sm:px-6 sm:pb-10 sm:pt-[340px] md:py-16 lg:px-12 lg:py-20">
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-[318px] sm:px-6 sm:pb-10 sm:pt-[362px] md:py-16 lg:px-12 lg:py-20">
     <div class="flex max-w-[540px] flex-col gap-4 sm:gap-5 lg:max-w-[580px]">
       <p class="text-xs font-medium tracking-[0.04em] text-[#855233]">
         Everyday jewellery &amp; gift boxes · Starting at ₹99

@@ -12,16 +12,18 @@ interface Props {
 }
 
 const FULL_WIDTHS: Record<string, number> = {
-  '/images/promo/hero-poster.jpg': 1024,
+  '/images/promo/hero-poster.jpg': 1280,
   '/images/promo/home-rings.jpg': 1024,
   '/images/promo/home-earrings.jpg': 1024,
   '/images/promo/home-bracelets.jpg': 1024,
+  '/images/promo/home-korean-edit.jpg': 1024,
   '/images/promo/home-most-gifted.jpg': 1024,
   '/images/promo/home-mystery-jar.jpg': 1024,
-  '/images/promo/home-vapi-workshop.jpg': 768,
-  '/images/promo/home-stack-studio.jpg': 768,
+  '/images/promo/home-vapi-workshop.jpg': 1024,
+  '/images/promo/home-stack-studio.jpg': 900,
   '/images/promo/home-journal.jpg': 768,
-  '/images/promo/home-materials.jpg': 768,
+  '/images/promo/home-materials.jpg': 1024,
+  '/images/promo/home-save-with-sets.jpg': 1024,
   '/images/promo/home-gift-hampers.jpg': 768
 };
 
@@ -37,7 +39,7 @@ const {
   class: className = ''
 } = Astro.props;
 
-const PROMO_VERSION = 'v=2';
+const PROMO_VERSION = 'v=3';
 const isPromoJpg = src.startsWith('/images/promo/') && /\.jpg$/i.test(src);
 const base = src.replace(/\.jpg$/i, '');
 const fullWidth = FULL_WIDTHS[src] ?? 900;

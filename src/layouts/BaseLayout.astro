@@ -45,14 +45,26 @@ const isInvoiceRoute =
   <head>
     <SEOHead {...props} />
     {isHome && (
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        imagesrcset="/images/promo/hero-poster-480w.avif?v=2 480w, /images/promo/hero-poster.avif?v=2 1280w"
-        imagesizes="100vw"
-        fetchpriority="high"
-      />
+      <>
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          media="(max-width: 767px)"
+          imagesrcset="/images/promo/hero-poster-mobile-480w.avif?v=3 480w, /images/promo/hero-poster-mobile.avif?v=3 720w"
+          imagesizes="100vw"
+          fetchpriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          media="(min-width: 768px)"
+          imagesrcset="/images/promo/hero-poster-480w.avif?v=3 480w, /images/promo/hero-poster.avif?v=3 1280w"
+          imagesizes="100vw"
+          fetchpriority="high"
+        />
+      </>
     )}
     {!isSensitiveRoute && (
       <>
