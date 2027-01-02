@@ -4,139 +4,298 @@ import PageIntro from '../components/PageIntro.astro';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: "Grievance Redressal", url: '/grievance-redressal' }
+  { name: 'Grievance Redressal', url: '/grievance-redressal' }
 ];
 ---
 
 <BaseLayout
   title="Grievance Redressal & Disclosures | Satvastones"
-  description="Mandatory statutory disclosures under Consumer Protection (E-Commerce) Rules 2020 and DPDP Act 2023. Grievance Officer: Anirudh A Verma, Vapi, Gujarat."
+  description="File a formal consumer grievance with exact recorded copy, 48h acknowledgement, 30-day resolution & NCH 1915 escalation under E-Commerce Rules 2026."
   breadcrumbs={breadcrumbs}
 >
   <PageIntro
-    eyebrow="Rule 5(1) & Rule 6 · E-Commerce Rules 2020"
+    eyebrow="E-Commerce (Amendment) Rules, 2026 & DPDP Act 2023"
     title="Grievance redressal."
-    lede="Statutory business disclosures and the escalation path for Satvastones Jewellery, operated by Anirudh A Verma."
+    lede="Statutory seller disclosures, formal complaint filing with exact recorded copy, and National Consumer Helpline (NCH) escalation for Satvastones Jewellery."
     crumbs={breadcrumbs}
   >
-    <p class="mt-6 text-[10px] uppercase tracking-[0.14em] text-[#8a8279]">Acknowledged within 48 hours · Resolved within 1 month</p>
+    <p class="mt-5 text-xs font-medium text-[#4F4349]">
+      Acknowledged within 48 hours · Resolved within 30 days · Exact recorded copy issued immediately
+    </p>
   </PageIntro>
 
   <div class="bg-[#FCF9F7] pb-20 pt-6 sm:pt-10">
-    <div class="policy-body mx-auto max-w-3xl space-y-8 px-4 sm:px-8">
+    <div class="policy-body mx-auto max-w-3xl space-y-10 px-4 sm:px-8">
+
+      <!-- Formal Grievance Filing Form (Issues Exact Recorded Copy per 2026 Amendment Rules) -->
+      <section class="space-y-4" aria-labelledby="file-grievance-heading">
+        <h2 id="file-grievance-heading">1. File a Formal Grievance (Receive Exact Recorded Copy)</h2>
+        <p>
+          Submit a formal complaint below. Your complaint is recorded verbatim in our grievance ledger with a unique ticket number, 48-hour acknowledgement deadline, and 30-day resolution deadline. An <strong>exact copy of your complaint as recorded</strong> is issued immediately on submission (downloadable, printable, and emailed where transactional email is active).
+        </p>
+
+        <form id="grievance-form" class="space-y-4 border border-[#D3C2C9] bg-white p-5 sm:p-6">
+          <div id="grievance-error" class="hidden border-l-2 border-[#BA1A1A] bg-[#FDF2F2] px-3.5 py-2.5 text-xs font-medium text-[#BA1A1A]" role="alert" aria-live="polite"></div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="grv-name" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Full Name *</label>
+              <input
+                id="grv-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your full name"
+                class="min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="grv-email" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Email Address (for recorded copy) *</label>
+              <input
+                id="grv-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="email@example.com"
+                class="min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="grv-phone" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Phone / WhatsApp (optional)</label>
+              <input
+                id="grv-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+91 98765 43210"
+                class="min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="grv-order" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Order Number (optional)</label>
+              <input
+                id="grv-order"
+                name="orderRef"
+                type="text"
+                placeholder="e.g. SAT-12345"
+                class="font-code min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="grv-category" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Grievance Category *</label>
+              <select
+                id="grv-category"
+                name="category"
+                required
+                class="min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              >
+                <option value="Order Delivery / Delay">Order Delivery / Delay</option>
+                <option value="Transit Damage / Replacement">Transit Damage / Replacement</option>
+                <option value="Size Exchange / Return">Size Exchange / Return</option>
+                <option value="Payment / Billing / GST Invoice">Payment / Billing / GST Invoice</option>
+                <option value="Pricing / Discount Transparency">Pricing / Discount Transparency</option>
+                <option value="Personal Data / DPDP Privacy">Personal Data / DPDP Privacy</option>
+                <option value="Other Consumer Grievance">Other Consumer Grievance</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="grv-subject" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Brief Subject *</label>
+              <input
+                id="grv-subject"
+                name="subject"
+                type="text"
+                required
+                minlength="4"
+                maxlength="180"
+                placeholder="Short summary of your concern"
+                class="min-h-[44px] w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] px-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="grv-complaint" class="mb-1.5 block text-xs font-semibold text-[#1B1C1B]">Complaint Details (recorded verbatim) *</label>
+            <textarea
+              id="grv-complaint"
+              name="complaintText"
+              required
+              minlength="10"
+              maxlength="4000"
+              rows="5"
+              placeholder="Write your full complaint clearly with dates, product name, or issue details..."
+              class="w-full rounded-[2px] border border-[#D3C2C9] bg-[#FCF9F7] p-3 text-sm text-[#1B1C1B] focus:border-[#310924] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <label for="grv-consent" class="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#4F4349]">
+            <input
+              id="grv-consent"
+              name="consent"
+              type="checkbox"
+              required
+              class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]"
+            />
+            <span>
+              I consent to Satvastones Jewellery recording this complaint verbatim, issuing a ticket number, and contacting me regarding redressal per the <a href="/privacy-policy">Privacy Policy</a>. (Not used for marketing.)
+            </span>
+          </label>
+
+          <button
+            id="grv-submit-btn"
+            type="submit"
+            class="min-h-[46px] w-full cursor-pointer rounded-[2px] bg-[#310924] px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4A1E3A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          >
+            Record Grievance &amp; Get Copy
+          </button>
+        </form>
+
+        <!-- Exact Recorded Copy Receipt Panel (Shown immediately on submit) -->
+        <div id="grievance-receipt" class="hidden space-y-4 border-2 border-[#18340C] bg-white p-5 sm:p-6" role="status" aria-live="polite">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#D3C2C9] pb-3.5">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#18340C]">Grievance Recorded Verbatim</p>
+              <p class="mt-1 text-base font-bold text-[#1B1C1B]">
+                Ticket: <span id="grv-receipt-ticket" class="font-code text-[#310924]"></span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 print:hidden">
+              <button
+                id="grv-download-copy-btn"
+                type="button"
+                class="min-h-[40px] cursor-pointer rounded-[2px] bg-[#310924] px-3.5 text-xs font-semibold text-white hover:bg-[#4A1E3A]"
+              >
+                Download Exact Copy (.txt)
+              </button>
+              <button
+                id="grv-print-copy-btn"
+                type="button"
+                class="min-h-[40px] cursor-pointer rounded-[2px] border border-[#1B1C1B] bg-white px-3.5 text-xs font-semibold text-[#1B1C1B] hover:bg-[#F6F3F1]"
+              >
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <p id="grv-receipt-delivery-note" class="text-xs font-medium text-[#18340C]"></p>
+
+          <pre id="grv-receipt-text" class="font-code overflow-x-auto whitespace-pre-wrap border border-[#D3C2C9] bg-[#F6F3F1] p-4 text-[11.5px] leading-relaxed text-[#1B1C1B]"></pre>
+        </div>
+      </section>
 
       <!-- Statutory Entity Profile Card -->
       <section class="space-y-4">
-        <h2>1. Mandatory Business Disclosures (Rule 4 &amp; 5)</h2>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Brand / Trading Name</span>
-            <span class="font-bold text-[#1B1C1B] text-sm block">Satvastones Jewellery</span>
-            <span class="text-[#4F4349] text-[12px]">Online everyday fashion jewellery store</span>
+        <h2>2. Mandatory Business Disclosures (Rule 4 &amp; 5)</h2>
+
+        <div class="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+          <div class="space-y-1 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Brand / Trading Name</span>
+            <span class="block text-sm font-bold text-[#1B1C1B]">Satvastones Jewellery</span>
+            <span class="text-[12px] text-[#4F4349]">Online everyday fashion jewellery store</span>
           </div>
 
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Registered Legal Entity Name</span>
-            <span class="font-bold text-[#1B1C1B] text-sm block">Anirudh A Verma (Sole Proprietorship)</span>
-            <span class="text-[#4F4349] text-[12px]">Registered under Indian Proprietorship Laws</span>
+          <div class="space-y-1 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Registered Legal Entity Name</span>
+            <span class="block text-sm font-bold text-[#1B1C1B]">Anirudh A Verma (Sole Proprietorship)</span>
+            <span class="text-[12px] text-[#4F4349]">Registered under Indian Proprietorship Laws</span>
           </div>
 
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">GSTIN (Goods &amp; Services Tax)</span>
-            <span class="font-bold text-[#1B1C1B] font-mono text-sm block">24DDAPV4074H1ZF</span>
-            <span class="text-[#4F4349] text-[12px]">State of Gujarat, India (Tax Assessment Zone: Vapi)</span>
+          <div class="space-y-1 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">GSTIN (Goods &amp; Services Tax)</span>
+            <span class="font-code block text-sm font-bold text-[#1B1C1B]">24DDAPV4074H1ZF</span>
+            <span class="text-[12px] text-[#4F4349]">State of Gujarat, India (Tax Assessment Zone: Vapi)</span>
           </div>
 
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Business Type &amp; Inventory Model</span>
-            <span class="font-bold text-[#1B1C1B] text-sm block">Inventory-Based Single-Brand Store</span>
-            <span class="text-[#4F4349] text-[12px]">Owned &amp; dispatched directly from our Vapi workshop</span>
+          <div class="space-y-1 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Business Type &amp; Inventory Model</span>
+            <span class="block text-sm font-bold text-[#1B1C1B]">Inventory-Based Single-Brand Store</span>
+            <span class="text-[12px] text-[#4F4349]">100% India-sourced &amp; dispatched directly from Vapi</span>
           </div>
 
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1 sm:col-span-2">
-            <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Registered Physical Address &amp; Dispatch Hub</span>
-            <span class="font-bold text-[#1B1C1B] text-sm block">Chala, Vapi, Gujarat 396191, India</span>
-            <span class="text-[#4F4349] text-[12px]">Primary headquarters, quality inspection center, and dispatch facility</span>
+          <div class="space-y-1 border border-[#D3C2C9] bg-[#F6F3F1] p-4 sm:col-span-2">
+            <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Registered Physical Address &amp; Dispatch Hub</span>
+            <span class="block text-sm font-bold text-[#1B1C1B]">Chala, Vapi, Gujarat 396191, India</span>
+            <span class="text-[12px] text-[#4F4349]">Primary headquarters, quality inspection center, and dispatch facility</span>
           </div>
         </div>
       </section>
 
       <!-- Grievance Officer Formal Designation -->
       <section class="space-y-4">
-        <h2>2. Designated Statutory Grievance Officer</h2>
+        <h2>3. Designated Statutory Grievance Officer</h2>
         <p>
-          Pursuant to <strong>Rule 5(1)(l) of the Consumer Protection (E-Commerce) Rules, 2020</strong>, <strong>Rule 5(9) of the IT SPDI Rules, 2011</strong>, and <strong>Section 13 of the Digital Personal Data Protection Act, 2023</strong>, the details of our Grievance Officer are set forth below:
+          Pursuant to the <strong>Consumer Protection (E-Commerce) Rules, 2020 &amp; Amendment Rules, 2026 [G.S.R. 789(E)]</strong>, <strong>IT SPDI Rules, 2011</strong>, and <strong>Section 13 of the Digital Personal Data Protection Act, 2023</strong>, our designated Grievance Officer details are:
         </p>
 
-        <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-5 space-y-2 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-2 border border-[#D3C2C9] bg-[#F6F3F1] p-5 text-xs">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Name of Officer</span>
-              <strong class="text-[#1B1C1B] text-sm">Anirudh A Verma</strong>
+              <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Name of Officer</span>
+              <strong class="text-sm text-[#1B1C1B]">Anirudh A Verma</strong>
             </div>
             <div>
-              <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Official Designation</span>
-              <strong class="text-[#1B1C1B] text-sm">Grievance Officer &amp; Proprietor</strong>
+              <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Official Designation</span>
+              <strong class="text-sm text-[#1B1C1B]">Grievance Officer &amp; Proprietor</strong>
             </div>
             <div>
-              <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Official Grievance Email</span>
-              <a href="mailto:grievance@satvastones.in" class="text-[#310924] font-semibold underline text-sm">grievance@satvastones.in</a>
-              <span class="text-[#4F4349] text-[12px] block">(CC: support@satvastones.in)</span>
+              <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Official Grievance Email</span>
+              <a href="mailto:grievance@satvastones.in" class="text-sm font-semibold text-[#310924] underline">grievance@satvastones.in</a>
+              <span class="block text-[12px] text-[#4F4349]">(CC: support@satvastones.in)</span>
             </div>
             <div>
-              <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Direct Telephone / Helpline</span>
-              <strong class="text-[#1B1C1B] font-mono text-sm"><a href="tel:+919016703180" class="hover:text-[#310924]">+91 90167 03180</a></strong>
-              <span class="text-[#4F4349] text-[12px] block">Mon to Sat (10:00 AM to 7:00 PM IST)</span>
+              <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Direct Telephone / Helpline</span>
+              <strong class="font-code text-sm text-[#1B1C1B]"><a href="tel:+919016703180" class="hover:text-[#310924]">+91 90167 03180</a></strong>
+              <span class="block text-[12px] text-[#4F4349]">Mon to Sat (10:00 AM to 7:00 PM IST)</span>
             </div>
             <div class="sm:col-span-2">
-              <span class="font-mono text-[#4F4349] text-[10px] font-semibold uppercase tracking-wider block">Physical Service of Notices</span>
-              <span class="text-[#4F4349] text-xs">Chala, Vapi, Gujarat 396191, India</span>
+              <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-[#4F4349]">Physical Service of Notices</span>
+              <span class="text-xs text-[#4F4349]">Chala, Vapi, Gujarat 396191, India</span>
             </div>
           </div>
         </div>
 
-        <!-- Statutory SLA Highlight Banner -->
-        <div class="border border-[#D3C2C9] bg-[#FFFFFF] p-4 text-xs text-[#4F4349] space-y-1">
-          <p class="font-mono font-semibold uppercase tracking-wide text-[#855233]">
-            Mandatory Statutory SLA (Service Level Agreement):
-          </p>
+        <div class="space-y-1 border border-[#D3C2C9] bg-white p-4 text-xs text-[#4F4349]">
+          <p class="font-semibold uppercase tracking-wide text-[#855233]">Mandatory Statutory SLA:</p>
           <p>
-            • <strong>Acknowledgement:</strong> Every grievance or complaint received will be assigned a unique ticket reference and acknowledged within <strong>48 hours</strong>.<br />
-            • <strong>Redressal:</strong> The grievance shall be fully investigated and redressed within <strong>one month (30 days)</strong> from the date of its receipt.
+            • <strong>Recorded Copy:</strong> Buyers receive an exact verbatim copy of their recorded complaint along with a unique ticket number.<br />
+            • <strong>Acknowledgement:</strong> Every grievance is acknowledged within <strong>48 hours</strong>.<br />
+            • <strong>Redressal:</strong> Fully investigated and resolved within <strong>30 days (one month)</strong> from receipt.
           </p>
         </div>
       </section>
 
-      <!-- Step-by-Step Grievance Filing Process -->
-      <section class="space-y-3">
-        <h2>3. How to Submit a Formal Grievance</h2>
+      <!-- External Statutory Escalation & Mandatory National Consumer Helpline Integration -->
+      <section class="space-y-4">
+        <h2>4. National Consumer Helpline (NCH) &amp; Regulatory Recourse</h2>
         <p>
-          If you have encountered any issue concerning order delivery, product quality, transit damage, or personal data rights:
+          Under the <strong>Consumer Protection (E-Commerce) (Amendment) Rules, 2026 [G.S.R. 789(E)]</strong>, e-commerce entities are required to align with the <strong>National Consumer Helpline (NCH) Convergence Process</strong>. Satvastones Jewellery is actively completing NCH Convergence partner registration; buyers may escalate any unresolved grievance directly through the official NCH channels below at any time:
         </p>
-        <ol class="list-decimal list-inside space-y-2 pl-2">
-          <li><strong>Step 1 (First Contact):</strong> Email our customer support team at <a href="mailto:support@satvastones.in" class="text-[#4a090c] font-semibold underline">support@satvastones.in</a> or message us on WhatsApp with your Order ID and concern.</li>
-          <li><strong>Step 2 (Escalation to Grievance Officer):</strong> If your ticket is not satisfactorily addressed within 48 hours, email <a href="mailto:grievance@satvastones.in" class="text-[#4a090c] font-semibold underline">grievance@satvastones.in</a> quoting your original ticket number.</li>
-          <li><strong>Step 3 (Statutory Redressal):</strong> The Grievance Officer will personally review your file, inspect packaging and dispatch logs from our Vapi hub, and provide a formal written resolution within 30 days.</li>
-        </ol>
-      </section>
 
-      <!-- External Statutory Escalation Paths -->
-      <section class="space-y-3">
-        <h2>4. External Consumer &amp; Regulatory Recourse</h2>
-        <p>
-          If you remain dissatisfied with the resolution provided by our Grievance Officer, you have the statutory right under Indian law to approach government authorities:
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <strong class="text-[#1B1C1B] block">National Consumer Helpline (NCH)</strong>
-            <p class="text-[#4F4349] text-[12px]">Toll-Free Helpline: <strong class="font-mono">1915</strong> or <strong class="font-mono">1800-11-4000</strong></p>
-            <p class="text-[#4F4349] text-[12px]">Portal: <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener noreferrer" class="text-[#310924] underline">consumerhelpline.gov.in</a></p>
+        <div class="grid grid-cols-1 gap-3 pt-1 text-xs sm:grid-cols-2">
+          <div class="space-y-1.5 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <strong class="block text-[#1B1C1B]">National Consumer Helpline (NCH)</strong>
+            <p class="text-[12px] text-[#4F4349]">Toll-Free: <strong class="font-code">1915</strong> or <strong class="font-code">1800-11-4000</strong></p>
+            <p class="text-[12px] text-[#4F4349]">NCH WhatsApp: <strong class="font-code">8800001915</strong></p>
+            <p class="text-[12px] text-[#4F4349]">
+              Official Portal: <a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer" class="text-[#310924] underline">consumerhelpline.gov.in</a>
+            </p>
+            <p class="text-[11px] text-[#6E6067]">Convergence Partner Status: Registration in progress (direct consumer filing active)</p>
           </div>
-          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1">
-            <strong class="text-[#1B1C1B] block">Data Protection Board of India (DPBI)</strong>
-            <p class="text-[#4F4349] text-[12px]">For personal data breaches or denial of DPDP rights under the DPDP Act, 2023.</p>
-            <p class="text-[#4F4349] text-[12px]">Official Portal: <span class="font-mono text-[#1B1C1B]">dpbi.gov.in</span></p>
+
+          <div class="space-y-1.5 border border-[#D3C2C9] bg-[#F6F3F1] p-4">
+            <strong class="block text-[#1B1C1B]">Data Protection Board &amp; Self-Audit</strong>
+            <p class="text-[12px] text-[#4F4349]">For personal data rights or DPDP Act 2023 escalation: <a href="/privacy-rights" class="text-[#310924] underline">Privacy Rights Portal</a> (<span class="font-code text-[#1B1C1B]">dpbi.gov.in</span>).</p>
+            <p class="text-[12px] text-[#4F4349]">
+              View our <a href="/compliance" class="text-[#310924] underline">2027 Annual Dark-Pattern Self-Audit Certificate</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -144,3 +303,95 @@ const breadcrumbs = [
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const form = document.getElementById('grievance-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('grievance-error');
+  const submitBtn = document.getElementById('grv-submit-btn') as HTMLButtonElement | null;
+  const receiptBox = document.getElementById('grievance-receipt');
+  const receiptTicket = document.getElementById('grv-receipt-ticket');
+  const receiptDeliveryNote = document.getElementById('grv-receipt-delivery-note');
+  const receiptTextEl = document.getElementById('grv-receipt-text');
+  const downloadBtn = document.getElementById('grv-download-copy-btn');
+  const printBtn = document.getElementById('grv-print-copy-btn');
+
+  let lastRecordedText = '';
+  let lastTicketNo = '';
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!lastRecordedText) return;
+    const blob = new Blob([lastRecordedText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${lastTicketNo || 'satvastones-grievance'}-recorded-copy.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  printBtn?.addEventListener('click', () => {
+    window.print();
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errorBox) {
+      errorBox.textContent = '';
+      errorBox.classList.add('hidden');
+    }
+
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      phone: String(fd.get('phone') || '').trim(),
+      orderRef: String(fd.get('orderRef') || '').trim(),
+      category: String(fd.get('category') || '').trim(),
+      subject: String(fd.get('subject') || '').trim(),
+      complaintText: String(fd.get('complaintText') || '').trim(),
+      consent: Boolean(fd.get('consent'))
+    };
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Recording Grievance...';
+    }
+
+    try {
+      const res = await fetch('/api/grievances', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        if (errorBox) {
+          errorBox.textContent = data?.error || 'Could not record grievance right now. Please email grievance@satvastones.in.';
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      lastRecordedText = String(data.recordedCopyText || '');
+      lastTicketNo = String(data.ticketNumber || '');
+      if (receiptTicket) receiptTicket.textContent = lastTicketNo;
+      if (receiptDeliveryNote) receiptDeliveryNote.textContent = String(data.emailDeliveryNote || '');
+      if (receiptTextEl) receiptTextEl.textContent = lastRecordedText;
+      receiptBox?.classList.remove('hidden');
+      receiptBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      form.reset();
+    } catch {
+      if (errorBox) {
+        errorBox.textContent = 'Network error while recording grievance. Please email grievance@satvastones.in or call +91 90167 03180.';
+        errorBox.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Record Grievance & Get Copy';
+      }
+    }
+  });
+</script>

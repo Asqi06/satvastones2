@@ -35,7 +35,7 @@ export default function WelcomeOfferPopup() {
   // 1-step low-friction lead fields (no password wall!)
   const [quickEmail, setQuickEmail] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [promoConsent, setPromoConsent] = useState(true);
+  const [promoConsent, setPromoConsent] = useState(false);
 
   const [signedInUser, setSignedInUser] = useState<CustomerUser | null>(null);
   const [loading, setLoading] = useState(false);
@@ -544,10 +544,10 @@ export default function WelcomeOfferPopup() {
                     className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#121212]"
                   />
                   <span>
-                    Send me my <strong className="font-semibold text-[#121212]">SATVA10</strong> code &amp; occasional new drop alerts per our{' '}
+                    <strong className="font-semibold text-[#121212]">Explicit consent (optional):</strong> I affirmatively agree to receive my <strong className="font-semibold text-[#121212]">SATVA10</strong> code and occasional promotional updates from Satvastones Jewellery per our{' '}
                     <a href="/privacy-policy" className="underline underline-offset-2 hover:text-[#121212]">
                       Privacy Policy
-                    </a>.
+                    </a>. Unsubscribe anytime.
                   </span>
                 </label>
 

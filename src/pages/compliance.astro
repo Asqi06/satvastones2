@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: '2027 E-Commerce Compliance & Audit', url: '/compliance' }
+];
+
+const darkPatternChecklist = [
+  {
+    pattern: '1. False Urgency',
+    status: 'Verified Absent',
+    control: 'Zero fake countdown timers, zero artificial flash-sale expiry clocks, and zero misleading "only 2 left" stock alerts on product or checkout pages.'
+  },
+  {
+    pattern: '2. Basket Sneaking',
+    status: 'Verified Absent',
+    control: 'No automatic add-ons, donations, insurance, or unrelated fees added to cart. Optional ₹25 gift wrapping and ₹69 Fast Air courier remain unchecked/opt-in.'
+  },
+  {
+    pattern: '3. Confirm Shaming',
+    status: 'Verified Absent',
+    control: 'Neutral dismiss actions ("No thanks, continue browsing", "Essential", "Reject all optional") with zero guilt-inducing wording.'
+  },
+  {
+    pattern: '4. Forced Action',
+    status: 'Verified Absent',
+    control: 'Full guest checkout enabled without mandatory account creation or forced marketing opt-in.'
+  },
+  {
+    pattern: '5. Subscription Trap',
+    status: 'Not Applicable',
+    control: 'Satvastones sells one-time jewellery purchases only; zero recurring subscriptions or auto-debits.'
+  },
+  {
+    pattern: '6. Interface Interference',
+    status: 'Verified Absent',
+    control: 'Equal-prominence Accept, Essential Only, and Manage controls on cookie consent; clear visible close buttons and Escape key support on all modals.'
+  },
+  {
+    pattern: '7. Bait and Switch',
+    status: 'Verified Absent',
+    control: 'Live Cloudflare D1 inventory sync prevents checkout of out-of-stock items; search filters (e.g., "under 500") strictly honour price bounds.'
+  },
+  {
+    pattern: '8. Drip Pricing',
+    status: 'Verified Absent',
+    control: 'All prices are inclusive of GST. Shipping charges (Free ₹799+, ₹49 below ₹799) are disclosed on product pages, cart drawer, and before payment.'
+  },
+  {
+    pattern: '9. Disguised Advertisements',
+    status: 'Verified Absent',
+    control: 'Single-brand inventory storefront with zero paid or sponsored third-party listings. Editorial sort is clearly labeled "Featured (Store Curated)".'
+  },
+  {
+    pattern: '10. Nagging',
+    status: 'Verified Absent',
+    control: 'Dismissed welcome offers respect a 14-day cooldown and never block checkout, cart, account, or legal pages.'
+  },
+  {
+    pattern: '11. Trick Question',
+    status: 'Verified Absent',
+    control: 'Plain English and Hindi DPDP notices with unchecked-by-default affirmative consent checkboxes for promotional communications.'
+  },
+  {
+    pattern: '12. SaaS Billing',
+    status: 'Not Applicable',
+    control: 'No recurring software or membership billing.'
+  },
+  {
+    pattern: '13. Rogue Malwares',
+    status: 'Verified Absent',
+    control: 'Strict Content Security Policy (CSP), HTTPS enforcement, zero third-party adware, and Razorpay PCI-DSS tokenized checkout.'
+  }
+];
+---
+
+<BaseLayout
+  title="2027 E-Commerce Compliance & Audit | Satvastones"
+  description="Satvastones 2027 Annual Dark-Pattern Self-Audit Certificate, 30-day price transparency ledger, India origin policy & NCH helpline disclosures."
+  breadcrumbs={breadcrumbs}
+>
+  <PageIntro
+    eyebrow="G.S.R. 789(E) · Effective 1 January 2027"
+    title="2027 E-Commerce compliance & self-audit."
+    lede="Annual Dark-Pattern Self-Audit Declaration and transparency disclosures under India's Consumer Protection (E-Commerce) (Amendment) Rules, 2026."
+    crumbs={breadcrumbs}
+  >
+    <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-[#4F4349]">
+      <span class="rounded-sm border border-[#18340C]/30 bg-[#EEF7F2] px-3 py-1 font-medium text-[#18340C]">
+        Annual Self-Audit Completed: 02 January 2027
+      </span>
+      <button
+        type="button"
+        id="print-compliance-cert-btn"
+        class="min-h-[36px] cursor-pointer rounded-sm border border-[#310924] bg-white px-3.5 py-1 text-xs font-semibold text-[#310924] transition-colors hover:bg-[#310924] hover:text-white print:hidden"
+      >
+        Print / Save Certificate
+      </button>
+    </div>
+  </PageIntro>
+
+  <div class="bg-[#FCF9F7] pb-20 pt-6 sm:pt-10">
+    <div class="policy-body mx-auto max-w-4xl space-y-10 px-4 sm:px-8">
+
+      <!-- Prominent Self-Audit Compliance Certificate Card -->
+      <section class="rounded-sm border-2 border-[#310924] bg-white p-6 sm:p-8" aria-labelledby="cert-heading">
+        <div class="flex flex-col justify-between gap-4 border-b border-[#D3C2C9] pb-5 sm:flex-row sm:items-start">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#855233]">
+              Annual Dark-Pattern Self-Audit Certificate (First-Party Statutory Declaration)
+            </p>
+            <h2 id="cert-heading" class="!mb-0 !mt-1.5 !border-0 !pb-0 font-display text-2xl text-[#1B1C1B] sm:text-3xl">
+              Certificate of Dark-Pattern Free Interface Compliance
+            </h2>
+          </div>
+          <div class="shrink-0 rounded-sm border border-[#18340C]/30 bg-[#EEF7F2] px-3.5 py-2 text-xs text-[#18340C]">
+            <p class="font-semibold">Audit Cycle: FY 2027</p>
+            <p class="font-code text-[11px]">Ref: SS-DPA-2027-01</p>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+          <div class="border border-[#D3C2C9] bg-[#FAF7F4] p-4">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6E6067]">Platform / Storefront Name</p>
+            <p class="mt-1 text-sm font-bold text-[#1B1C1B]">Satvastones Jewellery (www.satvastones.in)</p>
+          </div>
+          <div class="border border-[#D3C2C9] bg-[#FAF7F4] p-4">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6E6067]">Legal Seller Entity &amp; GSTIN</p>
+            <p class="mt-1 text-sm font-bold text-[#1B1C1B]">Anirudh A Verma (Sole Proprietorship)</p>
+            <p class="font-code text-[11.5px] text-[#4F4349]">GSTIN: 24DDAPV4074H1ZF · Chala, Vapi, Gujarat 396191</p>
+          </div>
+          <div class="border border-[#D3C2C9] bg-[#FAF7F4] p-4">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6E6067]">Self-Audit Date &amp; Validity</p>
+            <p class="mt-1 text-sm font-semibold text-[#1B1C1B]">Audited on 02 January 2027</p>
+            <p class="text-[11.5px] text-[#4F4349]">Next mandatory annual review: 02 January 2028</p>
+          </div>
+          <div class="border border-[#D3C2C9] bg-[#FAF7F4] p-4">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6E6067]">Regulatory Framework</p>
+            <p class="mt-1 text-xs font-medium text-[#1B1C1B]">
+              Consumer Protection (E-Commerce) (Amendment) Rules, 2026 [G.S.R. 789(E)] &amp; CCPA Dark Patterns Guidelines, 2023
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[13.5px] leading-relaxed text-[#4F4349]">
+          We, <strong class="text-[#1B1C1B]">Satvastones Jewellery (Proprietor: Anirudh A Verma)</strong>, hereby declare that an internal annual self-audit of our website (<strong class="text-[#1B1C1B]">https://www.satvastones.in</strong>), product pages, search filters, cart drawer, checkout flow, cookie banner, welcome offer popups, and tax invoice engine was conducted on <strong class="text-[#1B1C1B]">02 January 2027</strong> against all 13 specified dark patterns under the Guidelines for Prevention and Regulation of Dark Patterns, 2023. All identified consent and search-filter gaps were remediated prior to issuing this declaration.
+        </p>
+
+        <div class="mt-5 flex flex-col justify-between gap-4 border-t border-[#D3C2C9] pt-4 text-xs sm:flex-row sm:items-end">
+          <div>
+            <p class="font-semibold text-[#1B1C1B]">Signed &amp; Verified By</p>
+            <p class="text-[#4F4349]">Anirudh A Verma, Proprietor &amp; Designated Grievance Officer</p>
+            <p class="text-[#6E6067]">grievance@satvastones.in · +91 90167 03180</p>
+          </div>
+          <p class="max-w-xs text-[11px] text-[#6E6067] sm:text-right">
+            Note: This is a transparent first-party annual self-audit compliance declaration published pursuant to the 2026 Amendment Rules.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: 13-Point Dark Pattern Audit Matrix -->
+      <section class="space-y-4">
+        <h2>1. Annual 13-Point Dark-Pattern Self-Audit Findings</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th class="w-[24%]">Specified Dark Pattern</th>
+                <th class="w-[18%]">Audit Status</th>
+                <th>Verified Control on satvastones.in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {darkPatternChecklist.map((row) => (
+                <tr>
+                  <td class="font-semibold text-[#1B1C1B]">{row.pattern}</td>
+                  <td>
+                    <span class="inline-block rounded-sm bg-[#EEF7F2] px-2 py-0.5 text-[11px] font-semibold text-[#18340C]">
+                      {row.status}
+                    </span>
+                  </td>
+                  <td>{row.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Pricing, Origin, Invoice & Consent Controls -->
+      <section class="space-y-4">
+        <h2>2. E-Commerce (Amendment) Rules, 2026 Controls</h2>
+        <div class="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1.5">
+            <h3 class="!mt-0">30-Day Lowest Price &amp; Dated Price Logs</h3>
+            <p>
+              Whenever a comparison MRP or reduced price is displayed on any listing, product page, quick view, or search result, the verified <strong>30-day lowest selling price</strong> is shown directly alongside the current price. Every product listing and price change is logged with UTC timestamps in our Cloudflare D1 <code>product_price_history</code> ledger. Discount percentage badges appear only when the selling price is strictly lower than the 30-day lowest price.
+            </p>
+          </div>
+
+          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1.5">
+            <h3 class="!mt-0">Country of Origin &amp; Mandatory Product Details</h3>
+            <p>
+              100% of Satvastones jewellery is sourced and packed in <strong>India</strong> (zero imported SKUs). Every product page discloses before checkout: Country of Origin (India), Expiry / Best Before (Not Applicable, non-perishable fashion jewellery), return and size-exchange terms, no-warranty disclosure, delivery timelines and fees, payment modes, and seller GSTIN.
+            </p>
+          </div>
+
+          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1.5">
+            <h3 class="!mt-0">Equal Invoice Branding &amp; Zero Bundled Fees</h3>
+            <p>
+              Every GST Tax Invoice prints the platform name (<strong>SATVASTONES JEWELLERY</strong>) and the legal seller name (<strong>ANIRUDH A VERMA, SOLE PROPRIETORSHIP</strong>) in the exact same font size and weight. Checkout applies zero automatic platform or unrelated bundled fees.
+            </p>
+          </div>
+
+          <div class="border border-[#D3C2C9] bg-[#F6F3F1] p-4 space-y-1.5">
+            <h3 class="!mt-0">Explicit Consent, Grievance Copies &amp; NCH</h3>
+            <p>
+              All promotional email, SMS, and WhatsApp consent checkboxes start unchecked by default. Formal grievances filed at <a href="/grievance-redressal">Grievance Redressal</a> are logged in D1 with a unique ticket number and immediately issue an exact verbatim copy of the recorded complaint, alongside <a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer">National Consumer Helpline (1915)</a> escalation details.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-compliance-cert-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

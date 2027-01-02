@@ -22,6 +22,8 @@ import * as trackingHandler from '../functions/api/tracking';
 import { resolvePricingConfig, calculateSingleProductShippingPaise } from './lib/pricing';
 import * as contactHandler from '../functions/api/contact';
 import * as newsletterHandler from '../functions/api/newsletter';
+import * as grievancesHandler from '../functions/api/grievances';
+import { getLowest30DayPriceForProduct, resolveCompliantPricing } from './lib/price-history';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
 import { MYSTERY_JAR_SOCIAL_VIDEO, renderMysteryJarVideoHtml } from './data/socialVideo';
@@ -101,7 +103,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v47';
+const EDGE_CACHE_VERSION = 'v48';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
@@ -760,6 +762,12 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
 
   if (url.pathname === '/api/newsletter') {
     return newsletterHandler.onRequest(context as any);
+  }
+
+  if (url.pathname === '/api/grievances') {
+    if (request.method === 'OPTIONS') return grievancesHandler.onRequestOptions();
+    if (request.method === 'GET') return grievancesHandler.onRequestGet(context as any);
+    if (request.method === 'POST') return grievancesHandler.onRequestPost(context as any);
   }
 
   return null;
@@ -1646,12 +1654,16 @@ export default {
           );
           const pricePaise = Number(row.price_paise) || 0;
           const compareAtPricePaise = row.compare_at_price_paise ? Number(row.compare_at_price_paise) : null;
+          const lowestPrice30dPaise = await getLowest30DayPriceForProduct(env.DB, String(row.id), pricePaise);
+          const compliantPricing = resolveCompliantPricing({
+            pricePaise,
+            compareAtPricePaise,
+            lowestPrice30dPaise
+          });
           const priceRupees = Math.round(pricePaise / 100);
-          const compareRupees = compareAtPricePaise ? Math.round(compareAtPricePaise / 100) : null;
-          const discountPercent =
-            compareAtPricePaise && compareAtPricePaise > pricePaise
-              ? Math.round(((compareAtPricePaise - pricePaise) / compareAtPricePaise) * 100)
-              : 0;
+          const compareRupees = compliantPricing.compareAtPricePaise ? Math.round(compliantPricing.compareAtPricePaise / 100) : null;
+          const lowest30dRupees = Math.round(compliantPricing.lowestPrice30dPaise / 100);
+          const discountPercent = compliantPricing.hasReal30dDiscount ? compliantPricing.realSavePercent : 0;
           const rawImageUrl = safeHttpUrl(row.image_url, FALLBACK_IMAGE);
           const imageUrl = escapeHtml(rawImageUrl);
           const headline = escapeHtml(row.headline || rawName);
@@ -1793,15 +1805,24 @@ export default {
           if (compareRupees && compareRupees > priceRupees) {
             html = html.replace(
               /(<span[^>]*data-pdp-compare[^>]*>)[\s\S]*?(<\/span>)/,
-              (_m, o: string, c: string) => `${o}₹${compareRupees.toLocaleString('en-IN')}${c}`
+              (_m, o: string, c: string) => `${o}MRP <span class="line-through">₹${compareRupees.toLocaleString('en-IN')}</span>${c}`
             );
           } else {
             html = html.replace(/<span[^>]*data-pdp-compare[^>]*>[\s\S]*?<\/span>/g, '');
           }
+          if (compliantPricing.hasMrp || compliantPricing.hasReal30dDiscount) {
+            html = html.replace(
+              /(<p[^>]*data-pdp-lowest-30d[^>]*>)[\s\S]*?(<\/p>)/,
+              (_m, o: string, c: string) =>
+                `${o.replace(/\bhidden\b/g, '')}Lowest price in last 30 days: <strong class="font-semibold text-[#1B1C1B]">₹${lowest30dRupees.toLocaleString('en-IN')}</strong> <span class="text-[#6E6067]">(verified from dated price records)</span>${c}`
+            );
+          } else {
+            html = html.replace(/<p[^>]*data-pdp-lowest-30d[^>]*>[\s\S]*?<\/p>/g, '');
+          }
           if (discountPercent > 0) {
             html = html.replace(
               /(<span[^>]*data-pdp-discount[^>]*>)[\s\S]*?(<\/span>)/,
-              (_m, o: string, c: string) => `${o}Save ${discountPercent}%${c}`
+              (_m, o: string, c: string) => `${o}Save ${discountPercent}% vs 30-day low${c}`
             );
             html = html.replace(
               /(<span[^>]*data-pdp-img-discount[^>]*>)[\s\S]*?(<\/span>)/,
@@ -1917,6 +1938,7 @@ export default {
           html = html.replace(/\/products\/aura-herringbone-snake-chain/g, () => `/products/${safeSlug}`);
 
           // Material & craftsmanship
+          const originDisplay = escapeHtml(String(meta.countryOfOrigin || 'India'));
           const specRows = [
             `<li><strong class="font-medium text-[#14110f]">Core metal:</strong> ${material}</li>`,
             `<li><strong class="font-medium text-[#14110f]">Finish:</strong> ${finish}</li>`,
@@ -1930,7 +1952,8 @@ export default {
               ? `<li><strong class="font-medium text-[#121212]">Warranty:</strong> ${warranty}</li>`
               : '',
             `<li><strong class="font-medium text-[#121212]">Guarantee:</strong> No material, colour, or shine guarantee (keep away from water, sweat &amp; perfume)</li>`,
-            `<li><strong class="font-medium text-[#121212]">Country of origin:</strong> India</li>`,
+            `<li><strong class="font-medium text-[#121212]">Country of origin:</strong> ${originDisplay} (100% India-sourced; no imported items)</li>`,
+            `<li><strong class="font-medium text-[#121212]">Expiry / Best before:</strong> Not Applicable (Non-perishable fashion jewellery)</li>`,
             `<li><strong class="font-medium text-[#121212]">Packed &amp; marketed by:</strong> Satvastones Jewellery (Anirudh A Verma), Chala, Vapi, Gujarat 396191</li>`
           ].join('');
           html = html.replace(
@@ -1939,13 +1962,14 @@ export default {
           );
 
           const quickSpecRows = [
-            `<tr><th scope="row" class="w-[42%] bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Material</th><td class="px-3.5 py-2.5 text-[#555555]">${material}</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Finish</th><td class="px-3.5 py-2.5 text-[#555555]">${finish}</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Care Habits</th><td class="px-3.5 py-2.5 text-[#555555]">Keep away from water, sweat &amp; perfume; wipe dry and store in pouch</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Guarantee</th><td class="px-3.5 py-2.5 text-[#555555]">No material, colour, or shine guarantee (7-day size exchange &amp; 48h damage replacement)</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Price &amp; Set Offer</th><td class="px-3.5 py-2.5 font-medium text-[#121212]">${escapeHtml(priceText)} · 15% off automatically on 2+ pieces</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Dispatch &amp; Shipping</th><td class="px-3.5 py-2.5 text-[#555555]">Ships in 24 to 48 hours across India · ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'} · UPI &amp; Razorpay</td></tr>`,
-            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Verified Seller</th><td class="px-3.5 py-2.5 font-mono text-[#121212] tabular-nums">GSTIN 24DDAPV4074H1ZF</td></tr>`
+            `<tr><th scope="row" class="w-[40%] bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Material &amp; Finish</th><td class="px-3.5 py-2.5 text-[#555555]">${material} · ${finish}</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Country of Origin</th><td class="px-3.5 py-2.5 text-[#555555]">${originDisplay} (Sourced &amp; packed in India; no imported items)</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Expiry / Best Before</th><td class="px-3.5 py-2.5 text-[#555555]">Not Applicable (Non-perishable fashion jewellery)</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Return &amp; Refund</th><td class="px-3.5 py-2.5 text-[#555555]">7-day size exchange on unused pieces; 48h transit damage replacement with unboxing video; no cash refund after dispatch (<a href="/refund-policy" class="underline">Policy</a>)</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Warranty / Care</th><td class="px-3.5 py-2.5 text-[#555555]">No material, colour, or shine warranty. Keep away from water, sweat &amp; perfume (<a href="/policies/warranty" class="underline">Terms</a>)</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Delivery &amp; Charges</th><td class="px-3.5 py-2.5 text-[#555555]">Ships in 24 to 48 hours from Vapi (2–4 days Pan-India); ${pricePaise >= 79900 ? 'Free Prepaid Express Included' : 'Free Prepaid ₹799+ (₹49 below ₹799)'}; optional ₹69 Fast Air (<a href="/shipping-policy" class="underline">Shipping</a>)</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Payment Methods</th><td class="px-3.5 py-2.5 text-[#555555]">100% Prepaid: UPI (GPay, PhonePe, Paytm, BHIM), Cards, NetBanking &amp; Wallets via Razorpay</td></tr>`,
+            `<tr><th scope="row" class="bg-[#faf7f4] px-3.5 py-2.5 font-medium text-[#121212]">Seller &amp; GSTIN</th><td class="px-3.5 py-2.5 text-[#121212]">Satvastones Jewellery (Proprietor: Anirudh A Verma), Chala, Vapi, Gujarat 396191 · <span class="font-code">24DDAPV4074H1ZF</span></td></tr>`
           ].join('');
           html = html.replace(
             /(<tbody[^>]*data-pdp-quick-specs[^>]*>)[\s\S]*?(<\/tbody>)/,

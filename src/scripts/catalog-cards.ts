@@ -3,6 +3,7 @@ import { formatPrice } from '../data/products';
 import { addToCart } from '../stores/cartStore';
 import { toggleWishlist, isInWishlist } from '../stores/wishlistStore';
 import { ensureCatalog } from '../stores/catalogStore';
+import { resolveCompliantPricing } from '../lib/price-history';
 
 /**
  * Client-side product card renderer.
@@ -64,10 +65,12 @@ export function renderProductCard(product: Product): string {
 
   const outOfStock = product.inStock === false;
   const microTag = product.isBestseller ? 'Bestseller' : product.isNewArrival ? 'New In' : mat.label;
-  const savePct =
-    product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise
-      ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
-      : 0;
+  const pricing = resolveCompliantPricing({
+    pricePaise: product.pricePaise,
+    compareAtPricePaise: product.compareAtPricePaise,
+    lowestPrice30dPaise: product.lowestPrice30dPaise
+  });
+  const savePct = pricing.hasReal30dDiscount ? pricing.realSavePercent : 0;
   const badgeHtml = outOfStock
     ? `<span class="absolute left-2.5 top-2.5 z-10 bg-[#1B1C1B] px-2 py-0.5 font-mono text-[10.5px] uppercase text-white">Sold Out</span>`
     : savePct >= 10
@@ -116,11 +119,18 @@ export function renderProductCard(product: Product): string {
   </div>
 
   <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D3C2C9] p-3 pt-2.5 sm:p-4 sm:pt-3">
-    <div class="flex items-baseline gap-1.5">
-      <span class="font-mono text-[14px] font-semibold text-[#1B1C1B] tabular-nums sm:text-[15px]">${formatPrice(product.pricePaise)}</span>
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+        <span class="font-mono text-[14px] font-semibold text-[#1B1C1B] tabular-nums sm:text-[15px]">${formatPrice(product.pricePaise)}</span>
+        ${
+          pricing.hasMrp && pricing.compareAtPricePaise
+            ? `<span class="font-mono text-[11px] text-[#6E6067] tabular-nums">MRP <span class="line-through">${formatPrice(pricing.compareAtPricePaise)}</span></span>`
+            : ''
+        }
+      </div>
       ${
-        product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise
-          ? `<span class="font-mono text-[11.5px] text-[#817379] line-through tabular-nums">${formatPrice(product.compareAtPricePaise)}</span>`
+        pricing.hasMrp || pricing.hasReal30dDiscount
+          ? `<p class="mt-0.5 text-[10.5px] text-[#6E6067] tabular-nums">30-day lowest: ${formatPrice(pricing.lowestPrice30dPaise)}</p>`
           : ''
       }
     </div>

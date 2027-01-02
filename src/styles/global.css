@@ -50,9 +50,10 @@
   --color-border-subtle: #d3c2c9;
   --color-border-light: #e5e2e0;
 
-  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, "Times New Roman", serif;
-  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+  --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --max-w-standard: 1280px;
   --max-w-luxury: 1440px;
@@ -308,8 +309,8 @@ details summary::marker {
 
 .font-display {
   font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 .font-display em,
@@ -320,6 +321,12 @@ details summary::marker {
 
 .font-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-code {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
 }
 
 .eyebrow {
@@ -524,10 +531,10 @@ details summary::marker {
 
 /* Hero wordmark */
 .hero-wordmark {
-  font-size: clamp(3.25rem, 14.2vw, 13.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.055em;
-  font-weight: 400;
+  font-size: clamp(2.85rem, 11.5vw, 10.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  font-weight: 500;
   padding-bottom: 0.1em;
 }
 
@@ -756,7 +763,7 @@ img[data-parallax] {
   border: 1px solid #d3c2c9;
   border-radius: 2px;
   padding: 0.05rem 0.35rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.88em;
   color: #1b1c1b;
 }

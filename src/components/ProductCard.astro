@@ -2,6 +2,7 @@
 import type { Product } from '../types/ecommerce';
 import { formatPrice } from '../data/products';
 import { getOptimizedImageUrl } from '../lib/images';
+import { resolveCompliantPricing } from '../lib/price-history';
 
 export interface Props {
   product: Product;
@@ -24,10 +25,12 @@ const swatchColor = isSilverOnly ? '#cfd3d8' : isRoseGold ? '#d9a594' : '#c59b38
 const finishLabel = isOxidized ? 'Oxidized tone' : isSilverOnly ? 'Silver tone' : isRoseGold ? 'Rose-gold tone' : 'Gold tone';
 
 const microTag = product.isBestseller ? 'Bestseller' : product.isNewArrival ? 'New In' : finishLabel;
-const savePct =
-  product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise
-    ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
-    : 0;
+const pricing = resolveCompliantPricing({
+  pricePaise: product.pricePaise,
+  compareAtPricePaise: product.compareAtPricePaise,
+  lowestPrice30dPaise: product.lowestPrice30dPaise
+});
+const savePct = pricing.hasReal30dDiscount ? pricing.realSavePercent : 0;
 ---
 
 <article class="product-card group relative flex flex-col justify-between bg-transparent" data-product-card>
@@ -100,16 +103,21 @@ const savePct =
       <h3 class="line-clamp-2 text-sm font-medium leading-snug text-[#1B1C1B] sm:text-[15px]">
         <a href={`/products/${product.slug}`} class="hover:text-[#310924] hover:underline underline-offset-4">{product.name}</a>
       </h3>
-      <div class="mt-1.5 flex items-baseline gap-2">
+      <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span class="font-mono text-sm font-semibold text-[#1B1C1B] tabular-nums sm:text-base">
           {formatPrice(product.pricePaise)}
         </span>
-        {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
-          <span class="font-mono text-xs text-[#817379] line-through tabular-nums">
-            {formatPrice(product.compareAtPricePaise)}
+        {pricing.hasMrp && pricing.compareAtPricePaise && (
+          <span class="font-mono text-[11px] text-[#6E6067] tabular-nums">
+            MRP <span class="line-through">{formatPrice(pricing.compareAtPricePaise)}</span>
           </span>
         )}
       </div>
+      {(pricing.hasMrp || pricing.hasReal30dDiscount) && (
+        <p class="mt-0.5 text-[11px] text-[#6E6067] tabular-nums">
+          30-day lowest: {formatPrice(pricing.lowestPrice30dPaise)}
+        </p>
+      )}
     </div>
   </div>
 

@@ -47,8 +47,11 @@ function matchesSearchQuery(p: Product, q: string): boolean {
   if (norm.includes('under 250') || norm.includes('below 250')) {
     return p.pricePaise <= 25000;
   }
-  if (norm.includes('under 500') || norm.includes('below 500') || norm === 'gift') {
-    return p.pricePaise <= 59900;
+  if (norm.includes('under 500') || norm.includes('below 500')) {
+    return p.pricePaise <= 50000;
+  }
+  if (norm === 'gift') {
+    return p.pricePaise <= 79900;
   }
 
   const hay = `${p.name} ${p.category} ${p.sku} ${p.material} ${p.finish || ''} ${p.headline || ''} ${p.slug}`
@@ -464,9 +467,9 @@ export default function SearchModal() {
                               <span className="block font-mono text-[13px] font-semibold tabular-nums text-[#1B1C1B]">
                                 {formatPrice(product.pricePaise)}
                               </span>
-                              {product.compareAtPricePaise && (
-                                <span className="block font-mono text-[10.5px] text-[#817379] line-through tabular-nums">
-                                  {formatPrice(product.compareAtPricePaise)}
+                              {product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise && (
+                                <span className="block font-mono text-[10px] text-[#6E6067] tabular-nums">
+                                  MRP <span className="line-through">{formatPrice(product.compareAtPricePaise)}</span> · 30d low {formatPrice(product.lowestPrice30dPaise || product.pricePaise)}
                                 </span>
                               )}
                             </div>
@@ -495,7 +498,7 @@ export default function SearchModal() {
 
             {/* Footer Ledger Bar */}
             <div className="flex items-center justify-between gap-3 border-t border-[#D3C2C9] bg-[#F6F3F1] px-4 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#4F4349] sm:px-5">
-              <span>Auto 15% Off 2+ Prepaid · Free Prepaid ₹799+</span>
+              <span>Organic Catalogue Results · Zero Sponsored Listings</span>
               <span className="hidden text-[#855233] sm:inline">↑↓ Navigate · ↵ Open</span>
             </div>
           </motion.div>

@@ -28,6 +28,7 @@ const houseLinks = [
   { label: 'Privacy & Data Rights', href: '/privacy-policy' },
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   { label: 'Grievance Redressal', href: '/grievance-redressal' },
+  { label: '2027 Dark-Pattern Audit', href: '/compliance' },
   { label: 'Creator Portal', href: '/creator', nofollow: true }
 ];
 ---
@@ -71,12 +72,12 @@ const houseLinks = [
                 id="footer-signup-consent"
                 type="checkbox"
                 required
-                aria-label="Agree to Privacy Policy"
+                aria-label="Consent to promotional emails and Privacy Policy"
                 class="h-4 w-4 cursor-pointer rounded-[2px] accent-[#F4B4D7]"
               />
             </span>
             <span>
-              I agree to the <a href="/privacy-policy" class="inline-flex min-h-[44px] items-center text-white underline underline-offset-2">Privacy Policy</a>.*
+              I consent to promotional offer emails &amp; agree to the <a href="/privacy-policy" class="inline-flex min-h-[44px] items-center text-white underline underline-offset-2">Privacy Policy</a>.*
             </span>
           </label>
           <p id="footer-signup-status" class="mt-1 text-[12px] font-medium text-[#C9EDB3]" role="status" aria-live="polite"></p>
@@ -128,6 +129,23 @@ const houseLinks = [
           <span class="border border-[#817379] px-2 py-1 font-mono text-[10.5px] uppercase text-[#F3F0EE]">100% Prepaid</span>
         </div>
 
+        <!-- Prominent 2027 E-Commerce Rules & Dark-Pattern Self-Audit Compliance Badge -->
+        <div class="mt-2.5 rounded-sm border border-[#817379]/60 bg-[#262625] p-3 text-[11.5px] leading-relaxed text-[#D3C2C9]">
+          <p class="font-semibold text-[#F3F0EE]">E-Commerce Rules 2026 Compliant</p>
+          <p class="mt-0.5 text-[11px]">
+            Annual Dark-Pattern Self-Audit Certificate (2027) &amp; 30-day price logs maintained.{' '}
+            <a href="/compliance" class="text-white underline underline-offset-2 hover:text-[#F4B4D7]">
+              View Certificate
+            </a>
+          </p>
+          <p class="mt-1 text-[11px]">
+            National Consumer Helpline (NCH): <strong class="font-code text-white">1915</strong> ·{' '}
+            <a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-2 hover:text-[#F4B4D7]">
+              consumerhelpline.gov.in
+            </a>
+          </p>
+        </div>
+
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#817379]/40 pt-3">
           {houseLinks.map((link) => (
             <a href={link.href} rel={link.nofollow ? 'nofollow' : undefined} class="inline-flex min-h-[36px] items-center text-[12px] text-[#D3C2C9] hover:text-white hover:underline">
@@ -141,7 +159,7 @@ const houseLinks = [
     <!-- Bottom Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 py-6">
       <div class="flex flex-wrap items-center gap-5">
-        <span class="font-display text-[32px] leading-none tracking-[-0.02em] text-[#D3C2C9]">SATVASTONES</span>
+        <span class="font-display text-[26px] font-medium leading-none tracking-[0.1em] text-[#D3C2C9]">SATVASTONES</span>
         <div class="flex items-center gap-2.5">
           <a
             href="https://www.instagram.com/satvastonesjewellery/"
@@ -180,7 +198,10 @@ const houseLinks = [
       </div>
 
       <div class="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#D3C2C9]">
-        <span>© 2026 Satvastones Jewellery · Anirudh A Verma · Pan-India Express</span>
+        <span>© 2027 Satvastones Jewellery · Anirudh A Verma · Pan-India Express</span>
+        <a href="/compliance" class="inline-flex min-h-[44px] items-center underline underline-offset-2 hover:text-white">
+          Compliance Certificate
+        </a>
         <button type="button" id="footer-cookie-pref-btn" class="inline-flex min-h-[44px] cursor-pointer items-center underline underline-offset-2 hover:text-white">
           Cookie Settings
         </button>
@@ -226,7 +247,7 @@ const houseLinks = [
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
-          consent: Boolean(consentInput ? consentInput.checked : true),
+          consent: Boolean(consentInput && consentInput.checked),
           source: 'footer'
         })
       });

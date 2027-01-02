@@ -54,6 +54,9 @@ export interface AdminProduct {
   category: string;
   pricePaise: number;
   compareAtPricePaise?: number;
+  lowestPrice30dPaise?: number;
+  countryOfOrigin?: string;
+  importerDetails?: string;
   headline: string;
   image: string;
   inStock: boolean;

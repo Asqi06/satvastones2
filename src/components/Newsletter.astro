@@ -35,8 +35,20 @@
             Join
           </button>
         </div>
-        <p class="mt-2.5 text-[11px] text-[#555555]">
-          Use code <strong class="font-semibold text-[#121212]">SATVA10</strong> (10% off, no minimum) or stack any 2+ pieces for automatic 15% off.
+        <label for="newsletter-consent" class="mt-2.5 flex min-h-[44px] cursor-pointer items-start gap-2 text-[11.5px] leading-snug text-[#4F4349]">
+          <input
+            id="newsletter-consent"
+            type="checkbox"
+            required
+            class="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#310924]"
+          />
+          <span>
+            I explicitly consent to receive promotional offer emails and restock alerts from Satvastones Jewellery per the{' '}
+            <a href="/privacy-policy" class="underline underline-offset-2 text-[#121212]">Privacy Policy</a>. Unsubscribe anytime.
+          </span>
+        </label>
+        <p class="mt-1.5 text-[11px] text-[#555555]">
+          Use code <strong class="font-semibold text-[#121212]">SATVA10</strong> (10% off on orders ₹199+) or stack any 2+ pieces for automatic 15% off.
         </p>
         <p id="newsletter-status" class="mt-2 text-xs font-medium text-[#18603e]" role="status" aria-live="polite"></p>
       </form>
@@ -48,18 +60,44 @@
   const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
   const status = document.getElementById('newsletter-status');
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = (form.querySelector('input[type="email"]') as HTMLInputElement | null)?.value.trim();
+    const consentInput = document.getElementById('newsletter-consent') as HTMLInputElement | null;
     if (!email) return;
+    if (!consentInput?.checked) {
+      if (status) {
+        status.className = 'mt-2 text-xs font-medium text-[#855233]';
+        status.textContent = 'Please tick the consent box to subscribe.';
+      }
+      return;
+    }
 
     try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, consent: true, source: 'newsletter_band' })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        if (status) {
+          status.className = 'mt-2 text-xs font-medium text-[#855233]';
+          status.textContent = data?.error || 'Could not save signup right now. Please try again.';
+        }
+        return;
+      }
       localStorage.setItem('satvastones_newsletter', JSON.stringify({ email, joinedAt: new Date().toISOString() }));
-    } catch {}
-
-    if (status) {
-      status.textContent = 'You are subscribed. Use SATVA10 at checkout for 10% off, or pick 2+ pieces for auto 15% off.';
+      if (status) {
+        status.className = 'mt-2 text-xs font-medium text-[#18603e]';
+        status.textContent = 'You are subscribed. Use SATVA10 at checkout for 10% off, or pick 2+ pieces for auto 15% off.';
+      }
+      form.reset();
+    } catch {
+      if (status) {
+        status.className = 'mt-2 text-xs font-medium text-[#855233]';
+        status.textContent = 'Network error. Please try again in a moment.';
+      }
     }
-    form.reset();
   });
 </script>

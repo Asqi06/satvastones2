@@ -393,6 +393,8 @@ export function generateSitemapXml(products: FeedProduct[], blogs: FeedBlog[]): 
     { path: '/jewellery-care', changefreq: 'monthly', priority: '0.8' },
     { path: '/faqs', changefreq: 'weekly', priority: '0.8' },
     { path: '/policies/warranty', changefreq: 'monthly', priority: '0.6' },
+    { path: '/compliance', changefreq: 'monthly', priority: '0.5' },
+    { path: '/grievance-redressal', changefreq: 'monthly', priority: '0.5' },
     { path: '/contact', changefreq: 'monthly', priority: '0.6' }
   ];
 

@@ -3,6 +3,7 @@ import type { Product } from '../types/ecommerce';
 import { PRODUCTS, formatPrice } from '../data/products';
 import { ensureCatalog } from '../stores/catalogStore';
 import { addToCart } from '../stores/cartStore';
+import { resolveCompliantPricing } from '../lib/price-history';
 
 export default function QuickViewModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -121,11 +122,15 @@ export default function QuickViewModal() {
 
   const images = product?.images || [];
   const activeImg = images[activeImageIdx] || images[0];
-  const hasCompare = Boolean(product?.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise);
-  const discountPct =
-    product && hasCompare && product.compareAtPricePaise
-      ? Math.round(((product.compareAtPricePaise - product.pricePaise) / product.compareAtPricePaise) * 100)
-      : 0;
+  const pricing = product
+    ? resolveCompliantPricing({
+        pricePaise: product.pricePaise,
+        compareAtPricePaise: product.compareAtPricePaise,
+        lowestPrice30dPaise: product.lowestPrice30dPaise
+      })
+    : null;
+  const hasCompare = Boolean(pricing?.hasMrp);
+  const discountPct = pricing?.hasReal30dDiscount ? pricing.realSavePercent : 0;
 
   return (
     <div
@@ -213,26 +218,31 @@ export default function QuickViewModal() {
                     <span className="font-mono text-[22px] font-semibold tabular-nums text-[#1B1C1B]">
                       {formatPrice(product.pricePaise)}
                     </span>
-                    {hasCompare && product.compareAtPricePaise && (
-                      <span className="font-mono text-[13px] text-[#817379] line-through tabular-nums">
-                        {formatPrice(product.compareAtPricePaise)}
+                    {hasCompare && pricing?.compareAtPricePaise && (
+                      <span className="font-mono text-[12.5px] text-[#6E6067] tabular-nums">
+                        MRP <span className="line-through">{formatPrice(pricing.compareAtPricePaise)}</span>
                       </span>
                     )}
                     {discountPct > 0 && (
                       <span className="bg-[#18340C] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#C9EDB3]">
-                        Save {discountPct}%
+                        Save {discountPct}% vs 30-day low
                       </span>
                     )}
                   </div>
+                  {(hasCompare || pricing?.hasReal30dDiscount) && pricing && (
+                    <p className="mt-1 text-[11.5px] text-[#4F4349] tabular-nums">
+                      30-day lowest price: <strong className="font-semibold text-[#1B1C1B]">{formatPrice(pricing.lowestPrice30dPaise)}</strong> · Incl. all taxes
+                    </p>
+                  )}
 
                   <p className="mt-3 text-[13px] leading-relaxed text-[#4F4349]">
                     {product.headline}
                   </p>
 
                   <ul className="mt-4 space-y-1.5 border-y border-[#D3C2C9] py-3 text-[12px] text-[#4F4349]">
-                    <li>· Hand-checked &amp; packed in a sheer drawstring pouch in Vapi</li>
+                    <li>· Country of Origin: India · Non-perishable (Expiry: N/A)</li>
                     <li>· 15% off automatically on any 2+ pieces (Prepaid)</li>
-                    <li>· Free prepaid delivery ₹799+ · UPI & Razorpay</li>
+                    <li>· Free prepaid delivery ₹799+ (₹49 below) · 7-day size exchange</li>
                   </ul>
                 </div>
 

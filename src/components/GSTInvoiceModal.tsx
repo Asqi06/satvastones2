@@ -514,19 +514,23 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
           /* Scrollable Printable Invoice Canvas */
           <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-10 space-y-6 text-xs text-gray-800 bg-white" id="printable-tax-invoice">
 
-            {/* Header & Seller Provenance */}
+            {/* Header & Seller Provenance (Equal Invoice Branding per E-Commerce Amendment Rules 2026) */}
             <div className="flex flex-col sm:flex-row justify-between items-start pb-6 border-b-2 border-gray-900 gap-4">
-              <div>
+              <div className="space-y-0.5">
                 <img
                   src="/satvastones-logo.png"
                   alt="Satvastones"
-                  className="h-9 sm:h-11 w-auto object-contain mb-2"
+                  className="h-8 w-auto object-contain mb-2"
                 />
-                <p className="font-extrabold text-sm text-gray-900">SATVASTONES JEWELLERY</p>
-                <p className="text-[11px] text-gray-600">Legal Name: <strong>Anirudh A Verma (Sole Proprietorship)</strong></p>
-                <p className="text-[11px] text-gray-600">Chala, Vapi, Valsad District, Gujarat - 396191</p>
-                <p className="text-[11px] text-gray-600">GSTIN: <strong>24DDAPV4074H1ZF</strong> • State Code: 24 (Gujarat)</p>
-                <p className="text-[11px] text-gray-600">Email: support@satvastones.in</p>
+                <p className="text-[15px] font-bold leading-snug text-gray-900">
+                  Platform / Storefront: SATVASTONES JEWELLERY
+                </p>
+                <p className="text-[15px] font-bold leading-snug text-gray-900">
+                  Seller Legal Name: ANIRUDH A VERMA (SOLE PROPRIETORSHIP)
+                </p>
+                <p className="text-[11px] text-gray-600 pt-1">Chala, Vapi, Valsad District, Gujarat - 396191</p>
+                <p className="text-[11px] text-gray-600">GSTIN: <strong className="font-code">24DDAPV4074H1ZF</strong> • State Code: 24 (Gujarat)</p>
+                <p className="text-[11px] text-gray-600">Email: support@satvastones.in • Helpline: +91 90167 03180</p>
               </div>
 
               <div className="sm:text-right space-y-1">
@@ -609,8 +613,9 @@ export default function GSTInvoiceModal({ order: propOrder }: Props) {
             <div className="flex flex-col sm:flex-row justify-between items-start pt-2 gap-4">
               <div className="text-[11px] text-gray-600 space-y-1 max-w-sm">
                 <p className="font-bold text-gray-900 uppercase tracking-wider text-[10px]">Statutory Declarations:</p>
-                <p>• Goods once sold and dispatched from Vapi cannot be cancelled or returned for cash refund.</p>
-                <p>• Transit damage claims strictly require an unedited, continuous 360° unboxing video proof.</p>
+                <p>• Country of Origin: India (100% India-sourced &amp; packed; no imported goods).</p>
+                <p>• Expiry / Best Before: Not Applicable (Non-perishable fashion jewellery).</p>
+                <p>• 7-day size exchange on unused rings/bangles; 48h transit damage replacement requires continuous 360° unboxing video proof. No cash refund on dispatched goods.</p>
                 <p>• Imitation fashion jewellery under HSN 7117. No material, colour, or shine guarantee.</p>
               </div>
 

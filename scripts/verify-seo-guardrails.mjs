@@ -79,6 +79,19 @@ for (const mustHaveCol of ['birthday-gift-hampers', 'best-friend-gift-hampers', 
   }
 }
 
+// 1b. Typography & 2027 E-Commerce Compliance Guardrails
+const seoHeadSrc = fs.readFileSync('src/components/SEOHead.astro', 'utf8');
+if (/Instrument\+Serif|Instrument\+Sans|Source\+Code\+Pro/.test(seoHeadSrc)) {
+  fail('[TYPOGRAPHY_REGRESSION] SEOHead.astro must use Lora + Plus Jakarta Sans (never revert to Instrument Serif/Sans or Source Code Pro).');
+}
+const welcomePopupSrc = fs.readFileSync('src/components/WelcomeOfferPopup.tsx', 'utf8');
+if (/useState\(\s*true\s*\)/.test(welcomePopupSrc)) {
+  fail('[CONSENT_DARK_PATTERN] WelcomeOfferPopup.tsx must never pre-check marketing consent (must default to useState(false)).');
+}
+if (!fs.existsSync('src/pages/compliance.astro') || !fs.existsSync('functions/api/grievances.ts')) {
+  fail('[COMPLIANCE_MISSING] Required 2027 E-Commerce compliance page (/compliance) or recorded-copy grievance API (/api/grievances) is missing.');
+}
+
 // 2. Compiled `dist/` HTML, Metadata, JSON-LD & Copy Audit
 const htmlFiles = walkFiles('dist', (name) => name.endsWith('.html'));
 if (htmlFiles.length < 50) {

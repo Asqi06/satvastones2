@@ -151,6 +151,34 @@ assert(
   'Redirected legacy unverified blog is unpublished from /api/blogs'
 );
 
+// 6. Typography & 2027 E-Commerce Amendment Rules (G.S.R. 789(E)) Live Checks
+assert(
+  jarPdpHtml.includes('family=Lora:') && jarPdpHtml.includes('Plus+Jakarta+Sans') && !jarPdpHtml.includes('Instrument+Serif'),
+  'Live storefront loads Lora + Plus Jakarta Sans (zero Instrument Serif AI-template fonts)'
+);
+assert(
+  jarPdpHtml.includes('Country of Origin') && jarPdpHtml.includes('Expiry / Best Before') && jarPdpHtml.includes('Not Applicable'),
+  'Live PDP displays mandatory Country of Origin & Expiry/Best Before (N/A) before checkout'
+);
+assert(
+  apiProds.every((p) => typeof p.lowestPrice30dPaise === 'number' && p.lowestPrice30dPaise > 0),
+  'Public /api/products returns verified lowestPrice30dPaise for all live SKUs'
+);
+const [compRes, grvRes] = await Promise.all([
+  fetch(`${SITE}/compliance`),
+  fetch(`${SITE}/grievance-redressal`)
+]);
+const compHtml = await compRes.text();
+const grvHtml = await grvRes.text();
+assert(
+  compRes.status === 200 && compHtml.includes('Certificate of Dark-Pattern Free Interface Compliance') && compHtml.includes('SS-DPA-2027-01'),
+  'Live /compliance displays 2027 Annual Dark-Pattern Self-Audit Certificate'
+);
+assert(
+  grvRes.status === 200 && grvHtml.includes('id="grievance-form"') && grvHtml.includes('consumerhelpline.gov.in') && grvHtml.includes('1915'),
+  'Live /grievance-redressal provides recorded-copy complaint form & NCH 1915 escalation'
+);
+
 if (failed > 0) {
   console.error(`\n❌ LIVE PRODUCTION VERIFICATION FAILED (${failed} failed, ${passed} passed).`);
   process.exit(1);

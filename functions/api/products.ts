@@ -2,6 +2,11 @@
 // Manages products catalog in Cloudflare D1
 import { verifyAdminAuth } from '../../src/lib/server-auth';
 import { PRODUCTS } from '../../src/data/products';
+import {
+  getLowest30DayPricesMap,
+  getPriceHistoryLogs,
+  recordProductPriceSnapshot
+} from '../../src/lib/price-history';
 
 interface Env {
   DB: any;
@@ -44,7 +49,9 @@ const META_FIELDS = [
   'mpn',
   'condition',
   'merchantTitle',
-  'productHighlights'
+  'productHighlights',
+  'countryOfOrigin',
+  'importerDetails'
 ] as const;
 
 const ensuredMetaDbs = new WeakSet<object>();
@@ -113,6 +120,24 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const isAdmin = request.headers.get('Authorization')
       ? await verifyAdminAuth(request, env)
       : false;
+
+    // Admin audit endpoint for dated price logs (Consumer Protection E-Commerce Amendment Rules 2026)
+    if (url.searchParams.get('history') === '1') {
+      if (!isAdmin) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Unauthorized: Admin authentication required to view price logs.' }),
+          { status: 401, headers: corsHeaders }
+        );
+      }
+      const productId = url.searchParams.get('productId') || undefined;
+      const limit = Number(url.searchParams.get('limit') || 150);
+      const history = await getPriceHistoryLogs(db, productId, limit);
+      return new Response(JSON.stringify({ success: true, history }), {
+        status: 200,
+        headers: corsHeaders
+      });
+    }
+
     let rows: any[] = [];
     const metaPromise = loadProductMeta(db);
     if (slug) {
@@ -132,6 +157,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     }
 
     const metaMap = resolvedMetaMap;
+    const lowest30dMap = await getLowest30DayPricesMap(
+      db,
+      rows.map((r: any) => ({ id: String(r.id), price_paise: Number(r.price_paise) }))
+    );
 
     // When D1 is operational, return D1 rows as the single authoritative source of truth
     const mappedProducts = rows.map((r: any) => {
@@ -141,6 +170,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         delete rawMeta.lowStockThreshold;
         delete rawMeta.isDemo;
       }
+      const sellingPaise = Number(r.price_paise);
       const base = {
         id: r.id,
         name: r.name,
@@ -149,8 +179,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
         category: r.category,
         headline: r.headline || '',
         description: r.description || '',
-        pricePaise: Number(r.price_paise),
+        pricePaise: sellingPaise,
         compareAtPricePaise: r.compare_at_price_paise ? Number(r.compare_at_price_paise) : undefined,
+        lowestPrice30dPaise: lowest30dMap.get(String(r.id)) ?? sellingPaise,
+        countryOfOrigin: rawMeta.countryOfOrigin || 'India',
         image: r.image_url,
         images: r.gallery_json
           ? JSON.parse(r.gallery_json)
@@ -323,6 +355,18 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       pricePaise, compareAtPricePaise, imageUrl, galleryJson,
       material, finish, inStock, isBestseller
     ).run();
+
+    // Record dated price snapshot for 30-day lowest price compliance (G.S.R. 789(E))
+    try {
+      await recordProductPriceSnapshot(db, {
+        productId: id,
+        pricePaise,
+        compareAtPricePaise,
+        reason: String(p.priceChangeReason || (existingProduct ? 'admin_price_update' : 'initial_listing'))
+      });
+    } catch {
+      /* non-fatal; product saved cleanly */
+    }
 
     // Extended catalogue fields live in an additive side table so the live
     // `products` schema never needs a destructive migration.

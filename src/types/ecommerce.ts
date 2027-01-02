@@ -30,6 +30,9 @@ export interface Product {
   warranty: string;
   pricePaise: number;
   compareAtPricePaise?: number;
+  lowestPrice30dPaise?: number;
+  countryOfOrigin?: string;
+  importerDetails?: string;
   rating: number;
   reviewCount: number;
   isBestseller?: boolean;
