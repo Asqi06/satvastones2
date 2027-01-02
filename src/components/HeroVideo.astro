@@ -1,73 +1,75 @@
 ---
-// HeroVideo.astro — Sunlit Editorial Split Hero (Palmonas / Mejuri D2C layout, bright photography, zero dark mud scrim)
+// HeroVideo.astro — Full-Bleed Sunlit Editorial Campaign Hero (background <picture> for LCP + directional warm ivory scrim for WCAG AA contrast)
 import { PROMO_IMAGES } from '../data/promoImages';
 import HeroEditorialCta from './motion/HeroEditorialCta';
 ---
 
 <section
-  class="relative overflow-hidden bg-[#FAF7F4] text-[#1B1C1B]"
+  class="relative flex min-h-[600px] items-end overflow-hidden bg-[#EFEAE4] text-[#1B1C1B] md:min-h-[580px] md:items-center lg:min-h-[640px]"
   aria-label="Satvastones featured campaign"
 >
-  <div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:min-h-[600px] lg:grid-cols-12 lg:items-center">
-    <!-- Media Column (top on mobile so photography grabs attention immediately; right 55% on desktop) -->
-    <div class="order-1 lg:order-2 lg:col-span-6 lg:h-full lg:py-6 lg:pr-10 xl:col-span-7">
-      <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EFEAE4] sm:aspect-[16/10] lg:h-[560px] lg:aspect-auto lg:rounded-3xl">
-        <picture class="block h-full w-full">
-          <source
-            type="image/avif"
-            srcset="/images/promo/hero-poster-480w.avif?v=2 480w, /images/promo/hero-poster.avif?v=2 1280w"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
-          <source
-            type="image/webp"
-            srcset="/images/promo/hero-poster-480w.webp?v=2 480w, /images/promo/hero-poster.webp?v=2 1280w"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
-          <img
-            src={`${PROMO_IMAGES.heroPoster}?v=2`}
-            srcset="/images/promo/hero-poster-480w.jpg?v=2 480w, /images/promo/hero-poster.jpg?v=2 1280w"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            alt="Smiling Indian woman wearing Satvastones layered minimal gold-tone necklaces, sculptural hoops, and stacked everyday rings"
-            width="1280"
-            height="720"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="h-full w-full object-cover object-[74%_24%] sm:object-[66%_24%] lg:object-[62%_22%]"
-          />
-        </picture>
-      </div>
-    </div>
+  <!-- Full-Bleed Background Campaign Image (kept as native <img> for optimal LCP & preload matching) -->
+  <picture class="pointer-events-none absolute inset-0 block h-full w-full select-none" aria-hidden="true">
+    <source
+      type="image/avif"
+      srcset="/images/promo/hero-poster-480w.avif?v=2 480w, /images/promo/hero-poster.avif?v=2 1280w"
+      sizes="100vw"
+    />
+    <source
+      type="image/webp"
+      srcset="/images/promo/hero-poster-480w.webp?v=2 480w, /images/promo/hero-poster.webp?v=2 1280w"
+      sizes="100vw"
+    />
+    <img
+      src={`${PROMO_IMAGES.heroPoster}?v=2`}
+      srcset="/images/promo/hero-poster-480w.jpg?v=2 480w, /images/promo/hero-poster.jpg?v=2 1280w"
+      sizes="100vw"
+      alt="Smiling Indian woman wearing Satvastones layered minimal gold-tone necklaces, sculptural hoops, and stacked everyday rings"
+      width="1280"
+      height="720"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="h-full w-full object-cover object-[74%_16%] sm:object-[70%_18%] md:object-[68%_20%] lg:object-[64%_20%]"
+    />
+  </picture>
 
-    <!-- Editorial Copy & Primary CTA Column (clean sunlit alabaster, capped at 680px per B5) -->
-    <div class="order-2 flex flex-col justify-center gap-4 px-4 pb-8 pt-6 sm:gap-5 sm:px-6 sm:pb-10 sm:pt-8 lg:order-1 lg:col-span-6 lg:py-14 lg:pl-12 lg:pr-10 xl:col-span-5">
+  <!-- Directional Warm-Alabaster Readability Scrim (bottom-up on mobile so model stays clear above; left-to-right on desktop so subject on right stays bright & unobstructed) -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF7F4] via-[#FAF7F4]/92 via-52% to-transparent md:bg-gradient-to-r md:from-[#FAF7F4]/96 md:via-[#FAF7F4]/80 md:via-48% md:to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Editorial Foreground Copy & Primary CTA -->
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-60 sm:px-6 sm:pb-10 sm:pt-56 md:py-16 lg:px-12 lg:py-20">
+    <div class="flex max-w-[540px] flex-col gap-4 sm:gap-5 lg:max-w-[580px]">
       <p class="text-xs font-medium tracking-[0.04em] text-[#855233]">
         Everyday jewellery &amp; gift boxes · Starting at ₹99
       </p>
 
-      <h1 class="font-display max-w-[680px] text-4xl leading-[1.06] tracking-[-0.025em] text-[#1B1C1B] text-balance sm:text-5xl lg:text-6xl">
+      <h1 class="font-display text-4xl leading-[1.06] tracking-[-0.025em] text-[#1B1C1B] text-balance sm:text-5xl lg:text-6xl">
         Jewellery that finishes <span class="text-[#310924]">every</span> outfit.
       </h1>
 
-      <p data-speakable class="aeo-answer max-w-[520px] text-sm leading-relaxed text-[#4F4349] text-pretty sm:text-base">
+      <p data-speakable class="aeo-answer max-w-[480px] text-sm leading-relaxed text-[#3E3439] text-pretty sm:text-base">
         Adjustable rings, lightweight hoops, minimal chains, and gift ready hampers made for daily wear and birthdays.
       </p>
 
       <HeroEditorialCta client:idle />
 
       <!-- Compact Inline Proof Row -->
-      <div class="mt-2 grid grid-cols-3 gap-3 border-t border-[#E6DFD8] pt-5 sm:gap-6">
+      <div class="mt-2 grid grid-cols-3 gap-3 border-t border-[#1B1C1B]/15 pt-5 sm:gap-6">
         <div>
           <p class="font-display text-xl leading-tight text-[#1B1C1B] tabular-nums sm:text-2xl">₹99+</p>
-          <p class="mt-0.5 text-xs text-[#4F4349]">Daily rings &amp; studs</p>
+          <p class="mt-0.5 text-xs text-[#3E3439]">Daily rings &amp; studs</p>
         </div>
         <div>
           <p class="font-display text-xl leading-tight text-[#1B1C1B] sm:text-2xl">15% off</p>
-          <p class="mt-0.5 text-xs text-[#4F4349]">Auto on 2+ pieces</p>
+          <p class="mt-0.5 text-xs text-[#3E3439]">Auto on 2+ pieces</p>
         </div>
         <div>
           <p class="font-display text-xl leading-tight text-[#1B1C1B] sm:text-2xl">7 day</p>
-          <p class="mt-0.5 text-xs text-[#4F4349]">Easy size exchange</p>
+          <p class="mt-0.5 text-xs text-[#3E3439]">Easy size exchange</p>
         </div>
       </div>
     </div>
