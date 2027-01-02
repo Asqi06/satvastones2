@@ -183,12 +183,16 @@ async function fetchLiveInstagramReels(
 }
 
 function mergeReels(apiReels: InstagramReelItem[], manualReels: InstagramReelItem[]): InstagramReelItem[] {
-  const seen = new Set<string>();
+  const seenVideos = new Set<string>();
+  const seenPermalinks = new Set<string>();
   const merged: InstagramReelItem[] = [];
   for (const r of [...manualReels, ...apiReels]) {
-    const key = (r.permalink || r.videoUrl).toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const videoKey = r.videoUrl.toLowerCase();
+    const isSpecificPost = /\/(?:reel|p|tv)\/[^/?#]+/i.test(r.permalink || '');
+    const permalinkKey = isSpecificPost ? r.permalink.toLowerCase() : '';
+    if (seenVideos.has(videoKey) || (permalinkKey && seenPermalinks.has(permalinkKey))) continue;
+    seenVideos.add(videoKey);
+    if (permalinkKey) seenPermalinks.add(permalinkKey);
     merged.push(r);
   }
   return merged.slice(0, 18);
