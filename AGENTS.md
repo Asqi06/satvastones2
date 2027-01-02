@@ -1,3 +1,11 @@
+## Graphify Knowledge Graph (Mandatory First Step)
+
+This project uses updated **Graphify** (`graphifyy`, installed via `uv tool` and configured via `.graphifyignore` + git `post-commit` hook) to maintain a persistent codebase knowledge graph in `graphify-out/` (gitignored).
+
+- **Query the graph first for codebase/architecture questions:** Before scanning or grepping many files to understand architecture, file relationships, routes, or cross-module flows, check `graphify-out/GRAPH_REPORT.md` or run `graphify query "<question>"` (using the interpreter saved in `graphify-out/.graphify_python`).
+- **Keep the graph current:** The git `post-commit` hook (`graphify hook install`) automatically rebuilds AST nodes/edges after every commit. After major doc/architecture updates, run `/graphify --update` to refresh semantic doc nodes.
+- **Ignore rules:** `.graphifyignore` excludes `.agents/`, `dist/`, `node_modules/`, raw media, and untracked scratch exports so the graph stays focused on the real Satvastones codebase (`src/`, `functions/`, `scripts/`, `db/`, and root docs).
+
 ## Development
 
 When starting the dev server, use background mode:

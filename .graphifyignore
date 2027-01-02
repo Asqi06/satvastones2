@@ -1,0 +1,28 @@
+# Exclude external agent skill packs, binary media, and untracked scratch exports from the Satvastones knowledge graph
+.agents/
+.astro/
+.wrangler/
+dist/
+node_modules/
+public/images/
+public/videos/
+public/models/
+screens/
+SatvaStones_Case_Study/
+favicon (1)/
+ACTION-PLAN.md
+FULL-AUDIT-REPORT.md
+GEO-ANALYSIS.md
+SEO-REPORT.html
+satvastones-audit-export.md
+New Text Document.txt
+webhook.txt
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.ico
+*.mp4
+*.glb
