@@ -5,11 +5,11 @@ import HeroEditorialCta from './motion/HeroEditorialCta';
 ---
 
 <section
-  class="relative flex min-h-[600px] items-end overflow-hidden bg-[#EFEAE4] text-[#1B1C1B] md:min-h-[580px] md:items-center lg:min-h-[640px]"
+  class="relative flex min-h-[600px] items-end overflow-hidden bg-[#FAF7F4] text-[#1B1C1B] md:min-h-[580px] md:items-center lg:min-h-[640px]"
   aria-label="Satvastones featured campaign"
 >
   <!-- Full-Bleed Background Campaign Image (kept as native <img> for optimal LCP & preload matching) -->
-  <picture class="pointer-events-none absolute inset-0 block h-full w-full select-none" aria-hidden="true">
+  <picture class="pointer-events-none absolute inset-x-0 top-0 block h-[340px] w-full select-none sm:h-[390px] md:inset-0 md:h-full" aria-hidden="true">
     <source
       type="image/avif"
       srcset="/images/promo/hero-poster-480w.avif?v=2 480w, /images/promo/hero-poster.avif?v=2 1280w"
@@ -30,18 +30,20 @@ import HeroEditorialCta from './motion/HeroEditorialCta';
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="h-full w-full object-cover object-[74%_16%] sm:object-[70%_18%] md:object-[68%_20%] lg:object-[64%_20%]"
+      class="h-full w-full object-cover object-[74%_22%] sm:object-[70%_20%] md:object-[68%_20%] lg:object-[64%_20%]"
     />
+    <!-- Mobile seamless bottom fade into #FAF7F4 background -->
+    <span class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FAF7F4] via-[#FAF7F4]/75 to-transparent md:hidden"></span>
   </picture>
 
-  <!-- Directional Warm-Alabaster Readability Scrim (bottom-up on mobile so model stays clear above; left-to-right on desktop so subject on right stays bright & unobstructed) -->
+  <!-- Desktop Directional Warm-Alabaster Readability Scrim (left-to-right so model on right stays bright & unobstructed) -->
   <div
-    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF7F4] via-[#FAF7F4]/92 via-52% to-transparent md:bg-gradient-to-r md:from-[#FAF7F4]/96 md:via-[#FAF7F4]/80 md:via-48% md:to-transparent"
+    class="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-[#FAF7F4]/96 md:via-[#FAF7F4]/80 md:via-48% md:to-transparent"
     aria-hidden="true"
   ></div>
 
   <!-- Editorial Foreground Copy & Primary CTA -->
-  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-60 sm:px-6 sm:pb-10 sm:pt-56 md:py-16 lg:px-12 lg:py-20">
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-8 pt-[296px] sm:px-6 sm:pb-10 sm:pt-[340px] md:py-16 lg:px-12 lg:py-20">
     <div class="flex max-w-[540px] flex-col gap-4 sm:gap-5 lg:max-w-[580px]">
       <p class="text-xs font-medium tracking-[0.04em] text-[#855233]">
         Everyday jewellery &amp; gift boxes · Starting at ₹99
