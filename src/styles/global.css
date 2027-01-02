@@ -459,6 +459,59 @@ details summary::marker {
   }
 }
 
+/* Auto-scrolling Instagram Reels Marquee */
+@keyframes satva-reels-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reels-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.reels-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: satva-reels-marquee var(--reels-duration, 34s) linear infinite;
+}
+
+.reels-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+@media (min-width: 640px) {
+  .reels-marquee-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+}
+
+.reels-marquee-viewport:hover .reels-marquee-track,
+.reels-marquee-viewport:focus-within .reels-marquee-track,
+.reels-marquee-viewport.is-paused .reels-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reels-marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reels-marquee-track {
+    animation: none;
+  }
+}
+
 /* Cinematic grain for image + video surfaces */
 .grain::after {
   content: '';

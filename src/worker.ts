@@ -23,6 +23,7 @@ import { resolvePricingConfig, calculateSingleProductShippingPaise } from './lib
 import * as contactHandler from '../functions/api/contact';
 import * as newsletterHandler from '../functions/api/newsletter';
 import * as grievancesHandler from '../functions/api/grievances';
+import * as instagramReelsHandler from '../functions/api/instagram-reels';
 import { getLowest30DayPriceForProduct, resolveCompliantPricing } from './lib/price-history';
 import { runAutonomousGrowthCycle } from './lib/growth-agent';
 import { applyCorsPolicy, escapeHtml, isAllowedOrigin, safeHttpUrl } from './lib/http';
@@ -103,7 +104,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v51';
+const EDGE_CACHE_VERSION = 'v52';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
@@ -768,6 +769,12 @@ async function routeApi(request: Request, env: Env, ctx: any): Promise<Response 
     if (request.method === 'OPTIONS') return grievancesHandler.onRequestOptions();
     if (request.method === 'GET') return grievancesHandler.onRequestGet(context as any);
     if (request.method === 'POST') return grievancesHandler.onRequestPost(context as any);
+  }
+
+  if (url.pathname === '/api/instagram-reels') {
+    if (request.method === 'OPTIONS') return instagramReelsHandler.onRequestOptions();
+    if (request.method === 'GET') return instagramReelsHandler.onRequestGet(context as any);
+    if (request.method === 'POST') return instagramReelsHandler.onRequestPost(context as any);
   }
 
   return null;

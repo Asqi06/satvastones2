@@ -13,7 +13,8 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-filename, x-content-type'
 };
 
-const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 // SVG/HTML are deliberately excluded: they can execute script when opened directly.
 const ALLOWED_MIME = new Set([
   'image/jpeg',
@@ -72,7 +73,10 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
   }
 
   try {
-    const object = await bucket.get(key);
+    const rangeHeader = request.headers.get('Range');
+    const object = rangeHeader
+      ? await bucket.get(key, { range: request.headers })
+      : await bucket.get(key);
 
     if (!object) {
       return new Response('File not found in R2 storage.', { status: 404, headers: corsHeaders });
@@ -81,11 +85,26 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set('etag', object.httpEtag);
+    headers.set('Accept-Ranges', 'bytes');
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
     headers.set('Access-Control-Allow-Origin', '*');
     headers.set('X-Content-Type-Options', 'nosniff');
 
-    return new Response(object.body, { headers });
+    if (rangeHeader && object.range && typeof object.size === 'number') {
+      const r: any = object.range;
+      const start = typeof r.offset === 'number' ? r.offset : Math.max(0, object.size - (r.suffix || 0));
+      const length = typeof r.length === 'number' ? r.length : object.size - start;
+      const end = Math.min(object.size - 1, start + length - 1);
+      headers.set('Content-Range', `bytes ${start}-${end}/${object.size}`);
+      headers.set('Content-Length', String(Math.max(0, end - start + 1)));
+      return new Response(object.body, { status: 206, headers });
+    }
+
+    if (typeof object.size === 'number') {
+      headers.set('Content-Length', String(object.size));
+    }
+
+    return new Response(object.body, { status: 200, headers });
   } catch (err: any) {
     console.error('[api/upload GET]', err);
     return new Response(
@@ -131,9 +150,9 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       }
 
       const bytes = new Uint8Array(await file.arrayBuffer());
-      if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+      if (bytes.byteLength > MAX_VIDEO_BYTES) {
         return new Response(
-          JSON.stringify({ success: false, error: 'File exceeds the 8 MB upload limit.' }),
+          JSON.stringify({ success: false, error: 'File exceeds the 25 MB video upload limit.' }),
           { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
@@ -143,6 +162,12 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         return new Response(
           JSON.stringify({ success: false, error: 'Invalid or unsupported file signature. Upload JPEG, PNG, WebP, AVIF, GIF, MP4 or WebM.' }),
           { status: 415, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      if (!verifiedMime.startsWith('video/') && bytes.byteLength > MAX_IMAGE_BYTES) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Image exceeds the 8 MB upload limit.' }),
+          { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
 
@@ -173,17 +198,17 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     // 2. Direct binary stream with strict byte-size & magic-byte verification
     const rawKey = request.headers.get('x-filename') || `asset-${Date.now()}.bin`;
     const declaredLength = Number(request.headers.get('content-length') || 0);
-    if (declaredLength > MAX_UPLOAD_BYTES) {
+    if (declaredLength > MAX_VIDEO_BYTES) {
       return new Response(
-        JSON.stringify({ success: false, error: 'File exceeds the 8 MB upload limit.' }),
+        JSON.stringify({ success: false, error: 'File exceeds the 25 MB upload limit.' }),
         { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
     const bytes = new Uint8Array(await request.arrayBuffer());
-    if (bytes.byteLength === 0 || bytes.byteLength > MAX_UPLOAD_BYTES) {
+    if (bytes.byteLength === 0 || bytes.byteLength > MAX_VIDEO_BYTES) {
       return new Response(
-        JSON.stringify({ success: false, error: 'File is empty or exceeds the 8 MB upload limit.' }),
+        JSON.stringify({ success: false, error: 'File is empty or exceeds the 25 MB upload limit.' }),
         { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -193,6 +218,12 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       return new Response(
         JSON.stringify({ success: false, error: 'Invalid or unsupported file signature. Upload JPEG, PNG, WebP, AVIF, GIF, MP4 or WebM.' }),
         { status: 415, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    if (!verifiedMime.startsWith('video/') && bytes.byteLength > MAX_IMAGE_BYTES) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Image exceeds the 8 MB upload limit.' }),
+        { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 

@@ -179,6 +179,14 @@ assert(
   'Live /grievance-redressal provides recorded-copy complaint form & NCH 1915 escalation'
 );
 
+// 7. Live Instagram Reels API Security & Marquee Mount Check
+const igRes = await fetch(`${SITE}/api/instagram-reels`);
+const igJson = await igRes.json();
+assert(
+  igRes.status === 200 && igJson.success === true && Array.isArray(igJson.reels) && igJson.accessToken === undefined,
+  `Public /api/instagram-reels returns valid JSON without token leak (source=${igJson.source}, reels=${igJson.reels?.length || 0})`
+);
+
 if (failed > 0) {
   console.error(`\n❌ LIVE PRODUCTION VERIFICATION FAILED (${failed} failed, ${passed} passed).`);
   process.exit(1);

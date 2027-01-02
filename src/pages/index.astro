@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroVideo from '../components/HeroVideo.astro';
+import InstagramReelsMarquee from '../components/InstagramReelsMarquee';
 import PromoPicture from '../components/PromoPicture.astro';
 import Reviews from '../components/Reviews.astro';
 import MotionSectionHeading from '../components/motion/MotionSectionHeading';
@@ -106,6 +107,9 @@ const homeItemListSchema = {
   <div class="bg-[#FCF9F7] text-[#1B1C1B]">
     <!-- 1. Full-Bleed Campaign Hero -->
     <HeroVideo />
+
+    <!-- 1b. Auto-Playing Instagram Reels Marquee (Live Instagram Graph API + Admin Reels) -->
+    <InstagramReelsMarquee client:visible />
 
     <!-- 2. Rounded Visual Category Strip + Shop-by-Occasion Rail (Palmonas / GIVA / Salty pattern) -->
     <section class="bg-white py-10 sm:py-14" aria-label="Shop by category">
