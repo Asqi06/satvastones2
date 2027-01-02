@@ -103,7 +103,7 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v48';
+const EDGE_CACHE_VERSION = 'v49';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
@@ -1804,11 +1804,11 @@ export default {
           );
           if (compareRupees && compareRupees > priceRupees) {
             html = html.replace(
-              /(<span[^>]*data-pdp-compare[^>]*>)[\s\S]*?(<\/span>)/,
-              (_m, o: string, c: string) => `${o}MRP <span class="line-through">₹${compareRupees.toLocaleString('en-IN')}</span>${c}`
+              /(<span[^>]*data-pdp-compare-wrap[^>]*>)[\s\S]*?(<\/span>)/,
+              (_m, o: string, c: string) => `${o}MRP <del data-pdp-compare>₹${compareRupees.toLocaleString('en-IN')}</del>${c}`
             );
           } else {
-            html = html.replace(/<span[^>]*data-pdp-compare[^>]*>[\s\S]*?<\/span>/g, '');
+            html = html.replace(/<span[^>]*data-pdp-compare-wrap[^>]*>[\s\S]*?<\/span>/g, '');
           }
           if (compliantPricing.hasMrp || compliantPricing.hasReal30dDiscount) {
             html = html.replace(

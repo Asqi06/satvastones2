@@ -325,8 +325,8 @@ const productPriceDisplay = formatPrice(product.pricePaise);
             {formatPrice(product.pricePaise)}
           </span>
           {compliantPricing.hasMrp && compliantPricing.compareAtPricePaise && (
-            <span data-pdp-compare class="tabular-price font-mono text-sm text-[#6E6067]">
-              MRP <span class="line-through">{formatPrice(compliantPricing.compareAtPricePaise)}</span>
+            <span data-pdp-compare-wrap class="tabular-price font-mono text-sm text-[#6E6067]">
+              MRP <del data-pdp-compare>{formatPrice(compliantPricing.compareAtPricePaise)}</del>
             </span>
           )}
           {discountPercent > 0 && (
@@ -678,7 +678,7 @@ const productPriceDisplay = formatPrice(product.pricePaise);
     </section>
 
     <!-- Details -->
-    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="details-title" data-reveal>
+    <section class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10" aria-labelledby="details-title">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#855233]">Product Details</p>
