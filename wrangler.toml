@@ -56,6 +56,8 @@ run_worker_first = [
   "/shipping-policy/*",
   "/terms-and-conditions",
   "/terms-and-conditions/*",
+  "/compliance",
+  "/compliance/*",
   "/grievance-redressal",
   "/grievance-redressal/*",
   "/privacy-rights",

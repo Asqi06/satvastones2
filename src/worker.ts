@@ -104,8 +104,25 @@ function getDefaultCache(): Cache | null {
   }
 }
 
-const EDGE_CACHE_VERSION = 'v53';
+const EDGE_CACHE_VERSION = 'v54';
 let activeEdgeCacheVersion = EDGE_CACHE_VERSION;
+
+function applyNoStoreHtmlHeaders(headers: Headers): void {
+  headers.set('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate');
+  headers.set('Pragma', 'no-cache');
+  headers.set('Expires', '0');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  headers.set('Vary', 'Accept-Encoding');
+  headers.set('X-Satva-Version', activeEdgeCacheVersion);
+}
+
+function applyRevalidateApiHeaders(headers: Headers): void {
+  headers.set('Cache-Control', 'no-cache, must-revalidate');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  headers.set('X-Satva-Version', activeEdgeCacheVersion);
+}
 
 const OLD_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'the-mystery-jewellery-jar': 'anti-tarnish-mystery-jewellery-jar-gift-set',
@@ -274,20 +291,23 @@ async function withEdgeCache(
       const cached = await cache.match(cacheKey);
       if (cached) {
         if (
+          cacheControl !== HTML_CACHE_CONTROL &&
           isConditionalNotModified(
             request,
             cached.headers.get('ETag'),
             cached.headers.get('Last-Modified')
           )
         ) {
-          return buildNotModifiedResponse(cached.headers, 'HIT');
+          const notModHeaders = new Headers(cached.headers);
+          if (cacheControl === API_PUBLIC_CACHE_CONTROL) applyRevalidateApiHeaders(notModHeaders);
+          return buildNotModifiedResponse(notModHeaders, 'HIT');
         }
         const hitHeaders = new Headers(cached.headers);
         hitHeaders.set('X-Satva-Cache', 'HIT');
         if (cacheControl === HTML_CACHE_CONTROL) {
-          hitHeaders.set('Cache-Control', 'no-cache, must-revalidate');
-          hitHeaders.set('CDN-Cache-Control', 'no-store');
-          hitHeaders.set('Cloudflare-CDN-Cache-Control', 'no-store');
+          applyNoStoreHtmlHeaders(hitHeaders);
+        } else if (cacheControl === API_PUBLIC_CACHE_CONTROL) {
+          applyRevalidateApiHeaders(hitHeaders);
         }
         return new Response(cached.body, {
           status: cached.status,
@@ -335,12 +355,15 @@ async function withEdgeCache(
   }
 
   if (cacheControl === HTML_CACHE_CONTROL) {
-    headers.set('Cache-Control', 'no-cache, must-revalidate');
-    headers.set('CDN-Cache-Control', 'no-store');
-    headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    applyNoStoreHtmlHeaders(headers);
+  } else if (cacheControl === API_PUBLIC_CACHE_CONTROL) {
+    applyRevalidateApiHeaders(headers);
   }
 
-  if (isConditionalNotModified(request, headers.get('ETag'), headers.get('Last-Modified'))) {
+  if (
+    cacheControl !== HTML_CACHE_CONTROL &&
+    isConditionalNotModified(request, headers.get('ETag'), headers.get('Last-Modified'))
+  ) {
     return buildNotModifiedResponse(headers, 'MISS');
   }
 
@@ -1003,8 +1026,11 @@ function withSecurityHeaders(response: Response): Response {
     headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   }
   const contentType = headers.get('Content-Type') || '';
-  if (contentType.includes('text/html') && !headers.has('Content-Security-Policy')) {
-    headers.set('Content-Security-Policy', HTML_CSP);
+  if (contentType.includes('text/html')) {
+    if (!headers.has('Content-Security-Policy')) {
+      headers.set('Content-Security-Policy', HTML_CSP);
+    }
+    applyNoStoreHtmlHeaders(headers);
   }
   return new Response(response.body, {
     status: response.status,

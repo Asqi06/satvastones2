@@ -155,6 +155,13 @@ const isInvoiceRoute =
       import { initAutoFunnelTracking } from '../lib/funnel-tracker';
       initAutoFunnelTracking();
 
+      // Clear any stale legacy Service Workers so mobile/desktop browsers always fetch fresh deploys immediately
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => { reg.unregister().catch(() => {}); });
+        }).catch(() => {});
+      }
+
       (async function captureCreatorReferralLink() {
         try {
           const path = window.location.pathname;

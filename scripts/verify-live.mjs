@@ -179,13 +179,42 @@ assert(
   'Live /grievance-redressal provides recorded-copy complaint form & NCH 1915 escalation'
 );
 
-// 7. Live Instagram Reels API Security & Marquee Mount Check
+// 7. Zero-Stale-Cache Verification (Mobile & Desktop Immediate Deploy Visibility)
+const cacheRoutes = ['/', '/products/anti-tarnish-mystery-jewellery-jar-gift-set', '/about', '/compliance'];
+for (const route of cacheRoutes) {
+  const cr = await fetch(`${SITE}${route}`);
+  const cc = (cr.headers.get('cache-control') || '').toLowerCase();
+  const cdnCc = (cr.headers.get('cdn-cache-control') || '').toLowerCase();
+  const ver = cr.headers.get('x-satva-version') || '';
+  assert(
+    cr.status === 200 && cc.includes('no-store') && cc.includes('no-cache') && cdnCc.includes('no-store') && ver.length > 0,
+    `${route} enforces zero-stale HTML cache (CC="${cc}", CDN="${cdnCc}", ver="${ver}")`
+  );
+}
+const promoImgRes = await fetch(`${SITE}/images/promo/hero-poster.webp?v=3`);
+const promoImgCc = (promoImgRes.headers.get('cache-control') || '').toLowerCase();
+assert(
+  promoImgRes.status === 200 && !promoImgCc.includes('2592000') && promoImgCc.includes('must-revalidate'),
+  `Unhashed promo image uses ETag revalidation without 30-day lock (CC="${promoImgCc}")`
+);
+
+// 8. Live Instagram Reels API Security & R2 Video Range-Streaming Check
 const igRes = await fetch(`${SITE}/api/instagram-reels`);
+const igCc = (igRes.headers.get('cache-control') || '').toLowerCase();
 const igJson = await igRes.json();
 assert(
-  igRes.status === 200 && igJson.success === true && Array.isArray(igJson.reels) && igJson.accessToken === undefined,
-  `Public /api/instagram-reels returns valid JSON without token leak (source=${igJson.source}, reels=${igJson.reels?.length || 0})`
+  igRes.status === 200 && igJson.success === true && Array.isArray(igJson.reels) && igJson.reels.length >= 3 && igJson.accessToken === undefined && igCc.includes('no-cache'),
+  `Public /api/instagram-reels serves ${igJson.reels?.length || 0} live reels with no-cache & zero token leak (source=${igJson.source})`
 );
+for (const reel of (igJson.reels || []).slice(0, 6)) {
+  const vidUrl = reel.videoUrl.startsWith('http') ? reel.videoUrl : `${SITE}${reel.videoUrl}`;
+  const vr = await fetch(vidUrl, { headers: { Range: 'bytes=0-1023' } });
+  const vct = (vr.headers.get('content-type') || '').toLowerCase();
+  assert(
+    (vr.status === 206 || vr.status === 200) && vct.includes('video/mp4'),
+    `Reel video "${reel.id}" streams HTTP ${vr.status} (${vct})`
+  );
+}
 
 if (failed > 0) {
   console.error(`\n❌ LIVE PRODUCTION VERIFICATION FAILED (${failed} failed, ${passed} passed).`);

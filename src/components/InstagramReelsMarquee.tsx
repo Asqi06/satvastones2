@@ -46,6 +46,7 @@ function ReelCard({
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    vid.defaultMuted = true;
     vid.muted = !isUnmuted;
     vid.playsInline = true;
     vid.loop = true;
@@ -61,6 +62,8 @@ function ReelCard({
       }
     };
 
+    tryPlay();
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -69,13 +72,11 @@ function ReelCard({
             else vid.pause();
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.05 }
       );
       io.observe(vid);
       return () => io.disconnect();
     }
-
-    tryPlay();
   }, [isUnmuted, reel.videoUrl]);
 
   const targetHref = reel.productSlug ? `/products/${reel.productSlug}` : reel.permalink;
@@ -117,7 +118,7 @@ function ReelCard({
             }}
             aria-label={isUnmuted ? 'Mute reel audio' : 'Unmute reel audio'}
             aria-pressed={isUnmuted}
-            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition-colors hover:bg-[#310924]"
+            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition-colors hover:bg-[#310924]"
           >
             {isUnmuted ? (
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
@@ -168,7 +169,7 @@ export default function InstagramReelsMarquee() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/instagram-reels')
+    fetch('/api/instagram-reels', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data: ApiResponse) => {
         if (cancelled || !data?.success) return;
@@ -312,7 +313,7 @@ export default function InstagramReelsMarquee() {
                 <ReelCard
                   key={key}
                   reel={reel}
-                  isDuplicate={copyIdx > 0}
+                  isDuplicate={false}
                   isUnmuted={unmutedKey === key}
                   onToggleMute={() => setUnmutedKey((cur) => (cur === key ? null : key))}
                 />

@@ -279,7 +279,9 @@ export async function onRequestGet(context: { request: Request; env: Env }): Pro
       status: 200,
       headers: {
         ...jsonHeaders,
-        'Cache-Control': 'public, max-age=60, s-maxage=120, stale-while-revalidate=300'
+        'Cache-Control': 'no-cache, must-revalidate',
+        'CDN-Cache-Control': 'no-store',
+        'Cloudflare-CDN-Cache-Control': 'no-store'
       }
     }
   );
